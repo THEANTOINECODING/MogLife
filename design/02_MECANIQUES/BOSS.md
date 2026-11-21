@@ -15,7 +15,7 @@ Tout le monde commence au stade **Normie**. « Mog requis » = le Mog nécessair
 | **Coach Turbo** — mégaphone plus gros que lui | 2 500 | Beats (deux pistes, notes longues) | ~65 | Alpha | Squat, transats |
 | **Monsieur Pas-Les-Jambes** — torse énorme sur deux cure-dents, chaussettes géantes | 7 500 | Trace (tracer sa pose avant la fin du temps, D110) | ~69 | Chad | Tractions, courses |
 | **Le Roi du Quartier** — arrive avec son propre ventilateur | 20 000 | Combo (combinaison de glissés) | ~74 | Gigachad | Corde à sauter, touriste |
-| **Le Dieu du Pump** — sur un nuage, foudre dans chaque biceps | 45 000 | Combat au Colisée (D89 à D104), finale « Suplex olympien » (D110) | ~84 | **GOD MOGGER** | Le titre GOD MOGGER (mise à jour Olympe) |
+| **Le Dieu du Pump** — sur un nuage, foudre dans chaque biceps | 45 000 | Combat au Colisée (D89 à D104), finale « Suplex olympien » (D110, refaite en D138 : agripper, 3 poussées en rythme, lancer) | ~84 | **GOD MOGGER** | Le titre GOD MOGGER (mise à jour Olympe) |
 
 Le MVP contient les **5 premiers boss** (Normie → Gigachad, décision D25). Le Dieu du Pump est annoncé « coming soon ». Les chiffres sont des hypothèses (voir `tools/simulate_economy.luau`).
 

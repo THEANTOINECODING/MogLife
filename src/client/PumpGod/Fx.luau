@@ -218,7 +218,7 @@ function Fx.Disc(at: Vector3)
 	light.Brightness = 2
 	light.Parent = disc
 	local mode = "Ground"
-	local carrier: (() -> BasePart?)? = nil
+	local carrier: (() -> { point: Vector3, yaw: number }?)? = nil
 	local throw: { from: Vector3, to: () -> Vector3, start: number, arrive: number }? = nil
 	local onArrive: (() -> ())? = nil
 	local born = os.clock()
@@ -230,11 +230,13 @@ function Fx.Disc(at: Vector3)
 			frame = CFrame.new(at + Vector3.new(0, 2 + math.sin(t * 3) * 0.3, 0)) * CFrame.Angles(0, t * 2, 0)
 			column.CFrame = CFrame.new(at + Vector3.new(0, 7, 0)) * UPRIGHT
 		elseif mode == "Carried" then
-			local root = carrier and carrier()
-			if not root then
+			-- Tenu à deux mains au-dessus de la tête (le bas du disque dans les mains), il oscille un peu
+			local hold = carrier and carrier()
+			if not hold then
 				return
 			end
-			frame = CFrame.new(root.Position + Vector3.new(0, 4.5, 0)) * CFrame.Angles(0, t * 6, 0)
+			frame = CFrame.new(hold.point + Vector3.new(0, 1.5, 0))
+				* CFrame.Angles(0, hold.yaw + math.pi / 2, math.sin(t * 5) * 0.08)
 		elseif throw then
 			local k = math.clamp((Zones.ServerNow() - throw.start) / (throw.arrive - throw.start), 0, 1)
 			local to = throw.to()
@@ -257,9 +259,9 @@ function Fx.Disc(at: Vector3)
 		end
 	end)
 	return {
-		Carry = function(_, root: () -> BasePart?)
+		Carry = function(_, holder: () -> { point: Vector3, yaw: number }?)
 			mode = "Carried"
-			carrier = root
+			carrier = holder
 			column.Transparency = 1
 		end,
 		Throw = function(_, from: Vector3, to: () -> Vector3, start: number, arrive: number, arrived: () -> ())

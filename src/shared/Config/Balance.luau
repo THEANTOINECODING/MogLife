@@ -677,6 +677,12 @@ return {
 		-- Croissance continue (D60) : pendant un stade, le corps va vers celui du stade suivant (pièces et squelette).
 		-- MaxScale ne sert plus qu'au dernier stade : +X % d'épaisseur quand la progression est complète.
 		MaxScale = 0.22,
+		-- Courbe de la croissance dans un stade (demande d'Antoine, 2026-11-21 : « se muscle beaucoup trop
+		-- rapidement au début ») : progression = (part du Mog vers le boss) ^ Curve. 1 = ligne droite ; plus c'est
+		-- grand, plus le corps attend la fin du stade pour changer. Curve[stade] ; CurveDefault pour les autres.
+		-- Ex. stade 1 à mi-chemin du boss : 0,5 ^ 3 = 12 % du chemin vers le corps suivant.
+		Curve = { 3, 2.6, 2.2 },
+		CurveDefault = 1.8,
 		-- Le squelette n'est redimensionné que si la progression a bougé d'au moins ce pas (évite de le recalculer à
 		-- chaque petite répétition)
 		SkeletonStep = 0.01,

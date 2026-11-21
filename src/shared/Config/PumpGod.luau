@@ -103,22 +103,35 @@ return {
 	-- 4. Pose sacrée : un cercle doré apparaît de temps en temps ; y rester en maintenant FLEX lance un rayon de Mog
 	Sacred = { First = 14, Every = 18, Life = 8, Radius = 5, Charge = 2.0, Damage = 18 },
 
-	-- Finale « Suplex olympien » (D110, choix d'Antoine ; remplace le tir à la corde de D104). Le dieu est à genoux à
-	-- Distance studs devant le joueur, qui ne bouge plus. 1. Soulever : chaque appui sur FLEX le monte de Push (au plus
-	-- MaxRate appuis comptés par seconde) ; il glisse de Drift par seconde (+ DriftPerAttempt par essai raté).
-	-- 2. Au-dessus de la tête, la jauge de lancer oscille (Period secondes, plus rapide de Faster par essai raté) :
-	-- FLEX ou glisser vers le haut quand elle est dans le haut (Window, de plus en plus étroite jusqu'à WindowMin),
-	-- avant Time secondes. Réussi : il part au ciel (constellation). Raté : il retombe (MissDamage de dégâts), se relève
-	-- (FallTime), on recommence. Il gagne ou il tombe (vie à zéro).
+	-- Finale « Suplex olympien », refaite (D138, choix d'Antoine : « suplex refait en grand », 3 temps, sans
+	-- mitraillage). Le dieu est à genoux à Distance studs devant le joueur, qui ne bouge plus. Après Intro secondes :
+	-- 1. Agripper : un anneau se resserre sur le dieu en Lead secondes ; FLEX quand il touche la cible (± Window).
+	--    Raté (trop tôt ou trop tard) : il le repousse (Grip.MissDamage), nouvel anneau après Grip.Recover.
+	-- 2. Soulever en rythme : Lift.Steps poussées, chacune sur un anneau (Lift.Gap secondes entre deux). Réussie : il
+	--    monte d'un cran. Ratée : il redescend d'un cran (Lift.MissDamage), anneau suivant après Lift.Recover.
+	-- 3. Lancer : au-dessus de la tête, la jauge de lancer oscille (Period secondes, plus rapide de Faster par essai
+	--    raté) : FLEX ou glisser vers le haut quand elle est dans le haut (Window, de plus en plus étroite jusqu'à
+	--    WindowMin), avant Time secondes. Réussi : il part au ciel (ThrowTime secondes de spectacle, puis la
+	--    constellation). Raté : il retombe sur le joueur (MissDamage), qui le tient toujours ; on reprend à la 1re
+	--    poussée après FallTime, un peu plus vite (Beat.LeadFaster, Beat.WindowShrink par essai raté).
+	-- Les pétales de la foule élargissent la fenêtre des anneaux (Beat.CalmWindow fois) pendant Crowd.Slow secondes.
+	-- Il gagne ou il tombe (vie à zéro).
 	Finale = {
-		Intro = 2.5,
+		Intro = 3.2,
 		Distance = 4.5,
-		Push = 0.05,
-		MaxRate = 12,
-		Drift = 0.16,
-		DriftPerAttempt = 0.06,
+		Beat = {
+			Lead = 1.15, -- secondes pour que l'anneau se referme
+			LeadFaster = 0.1,
+			LeadMin = 0.7,
+			Window = 0.17, -- secondes de marge de part et d'autre de l'instant juste
+			WindowShrink = 0.015,
+			WindowMin = 0.1,
+			CalmWindow = 1.6,
+		},
+		Grip = { MissDamage = 10, Recover = 1.1 },
+		Lift = { Steps = 3, Gap = 0.5, MissDamage = 12, Recover = 1.0 },
 		Aim = {
-			Grace = 0.3, -- secondes après le soulevé où FLEX ne lance pas encore (fin du mitraillage)
+			Grace = 0.25, -- secondes après la dernière poussée où FLEX ne lance pas encore
 			Period = 1.2,
 			Faster = 0.25,
 			Window = 0.12, -- part du haut de la jauge qui réussit
@@ -127,10 +140,20 @@ return {
 			Time = 3.5,
 			MissDamage = 20,
 		},
-		FallTime = 1.6,
-		HoldHeight = 3.5, -- studs au-dessus de la racine du joueur où il est tenu (plus une part de sa taille)
-		ThrowTime = 0.9, -- le dieu monte au ciel avant la fin du combat
+		FallTime = 1.8,
+		ThrowTime = 2.6, -- le dieu tournoie jusqu'au ciel avant la fin du combat
 		Swipe = 45, -- pixels de glissement du doigt vers le haut pour lancer
+		-- Hauteur affichée du dieu (0 à genoux, 1 au-dessus de la tête) une fois agrippé, puis après chaque poussée
+		Hug = 0.15,
+	},
+
+	-- Gestes du combattant (PumpGod/Fighter, D138) : durée de chaque geste (secondes), entrée et sortie d'une pose
+	-- tenue (Blend), poussée des jambes à chaque cran du suplex (Heave), double biceps après le lancer (ThrowFlex)
+	Moves = {
+		Time = { Jab = 0.32, Power = 0.6, Parry = 0.42, Pick = 0.5, Throw = 0.55, Beam = 0.7, Hit = 0.45, Roll = 0.34 },
+		Blend = 0.15,
+		Heave = 0.45,
+		ThrowFlex = 0.9,
 	},
 
 	-- Spectateurs : bouton « Encourager » dans les gradins (jamais pour le combattant, qui ne voit pas la jauge).
@@ -164,15 +187,25 @@ return {
 		SpawnDelay = 3, -- secondes après l'apparition (le corps de stade est posé)
 	},
 
-	-- Caméra du combattant : derrière lui pendant la finale (studs derrière son couloir du milieu, hauteur) ; vers le
-	-- ciel (la constellation) pendant VictoryLook secondes après la victoire
-	-- Finale (D110) : caméra de côté à SuplexDistance studs, qui tourne de SuplexSpin radians par seconde (ralenti)
+	-- Caméra du combattant pendant la finale (D138), en plans successifs : large et bas pendant l'intro, par-dessus
+	-- l'épaule pour agripper, de côté pour soulever (elle change d'angle de ShotTurn degrés à chaque poussée
+	-- réussie), contre-plongée au-dessus de la tête, puis elle suit le dieu jusqu'au ciel. Ensuite, vers le ciel (la
+	-- constellation) pendant VictoryLook secondes.
 	Camera = {
-		SuplexDistance = 10,
-		SuplexHigh = 2.5,
+		IntroDistance = 16,
+		IntroHigh = 3,
+		IntroSpin = 0.25, -- radians par seconde
+		ShoulderBack = 6.5,
+		ShoulderSide = 3,
+		ShoulderHigh = 2.6,
+		SuplexDistance = 11,
+		SuplexHigh = 2,
 		SuplexAngle = 70, -- degrés depuis l'axe joueur -> dieu
-		SuplexSpin = 0.12,
-		SuplexLook = 4, -- studs : le regard monte vers le dieu soulevé
+		ShotTurn = 38,
+		LowDistance = 9,
+		LowHigh = 0.6,
+		Follow = 0.07, -- part du chemin faite à chaque image (douceur)
+		Fov = 8, -- à-coup du champ de vision à chaque poussée réussie
 		VictoryLook = 5.5,
 	},
 	-- Bouton FLEX (D95) : gris s'il ne fait rien, jaune qui gonfle et dégonfle quand une action est possible

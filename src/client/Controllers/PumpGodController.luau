@@ -6,11 +6,15 @@
 -- - pour le combattant : vie du joueur et du dieu en bas de l'écran, bouton FLEX (F / Y à la manette) dont le texte
 --   dit ce qu'il va faire, bouton ROULADE (Q / Ctrl gauche / X), conseils la première fois, flash rouge et petite
 --   secousse quand il est touché (jamais de zoom) ;
--- - manches (titre, vie rendue, dieu géant en manche 3), finale « Suplex olympien » (D110 : FLEX le plus vite
---   possible pour soulever le dieu à genoux, la barre du dieu montre le soulevé ; puis la barre devient la jauge de
---   lancer : FLEX ou glisser vers le haut quand elle est au sommet), victoire en constellation ;
+-- - le combattant animé (PumpGod/Fighter, D138) : coups de poing, revers, ramasser et lancer le disque, pose sacrée,
+--   rayon, roulade, coup reçu ; et tout le corps pendant la finale ;
+-- - manches (titre, vie rendue, dieu géant en manche 3), finale « Suplex olympien » refaite (D138 : trois temps sur
+--   des anneaux qui se referment, FLEX au bon moment pour agripper le dieu à genoux, puis le soulever en trois
+--   poussées ; au-dessus de la tête, la barre du dieu devient la jauge de lancer : FLEX ou glisser vers le haut quand
+--   elle est au sommet), victoire en constellation ;
 -- - sons (Config/Sounds.luau, PumpGod*) et musique de boss pendant le combat (SoundController.SetArena) ; caméra
---   au ralenti autour du combattant pendant la finale, puis vers le ciel (la constellation) à la victoire ; carte de récompense (D93) ;
+--   en plans successifs pendant la finale (large, épaule, côté, contre-plongée, puis elle suit le dieu au ciel), puis
+--   vers le ciel (la constellation) à la victoire ; carte de récompense (D93) ;
 -- - pour les spectateurs proches : le même combat, un bandeau avec le nom du combattant, et le bouton ENCOURAGER avec
 --   la jauge de la foule (jamais montrée au combattant) ; ce que fait la foule (amphore, pétales, chant) se voit sur la
 --   piste.
@@ -26,6 +30,7 @@ local Format = require(ReplicatedStorage.Shared.Format)
 local PumpGod = require(ReplicatedStorage.Shared.Config.PumpGod)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
+local Fighter = require(script.Parent.Parent.PumpGod.Fighter)
 local Fx = require(script.Parent.Parent.PumpGod.Fx)
 local God = require(script.Parent.Parent.PumpGod.God)
 local Ui = require(script.Parent.Parent.Ui)
@@ -67,17 +72,26 @@ type Fight = {
 	beatTo: number,
 	tips: { [string]: boolean },
 	round: number,
-	-- Finale (D110) : phase "Lift", "Aim", "Fall" ou "Throw" ; lift de 0 à 1 ; jauge de lancer (heure du serveur)
+	-- Finale (D138) : phase "Intro", "Grip", "Lift", "Aim", "Fall" ou "Throw" ; step poussées réussies sur steps ;
+	-- anneau en cours (se referme à beatAt en lead secondes, marge beatWindow, heure du serveur) ; jauge de lancer ;
+	-- pose : ce que le combattant fait (PumpGod/Fighter) ; shot : plan de caméra (change à chaque poussée réussie)
 	finale: {
 		beatStart: number,
 		base: CFrame?,
-		taps: number,
 		phase: string,
-		lift: number,
+		step: number,
+		steps: number,
+		beatAt: number,
+		lead: number,
+		beatWindow: number,
 		aimStart: number,
 		aimEnds: number,
 		period: number,
 		window: number,
+		pose: Fighter.FinaleState,
+		shot: number,
+		cut: boolean,
+		ring: { at: number, good: boolean }?, -- dernier anneau jugé (il éclate en or ou en rouge)
 	}?,
 	chantFx: { Destroy: (any) -> () }?,
 	amphora: { id: number, fx: { Destroy: (any) -> () } }?,
@@ -115,6 +129,13 @@ local cheerFill: Frame
 local cheerLeft: TextLabel
 local cheerPop = 0
 local punch: { at: number, amount: number, base: number }? = nil -- à-coup de caméra en cours (punchCamera)
+local beatRing: Frame
+local beatTarget: UIStroke
+local beatCloser: Frame
+local beatCloserStroke: UIStroke
+local beatScale: UIScale
+local beatLabel: TextLabel
+local beatPips: { Frame } = {}
 local rewardCard: Frame
 local rewardLines: TextLabel
 local SoundController
@@ -275,6 +296,7 @@ local function roll()
 	push.MaxForce = 1e6
 	push.Parent = root
 	rollSpin(character :: Model)
+	Fighter.Play(player, "Roll")
 	task.delay(ROLL.Time, function()
 		push:Destroy()
 		attachment:Destroy()
@@ -286,6 +308,9 @@ end
 local function flex(down: boolean)
 	if mine() then
 		Remotes.PumpGodFlex:FireServer(down)
+		if down and fight and fight.finale then
+			tapPop = os.clock()
+		end
 	end
 end
 
@@ -306,8 +331,16 @@ end
 -- Ce que fera FLEX maintenant (même ordre que le serveur) : texte du bouton, et s'il faut le faire briller
 local function flexContext(current: Fight, root: BasePart): (string, boolean)
 	local now = Zones.ServerNow()
-	if current.finale then
-		return if current.finale.phase == "Aim" then "PumpGod.SuplexThrow" else "PumpGod.Mash", true
+	local finale = current.finale
+	if finale then
+		if finale.phase == "Aim" then
+			return "PumpGod.SuplexThrow", true
+		elseif finale.phase == "Grip" then
+			return "PumpGod.SuplexGrab", true
+		elseif finale.phase == "Lift" then
+			return "PumpGod.SuplexHeave", true
+		end
+		return "PumpGod.SuplexWait", false
 	end
 	local parry = PumpGod.Parry.Range * 1.6 * (if current.chant then PumpGod.Crowd.ChantRange else 1)
 	for _, shot in current.javelins do
@@ -637,6 +670,77 @@ local function buildGui()
 	})
 	cheerButton.Activated:Connect(cheer)
 	Ui.watchViewport(layout)
+	-- Finale : anneau blanc qui se referme sur la cible dorée ; FLEX quand ils se touchent (au-dessus du dieu)
+	beatRing = Ui.create("Frame", {
+		Name = "BeatRing",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.4),
+		Size = UDim2.fromScale(0.32, 0.32),
+		BackgroundTransparency = 1,
+		Visible = false,
+		Parent = gui,
+	}, {
+		Ui.create("UIAspectRatioConstraint", { AspectRatio = 1 }),
+		Ui.create("UISizeConstraint", { MaxSize = Vector2.new(230, 230), MinSize = Vector2.new(120, 120) }),
+	})
+	local target = Ui.create("Frame", {
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = GOLD,
+		BackgroundTransparency = 0.85,
+		Parent = beatRing,
+	}, { Ui.corner(UDim.new(0.5, 0)) })
+	beatTarget = Ui.stroke(GOLD, 7, 0)
+	beatTarget.Parent = target
+	beatCloser = Ui.create("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		Parent = beatRing,
+	}, { Ui.corner(UDim.new(0.5, 0)) })
+	beatCloserStroke = Ui.stroke(Color3.new(1, 1, 1), 5, 0)
+	beatCloserStroke.Parent = beatCloser
+	beatScale = Instance.new("UIScale")
+	beatScale.Parent = beatCloser
+	beatLabel = Ui.label({
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(0.72, 0.3),
+		Text = "",
+		TextColor3 = Color3.fromRGB(255, 245, 210),
+		ZIndex = 3,
+		Parent = beatRing,
+	})
+	Ui.outline(beatLabel, 3)
+	-- Crans du soulevé, sous l'anneau
+	local pips = Ui.create("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 1, 12),
+		Size = UDim2.fromScale(0.6, 0.14),
+		BackgroundTransparency = 1,
+		Parent = beatRing,
+	}, {
+		Ui.create("UIListLayout", {
+			FillDirection = Enum.FillDirection.Horizontal,
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			Padding = UDim.new(0.08, 0),
+		}),
+	})
+	for index = 1, PumpGod.Finale.Lift.Steps do
+		local pip = Ui.create("Frame", {
+			Name = "Pip" .. index,
+			LayoutOrder = index,
+			Size = UDim2.fromScale(0.22, 1),
+			BackgroundColor3 = Color3.fromRGB(70, 60, 80),
+			Parent = pips,
+		}, {
+			Ui.create("UIAspectRatioConstraint", { AspectRatio = 1 }),
+			Ui.corner(UDim.new(0.5, 0)),
+			Ui.stroke(Ui.Ink, 3, 0),
+		})
+		table.insert(beatPips, pip)
+	end
+
 	gui.Parent = player:WaitForChild("PlayerGui")
 end
 
@@ -697,8 +801,10 @@ local function clear()
 	if current.chantFx then
 		current.chantFx:Destroy()
 	end
+	Fighter.Release(current.fighter)
 	fight = nil
 	showControls(false)
+	beatRing.Visible = false
 	cheerButton.Visible = false
 	if punch and workspace.CurrentCamera then
 		workspace.CurrentCamera.FieldOfView = punch.base
@@ -1065,6 +1171,19 @@ function handlers.Round(message)
 end
 
 -- Finale (D110) : le dieu, à taille normale, tombe à genoux devant le combattant ; le combattant le soulève
+-- Hauteur affichée du dieu selon l'étape du suplex (0 à genoux, Hug agrippé, 1 au-dessus de la tête)
+local function suplexHeight(phase: string, step: number, steps: number): number
+	local hug = PumpGod.Finale.Hug
+	if phase == "Lift" then
+		return hug + (1 - hug) * step / math.max(steps, 1)
+	elseif phase == "Aim" or phase == "Throw" then
+		return 1
+	elseif phase == "Fall" then
+		return hug
+	end
+	return 0
+end
+
 function handlers.Finale(message)
 	local current = fight
 	if not current or current.ended then
@@ -1076,22 +1195,43 @@ function handlers.Finale(message)
 		current.god = nil
 	end
 	findGod(message)
-	current.finale = {
+	local finale = {
 		beatStart = message.beatStart,
 		base = message.base,
-		taps = 0,
-		phase = "Lift",
-		lift = 0,
+		phase = "Intro",
+		step = 0,
+		steps = PumpGod.Finale.Lift.Steps,
+		beatAt = math.huge,
+		lead = 1,
+		beatWindow = 0,
 		aimStart = 0,
 		aimEnds = 0,
 		period = 1,
 		window = 0,
+		pose = {
+			phase = "Intro",
+			k = 0,
+			heaveAt = -math.huge,
+			missAt = -math.huge,
+			throwAt = -math.huge,
+			shoveAt = -math.huge,
+		},
+		shot = 0,
+		cut = true,
+		ring = nil,
 	}
+	current.finale = finale
+	local fighter = current.fighter
+	if fighter == player or near(current.center) then
+		Fighter.Release(fighter)
+		Fighter.Finale(fighter, function()
+			return finale.pose
+		end)
+	end
 	local god = current.god
 	if god then
 		god:Suplex(0, function()
-			local root = rootOf(current.fighter)
-			return if root then root.Position else nil
+			return Fighter.Hands(fighter)
 		end)
 	end
 	if near(current.center) then
@@ -1101,104 +1241,160 @@ function handlers.Finale(message)
 	if current.fighter == player then
 		rollButton.Visible = false
 		bossFill.Size = UDim2.fromScale(0, 1)
-		task.delay(2.5, function()
-			tip("Finale")
-		end)
 	end
 end
 
--- Soulevé en cours (il glisse si l'on ralentit)
-function handlers.Clash(message)
-	local current = fight
-	local finale = current and current.finale
-	if not current or not finale then
-		return
-	end
-	finale.lift = message.k
-	if current.god then
-		current.god:SetLift(message.k)
-	end
-	if current.fighter == player and finale.phase == "Lift" then
-		setBar(bossFill, message.k)
-	end
+-- Éclat de l'anneau jugé, et retour du combattant (or : réussi ; rouge : raté)
+local function ringResult(finale, good: boolean)
+	finale.ring = { at = os.clock(), good = good }
 end
 
-function handlers.Pulse(message)
-	local current = fight
-	local finale = current and current.finale
-	if not current or not finale then
-		return
-	end
-	finale.lift = message.k
-	if current.god then
-		current.god:SetLift(message.k)
-	end
-	finale.taps += 1
-	if current.fighter == player then
-		setBar(bossFill, message.k)
-		tapPop = os.clock()
-		-- Tous les 10 appuis : « x10! », « x20! »… et une petite secousse
-		if finale.taps % 10 == 0 then
-			local root = rootOf(player)
-			if root then
-				Fx.Float(
-					root.Position + Vector3.new(0, 5, 0),
-					Texts.Get("PumpGod.TapCombo", { count = finale.taps }),
-					GOLD,
-					110
-				)
-			end
-			shake(0.12, 0.08)
-		end
-		if finale.taps % 3 == 0 then
-			sfx("RepPerfect", 1 + math.min(finale.taps, 120) / 400)
-		end
-	end
-end
-
--- Étapes du suplex : au-dessus de la tête (jauge de lancer), raté (il retombe), lancé
+-- Étapes du suplex (le serveur juge chaque anneau) : agrippé, poussée réussie ou ratée, au-dessus de la tête,
+-- lancer raté (il retombe), lancé
 function handlers.Suplex(message)
 	local current = fight
 	local finale = current and current.finale
 	if not current or not finale then
 		return
 	end
+	local previous = finale.phase
 	finale.phase = message.phase
-	finale.lift = message.lift
+	finale.step, finale.steps = message.step, message.steps
+	finale.beatAt, finale.lead, finale.beatWindow = message.beatAt, message.lead, message.beatWindow
 	finale.aimStart, finale.aimEnds = message.aimStart, message.aimEnds
 	finale.period, finale.window = message.period, message.window
+	local pose = finale.pose
+	pose.phase = message.phase
 	local god = current.god
 	if god then
-		god:SetLift(if message.phase == "Lift" then message.lift elseif message.phase == "Fall" then 0 else 1)
-		if message.phase == "Fall" then
-			god:Drop()
-		end
+		god:SetLift(suplexHeight(message.phase, message.step, message.steps))
 	end
 	local mineNow = current.fighter == player
-	if message.phase == "Aim" then
+	local seen = mineNow or near(current.center)
+	local root = rootOf(current.fighter)
+	local result = message.result
+	local clock = os.clock()
+	if previous == "Intro" and message.phase == "Grip" and mineNow then
+		showBanner(Texts.Get("PumpGod.SuplexGrip"), 2.5)
+		tip("Finale")
+	end
+	if result == "Grab" then
+		-- Agrippé : il l'arrache du sol et le colle contre lui
+		ringResult(finale, true)
+		pose.heaveAt = clock
+		sfx("RepPerfect")
+		sfx("PumpGodSlam", 1.2)
+		if seen and god then
+			Fx.Impact(god:Chest(), 1.5)
+		end
 		if mineNow then
-			showBanner(Texts.Get("PumpGod.SuplexAim"), 1.5)
-			sfx("PumpGodWarn")
+			showBanner(Texts.Get("PumpGod.SuplexLocked"), 1.4)
+			shake(0.25, 0.2)
+			punchCamera(true)
+			finale.shot += 1
+			finale.cut = true
 		end
-	elseif message.phase == "Fall" then
-		if near(current.center) and god then
+	elseif result == "Heave" then
+		-- Poussée réussie : les jambes poussent, la piste se fend, la foudre tombe autour d'eux au dernier cran
+		ringResult(finale, true)
+		pose.heaveAt = clock
+		local last = message.step >= message.steps
+		sfx("RepPerfect", 1 + message.step * 0.08)
+		sfx("PumpGodSlam", 0.9 + message.step * 0.1)
+		if seen and root then
+			local feet = root.Position - Vector3.new(0, 2.5, 0)
+			Fx.GroundBurst(feet, 2, 9 + message.step * 3, GOLD, 0.45)
+			if last then
+				for index = 1, 3 do
+					local angle = index / 3 * math.pi * 2
+					local at = feet + Vector3.new(math.cos(angle), 0, math.sin(angle)) * 9
+					Fx.Bolt(at, 2.5, at + Vector3.new(0, 80, 0))
+				end
+				sfx("PumpGodBolt")
+				sfx("PumpGodCrowd")
+			end
+			Fx.Float(
+				root.Position + Vector3.new(0, 7, 0),
+				Texts.Get("PumpGod.SuplexStep", { step = message.step, steps = message.steps }),
+				GOLD,
+				if last then 170 else 130
+			)
+		end
+		if mineNow then
+			shake(if last then 0.45 else 0.25, if last then 0.35 else 0.2)
+			punchCamera(true)
+			finale.shot += 1
+			finale.cut = true
+			for index, pip in beatPips do
+				pip.BackgroundColor3 = if index <= message.step then GOLD else Color3.fromRGB(70, 60, 80)
+			end
+			if message.phase == "Aim" then
+				showBanner(Texts.Get("PumpGod.SuplexAim"), 1.5)
+				sfx("PumpGodWarn")
+			end
+		end
+	elseif result == "Early" or result == "Late" then
+		-- Anneau raté : repoussé (pour agripper) ou il glisse d'un cran (pendant le soulevé)
+		ringResult(finale, false)
+		if message.phase == "Grip" then
+			pose.shoveAt = clock
+		end
+		sfx("PumpGodSlam", 0.75)
+		if seen and god then
+			Fx.Impact(god:Chest(), 1)
+		end
+		if mineNow then
+			local what = if message.phase == "Grip" then "Shove" else "Slip"
+			showBanner(Texts.Get(`PumpGod.Suplex{result}{what}`), 1.4)
+			for index, pip in beatPips do
+				pip.BackgroundColor3 = if index <= message.step then GOLD else Color3.fromRGB(70, 60, 80)
+			end
+		end
+	elseif result == "Drop" then
+		-- Lancer raté : il lui retombe dessus
+		pose.missAt = clock
+		if seen and god then
 			Fx.Impact(god:Chest(), 2)
-			sfx("PumpGodBolt")
+			if root then
+				Fx.GroundBurst(root.Position - Vector3.new(0, 2.5, 0), 2, 12, Color3.fromRGB(255, 120, 80), 0.5)
+			end
 		end
+		sfx("PumpGodBolt")
+		sfx("PumpGodSlam")
 		if mineNow then
 			showBanner(Texts.Get("PumpGod.SuplexMiss"), 1.6)
-			shake(0.3, 0.25)
-			bossFill.Size = UDim2.fromScale(0, 1)
+			shake(0.5, 0.35)
+			finale.shot += 1
+			finale.cut = true
+			for _, pip in beatPips do
+				pip.BackgroundColor3 = Color3.fromRGB(70, 60, 80)
+			end
 		end
-	elseif message.phase == "Throw" then
+	elseif result == "Throw" then
+		-- Lancé : explosion dorée, foudre, il tournoie jusqu'au ciel
+		pose.throwAt = clock
 		if god then
 			god:Eject()
 		end
-		if mineNow then
-			showBanner(Texts.Get("PumpGod.SuplexThrown"), 2)
-			shake(0.2, 0.2)
+		if seen and root then
+			local feet = root.Position - Vector3.new(0, 2.5, 0)
+			Fx.GroundBurst(feet, 3, 26, GOLD, 0.8)
+			Fx.Impact(root.Position + Vector3.new(0, 6, 0), 3)
+			for index = 1, 5 do
+				local angle = index / 5 * math.pi * 2
+				local at = feet + Vector3.new(math.cos(angle), 0, math.sin(angle)) * 14
+				Fx.Bolt(at, 3, at + Vector3.new(0, 90, 0))
+			end
 		end
+		sfx("PumpGodBolt")
 		sfx("PumpGodCrowd")
+		if mineNow then
+			showBanner(Texts.Get("PumpGod.SuplexThrown"), 2.2)
+			shake(0.6, 0.5)
+			punchCamera(true)
+			finale.shot += 1
+			finale.cut = true
+		end
 	end
 end
 
@@ -1253,6 +1449,9 @@ function handlers.Heal(message)
 	end
 	handlers.AmphoraGone(message)
 	current.hp = message.hp
+	if not current.finale and (message.player == player or near(current.center)) then
+		Fighter.Play(message.player, "Hit")
+	end
 	local root = rootOf(message.player)
 	if root and near(current.center) then
 		Fx.GroundBurst(root.Position - Vector3.new(0, 2.8, 0), 3, 12, Color3.fromRGB(255, 140, 200), 0.5)
@@ -1383,6 +1582,12 @@ function handlers.Punch(message)
 		return
 	end
 	local root = rootOf(message.player)
+	if message.player == player or near(current.center) then
+		Fighter.Play(message.player, if message.power then "Power" else "Jab")
+		if current.god then
+			Fighter.Face(message.player, current.god:Chest())
+		end
+	end
 	if message.player.Character and near(current.center) then
 		-- Petit élan vers l'avant du personnage (local)
 		local god = current.god
@@ -1429,6 +1634,10 @@ function handlers.Parry(message)
 	if near(current.center) then
 		Fx.Impact(message.from + Vector3.new(0, 3, 0), 1)
 	end
+	if current.fighter == player or near(current.center) then
+		Fighter.Play(current.fighter, "Parry")
+		Fighter.Face(current.fighter, message.from)
+	end
 	if current.fighter == player then
 		shake(0.2, 0.15)
 	end
@@ -1471,10 +1680,26 @@ function handlers.DiscPick(message)
 		current.carrying = message.id
 		sfx("RepGood")
 	end
+	if message.player == player or near(current.center) then
+		Fighter.Play(message.player, "Pick")
+		Fighter.Hold(message.player, "Carry")
+	end
 	local disc = current.discs[message.id]
 	if disc then
+		-- Dans ses mains au-dessus de la tête (ou au-dessus de lui s'il n'est pas animé)
 		disc:Carry(function()
-			return rootOf(message.player)
+			local root = rootOf(message.player)
+			if not root then
+				return nil
+			end
+			local look = root.CFrame.LookVector
+			local yaw = math.atan2(-look.X, -look.Z)
+			local hands = Fighter.Hands(message.player)
+			local high = root.Position.Y + 2.5
+			if hands and hands.Y > high then
+				return { point = hands, yaw = yaw }
+			end
+			return { point = root.Position + Vector3.new(0, 3, 0), yaw = yaw }
 		end)
 	end
 end
@@ -1486,6 +1711,11 @@ function handlers.DiscThrow(message)
 	end
 	if current.fighter == player then
 		current.carrying = nil
+	end
+	Fighter.Hold(message.player, nil)
+	if message.player == player or near(current.center) then
+		Fighter.Play(message.player, "Throw")
+		Fighter.Face(message.player, godChest(current, message.to))
 	end
 	local disc = current.discs[message.id]
 	if disc then
@@ -1523,6 +1753,9 @@ end
 
 function handlers.Charge(message)
 	local current = fight
+	if current and (current.fighter == player or near(current.center)) then
+		Fighter.Hold(current.fighter, if message.cancel then nil else "Charge")
+	end
 	local sacred = current and current.sacred
 	if sacred and sacred.fx.SetCharge then
 		if message.cancel then
@@ -1542,6 +1775,11 @@ function handlers.Beam(message)
 		current.sacred.fx:Destroy()
 		current.sacred = nil
 	end
+	Fighter.Hold(current.fighter, nil)
+	if current.fighter == player or near(current.center) then
+		Fighter.Play(current.fighter, "Beam")
+		Fighter.Face(current.fighter, godChest(current, message.to))
+	end
 	if near(current.center) then
 		Fx.Beam(message.from + Vector3.new(0, 2, 0), godChest(current, message.to))
 	end
@@ -1552,6 +1790,7 @@ function handlers.Roll(message)
 	-- Pour les autres : la roulade du combattant (sa position arrive déjà par le serveur)
 	if message.player ~= player and fight and near(fight.center) and message.player.Character then
 		rollSpin(message.player.Character)
+		Fighter.Play(message.player, "Roll")
 	end
 end
 
@@ -1564,6 +1803,11 @@ function handlers.End(message)
 	current.ended = true
 	clearField(current)
 	showControls(false)
+	beatRing.Visible = false
+	local fighter = current.fighter
+	task.delay(if message.reason == "Victory" then 1.5 else 0, function()
+		Fighter.Release(fighter)
+	end)
 	local god = current.god
 	if god then
 		god:SetHittable(false)
@@ -1664,6 +1908,7 @@ end
 
 function PumpGodController.Init(controllers)
 	SoundController = controllers.SoundController
+	Fighter.Init(controllers.ActivityController)
 end
 
 function PumpGodController.Start()
@@ -1719,6 +1964,12 @@ function PumpGodController.Start()
 	RunService.PreSimulation:Connect(function()
 		stepPunchCamera()
 		local current = fight
+		-- Le combattant d'abord : le dieu se pose ensuite dans ses mains (finale)
+		local held = current and current.finale and current.god and current.god.suplex
+		if held and current and current.finale then
+			current.finale.pose.k = held.shown
+		end
+		Fighter.Step()
 		if not current then
 			return
 		end
@@ -1731,24 +1982,51 @@ function PumpGodController.Start()
 				god:Step(Zones.ServerNow(), if root then root.Position else nil)
 			end
 		end
-		-- Finale (D110) : caméra au ralenti autour du combattant, de côté, qui tourne lentement et se resserre à mesure
-		-- qu'il soulève le dieu ; au-dessus de la tête, elle lève les yeux vers lui. La barre du dieu devient la jauge
-		-- de lancer (dorée au sommet : c'est le moment).
+		-- Finale (D138) : caméra en plans successifs (Config PumpGod.Camera) ; à chaque poussée réussie, elle change
+		-- d'angle d'un coup (cut) ; l'anneau se referme au-dessus du dieu ; au-dessus de la tête, la barre du dieu
+		-- devient la jauge de lancer (dorée au sommet : c'est le moment)
 		local finale = current.finale
 		if finale and current.fighter == player and not current.ended then
 			local camera = workspace.CurrentCamera
 			local base = finale.base
 			local root = rootOf(player)
+			local cam = PumpGod.Camera
 			if base and camera and root then
-				local cam = PumpGod.Camera
-				local lifted = if finale.phase == "Aim" or finale.phase == "Throw" then 1 else finale.lift
-				local angle = math.rad(cam.SuplexAngle) + os.clock() * cam.SuplexSpin
-				local around = base:VectorToWorldSpace(Vector3.new(math.sin(angle), 0, -math.cos(angle)))
-				local distance = cam.SuplexDistance * (1 - 0.2 * lifted)
-				local eye = root.Position + around * distance + Vector3.new(0, cam.SuplexHigh - lifted * 1.5, 0)
-				local aim = root.Position + Vector3.new(0, 1 + lifted * cam.SuplexLook, 0)
+				local up = Vector3.yAxis
+				local fwd = flat(base.LookVector).Unit
+				local right = flat(base.RightVector).Unit
+				local chest = if god then god:Chest() else root.Position + fwd * 4 + up * 3
+				local phase = finale.phase
+				local eye, aim
+				if phase == "Intro" then
+					local mid = root.Position + fwd * PumpGod.Finale.Distance * 0.5
+					local angle = math.rad(cam.SuplexAngle) + os.clock() * cam.IntroSpin
+					local around = base:VectorToWorldSpace(Vector3.new(math.sin(angle), 0, -math.cos(angle)))
+					eye = mid + flat(around).Unit * cam.IntroDistance + up * cam.IntroHigh
+					aim = mid + up * 2.5
+				elseif phase == "Grip" then
+					eye = root.Position - fwd * cam.ShoulderBack + right * cam.ShoulderSide + up * cam.ShoulderHigh
+					aim = chest
+				elseif phase == "Throw" then
+					-- Il suit le dieu qui monte, depuis le bas, à côté du combattant
+					eye = root.Position + right * cam.LowDistance * 0.6 - fwd * 3 + up * cam.LowHigh
+					aim = chest:Lerp(root.Position + up * 3, 0.15)
+				else
+					local side = if finale.shot % 2 == 0 then 1 else -1
+					local angle = math.rad(cam.SuplexAngle + (finale.shot % 3) * cam.ShotTurn) * side
+					local around = base:VectorToWorldSpace(Vector3.new(math.sin(angle), 0, -math.cos(angle)))
+					if phase == "Aim" then
+						eye = root.Position + flat(around).Unit * cam.LowDistance + up * cam.LowHigh
+						aim = chest
+					else
+						eye = root.Position + flat(around).Unit * cam.SuplexDistance + up * cam.SuplexHigh
+						aim = root.Position:Lerp(chest, 0.5)
+					end
+				end
+				local wanted = CFrame.lookAt(eye, aim)
 				camera.CameraType = Enum.CameraType.Scriptable
-				camera.CFrame = camera.CFrame:Lerp(CFrame.lookAt(eye, aim), 0.06)
+				camera.CFrame = if finale.cut then wanted else camera.CFrame:Lerp(wanted, cam.Follow)
+				finale.cut = false
 			end
 			if finale.phase == "Aim" then
 				local meter = aimMeter(finale, Zones.ServerNow())
@@ -1756,6 +2034,35 @@ function PumpGodController.Start()
 				bossFill.BackgroundColor3 = if meter >= 1 - finale.window then GOLD else Color3.fromRGB(255, 255, 255)
 			else
 				bossFill.BackgroundColor3 = BOSS_COLOR
+				bossFill.Size = UDim2.fromScale(suplexHeight(finale.phase, finale.step, finale.steps), 1)
+			end
+			-- Anneau : il apparaît lead secondes avant l'instant juste et se referme sur la cible ; jugé, il éclate
+			local now = Zones.ServerNow()
+			local ring = finale.ring
+			local popping = ring ~= nil and os.clock() - ring.at < 0.4
+			local closing = (finale.phase == "Grip" or finale.phase == "Lift")
+				and now >= finale.beatAt - finale.lead
+				and now <= finale.beatAt + finale.beatWindow
+			beatRing.Visible = closing or popping
+			if closing then
+				local k = math.clamp((finale.beatAt - now) / finale.lead, 0, 1)
+				local onBeat = math.abs(now - finale.beatAt) <= finale.beatWindow
+				beatScale.Scale = 1 + 1.6 * k
+				beatCloser.Visible = true
+				beatCloserStroke.Transparency = math.clamp(k * 1.5 - 0.9, 0, 0.8)
+				beatTarget.Color = if onBeat then Color3.fromRGB(255, 255, 230) else GOLD
+				beatTarget.Thickness = if onBeat then 11 else 7
+				beatLabel.Text =
+					Texts.Get(if finale.phase == "Grip" then "PumpGod.SuplexGrab" else "PumpGod.SuplexHeave")
+				beatLabel.TextColor3 = Color3.fromRGB(255, 245, 210)
+			elseif popping and ring then
+				local e = (os.clock() - ring.at) / 0.4
+				beatCloser.Visible = false
+				beatScale.Scale = 1
+				beatTarget.Color = if ring.good then GOLD else RED
+				beatTarget.Thickness = 7 + 10 * (1 - e)
+				beatLabel.Text = Texts.Get(if ring.good then "PumpGod.SuplexPerfect" else "PumpGod.SuplexMissed")
+				beatLabel.TextColor3 = if ring.good then GOLD else RED
 			end
 		end
 		-- Spectateur : bouton ENCOURAGER (il gonfle un instant à chaque appui ; gris quand il n'en reste plus)
@@ -1791,9 +2098,12 @@ function PumpGodController.Start()
 			finale = current.finale
 			local scale = 1
 			if finale then
-				beat = os.clock() - tapPop < 0.12
-				ready = true
-				scale = 1 + style.BeatGrow * math.max(1 - (os.clock() - tapPop) / 0.12, 0)
+				local serverNow = Zones.ServerNow()
+				beat = math.abs(serverNow - finale.beatAt) <= finale.beatWindow
+					or (finale.phase == "Aim" and aimMeter(finale, serverNow) >= 1 - finale.window)
+				scale = 1
+					+ style.BeatGrow * math.max(1 - (os.clock() - tapPop) / 0.12, 0)
+					+ (if beat then style.BeatGrow else 0)
 			elseif ready then
 				scale = 1 + style.Pulse * (0.5 + 0.5 * math.sin(now * style.PulseSpeed))
 			end

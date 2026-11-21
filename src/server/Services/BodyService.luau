@@ -169,7 +169,10 @@ function BodyService.Progress(player: Player): number
 	end
 	local from = if previous and previous.boss then previous.boss.mogRequired else 0
 	local to = stage.boss.mogRequired
-	return math.clamp((data.Mog - from) / math.max(to - from, 1), 0, 1)
+	local linear = math.clamp((data.Mog - from) / math.max(to - from, 1), 0, 1)
+	-- Lent puis accéléré : le corps bouge à peine au début du stade et se transforme surtout près du boss
+	local curve = GROWTH.Curve[data.Stage] or GROWTH.CurveDefault
+	return linear ^ curve
 end
 
 local function applyProportions(humanoid: Humanoid, body: Bodies.Body)

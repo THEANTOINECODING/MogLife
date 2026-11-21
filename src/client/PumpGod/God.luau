@@ -11,8 +11,10 @@
 --   Chariot  : bras droit tendu, il appelle le char ; Leap : bras au ciel, il saute très haut puis retombe poings
 --   en avant ; Storm : les deux bras en V au ciel ; Gaze : penché en avant, mains aux tempes
 --   Clash    : (ancienne finale D104, plus utilisée) bras droit tendu vers le combattant
--- Finale « Suplex olympien » (D110) : à genoux devant le combattant, il est soulevé (god:Suplex, god:SetLift) jusqu'au-
--- dessus de sa tête, couché à l'horizontale ; raté (god:Drop), il retombe vite ; lancé, il s'envole (god:Eject).
+-- Finale « Suplex olympien » (D110, refaite en D138) : à genoux devant le combattant ; agrippé, il est collé contre
+-- ses mains (god:Suplex, god:SetLift), puis soulevé jusqu'au-dessus de sa tête, couché à l'horizontale, en se
+-- débattant (bras qui moulinent, jambes qui battent) ; raté (god:Drop), il retombe vite ; lancé, il s'envole
+-- (god:Eject). holder() donne le milieu des mains du combattant (PumpGod/Fighter).
 -- États : essoufflé (il tombe à genoux, tête basse), touché (recul qui s'amortit), victoire du joueur (éjecté vers le
 -- ciel en tournoyant), défaite du joueur (il nargue en double biceps).
 -- Qualité (D95) : chaque coup a son élan (il se ramasse, tremble de puissance juste avant l'impact), un coup sec qui
@@ -133,6 +135,9 @@ function God.new(model: Model, ground: Vector3)
 		calmSince = os.clock(), -- depuis quand il ne fait rien (frime)
 		flourishAt = nil :: number?,
 		suplex = nil :: { holder: () -> Vector3?, lift: number, shown: number, at: number }?,
+		-- Centre du corps dans le repère du pivot (pour le poser dans les mains du combattant)
+		center = if body then pivot:PointToObjectSpace(body.Position) else Vector3.zero,
+		heldAt = nil :: Vector3?, -- dernier endroit où le combattant le tenait (le lancer part de là)
 	}, God)
 	return self
 end
@@ -161,7 +166,8 @@ function God.Hurt(self, power: number)
 	self.hurtTwist = (if math.random() < 0.5 then -1 else 1) * (0.2 + 0.1 * math.random())
 end
 
--- Finale (D110) : holder() donne la position du combattant (racine) ; lift de 0 (à genoux) à 1 (au-dessus de sa tête)
+-- Finale : holder() donne le milieu des mains du combattant ; lift de 0 (à genoux) à Finale.Hug (agrippé, contre lui)
+-- puis 1 (au-dessus de sa tête)
 function God.Suplex(self, lift: number, holder: () -> Vector3?)
 	self.suplex = { holder = holder, lift = lift, shown = lift, at = os.clock() }
 	self.action = nil
@@ -362,18 +368,26 @@ function God.Step(self, now: number, target: Vector3?)
 	end
 	-- Suplex : la hauteur affichée suit celle du serveur en douceur (vite quand il retombe) ; au sol, il est à genoux
 	local suplex = self.suplex
+	local flail = 0
 	if suplex then
 		local step = math.min(clock - suplex.at, 0.1)
 		suplex.at = clock
 		local speed = if suplex.lift < suplex.shown then 9 else 7
 		suplex.shown += (suplex.lift - suplex.shown) * math.min(step * speed, 1)
-		winded = math.max(winded, 1 - suplex.shown)
+		-- À genoux tant qu'il n'est pas agrippé ; ensuite il se débat
+		flail = smooth(suplex.shown / PumpGod.Finale.Hug)
+		winded = math.max(winded, 1 - flail)
 	end
 	-- Touché : recul qui s'amortit
 	local hurt = math.max(1 - (clock - self.hurtAt) / HURT_TIME, 0) ^ 2 * self.hurtPower
 
 	-- Frime : après un moment sans rien faire, un double biceps (le temps d'une respiration)
-	local busy = kind ~= nil or winded > 0 or gliding > 0 or self.leap ~= nil or self.ejectAt ~= nil
+	local busy = kind ~= nil
+		or winded > 0
+		or gliding > 0
+		or self.leap ~= nil
+		or self.ejectAt ~= nil
+		or self.suplex ~= nil
 	if busy then
 		self.calmSince = clock
 		self.flourishAt = nil
@@ -447,15 +461,25 @@ function God.Step(self, now: number, target: Vector3?)
 	local facing = CFrame.new(ground) * CFrame.Angles(0, self.yaw, 0) * CFrame.new(self.lift)
 	-- Recul : poussé un peu en arrière
 	facing *= CFrame.new(0, 0, 1.2 * hurt)
-	-- Suplex : de ses genoux jusqu'au-dessus de la tête du combattant, en arc, couché à l'horizontale ; il se débat
-	if suplex then
-		local holder = suplex.holder()
-		local k = smooth(suplex.shown)
-		if holder and k > 0.005 then
-			local over = holder + Vector3.new(0, PumpGod.Finale.HoldHeight + h * 0.2, 0)
-			local at = facing.Position:Lerp(over, k) + Vector3.new(0, math.sin(k * math.pi) * h * 0.2, 0)
-			local struggle = math.sin(t * 9) * 0.08 * k
-			facing = CFrame.new(at) * CFrame.Angles(0, self.yaw, 0) * CFrame.Angles(-k * math.pi * 0.5, 0, struggle)
+	-- Suplex : arraché à genoux et collé contre les mains du combattant, puis jusqu'au-dessus de sa tête, en arc,
+	-- couché à l'horizontale ; son centre est posé dans les mains
+	if suplex and not self.ejectAt then
+		local hands = suplex.holder()
+		if hands and flail > 0.005 then
+			local hug = PumpGod.Finale.Hug
+			local lift = smooth((suplex.shown - hug) / (1 - hug))
+			local yaw = CFrame.Angles(0, self.yaw, 0)
+			-- Agrippé aux cuisses (il est bien plus grand que le combattant) : debout, les pieds juste au-dessus de la piste
+			local hugged = hands - yaw.LookVector * (h * 0.1)
+			hugged = Vector3.new(hugged.X, math.max(hugged.Y, ground.Y + h * 0.55), hugged.Z)
+			local over = hands + Vector3.new(0, h * 0.1, 0)
+			local held = hugged:Lerp(over, lift) + Vector3.new(0, math.sin(lift * math.pi) * h * 0.12, 0)
+			local struggle = math.sin(t * 9) * 0.1 * flail
+			local turn = yaw * CFrame.Angles(-lift * math.pi * 0.5, 0, struggle)
+			local toCenter = (turn * self.offset):VectorToWorldSpace(self.center)
+			local at = facing.Position:Lerp(held - toCenter, flail)
+			facing = CFrame.new(at) * turn
+			self.heldAt = at
 			bob, sway = 0, 0
 		end
 	end
@@ -463,7 +487,9 @@ function God.Step(self, now: number, target: Vector3?)
 	if self.ejectAt then
 		local e = clock - self.ejectAt
 		local rise = if e < 0.35 then -0.6 * math.sin(e / 0.35 * math.pi) else (e - 0.35) ^ 2 * 45
-		facing = CFrame.new(facing.Position + Vector3.new(0, rise, 0))
+		-- Lancé depuis les mains du combattant (suplex) : il part de là où il était tenu
+		local from = self.heldAt or facing.Position
+		facing = CFrame.new(from + Vector3.new(0, rise, 0))
 			* CFrame.Angles(0, self.yaw + math.max(e - 0.3, 0) ^ 2 * 14, 0)
 			* CFrame.Angles(math.min(e * 0.8, 0.9), 0, 0)
 		bob, sway = 0, 0
@@ -523,7 +549,24 @@ function God.Step(self, now: number, target: Vector3?)
 	}
 	-- Les bras tremblent pendant l'élan
 	local quiver = Vector3.new(math.sin(t * 57), math.sin(t * 43), 0) * 0.05 * coil
-	if self.ejectAt then
+	if flail > 0 and not self.ejectAt and not kind then
+		-- Soulevé : il se débat, les bras moulinent
+		pose.Left = armTarget(
+			rig,
+			facing,
+			"Left",
+			Vector3.new(-0.85, 0.2 + 0.55 * math.sin(t * 11), 0.35 * math.sin(t * 7)),
+			0.95
+		)
+		pose.Right = armTarget(
+			rig,
+			facing,
+			"Right",
+			Vector3.new(0.85, 0.2 + 0.55 * math.sin(t * 11 + 2), 0.35 * math.sin(t * 8 + 1)),
+			0.95
+		)
+		w = math.max(w, flail)
+	elseif self.ejectAt then
 		-- Bras en l'air, il moulinet en montant
 		local e = clock - self.ejectAt
 		pose.Left = armTarget(rig, facing, "Left", Vector3.new(-0.6, 1, math.sin(e * 14) * 0.5), 0.95)
@@ -639,7 +682,7 @@ function God.Step(self, now: number, target: Vector3?)
 	end
 	-- Jambes : elles pendent, un peu fléchies, et battent doucement (il flotte) ; à genoux, cuisses en avant ;
 	-- en glissade, elles traînent derrière ; en l'air, genoux ramenés ; à l'atterrissage, accroupi
-	local kick = math.sin(t * 1.7) * 0.06 * (1 - winded)
+	local kick = math.sin(t * 1.7) * 0.06 * (1 - winded) + math.sin(t * 10) * 0.4 * flail
 	local kneel = 1.1 * winded + 0.9 * tuck + 0.7 * squat - 0.4 * gliding
 	local shin = -0.5 * winded - 1.0 * tuck - 0.9 * squat + 0.15 * gliding
 	rig:Turn("LeftUpperLeg", CFrame.Angles(0.18 + kick + kneel, 0, 0.05 + 0.1 * tuck))

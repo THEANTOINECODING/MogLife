@@ -9,10 +9,11 @@
 -- au bord de la piste : Storm (toute la piste sauf des cercles sûrs), Rings (anneaux à sauter), Gaze (regard qui
 -- balaie : se cacher derrière les colonnes).
 -- Chaque manche a sa jauge de vie du dieu ; à zéro, transition (le jeton du combat change : les attaques en cours
--- s'arrêtent), puis manche suivante ; après la 3e, la finale « Suplex olympien » (D110, remplace le tir à la corde
--- de D104) : le dieu est à genoux devant le joueur ; FLEX le plus vite possible pour le soulever au-dessus de la tête
--- (il glisse si l'on ralentit), puis FLEX (glisser vers le haut) au sommet de la jauge de lancer pour l'envoyer au ciel,
--- où il devient une constellation. Raté : il retombe sur le joueur (dégâts), se relève, et on recommence plus vite.
+-- s'arrêtent), puis manche suivante ; après la 3e, la finale « Suplex olympien » (refaite en D138) : le dieu est à
+-- genoux devant le joueur ; en trois temps, chacun au bon moment (des anneaux qui se referment) : l'agripper, le
+-- soulever en Lift.Steps poussées, puis FLEX (glisser vers le haut) au sommet de la jauge de lancer pour l'envoyer au
+-- ciel, où il devient une constellation. Raté : dégâts ; une poussée ratée le fait redescendre d'un cran, un lancer
+-- raté le fait retomber sur le joueur, et on reprend plus vite.
 -- Spectateurs (Remotes.PumpGodCheer) : leurs encouragements remplissent la jauge de la foule (envoyée à tous sauf au
 -- combattant) ; à chaque palier, la foule agit (amphore de shake, pétales, chant).
 -- FLEX (Remotes.PumpGodFlex, appuyé / relâché), par ordre de priorité : renvoyer le javelot qui arrive, frapper le dieu
@@ -51,16 +52,18 @@ local StyleService
 
 type Javelin = { from: Vector3, dir: Vector3, start: number, length: number, parried: boolean }
 type Disc = { at: Vector3, born: number }
--- Finale (D110, suplex) : phase "Lift" (lift de 0 au sol à 1 au-dessus de la tête), "Aim" (jauge de lancer qui
--- oscille de aimStart à aimEnds, période period), "Fall" (raté : il retombe, jusqu'à fallUntil), "Throw" (lancé) ;
--- attempt : essais ratés (chaque essai est plus rapide)
+-- Finale (D138, suplex refait) : phase "Intro" (jusqu'à beatStart), "Grip" (agripper), "Lift" (step poussées
+-- réussies sur Lift.Steps), "Aim" (jauge de lancer qui oscille de aimStart à aimEnds, période period, sommet
+-- window), "Fall" (raté : il retombe, jusqu'à fallUntil), "Throw" (lancé). Anneau en cours : il se referme à beatAt
+-- (en lead secondes), marge beatWindow ; attempt : lancers ratés (tout va un peu plus vite)
 type Finale = {
 	phase: string,
-	lift: number,
+	step: number,
 	beatStart: number,
-	sentAt: number,
+	beatAt: number,
+	lead: number,
+	beatWindow: number,
 	calmUntil: number,
-	taps: { number },
 	base: CFrame,
 	attempt: number,
 	aimStart: number,
@@ -1036,81 +1039,123 @@ local function stopCharge(fight: Fight)
 	end
 end
 
--- Finale (D110) : jauge de lancer à l'instant t (0 en bas, 1 au sommet), la même que celle dessinée par les clients
+-- Finale : jauge de lancer à l'instant t (0 en bas, 1 au sommet), la même que celle dessinée par les clients
 local function aimMeter(finale: Finale, t: number): number
 	return 0.5 - 0.5 * math.cos((t - finale.aimStart) / finale.period * 2 * math.pi)
 end
 
-local function broadcastSuplex(fight: Fight, finale: Finale)
+local function broadcastSuplex(fight: Fight, finale: Finale, result: string?)
 	broadcast({
 		state = "Suplex",
 		player = fight.player,
 		phase = finale.phase,
-		lift = finale.lift,
+		step = finale.step,
+		steps = FINALE.Lift.Steps,
+		beatAt = finale.beatAt,
+		lead = finale.lead,
+		beatWindow = finale.beatWindow,
 		attempt = finale.attempt,
 		aimStart = finale.aimStart,
 		aimEnds = finale.aimEnds,
 		period = finale.period,
 		window = finale.window,
 		fallUntil = finale.fallUntil,
+		result = result,
 	})
 end
 
--- Raté (lancer hors du sommet, ou trop tard) : il retombe sur le joueur, se relève, et l'essai suivant va plus vite
+-- Nouvel anneau qui se referme dans `delay` + lead secondes (plus vite et plus serré à chaque lancer raté)
+local function nextBeat(finale: Finale, delay: number)
+	local BEAT = FINALE.Beat
+	finale.lead = math.max(BEAT.Lead - BEAT.LeadFaster * finale.attempt, BEAT.LeadMin)
+	finale.beatWindow = math.max(BEAT.Window - BEAT.WindowShrink * finale.attempt, BEAT.WindowMin)
+	finale.beatAt = now() + delay + finale.lead
+end
+
+-- Anneau réussi ou raté (agripper ou pousser)
+local function beatResult(fight: Fight, finale: Finale, good: boolean, why: string)
+	local t = now()
+	if finale.phase == "Grip" then
+		if good then
+			finale.phase = "Lift"
+			finale.step = 0
+			nextBeat(finale, FINALE.Lift.Gap)
+			broadcastSuplex(fight, finale, "Grab")
+		else
+			nextBeat(finale, FINALE.Grip.Recover)
+			broadcastSuplex(fight, finale, why)
+			fight.invulnUntil = 0
+			hit(fight, "Suplex", FINALE.Grip.MissDamage)
+		end
+	elseif finale.phase == "Lift" then
+		if good then
+			finale.step += 1
+			if finale.step >= FINALE.Lift.Steps then
+				-- Au-dessus de la tête : la jauge de lancer démarre (plus rapide et plus étroite à chaque essai raté)
+				local AIM = FINALE.Aim
+				finale.phase = "Aim"
+				finale.beatAt = math.huge
+				finale.aimStart = t
+				finale.aimEnds = t + AIM.Time
+				finale.period = AIM.Period / (1 + AIM.Faster * finale.attempt)
+				finale.window = math.max(AIM.Window - AIM.WindowShrink * finale.attempt, AIM.WindowMin)
+			else
+				nextBeat(finale, FINALE.Lift.Gap)
+			end
+			broadcastSuplex(fight, finale, "Heave")
+		else
+			finale.step = math.max(finale.step - 1, 0)
+			nextBeat(finale, FINALE.Lift.Recover)
+			broadcastSuplex(fight, finale, why)
+			fight.invulnUntil = 0
+			hit(fight, "Suplex", FINALE.Lift.MissDamage)
+		end
+	end
+end
+
+-- Lancer raté (hors du sommet, ou trop tard) : il retombe sur le joueur, qui le tient toujours ; on reprend à la
+-- première poussée, un peu plus vite
 local function suplexMiss(fight: Fight, finale: Finale)
 	finale.phase = "Fall"
-	finale.lift = 0
+	finale.step = 0
 	finale.attempt += 1
+	finale.beatAt = math.huge
 	finale.fallUntil = now() + FINALE.FallTime
-	broadcastSuplex(fight, finale)
+	broadcastSuplex(fight, finale, "Drop")
 	fight.invulnUntil = 0
 	hit(fight, "Suplex", FINALE.Aim.MissDamage)
 	task.delay(FINALE.FallTime, function()
 		if fight.finale == finale and not fight.ended then
 			finale.phase = "Lift"
-			finale.taps = {}
+			nextBeat(finale, 0)
 			broadcastSuplex(fight, finale)
 		end
 	end)
 end
 
--- Appui sur FLEX pendant la finale : soulever (le plus vite possible, au plus MaxRate appuis comptés par seconde,
--- contre l'autoclic), puis lancer au sommet de la jauge
+-- Appui sur FLEX pendant la finale : sur l'anneau (agripper, pousser), puis lancer au sommet de la jauge
 local function finaleFlex(fight: Fight, finale: Finale)
 	local t = now()
-	if t < finale.beatStart then
-		return
-	end
-	if finale.phase == "Lift" then
-		local taps = finale.taps
-		while taps[1] and t - taps[1] > 1 do
-			table.remove(taps, 1)
+	if finale.phase == "Grip" or finale.phase == "Lift" then
+		-- Jugé un peu avant la réception : le temps que le geste du joueur arrive (même marge que les attaques)
+		local offset = t - PumpGod.Latency - finale.beatAt
+		if offset < -finale.lead then
+			return -- l'anneau n'est pas encore là : appui ignoré
 		end
-		if #taps >= FINALE.MaxRate then
-			return
-		end
-		table.insert(taps, t)
-		finale.lift = math.min(finale.lift + FINALE.Push, 1)
-		broadcast({ state = "Pulse", player = fight.player, good = true, k = finale.lift })
-		if finale.lift >= 1 then
-			-- Au-dessus de la tête : la jauge de lancer démarre (plus rapide et plus étroite à chaque essai raté)
-			local AIM = FINALE.Aim
-			finale.phase = "Aim"
-			finale.aimStart = t
-			finale.aimEnds = t + AIM.Time
-			finale.period = AIM.Period / (1 + AIM.Faster * finale.attempt)
-			finale.window = math.max(AIM.Window - AIM.WindowShrink * finale.attempt, AIM.WindowMin)
-			broadcastSuplex(fight, finale)
+		local window = finale.beatWindow * (if t < finale.calmUntil then FINALE.Beat.CalmWindow else 1)
+		if math.abs(offset) <= window then
+			beatResult(fight, finale, true, "")
+		else
+			beatResult(fight, finale, false, if offset < 0 then "Early" else "Late")
 		end
 	elseif finale.phase == "Aim" then
-		-- Les appuis de la fin du soulevé (mitraillage) ne lancent pas par erreur
+		-- Les appuis de la dernière poussée ne lancent pas par erreur
 		if t - finale.aimStart < FINALE.Aim.Grace then
 			return
 		end
-		-- Jugé un peu avant la réception : le temps que le geste du joueur arrive (même marge que les attaques)
 		if aimMeter(finale, t - PumpGod.Latency) >= 1 - finale.window then
 			finale.phase = "Throw"
-			broadcastSuplex(fight, finale)
+			broadcastSuplex(fight, finale, "Throw")
 			task.delay(FINALE.ThrowTime, function()
 				if fight.finale == finale then
 					finish(fight, "Victory")
@@ -1167,23 +1212,24 @@ local function stepCharge(fight: Fight)
 	end
 end
 
--- Finale : le dieu glisse des mains si l'on ralentit (plus vite à chaque essai, sauf pendant les pétales de la
--- foule) ; trop tard pour lancer = raté
-local function stepFinale(fight: Fight, dt: number)
+-- Finale : fin de l'intro (premier anneau), anneau laissé passer (trop tard), jauge de lancer laissée passer
+local function stepFinale(fight: Fight)
 	local finale = fight.finale
 	local t = now()
-	if not finale or fight.ended or t < finale.beatStart then
+	if not finale or fight.ended then
 		return
 	end
-	if finale.phase == "Lift" and t >= finale.calmUntil and finale.lift > 0 then
-		finale.lift = math.max(finale.lift - (FINALE.Drift + FINALE.DriftPerAttempt * finale.attempt) * dt, 0)
+	if finale.phase == "Intro" and t >= finale.beatStart then
+		finale.phase = "Grip"
+		nextBeat(finale, 0)
+		broadcastSuplex(fight, finale)
+	elseif finale.phase == "Grip" or finale.phase == "Lift" then
+		local window = finale.beatWindow * (if t < finale.calmUntil then FINALE.Beat.CalmWindow else 1)
+		if t - PumpGod.Latency > finale.beatAt + window then
+			beatResult(fight, finale, false, "Late")
+		end
 	elseif finale.phase == "Aim" and t >= finale.aimEnds then
 		suplexMiss(fight, finale)
-		return
-	end
-	if finale.phase == "Lift" and t - finale.sentAt > 0.15 then
-		finale.sentAt = t
-		broadcast({ state = "Clash", player = fight.player, k = finale.lift })
 	end
 end
 
@@ -1370,7 +1416,7 @@ local function clearField(fight: Fight)
 	fight.amphora = nil
 end
 
--- Finale (D110) : le dieu tombe à genoux devant le joueur (taille normale, même après la manche du géant) ; le joueur
+-- Finale (D138) : le dieu tombe à genoux devant le joueur (taille normale, même après la manche du géant) ; le joueur
 -- ne bouge plus
 local function startFinale(fight: Fight)
 	tokens += 1
@@ -1396,12 +1442,13 @@ local function startFinale(fight: Fight)
 		fight.pillarFolder = nil
 	end
 	fight.finale = {
-		phase = "Lift",
-		lift = 0,
+		phase = "Intro",
+		step = 0,
 		beatStart = t + FINALE.Intro,
-		sentAt = 0,
+		beatAt = math.huge,
+		lead = FINALE.Beat.Lead,
+		beatWindow = FINALE.Beat.Window,
 		calmUntil = 0,
-		taps = {},
 		base = base,
 		attempt = 0,
 		aimStart = 0,
@@ -1883,14 +1930,14 @@ function PumpGodService.Start()
 	Remotes.PumpGodFlex.OnServerEvent:Connect(onFlex)
 	Remotes.PumpGodCheer.OnServerEvent:Connect(onCheer)
 	-- Sauts (dernier instant où les pieds étaient assez haut), charge de la pose sacrée, finale, amphore
-	RunService.Heartbeat:Connect(function(dt)
+	RunService.Heartbeat:Connect(function()
 		for _, fight in fights do
 			local root = rootOf(fight.player)
 			if root and feetHeight(fight, root) >= PumpGod.JumpClear then
 				fight.airAt = os.clock()
 			end
 			stepCharge(fight)
-			stepFinale(fight, dt)
+			stepFinale(fight)
 			stepAmphora(fight)
 		end
 	end)
