@@ -375,21 +375,21 @@ local function buildGui()
 			end,
 		},
 		{
-			id = "Flex",
-			icon = Texts.Get("Menu.IconFlex"),
-			caption = Texts.Get("Emote.Button"),
-			color = Color3.fromRGB(225, 70, 190),
-			action = function(tile)
-				EmoteController.Toggle(tile)
-			end,
-		},
-		{
 			id = "Home",
 			icon = Texts.Get("Menu.IconHome"),
 			caption = Texts.Get("Menu.Home"),
 			color = Color3.fromRGB(245, 120, 35),
 			action = function()
 				Remotes.GoHome:FireServer()
+			end,
+		},
+		{
+			id = "Flex",
+			icon = Texts.Get("Menu.IconFlex"),
+			caption = Texts.Get("Emote.Button"),
+			color = Color3.fromRGB(225, 70, 190),
+			action = function(tile)
+				EmoteController.Toggle(tile)
 			end,
 		},
 		{

@@ -47,37 +47,34 @@ function ChestArt.Build(tier: number, openDegrees: number?): Chest
 	local wood = spec.body
 	local dark = Color3.new(wood.R * 0.62, wood.G * 0.62, wood.B * 0.62)
 	local metal = spec.band
-	local metalMaterial = if spec.shiny then Enum.Material.Foil else Enum.Material.Metal
 
 	-- Caisse : quatre parois (l'intérieur reste creux pour le trésor), planches marquées, fond
 	local wall = 0.14 * s
-	part(Vector3.new(w, wall, d), CFrame.new(0, wall / 2, 0), dark, Enum.Material.Wood)
-	part(Vector3.new(w, h, wall), CFrame.new(0, h / 2, -d / 2 + wall / 2), wood, Enum.Material.Wood)
-	part(Vector3.new(w, h, wall), CFrame.new(0, h / 2, d / 2 - wall / 2), wood, Enum.Material.Wood)
+	part(Vector3.new(w - 0.02, wall, d - 0.02), CFrame.new(0, wall / 2 + 0.01, 0), dark)
+	part(Vector3.new(w, h, wall), CFrame.new(0, h / 2, -d / 2 + wall / 2), wood)
+	part(Vector3.new(w, h, wall), CFrame.new(0, h / 2, d / 2 - wall / 2), wood)
 	for _, x in { -1, 1 } do
-		part(Vector3.new(wall, h, d), CFrame.new(x * (w / 2 - wall / 2), h / 2, 0), wood, Enum.Material.Wood)
+		part(Vector3.new(wall, h, d), CFrame.new(x * (w / 2 - wall / 2), h / 2, 0), wood)
 	end
 	for row = 1, 2 do
 		local y = h * row / 3
-		part(Vector3.new(w + 0.02, 0.05 * s, 0.03), CFrame.new(0, y, -d / 2 - 0.005), dark, Enum.Material.Wood)
+		part(Vector3.new(w + 0.02, 0.05 * s, 0.03), CFrame.new(0, y, -d / 2 - 0.005), dark)
 	end
 	-- Bandes de métal verticales, cornières, liseré du haut, serrure avec trou
 	for _, x in { -w * 0.3, w * 0.3 } do
-		part(Vector3.new(0.24 * s, h + 0.04, d + 0.06), CFrame.new(x, h / 2, 0), metal, metalMaterial)
+		part(Vector3.new(0.24 * s, h + 0.04, d + 0.06), CFrame.new(x, h / 2, 0), metal)
 	end
 	for _, x in { -1, 1 } do
 		for _, z in { -1, 1 } do
 			part(
 				Vector3.new(0.18 * s, h + 0.06, 0.18 * s),
 				CFrame.new(x * (w / 2 - 0.06 * s), h / 2, z * (d / 2 - 0.06 * s)),
-				metal,
-				metalMaterial
+				metal
 			)
 		end
 	end
-	part(Vector3.new(w + 0.06, 0.12 * s, d + 0.06), CFrame.new(0, h - 0.06 * s, 0), metal, metalMaterial)
-	local lock =
-		part(Vector3.new(0.46, 0.56, 0.16) * s, CFrame.new(0, h * 0.72, -d / 2 - 0.08 * s), metal, metalMaterial)
+	part(Vector3.new(w + 0.1, 0.12 * s, d + 0.1), CFrame.new(0, h - 0.07 * s, 0), metal)
+	local lock = part(Vector3.new(0.46, 0.56, 0.16) * s, CFrame.new(0, h * 0.72, -d / 2 - 0.08 * s), metal)
 	part(
 		Vector3.new(0.08, 0.2, 0.04) * s,
 		lock.CFrame * CFrame.new(0, -0.04 * s, -0.08 * s),
@@ -115,7 +112,7 @@ function ChestArt.Build(tier: number, openDegrees: number?): Chest
 			CFrame.new(x, heap + rise * 0.7 + 0.12 * s, z)
 				* CFrame.Angles(rng:NextNumber(-0.6, 0.6), rng:NextNumber(0, math.pi), rng:NextNumber(-0.5, 0.5)),
 			GOLD,
-			Enum.Material.Foil,
+			nil,
 			Enum.PartType.Cylinder,
 			treasure
 		)
@@ -128,7 +125,7 @@ function ChestArt.Build(tier: number, openDegrees: number?): Chest
 			CFrame.new((index - (spec.bars + 1) / 2) * 0.6 * s, heap + spec.overflow * s * 0.55, -d * 0.12)
 				* CFrame.Angles(0, rng:NextNumber(-0.5, 0.5), rng:NextNumber(-0.25, 0.25)),
 			GOLD,
-			Enum.Material.Foil,
+			nil,
 			nil,
 			treasure
 		)
@@ -139,7 +136,7 @@ function ChestArt.Build(tier: number, openDegrees: number?): Chest
 			CFrame.new((index - (#spec.gems + 1) / 2) * 0.55 * s, heap + spec.overflow * s * 0.8, d * 0.05)
 				* CFrame.Angles(math.rad(45), math.rad(45), 0),
 			spec.gems[index],
-			Enum.Material.Glass,
+			nil,
 			nil,
 			treasure
 		)
@@ -168,7 +165,7 @@ function ChestArt.Build(tier: number, openDegrees: number?): Chest
 			CFrame.new(rng:NextNumber(-w * 0.6, w * 0.6), 0.04 * s, -d / 2 - rng:NextNumber(0.25, 1.3) * s)
 				* CFrame.Angles(0, rng:NextNumber(0, math.pi), math.pi / 2),
 			GOLD,
-			Enum.Material.Foil,
+			nil,
 			Enum.PartType.Cylinder
 		)
 		coin.Reflectance = 0.25
@@ -185,13 +182,13 @@ function ChestArt.Build(tier: number, openDegrees: number?): Chest
 		rest[piece] = offset
 	end
 	local lidH = 0.3 * s
-	lidPart(Vector3.new(w + 0.04, lidH, d + 0.04), CFrame.new(0, lidH / 2, -d / 2), wood, Enum.Material.Wood)
-	lidPart(Vector3.new(w + 0.02, lidH * 0.7, d * 0.62), CFrame.new(0, lidH * 1.3, -d / 2), wood, Enum.Material.Wood)
-	lidPart(Vector3.new(w, lidH * 0.5, d * 0.26), CFrame.new(0, lidH * 1.85, -d / 2), wood, Enum.Material.Wood)
+	lidPart(Vector3.new(w + 0.04, lidH, d + 0.04), CFrame.new(0, lidH / 2, -d / 2), wood)
+	lidPart(Vector3.new(w + 0.02, lidH * 0.7, d * 0.62), CFrame.new(0, lidH * 1.3, -d / 2), wood)
+	lidPart(Vector3.new(w, lidH * 0.5, d * 0.26), CFrame.new(0, lidH * 1.85, -d / 2), wood)
 	for _, x in { -w * 0.3, w * 0.3 } do
-		lidPart(Vector3.new(0.24 * s, lidH * 2.1, d + 0.08), CFrame.new(x, lidH * 1.05, -d / 2), metal, metalMaterial)
+		lidPart(Vector3.new(0.24 * s, lidH * 2.1, d + 0.06), CFrame.new(x, lidH * 1.06, -d / 2), metal)
 	end
-	lidPart(Vector3.new(w + 0.08, 0.1 * s, d + 0.08), CFrame.new(0, 0.05 * s, -d / 2), metal, metalMaterial)
+	lidPart(Vector3.new(w + 0.12, 0.1 * s, d + 0.12), CFrame.new(0, 0.06 * s, -d / 2), metal)
 	model.PrimaryPart = lock
 	local origin = lock.CFrame
 	-- Le couvercle suit le coffre où qu'il soit (le modèle peut avoir été déplacé avec PivotTo)
