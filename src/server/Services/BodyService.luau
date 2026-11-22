@@ -23,6 +23,7 @@ local Bodies = require(ReplicatedStorage.Shared.Config.Bodies)
 local StyleItems = require(ReplicatedStorage.Shared.Config.StyleItems)
 local StylePieces = require(ReplicatedStorage.Shared.Config.StylePieces)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Look = require(ReplicatedStorage.Shared.Look)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
@@ -55,6 +56,7 @@ type State = {
 	scale: Bodies.Body, -- proportions du squelette de ce corps
 	nextScale: Bodies.Body?, -- celles du corps du stade suivant (nil au dernier stade)
 	appliedScale: number?, -- dernière progression appliquée au squelette (évite de le redimensionner pour rien)
+	appliedExtra: number?, -- dernier agrandissement d'Ascension appliqué au squelette (D139, dernier stade)
 }
 
 local DataService
@@ -430,10 +432,32 @@ local SCALE_VALUES = {
 	{ "HeadScale", "head" },
 }
 
--- Squelette : proportions entre celles de ce corps et celles du suivant, selon la progression
-local function applySkeleton(state: State, progress: number)
+-- Agrandissement d'Ascension (D139) : +Body.PerLevel par cran franchi, au plus +Body.Max (passer les portes)
+local function ascensionScale(player: Player): number
+	local data = DataService.Get(player)
+	local level = if data and typeof(data.Ascension) == "number" then data.Ascension else 0
+	return 1 + math.clamp(level * Ascension.Body.PerLevel, 0, Ascension.Body.Max)
+end
+
+-- Squelette : proportions entre celles de ce corps et celles du suivant, selon la progression ; au dernier stade,
+-- celles du corps agrandies par l'Ascension (extra)
+local function applySkeleton(state: State, progress: number, extra: number)
 	local nextScale = state.nextScale
 	if not nextScale then
+		if extra == (state.appliedExtra or 1) then
+			return
+		end
+		state.appliedExtra = extra
+		local humanoid = state.character:FindFirstChildOfClass("Humanoid")
+		if not humanoid then
+			return
+		end
+		for _, pair in SCALE_VALUES do
+			local value = humanoid:FindFirstChild(pair[1])
+			if value and value:IsA("NumberValue") then
+				value.Value = (state.scale :: any)[pair[2]] * extra
+			end
+		end
 		return
 	end
 	if state.appliedScale and math.abs(state.appliedScale - progress) < GROWTH.SkeletonStep then
@@ -460,9 +484,11 @@ local function applySizes(player: Player)
 		return
 	end
 	local progress = BodyService.Progress(player)
-	applySkeleton(state, progress)
-	-- Dernier stade (pas de corps suivant) : l'ancienne croissance en épaisseur
+	-- Dernier stade (pas de corps suivant) : l'ancienne croissance en épaisseur, et l'agrandissement d'Ascension
+	-- (squelette et coque ensemble, pour que les pièces restent soudées au même endroit du corps)
 	local lastStage = state.nextScale == nil
+	local enlarge = if lastStage then ascensionScale(player) else 1
+	applySkeleton(state, progress, enlarge)
 	local growth = if lastStage then GROWTH.MaxScale * progress else 0
 	for _, piece in state.pieces do
 		local weight = GROWTH.Weights[piece.kind] or 0
@@ -477,7 +503,8 @@ local function applySizes(player: Player)
 			size = size:Lerp(piece.nextSize, progress)
 			offset = offset:Lerp(piece.nextOffset, progress)
 		end
-		piece.part.Size = size * pump
+		offset *= enlarge
+		piece.part.Size = size * pump * enlarge
 		piece.weld.C0 = CFrame.new(offset)
 		piece.pump = pump
 		piece.current = offset

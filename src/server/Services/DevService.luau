@@ -56,7 +56,8 @@ local commands = {
 		return true
 	end,
 	-- Combat du Dieu du Pump au Colisée (tranche 2, D90) : action "Start" ou "Stop"
-	-- action : "Start", "Stop", "Round" (value = manche, 4 = finale), "Cheer" (value = encouragements simulés)
+	-- action : "Start" (value = cran d'Ascension, D139 ; rien = combat normal), "Stop", "Round" (value = manche,
+	-- 4 = finale), "Cheer" (value = encouragements simulés), "Win" (victoire immédiate : récompenses, cérémonie)
 	PumpGod = function(player: Player, action: string, value: number?)
 		if action == "Stop" then
 			PumpGodService.Stop(player)
@@ -65,8 +66,10 @@ local commands = {
 			return PumpGodService.DevRound(player, value or 2)
 		elseif action == "Cheer" then
 			return PumpGodService.DevCheer(value or 20)
+		elseif action == "Win" then
+			return PumpGodService.DevWin(player)
 		end
-		return PumpGodService.Begin(player)
+		return PumpGodService.Begin(player, value)
 	end,
 	-- Simule le déclenchement du prompt d'un habitant (les prompts ne marchent pas si Studio est réduit)
 	StartHelp = function(player: Player, helpId: string)

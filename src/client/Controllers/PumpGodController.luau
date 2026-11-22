@@ -28,10 +28,12 @@ local UserInputService = game:GetService("UserInputService")
 local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local Format = require(ReplicatedStorage.Shared.Format)
 local PumpGod = require(ReplicatedStorage.Shared.Config.PumpGod)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Fighter = require(script.Parent.Parent.PumpGod.Fighter)
 local Fx = require(script.Parent.Parent.PumpGod.Fx)
+local ShopArt = require(script.Parent.Parent.ShopArt)
 local God = require(script.Parent.Parent.PumpGod.God)
 local Ui = require(script.Parent.Parent.Ui)
 local Zones = require(script.Parent.Parent.PumpGod.Zones)
@@ -137,6 +139,7 @@ local beatScale: UIScale
 local beatLabel: TextLabel
 local beatPips: { Frame } = {}
 local rewardCard: Frame
+local rewardTitle: TextLabel
 local rewardLines: TextLabel
 local SoundController
 -- Caméra posée par le combat (finale, victoire) : on rend la main à Roblox à la fin
@@ -610,7 +613,7 @@ local function buildGui()
 		Parent = gui,
 	})
 	Ui.create("UISizeConstraint", { MaxSize = Vector2.new(440, 240), Parent = rewardCard })
-	Ui.label({
+	rewardTitle = Ui.label({
 		Position = UDim2.fromScale(0.05, 0.06),
 		Size = UDim2.fromScale(0.9, 0.22),
 		Text = Texts.Get("PumpGod.RewardTitle"),
@@ -909,9 +912,21 @@ function handlers.Start(message)
 				camera.CFrame = CFrame.lookAt(eye, root.Position + ahead * 12)
 			end
 		end)
-		showBanner(Texts.Get("PumpGod.Intro"), 3.5)
+		if typeof(message.ascension) == "number" then
+			-- D139 : revanche d'Ascension, sa nouvelle règle d'abord
+			local level = message.ascension
+			showBanner(
+				Texts.Get("Ascension.FightIntro", { level = level, rule = Texts.Get(`Ascension.Rule.{level}`) }),
+				4.5
+			)
+		else
+			showBanner(Texts.Get("PumpGod.Intro"), 3.5)
+		end
 	elseif near(message.center) then
-		showBanner(Texts.Get("PumpGod.Watching", { name = message.player.DisplayName }), 3)
+		local text = if typeof(message.ascension) == "number"
+			then Texts.Get("Ascension.Watching", { name = message.player.DisplayName, level = message.ascension })
+			else Texts.Get("PumpGod.Watching", { name = message.player.DisplayName })
+		showBanner(text, 3)
 	end
 end
 
@@ -1863,22 +1878,69 @@ function handlers.End(message)
 			end
 			local reward = message.reward or {}
 			local lines = {}
+			local ascension = if typeof(reward.ascension) == "table" then reward.ascension else nil
 			if reward.firstWin then
 				table.insert(lines, Texts.Get("Boss.NewStage", { stage = Texts.Get(`Stage.{reward.stageId}`) }))
 				table.insert(lines, Texts.Get("Boss.RewardCash", { cash = reward.cash }))
 			end
-			table.insert(lines, Texts.Get("PumpGod.RewardName"))
-			table.insert(lines, Texts.Get("PumpGod.RewardLaurel"))
-			table.insert(lines, Texts.Get("PumpGod.RewardStatue"))
-			task.delay(PumpGod.Camera.VictoryLook - 0.5, function()
+			if ascension then
+				-- D139 : cran d'Ascension franchi
+				local level = ascension.level
+				table.insert(lines, Texts.Get("Boss.RewardCash", { cash = Format.Short(ascension.cash) }))
+				table.insert(
+					lines,
+					Texts.Get("Ascension.VictoryTitle", { title = Texts.Get(`Nick.Title.{ascension.title}`) })
+				)
+				table.insert(lines, Texts.Get("Ascension.RewardAura"))
+				table.insert(lines, Texts.Get("Ascension.RewardBody", { percent = ascension.body }))
+				local nextLevel = Ascension.Levels[level + 1]
+				table.insert(
+					lines,
+					if nextLevel
+						then Texts.Get("Ascension.RewardNext", { level = level + 1, mog = Format.Short(nextLevel.Mog) })
+						else Texts.Get("Ascension.RewardMax")
+				)
+			else
+				table.insert(lines, Texts.Get("PumpGod.RewardName"))
+				table.insert(lines, Texts.Get("PumpGod.RewardLaurel"))
+				table.insert(lines, Texts.Get("PumpGod.RewardStatue"))
+			end
+			local function showCard()
+				rewardTitle.Text = if ascension
+					then Texts.Get("Ascension.PanelTitle", { level = ascension.level })
+					else Texts.Get("PumpGod.RewardTitle")
 				rewardLines.Text = table.concat(lines, "\n")
 				rewardCard.Visible = true
 				task.delay(8, function()
 					rewardCard.Visible = false
 				end)
+			end
+			task.delay(PumpGod.Camera.VictoryLook - 0.5, function()
+				if not ascension then
+					showCard()
+					return
+				end
+				-- Grande cérémonie de l'Ascension (rayons de la couleur du cran), puis la carte des récompenses
+				local spec = Ascension.Levels[ascension.level] or Ascension.Levels[1]
+				ShopArt.Celebrate({
+					color = spec.Color,
+					icon = Texts.Get("Ascension.Icon"),
+					title = Texts.Get("Ascension.Victory", { level = ascension.level }),
+					subtitle = Texts.Get(
+						"Ascension.VictoryTitle",
+						{ title = Texts.Get(`Nick.Title.{ascension.title}`) }
+					),
+					glyphs = { "✦", "⭐", "💪", "✨" },
+					duration = 3.6,
+					onDone = showCard,
+				})
 			end)
 		elseif near(current.center) then
-			showBanner(Texts.Get("PumpGod.VictoryWatch", { name = message.player.DisplayName }), 4)
+			local ascension = message.reward and message.reward.ascension
+			local text = if typeof(ascension) == "table"
+				then Texts.Get("Ascension.VictoryWatch", { name = message.player.DisplayName, level = ascension.level })
+				else Texts.Get("PumpGod.VictoryWatch", { name = message.player.DisplayName })
+			showBanner(text, 4)
 		end
 	elseif message.reason == "Defeat" then
 		if god then

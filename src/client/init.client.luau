@@ -38,6 +38,7 @@ local ORDER = {
 	"StatueWallController",
 	"PumpGodController",
 	"AuraController",
+	"AscensionController",
 	"ShopTourController",
 	"SecretController",
 	"StoreController",

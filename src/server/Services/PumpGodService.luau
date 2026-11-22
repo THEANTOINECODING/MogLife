@@ -32,11 +32,9 @@ local PumpGod = require(ReplicatedStorage.Shared.Config.PumpGod)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Drip = require(ReplicatedStorage.Shared.Drip)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 
 local SPOT_TAG = "ColosseumSpot"
-local ATTACKS = PumpGod.Attacks
-local ROUNDS = PumpGod.Rounds
-local FINALE = PumpGod.Finale
 local CROWD = PumpGod.Crowd
 local PIT = Balance.Colosseum.PitRadius
 
@@ -49,6 +47,7 @@ local StatsService
 local StatueService
 local TutorialService
 local StyleService
+local AscensionService
 
 type Javelin = { from: Vector3, dir: Vector3, start: number, length: number, parried: boolean }
 type Disc = { at: Vector3, born: number }
@@ -73,8 +72,19 @@ type Finale = {
 	fallUntil: number,
 }
 
+-- Réglages d'un combat (D139) : copie de Config/PumpGod.luau, durcie pour une revanche d'Ascension (buildSpec)
+type Spec = {
+	Attacks: any,
+	Rounds: any,
+	Finale: any,
+	Sacred: any,
+	Combo: number, -- chance d'enchaîner une autre attaque sans pause
+}
+
 type Fight = {
 	player: Player,
+	level: number, -- cran d'Ascension tenté (0 : combat normal)
+	spec: Spec,
 	drip: number, -- bonus de Drip de la tenue (D111), multiplie les dégâts infligés au dieu
 	hp: number,
 	bossHp: number,
@@ -222,7 +232,7 @@ local function hurtBoss(fight: Fight, kind: string, damage: number)
 		player = fight.player,
 		kind = kind,
 		hp = fight.bossHp,
-		maxHp = ROUNDS[fight.round].BossHealth,
+		maxHp = fight.spec.Rounds[fight.round].BossHealth,
 		damage = damage,
 	})
 	if fight.bossHp <= 0 then
@@ -345,7 +355,7 @@ end
 
 -- ------------------------------------------------------------------ attaques
 local function bolts(fight: Fight, token: number)
-	local spec = ATTACKS.Bolts
+	local spec = fight.spec.Attacks.Bolts
 	local last = 0
 	local lastTarget = nil
 	for _ = 1, spec.Count do
@@ -430,11 +440,11 @@ local function lane(fight: Fight, token: number, kind: string, spec, jumpable: b
 end
 
 local function dumbbell(fight: Fight, token: number)
-	lane(fight, token, "Dumbbell", ATTACKS.Dumbbell, true, ATTACKS.Dumbbell.Height * 0.6)
+	lane(fight, token, "Dumbbell", fight.spec.Attacks.Dumbbell, true, fight.spec.Attacks.Dumbbell.Height * 0.6)
 end
 
 local function chariot(fight: Fight, token: number)
-	lane(fight, token, "Chariot", ATTACKS.Chariot, false, ATTACKS.Chariot.Height * 0.75)
+	lane(fight, token, "Chariot", fight.spec.Attacks.Chariot, false, fight.spec.Attacks.Chariot.Height * 0.75)
 end
 
 -- Un anneau qui part du dieu à l'heure `go` ; renvoie l'heure où il atteint le mur
@@ -463,7 +473,7 @@ local function ring(fight: Fight, token: number, spec, start: number, go: number
 end
 
 local function wave(fight: Fight, token: number)
-	local spec = ATTACKS.Wave
+	local spec = fight.spec.Attacks.Wave
 	local start = now()
 	local done = ring(fight, token, spec, start, start + spec.Warn)
 	task.wait(done - now() + 0.2)
@@ -471,7 +481,7 @@ end
 
 -- Anneaux du géant : plusieurs, l'un après l'autre
 local function rings(fight: Fight, token: number)
-	local spec = ATTACKS.Rings
+	local spec = fight.spec.Attacks.Rings
 	local start = now()
 	local done = start
 	for k = 1, spec.Count do
@@ -482,7 +492,7 @@ end
 
 -- Coup de poing au sol : il fonce près du joueur, frappe en cône, puis reste essoufflé (le moment de le punir)
 local function slam(fight: Fight, token: number)
-	local spec = ATTACKS.Slam
+	local spec = fight.spec.Attacks.Slam
 	local root = rootOf(fight.player)
 	if not root then
 		return
@@ -532,7 +542,7 @@ end
 
 -- Javelot d'éclair : lancé vers le joueur ; FLEX quand il arrive près de lui pour le renvoyer
 local function javelin(fight: Fight, token: number)
-	local spec = ATTACKS.Javelin
+	local spec = fight.spec.Attacks.Javelin
 	local root = rootOf(fight.player)
 	if not root then
 		return
@@ -578,7 +588,7 @@ end
 
 -- Colonnes qui tombent du bord de la piste vers le joueur
 local function columns(fight: Fight, token: number)
-	local spec = ATTACKS.Columns
+	local spec = fight.spec.Attacks.Columns
 	local last = now()
 	local lastEnd = nil
 	for k = 1, spec.Count do
@@ -640,7 +650,7 @@ local PATTERNS = {
 
 -- Dalles : un motif s'allume puis jaillit, puis le motif inverse (il faut changer de case)
 local function tiles(fight: Fight, token: number)
-	local spec = ATTACKS.Tiles
+	local spec = fight.spec.Attacks.Tiles
 	local cell = spec.Cell
 	local n = math.ceil(PIT / cell)
 	local pattern = PATTERNS[math.random(#PATTERNS)]
@@ -684,7 +694,7 @@ end
 
 -- Il saute ; un grand cercle suit le joueur, se fige, et il retombe dessus ; puis il est essoufflé
 local function leap(fight: Fight, token: number)
-	local spec = ATTACKS.Leap
+	local spec = fight.spec.Attacks.Leap
 	local start = now()
 	local lock = start + spec.Rise + spec.Follow
 	local impact = lock + spec.Fall
@@ -746,7 +756,7 @@ end
 
 -- Orage : toute la piste s'allume sauf quelques cercles sûrs ; un disque tombe ensuite dans l'un d'eux
 local function storm(fight: Fight, token: number)
-	local spec = ATTACKS.Storm
+	local spec = fight.spec.Attacks.Storm
 	local safes = {}
 	for _ = 1, spec.Count do
 		local root = rootOf(fight.player)
@@ -786,7 +796,7 @@ end
 
 -- Regard brûlant : un rayon balaie la piste depuis le géant ; les colonnes cachent le joueur
 local function gaze(fight: Fight, token: number)
-	local spec = ATTACKS.Gaze
+	local spec = fight.spec.Attacks.Gaze
 	local origin = bossAt(fight, now())
 	local inward = flat(fight.center - origin)
 	local base = math.atan2(inward.Z, inward.X)
@@ -841,6 +851,76 @@ local RUN = {
 	Gaze = gaze,
 }
 
+local function deepCopy(value: any): any
+	if typeof(value) ~= "table" then
+		return value
+	end
+	local out = {}
+	for key, item in value do
+		out[key] = deepCopy(item)
+	end
+	return out
+end
+
+-- Réglages du combat (D139) : ceux de Config/PumpGod.luau ; pour une revanche d'Ascension au cran `level`, plus de
+-- vie, des coups plus forts, des pauses plus courtes, et les règles des crans 1 à `level` (Config/Ascension.luau)
+local function buildSpec(level: number): Spec
+	local spec: Spec = {
+		Attacks = deepCopy(PumpGod.Attacks),
+		Rounds = deepCopy(PumpGod.Rounds),
+		Finale = deepCopy(PumpGod.Finale),
+		Sacred = deepCopy(PumpGod.Sacred),
+		Combo = 0,
+	}
+	if level <= 0 then
+		return spec
+	end
+	local per = Ascension.PerLevel
+	local damage = 1 + per.Damage * level
+	for _, attack in spec.Attacks do
+		if typeof(attack.Damage) == "number" then
+			attack.Damage = math.round(attack.Damage * damage)
+		end
+	end
+	for _, part in { spec.Finale.Grip, spec.Finale.Lift, spec.Finale.Aim } do
+		part.MissDamage = math.round(part.MissDamage * damage)
+	end
+	local pause = math.max(1 - per.Pause * level, Ascension.PauseMin)
+	for _, round in spec.Rounds do
+		round.BossHealth = math.round(round.BossHealth * (1 + per.BossHealth * level))
+		round.Pause.From *= pause
+		round.Pause.To *= pause
+	end
+	for index = 1, math.min(level, #Ascension.Levels) do
+		for _, change in Ascension.Levels[index].Changes do
+			if change.Kind == "AddAttack" then
+				local round = spec.Rounds[change.Round]
+				if round and change.Attack and RUN[change.Attack] then
+					round.Attacks[change.Attack] = change.Weight or 1
+					table.insert(round.Opening, change.Attack) -- il la montre une fois, puis elle entre dans le tirage
+				else
+					warn(`[PumpGodService] Ascension {index}: unknown attack or round`)
+				end
+			elseif change.Kind == "Add" and change.Path and change.Value then
+				local node: any = spec
+				local path = change.Path
+				for step = 1, #path - 1 do
+					node = node and node[path[step]]
+				end
+				local key = path[#path]
+				if node and typeof(node[key]) == "number" then
+					node[key] += change.Value
+				else
+					warn(`[PumpGodService] Ascension {index}: unknown setting {table.concat(path, ".")}`)
+				end
+			elseif change.Kind == "Combo" and change.Chance then
+				spec.Combo += change.Chance
+			end
+		end
+	end
+	return spec
+end
+
 -- Tirage d'une attaque de la manche (nom = poids), jamais deux fois la même de suite
 local function pick(weights: { [string]: number }, previous: string?): string
 	local total = 0
@@ -873,7 +953,7 @@ local function orbitSpot(fight: Fight): Vector3
 end
 
 local function sacredLoop(fight: Fight, token: number)
-	local spec = PumpGod.Sacred
+	local spec = fight.spec.Sacred
 	task.wait(spec.First)
 	while alive(fight, token) do
 		local boss = bossAt(fight, now())
@@ -903,7 +983,7 @@ end
 
 local function loop(fight: Fight, token: number, intro: number)
 	task.wait(intro) -- le dieu se présente
-	local spec = ROUNDS[fight.round]
+	local spec = fight.spec.Rounds[fight.round]
 	local previous = nil
 	local opening = table.clone(spec.Opening)
 	while alive(fight, token) do
@@ -918,6 +998,10 @@ local function loop(fight: Fight, token: number, intro: number)
 		-- Les pétales de la foule le font attendre un peu plus
 		local pause = p.From + (p.To - p.From) * k + fight.slow
 		fight.slow = 0
+		-- Ascension (D139) : il enchaîne parfois une autre attaque sans souffler
+		if fight.spec.Combo > 0 and math.random() < fight.spec.Combo then
+			pause = math.min(pause, Ascension.ComboPause)
+		end
 		if fight.giant == 1 then
 			-- Il change de place pendant la pause
 			if not moveBoss(fight, token, orbitSpot(fight), math.min(PumpGod.Orbit.MoveTime, pause)) then
@@ -934,7 +1018,7 @@ end
 -- ------------------------------------------------------------------ bouton FLEX
 local function inSacred(fight: Fight, root: BasePart): boolean
 	local sacred = fight.sacred
-	return sacred ~= nil and flat(root.Position - sacred.at).Magnitude <= PumpGod.Sacred.Radius + 0.5
+	return sacred ~= nil and flat(root.Position - sacred.at).Magnitude <= fight.spec.Sacred.Radius + 0.5
 end
 
 local function flexDown(fight: Fight, root: BasePart)
@@ -943,7 +1027,7 @@ local function flexDown(fight: Fight, root: BasePart)
 	-- 1. Renvoyer le javelot qui arrive
 	for id, shot in fight.javelins do
 		if not shot.parried and t > shot.start then
-			local s = (t - shot.start) * ATTACKS.Javelin.Speed
+			local s = (t - shot.start) * fight.spec.Attacks.Javelin.Speed
 			local tip = shot.from + shot.dir * s
 			local ahead = flat(root.Position - shot.from):Dot(shot.dir) - s -- distance qui reste au javelot
 			-- Le chant de la foule rend le prochain renvoi plus facile
@@ -1027,7 +1111,7 @@ local function flexDown(fight: Fight, root: BasePart)
 	end
 	-- 4. Pose sacrée : charger dans le cercle doré
 	if inSacred(fight, root) and not fight.chargeEnds then
-		fight.chargeEnds = t + PumpGod.Sacred.Charge
+		fight.chargeEnds = t + fight.spec.Sacred.Charge
 		broadcast({ state = "Charge", player = fight.player, start = t, ends = fight.chargeEnds })
 	end
 end
@@ -1050,7 +1134,7 @@ local function broadcastSuplex(fight: Fight, finale: Finale, result: string?)
 		player = fight.player,
 		phase = finale.phase,
 		step = finale.step,
-		steps = FINALE.Lift.Steps,
+		steps = fight.spec.Finale.Lift.Steps,
 		beatAt = finale.beatAt,
 		lead = finale.lead,
 		beatWindow = finale.beatWindow,
@@ -1065,8 +1149,8 @@ local function broadcastSuplex(fight: Fight, finale: Finale, result: string?)
 end
 
 -- Nouvel anneau qui se referme dans `delay` + lead secondes (plus vite et plus serré à chaque lancer raté)
-local function nextBeat(finale: Finale, delay: number)
-	local BEAT = FINALE.Beat
+local function nextBeat(fight: Fight, finale: Finale, delay: number)
+	local BEAT = fight.spec.Finale.Beat
 	finale.lead = math.max(BEAT.Lead - BEAT.LeadFaster * finale.attempt, BEAT.LeadMin)
 	finale.beatWindow = math.max(BEAT.Window - BEAT.WindowShrink * finale.attempt, BEAT.WindowMin)
 	finale.beatAt = now() + delay + finale.lead
@@ -1079,20 +1163,20 @@ local function beatResult(fight: Fight, finale: Finale, good: boolean, why: stri
 		if good then
 			finale.phase = "Lift"
 			finale.step = 0
-			nextBeat(finale, FINALE.Lift.Gap)
+			nextBeat(fight, finale, fight.spec.Finale.Lift.Gap)
 			broadcastSuplex(fight, finale, "Grab")
 		else
-			nextBeat(finale, FINALE.Grip.Recover)
+			nextBeat(fight, finale, fight.spec.Finale.Grip.Recover)
 			broadcastSuplex(fight, finale, why)
 			fight.invulnUntil = 0
-			hit(fight, "Suplex", FINALE.Grip.MissDamage)
+			hit(fight, "Suplex", fight.spec.Finale.Grip.MissDamage)
 		end
 	elseif finale.phase == "Lift" then
 		if good then
 			finale.step += 1
-			if finale.step >= FINALE.Lift.Steps then
+			if finale.step >= fight.spec.Finale.Lift.Steps then
 				-- Au-dessus de la tête : la jauge de lancer démarre (plus rapide et plus étroite à chaque essai raté)
-				local AIM = FINALE.Aim
+				local AIM = fight.spec.Finale.Aim
 				finale.phase = "Aim"
 				finale.beatAt = math.huge
 				finale.aimStart = t
@@ -1100,15 +1184,15 @@ local function beatResult(fight: Fight, finale: Finale, good: boolean, why: stri
 				finale.period = AIM.Period / (1 + AIM.Faster * finale.attempt)
 				finale.window = math.max(AIM.Window - AIM.WindowShrink * finale.attempt, AIM.WindowMin)
 			else
-				nextBeat(finale, FINALE.Lift.Gap)
+				nextBeat(fight, finale, fight.spec.Finale.Lift.Gap)
 			end
 			broadcastSuplex(fight, finale, "Heave")
 		else
 			finale.step = math.max(finale.step - 1, 0)
-			nextBeat(finale, FINALE.Lift.Recover)
+			nextBeat(fight, finale, fight.spec.Finale.Lift.Recover)
 			broadcastSuplex(fight, finale, why)
 			fight.invulnUntil = 0
-			hit(fight, "Suplex", FINALE.Lift.MissDamage)
+			hit(fight, "Suplex", fight.spec.Finale.Lift.MissDamage)
 		end
 	end
 end
@@ -1120,14 +1204,14 @@ local function suplexMiss(fight: Fight, finale: Finale)
 	finale.step = 0
 	finale.attempt += 1
 	finale.beatAt = math.huge
-	finale.fallUntil = now() + FINALE.FallTime
+	finale.fallUntil = now() + fight.spec.Finale.FallTime
 	broadcastSuplex(fight, finale, "Drop")
 	fight.invulnUntil = 0
-	hit(fight, "Suplex", FINALE.Aim.MissDamage)
-	task.delay(FINALE.FallTime, function()
+	hit(fight, "Suplex", fight.spec.Finale.Aim.MissDamage)
+	task.delay(fight.spec.Finale.FallTime, function()
 		if fight.finale == finale and not fight.ended then
 			finale.phase = "Lift"
-			nextBeat(finale, 0)
+			nextBeat(fight, finale, 0)
 			broadcastSuplex(fight, finale)
 		end
 	end)
@@ -1142,7 +1226,7 @@ local function finaleFlex(fight: Fight, finale: Finale)
 		if offset < -finale.lead then
 			return -- l'anneau n'est pas encore là : appui ignoré
 		end
-		local window = finale.beatWindow * (if t < finale.calmUntil then FINALE.Beat.CalmWindow else 1)
+		local window = finale.beatWindow * (if t < finale.calmUntil then fight.spec.Finale.Beat.CalmWindow else 1)
 		if math.abs(offset) <= window then
 			beatResult(fight, finale, true, "")
 		else
@@ -1150,13 +1234,13 @@ local function finaleFlex(fight: Fight, finale: Finale)
 		end
 	elseif finale.phase == "Aim" then
 		-- Les appuis de la dernière poussée ne lancent pas par erreur
-		if t - finale.aimStart < FINALE.Aim.Grace then
+		if t - finale.aimStart < fight.spec.Finale.Aim.Grace then
 			return
 		end
 		if aimMeter(finale, t - PumpGod.Latency) >= 1 - finale.window then
 			finale.phase = "Throw"
 			broadcastSuplex(fight, finale, "Throw")
-			task.delay(FINALE.ThrowTime, function()
+			task.delay(fight.spec.Finale.ThrowTime, function()
 				if fight.finale == finale then
 					finish(fight, "Victory")
 				end
@@ -1208,7 +1292,7 @@ local function stepCharge(fight: Fight)
 			from = root.Position,
 			to = bossAt(fight, now()),
 		})
-		hurtBoss(fight, "Beam", PumpGod.Sacred.Damage)
+		hurtBoss(fight, "Beam", fight.spec.Sacred.Damage)
 	end
 end
 
@@ -1221,10 +1305,10 @@ local function stepFinale(fight: Fight)
 	end
 	if finale.phase == "Intro" and t >= finale.beatStart then
 		finale.phase = "Grip"
-		nextBeat(finale, 0)
+		nextBeat(fight, finale, 0)
 		broadcastSuplex(fight, finale)
 	elseif finale.phase == "Grip" or finale.phase == "Lift" then
-		local window = finale.beatWindow * (if t < finale.calmUntil then FINALE.Beat.CalmWindow else 1)
+		local window = finale.beatWindow * (if t < finale.calmUntil then fight.spec.Finale.Beat.CalmWindow else 1)
 		if t - PumpGod.Latency > finale.beatAt + window then
 			beatResult(fight, finale, false, "Late")
 		end
@@ -1430,7 +1514,7 @@ local function startFinale(fight: Fight)
 		then CFrame.lookAt(root.Position, Vector3.new(boss.X, root.Position.Y, boss.Z))
 		else CFrame.new(fight.center)
 	-- Le dieu à genoux, à quelques pas devant lui
-	local ground = onFloor(fight, (base * CFrame.new(0, 0, -FINALE.Distance)).Position)
+	local ground = onFloor(fight, (base * CFrame.new(0, 0, -fight.spec.Finale.Distance)).Position)
 	if fight.boss then
 		fight.boss:Destroy()
 	end
@@ -1444,17 +1528,17 @@ local function startFinale(fight: Fight)
 	fight.finale = {
 		phase = "Intro",
 		step = 0,
-		beatStart = t + FINALE.Intro,
+		beatStart = t + fight.spec.Finale.Intro,
 		beatAt = math.huge,
-		lead = FINALE.Beat.Lead,
-		beatWindow = FINALE.Beat.Window,
+		lead = fight.spec.Finale.Beat.Lead,
+		beatWindow = fight.spec.Finale.Beat.Window,
 		calmUntil = 0,
 		base = base,
 		attempt = 0,
 		aimStart = 0,
 		aimEnds = 0,
-		period = FINALE.Aim.Period,
-		window = FINALE.Aim.Window,
+		period = fight.spec.Finale.Aim.Period,
+		window = fight.spec.Finale.Aim.Window,
 		fallUntil = 0,
 	}
 	if root then
@@ -1485,7 +1569,7 @@ function nextRound(fight: Fight, index: number)
 	if fight.ended then
 		return
 	end
-	if index > #ROUNDS then
+	if index > #fight.spec.Rounds then
 		startFinale(fight)
 		return
 	end
@@ -1494,7 +1578,7 @@ function nextRound(fight: Fight, index: number)
 	local token = tokens
 	fight.phase = "Transition"
 	clearField(fight)
-	local spec = ROUNDS[index]
+	local spec = fight.spec.Rounds[index]
 	fight.round = index
 	fight.bossHp = spec.BossHealth
 	fight.hp = math.min(fight.hp + spec.Heal, PumpGod.Health)
@@ -1667,8 +1751,10 @@ function finish(fight: Fight, reason: string)
 		-- D131 : plus de perte après Balance.Boss.MogLossDefeatsMax défaites d'affilée (jusqu'à la victoire)
 		local free = BossService.IsLossFree(fight.player, "PumpGod")
 		BossService.RecordFightResult(fight.player, "PumpGod", false)
-		if data and not free and typeof(data.Mog) == "number" and data.Mog > 0 then
-			mogLost = math.floor(data.Mog * PumpGod.DefeatMogShare)
+		-- D139 : revanche d'Ascension, sa propre part (aucune pour l'instant ❓)
+		local share = if fight.level > 0 then Ascension.DefeatMogShare else PumpGod.DefeatMogShare
+		if data and not free and share > 0 and typeof(data.Mog) == "number" and data.Mog > 0 then
+			mogLost = math.floor(data.Mog * share)
 			if mogLost > 0 then
 				StatsService.Add(fight.player, "Mog", -mogLost)
 			end
@@ -1678,6 +1764,10 @@ function finish(fight: Fight, reason: string)
 		BossService.RecordFightResult(fight.player, "PumpGod", true)
 	end
 	local prize = if reason == "Victory" then reward(fight.player) else nil
+	-- D139 : revanche d'Ascension gagnée, le cran est franchi (cérémonie, titre, aura, Cash, corps)
+	if prize and fight.level > 0 then
+		prize.ascension = AscensionService.Grant(fight.player, fight.level)
+	end
 	-- D122 : le Dieu du Pump qu'on n'arrive pas à battre peut être passé en Robux (première victoire seulement)
 	if reason == "Defeat" then
 		local data = DataService.Get(fight.player)
@@ -1717,9 +1807,10 @@ local function startMessage(fight: Fight)
 		hp = fight.hp,
 		maxHp = PumpGod.Health,
 		bossHp = fight.bossHp,
-		bossMaxHp = ROUNDS[math.min(fight.round, #ROUNDS)].BossHealth,
+		bossMaxHp = fight.spec.Rounds[math.min(fight.round, #fight.spec.Rounds)].BossHealth,
 		center = fight.center,
 		bossAt = bossAt(fight, now()),
+		ascension = if fight.level > 0 then fight.level else nil,
 	}
 end
 
@@ -1746,8 +1837,9 @@ local function arenaFree(player: Player): boolean
 	return os.clock() >= arenaFreeAt
 end
 
--- Lance le combat (défi accepté au temple, ou DevCommands dans Studio)
-function PumpGodService.Begin(player: Player): boolean
+-- Lance le combat (défi accepté au temple, ou DevCommands dans Studio). level : cran d'Ascension tenté (D139),
+-- déjà vérifié par l'appelant (AscensionService.Next) ; nil ou 0 = combat normal
+function PumpGodService.Begin(player: Player, level: number?): boolean
 	if fights[player] or MinigameService.IsBusy(player) or not arenaFree(player) then
 		return false
 	end
@@ -1760,10 +1852,14 @@ function PumpGodService.Begin(player: Player): boolean
 	local floor = center.Position.Y - center.Size.Y / 2
 	local middle = Vector3.new(center.Position.X, floor, center.Position.Z)
 	local bossStart = Vector3.new(bossSpot.Position.X, floor, bossSpot.Position.Z)
-	local first = ROUNDS[1]
+	local ascension = math.clamp(math.floor(level or 0), 0, #Ascension.Levels)
+	local spec = buildSpec(ascension)
+	local first = spec.Rounds[1]
 	local data = DataService.Get(player)
 	local fight: Fight = {
 		player = player,
+		level = ascension,
+		spec = spec,
 		drip = if data then Drip.Bonus(data.StyleEquipped) else 0,
 		hp = PumpGod.Health,
 		bossHp = first.BossHealth,
@@ -1827,7 +1923,7 @@ function PumpGodService.Begin(player: Player): boolean
 end
 
 -- Défi accepté au temple (BossService) : colonne de lumière, puis il arrive sur la piste. false si la piste est prise.
-function PumpGodService.Challenge(player: Player): boolean
+function PumpGodService.Challenge(player: Player, level: number?): boolean
 	local root = rootOf(player)
 	if fights[player] or MinigameService.IsBusy(player) or not root or not arenaFree(player) then
 		return false
@@ -1839,7 +1935,7 @@ function PumpGodService.Challenge(player: Player): boolean
 			arenaHeldBy = nil
 		end
 		if player.Parent then
-			PumpGodService.Begin(player)
+			PumpGodService.Begin(player, level)
 		end
 	end)
 	return true
@@ -1889,6 +1985,16 @@ function PumpGodService.DevRound(player: Player, index: number): boolean
 	return true
 end
 
+-- Studio : victoire immédiate (tester les récompenses et la cérémonie d'Ascension sans jouer tout le combat)
+function PumpGodService.DevWin(player: Player): boolean
+	local fight = fights[player]
+	if not fight or fight.ended then
+		return false
+	end
+	finish(fight, "Victory")
+	return true
+end
+
 -- Studio : simuler des encouragements de la foule (tester seul)
 function PumpGodService.DevCheer(count: number): boolean
 	for _, fight in fights do
@@ -1923,6 +2029,7 @@ function PumpGodService.Init(services)
 	StyleService = services.StyleService
 	PurchaseService = services.PurchaseService
 	BossService = services.BossService
+	AscensionService = services.AscensionService
 end
 
 function PumpGodService.Start()

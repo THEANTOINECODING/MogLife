@@ -16,6 +16,7 @@ local TweenService = game:GetService("TweenService")
 local CollectionService = game:GetService("CollectionService")
 
 local BossFights = require(ReplicatedStorage.Shared.Config.BossFights)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Format = require(ReplicatedStorage.Shared.Format)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -412,14 +413,42 @@ local function onBossPrompt(info)
 
 	-- Colisée du Pump (D94) : l'enjeu est du Mog, même en revanche
 	local mogLoss = Format.Short(info.mogLoss or 0)
-	if info.beaten and info.arena then
+	local ascension = if typeof(info.ascension) == "table" then info.ascension else nil
+	if info.beaten and info.arena and ascension and ascension.ready then
+		-- D139 : le prochain cran d'Ascension est ouvert, la revanche devient « Ascension N »
+		local level = ascension.level
+		local per = Ascension.PerLevel
+		local lines = {
+			Texts.Get("Ascension.Open", { level = level, rule = Texts.Get(`Ascension.Rule.{level}`) }),
+			Texts.Get("Ascension.Harder", {
+				hp = math.round(per.BossHealth * level * 100),
+				damage = math.round(per.Damage * level * 100),
+			}),
+			if (info.mogLoss or 0) > 0
+				then Texts.Get("Ascension.Loss", { mog = mogLoss })
+				else Texts.Get("Ascension.NoLoss"),
+		}
 		showPanel(
-			name,
+			Texts.Get("Ascension.PanelTitle", { level = level }),
 			line,
-			Texts.Get("Boss.RematchArena", { mog = mogLoss }),
-			Texts.Get("Boss.Fight"),
+			table.concat(lines, "\n"),
+			Texts.Get("Ascension.Fight"),
 			Texts.Get("Boss.Later")
 		)
+	elseif info.beaten and info.arena then
+		local rematch = Texts.Get("Boss.RematchArena", { mog = mogLoss })
+		-- D139 : le prochain cran d'Ascension et son seuil (ou le dernier cran atteint)
+		if ascension and ascension.max then
+			rematch = `{rematch}\n{Texts.Get("Ascension.Max")}`
+		elseif ascension then
+			local locked = Texts.Get("Ascension.Locked", {
+				level = ascension.level,
+				required = Format.Short(ascension.mogRequired),
+				mog = Format.Short(info.mog),
+			})
+			rematch = `{rematch}\n{locked}`
+		end
+		showPanel(name, line, rematch, Texts.Get("Boss.Fight"), Texts.Get("Boss.Later"))
 	elseif info.beaten then
 		showPanel(name, line, Texts.Get("Boss.Rematch"), Texts.Get("Boss.Fight"), Texts.Get("Boss.Later"))
 	elseif info.ready and info.arena then

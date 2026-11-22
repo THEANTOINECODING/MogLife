@@ -16,6 +16,7 @@ local Workspace = game:GetService("Workspace")
 
 local Format = require(ReplicatedStorage.Shared.Format)
 local MogRush = require(ReplicatedStorage.Shared.Config.MogRush)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Ui = require(script.Parent.Parent.Ui)
@@ -66,6 +67,7 @@ type Row = {
 	name: TextLabel,
 	score: TextLabel,
 	glow: UIStroke,
+	ascension: TextLabel, -- D139 : pastille du cran d'Ascension sur l'avatar (faces World)
 	shown: number, -- score affiché (défile vers la vraie valeur)
 	target: number,
 	userId: number,
@@ -601,6 +603,20 @@ local function newRow(face: any, entry, slot: number): Row
 		Image = `rbxthumb://type=AvatarHeadShot&id={entry.userId}&w=150&h=150`,
 		Parent = frame,
 	}, { Ui.corner(UDim.new(1, 0)) })
+	-- D139 : cran d'Ascension, petite pastille de sa couleur au coin de l'avatar
+	local ascension = text({
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.fromScale(1.2, 1.08),
+		Size = UDim2.fromScale(0.62, 0.42),
+		BackgroundTransparency = 0,
+		BackgroundColor3 = Color3.fromRGB(40, 20, 70),
+		Visible = false,
+		ZIndex = 3,
+		Parent = avatar,
+	})
+	ascension.AutoLocalize = false
+	Ui.corner(UDim.new(1, 0)).Parent = ascension
+	Ui.outline(ascension, 2, Color3.new(0, 0, 0))
 	local name = text({
 		Text = entry.name,
 		TextXAlignment = Enum.TextXAlignment.Left,
@@ -627,6 +643,7 @@ local function newRow(face: any, entry, slot: number): Row
 		name = name,
 		score = score,
 		glow = glow,
+		ascension = ascension,
 		shown = entry.score,
 		target = entry.score,
 		userId = entry.userId,
@@ -648,6 +665,18 @@ local function updateRows(face: any, top: { any })
 		end
 		row.target = entry.score
 		row.name.Text = entry.name
+		local level = if typeof(entry.ascension) == "number" then entry.ascension else 0
+		local levelSpec = Ascension.Levels[level]
+		row.ascension.Visible = levelSpec ~= nil
+		if levelSpec then
+			row.ascension.Text = Texts.Get("MogWorld.Ascension", { level = level })
+			row.ascension.BackgroundColor3 = levelSpec.Color
+			-- Texte foncé sur les couleurs pâles, blanc sur les autres
+			local _, saturation, value = levelSpec.Color:ToHSV()
+			row.ascension.TextColor3 = if value > 0.8 and saturation < 0.5
+				then Color3.fromRGB(40, 20, 60)
+				else Color3.new(1, 1, 1)
+		end
 		local mine = entry.userId == player.UserId
 		row.frame.BackgroundColor3 = if mine then ROW_YOU elseif face.kind == "World" then WORLD_ROW else ROW_COLOR
 		row.glow.Transparency = if slot == 1 or mine then 0 else 1

@@ -55,6 +55,11 @@ local function check(player: Player)
 			give(player, badgeId)
 		end
 	end
+	for level, badgeId in Badges.Ascension do
+		if (data.Ascension or 0) >= level then
+			give(player, badgeId)
+		end
+	end
 	for _, score in data.Records or {} do
 		if typeof(score) == "number" and score >= Badges.FirstS.score then
 			give(player, Badges.FirstS.id)

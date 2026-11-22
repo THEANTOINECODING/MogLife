@@ -45,9 +45,14 @@ local function applyBodyScale(player: Player)
 	end
 end
 
-local function stageName(stageIndex: number): string
+local function stageName(stageIndex: number, ascension: number?): string
 	local stage = Stages.List[stageIndex]
-	return Texts.Get(`Stage.{stage.id}`)
+	local name = Texts.Get(`Stage.{stage.id}`)
+	-- Ascension (D139) : le cran suit le nom du stade dans la liste des joueurs
+	if ascension and ascension > 0 then
+		return Texts.Get("Ascension.StageName", { stage = name, level = ascension })
+	end
+	return name
 end
 
 local function sync(player: Player)
@@ -59,15 +64,18 @@ local function sync(player: Player)
 	local leaderstats = player:FindFirstChild("leaderstats")
 	if leaderstats then
 		(leaderstats:FindFirstChild("Mog") :: IntValue).Value = math.floor(data.Mog);
-		(leaderstats:FindFirstChild("Stage") :: StringValue).Value = stageName(data.Stage)
+		(leaderstats:FindFirstChild("Stage") :: StringValue).Value = stageName(data.Stage, data.Ascension)
 	end
 	-- Stade visible de tous les clients : démarche, poussière des pas, respiration selon le gabarit (D84)
 	player:SetAttribute("StageIndex", data.Stage)
+	-- Cran d'Ascension (D139) : aura visible de tous (AscensionController)
+	player:SetAttribute("Ascension", if (data.Ascension or 0) > 0 then data.Ascension else nil)
 
 	Remotes.StatsChanged:FireClient(player, {
 		Mog = data.Mog,
 		Cash = data.Cash,
 		Stage = data.Stage,
+		Ascension = data.Ascension or 0,
 	})
 end
 

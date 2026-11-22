@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local PumpGod = require(ReplicatedStorage.Shared.Config.PumpGod)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -43,6 +44,7 @@ local StyleService
 local TutorialService
 local WeeklyService
 local PumpGodService
+local AscensionService
 local PurchaseService
 local RewardsService
 
@@ -133,8 +135,13 @@ local function assess(player: Player, bossId: string)
 	local isCurrent = stageIndex == data.Stage
 	local ready = beaten or (isCurrent and data.Mog >= boss.mogRequired)
 	local currentStage = Stages.List[data.Stage]
+	-- D139 : au temple, le GOD MOGGER qui a le Mog du prochain cran tente l'Ascension (aucun Mog perdu ❓)
+	local ascension = if boss.arena then AscensionService.Next(player) else nil
+	local ascending = ascension ~= nil and ascension.ready
 	return {
 		boss = boss,
+		ascension = ascension,
+		ascending = ascending,
 		ready = ready,
 		beaten = beaten,
 		-- Perte si le joueur n'est pas prêt (défaite automatique)
@@ -146,6 +153,7 @@ local function assess(player: Player, bossId: string)
 		-- Mog perdu (D110 : 15 %, jamais sous le Mog du stade atteint) ; aucun en revanche. Au Colisée : PumpGod.
 		mogLoss = if lossFree(data, bossId)
 			then 0
+			elseif ascending then math.floor(data.Mog * Ascension.DefeatMogShare)
 			elseif boss.arena then math.floor(data.Mog * PumpGod.DefeatMogShare)
 			elseif beaten then 0
 			else StatsService.MogLoss(data, BOSS.DefeatMogShare),
@@ -464,7 +472,8 @@ local function onChallenge(player: Player, bossId: unknown)
 
 	-- Dernier boss : pas de Mog-off, le combat a lieu au Colisée du Pump (D94)
 	if state.boss.arena then
-		local started = PumpGodService.Challenge(player)
+		local level = if state.ascending and state.ascension then state.ascension.level else nil
+		local started = PumpGodService.Challenge(player, level)
 		Remotes.BossUpdate:FireClient(player, { state = if started then "Arena" else "ArenaBusy", bossId = bossId })
 		return
 	end
@@ -592,6 +601,7 @@ function BossService.ShowChallenge(player: Player, bossId: string)
 		mogLoss = if state.ready or state.boss.arena then state.mogLoss else state.autoMogLoss,
 		blockingBossId = state.blockingBossId,
 		drip = state.drip,
+		ascension = state.ascension,
 	})
 end
 
@@ -603,6 +613,7 @@ function BossService.Init(services)
 	TutorialService = services.TutorialService
 	WeeklyService = services.WeeklyService
 	PumpGodService = services.PumpGodService
+	AscensionService = services.AscensionService
 	PurchaseService = services.PurchaseService
 	RewardsService = services.RewardsService
 end

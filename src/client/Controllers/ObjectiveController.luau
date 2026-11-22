@@ -9,6 +9,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Exercises = require(ReplicatedStorage.Shared.Config.Exercises)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
@@ -21,7 +22,7 @@ local player = Players.LocalPlayer
 local pill: TextButton
 local goalLabel: TextLabel
 local fullText = ""
-local stats: { Mog: number, Stage: number }? = nil
+local stats: { Mog: number, Stage: number, Ascension: number? }? = nil
 local records: { [string]: number } = {}
 local tutorialActive = false
 local hiddenForFight = false
@@ -58,6 +59,23 @@ local function render()
 	end
 	local stage = Stages.List[stats.Stage]
 	local boss = stage and stage.boss
+	if not boss and stage then
+		-- D139 : GOD MOGGER, l'objectif est le prochain cran d'Ascension (son Mog, puis la revanche du dieu)
+		local level = (stats.Ascension or 0) + 1
+		local nextLevel = Ascension.Levels[level]
+		if not nextLevel then
+			setGoal(Texts.Get("Objective.Short.AscendMax"), Texts.Get("Objective.AscendMax"))
+		elseif stats.Mog >= nextLevel.Mog then
+			setGoal(Texts.Get("Objective.Short.Ascend"), Texts.Get("Objective.Ascend", { level = level }))
+		else
+			local mog = Format.Short(nextLevel.Mog)
+			setGoal(
+				Texts.Get("Objective.Short.AscendTrain", { mog = mog, level = level }),
+				Texts.Get("Objective.AscendTrain", { mog = mog, level = level })
+			)
+		end
+		return
+	end
 	if not boss or boss.comingSoon then
 		setGoal(Texts.Get("Objective.Short.Top"), Texts.Get("Objective.Top"))
 		return

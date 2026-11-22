@@ -222,4 +222,12 @@ do
 	end
 end
 
+-- Titres d'Ascension (D139, Config/Ascension.luau) : un par cran franchi
+do
+	local Ascension = require(script.Parent.Ascension)
+	for level = 1, #Ascension.Levels do
+		table.insert(Look.RewardTitles, { id = `Ascension{level}`, unlock = `Ascension{level}` })
+	end
+end
+
 return Look

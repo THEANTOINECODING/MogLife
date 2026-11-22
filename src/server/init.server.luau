@@ -35,6 +35,7 @@ local ORDER = {
 	"DuelService",
 	"ColosseumService",
 	"PumpGodService",
+	"AscensionService",
 	"ShopTourService",
 	"SecretService",
 	"PurchaseService",

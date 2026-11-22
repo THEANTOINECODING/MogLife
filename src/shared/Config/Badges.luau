@@ -27,6 +27,9 @@ return {
 		PumpGod = 0,
 	},
 
+	-- Ascension (D139) : cran franchi (index = cran -> numéro du badge), 10 badges à créer
+	Ascension = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+
 	-- Première série notée S (meilleure note d'un exercice ≥ ce score, Balance.Grade)
 	FirstS = { id = 0, score = 95 },
 }

@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Parent.Ui)
@@ -166,6 +167,11 @@ function WayfindingController.Start()
 		local stage = Stages.List[stats.Stage]
 		local boss = stage and stage.boss
 		targetBossId = if boss and not boss.comingSoon and stats.Mog >= boss.mogRequired then boss.id else nil
+		-- D139 : GOD MOGGER qui a le Mog du prochain cran d'Ascension : le guide mène au Dieu du Pump
+		local nextLevel = Ascension.Levels[(stats.Ascension or 0) + 1]
+		if stage and not boss and nextLevel and stats.Mog >= nextLevel.Mog then
+			targetBossId = "PumpGod"
+		end
 		update()
 	end)
 	task.spawn(function()

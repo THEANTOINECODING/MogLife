@@ -10,6 +10,7 @@ return {
 		Stage = 1, -- index dans Stages.List
 		BossesBeaten = {},
 		PumpGodWins = 0, -- victoires contre le Dieu du Pump au Colisée (titre, laurier, statue dorée, D93)
+		Ascension = 0, -- crans d'Ascension franchis au-dessus du GOD MOGGER (D139, Config/Ascension.luau)
 		HelpsDone = {}, -- aides déjà réussies au moins une fois (réplique unique la première fois)
 		HelpReadyAt = {}, -- heure serveur où chaque aide redevient disponible (délai Helps.Cooldown, D108)
 		Funnel = {}, -- étapes du funnel des premières minutes déjà envoyées aux mesures Roblox (Config/Analytics, D109)

@@ -7,6 +7,8 @@
 -- Sans accès aux DataStores (Studio sans accès API), le tableau fonctionne quand même avec les joueurs du serveur.
 -- Classement mondial du Mog total (demande d'Antoine, 21/11, deux faces du tableau sur quatre) : chaque serveur écrit
 -- le Mog de ses joueurs (SetAsync, seulement s'il a changé) dans un autre OrderedDataStore et lit les 100 premiers.
+-- D139 : le classement du Mog total est d'abord celui de l'Ascension : valeur écrite = cran × Ascension.RankFactor +
+-- Mog (les anciennes valeurs, Mog seul, sont au cran 0). Chaque ligne porte son cran.
 -- Rang du joueur (bas du tableau, dans les deux classements) : exact jusqu'à la 100e place lue ; au-delà, le tableau
 -- dit seulement qu'il n'est pas encore dans le top 100.
 
@@ -17,9 +19,16 @@ local RunService = game:GetService("RunService")
 
 local Format = require(ReplicatedStorage.Shared.Format)
 local MogRush = require(ReplicatedStorage.Shared.Config.MogRush)
+local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
-type Entry = { userId: number, name: string, score: number }
+type Entry = { userId: number, name: string, score: number, ascension: number? }
+
+local RANK_FACTOR = Ascension.RankFactor
+
+local function ascensionOf(data: any): number
+	return if data and typeof(data.Ascension) == "number" then data.Ascension else 0
+end
 
 local MogRushService = {}
 
@@ -74,7 +83,8 @@ local function nameOf(userId: number, noYield: boolean?): string
 	return names[userId]
 end
 
-local function readStore(store: OrderedDataStore?, size: number): { Entry }?
+-- ranked : valeurs du classement du Mog total (cran d'Ascension × RANK_FACTOR + Mog)
+local function readStore(store: OrderedDataStore?, size: number, ranked: boolean?): { Entry }?
 	if not store then
 		return nil
 	end
@@ -92,7 +102,9 @@ local function readStore(store: OrderedDataStore?, size: number): { Entry }?
 		if userId and typeof(item.value) == "number" and item.value > 0 then
 			-- Noms cherchés seulement pour les lignes affichées (les autres servent au rang)
 			local name = if #list < MogRush.TopSize then nameOf(userId) else names[userId] or "…"
-			table.insert(list, { userId = userId, name = name, score = item.value })
+			local level = if ranked then item.value // RANK_FACTOR else 0
+			local score = if ranked then item.value % RANK_FACTOR else item.value
+			table.insert(list, { userId = userId, name = name, score = score, ascension = level })
 		end
 	end
 	return list
@@ -131,6 +143,9 @@ local function sortList(byUser: { [number]: Entry }): { Entry }
 		table.insert(list, entry)
 	end
 	table.sort(list, function(a, b)
+		if (a.ascension or 0) ~= (b.ascension or 0) then
+			return (a.ascension or 0) > (b.ascension or 0)
+		end
 		if a.score ~= b.score then
 			return a.score > b.score
 		end
@@ -167,7 +182,12 @@ local function worldMerged(): { Entry }
 	for _, player in Players:GetPlayers() do
 		local data = DataService.Get(player)
 		if data and data.Mog >= 1 then
-			byUser[player.UserId] = { userId = player.UserId, name = nameOf(player.UserId, true), score = data.Mog }
+			byUser[player.UserId] = {
+				userId = player.UserId,
+				name = nameOf(player.UserId, true),
+				score = data.Mog,
+				ascension = ascensionOf(data),
+			}
 		elseif byUser[player.UserId] then
 			byUser[player.UserId] = nil
 		end
@@ -213,6 +233,7 @@ local function send(target: Player?)
 				you = {
 					score = if data then math.floor(data.Mog) else 0,
 					rank = worldRanks[player.UserId],
+					ascension = ascensionOf(data),
 				},
 			},
 		})
@@ -227,8 +248,9 @@ local function flushWorld(only: Player?)
 	end
 	for _, player in if only then { only } else Players:GetPlayers() do
 		local data = DataService.Get(player)
-		local value = data and math.floor(data.Mog)
-		if value and value >= 1 and value ~= worldWritten[player] then
+		local mog = data and math.clamp(math.floor(data.Mog), 0, RANK_FACTOR - 1)
+		local value = if mog then ascensionOf(data) * RANK_FACTOR + mog else nil
+		if value and mog and mog >= 1 and value ~= worldWritten[player] then
 			local ok, err = pcall(store.SetAsync, store, tostring(player.UserId), value)
 			if ok then
 				worldWritten[player] = value
@@ -363,7 +385,7 @@ function MogRushService.Start()
 		if first then
 			stored = first
 		end
-		local world = readStore(worldStore, MogRush.RankRead)
+		local world = readStore(worldStore, MogRush.RankRead, true)
 		if world then
 			worldStored = world
 		end
@@ -385,7 +407,7 @@ function MogRushService.Start()
 				if list and round == roundAtRead then
 					stored = list
 				end
-				local worldList = readStore(worldStore, MogRush.RankRead)
+				local worldList = readStore(worldStore, MogRush.RankRead, true)
 				if worldList then
 					worldStored = worldList
 				end

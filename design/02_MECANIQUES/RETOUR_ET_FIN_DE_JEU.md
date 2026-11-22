@@ -78,6 +78,17 @@ Seuils ❓ : 130 k, 185 k, 260 k, 360 k, 500 k, 690 k, 950 k, 1,3 M, 1,8 M, 2,5 
 **badge** (numéros à créer par Antoine), du Cash, et le corps un peu plus grand (+2 % par cran, plafonné à +15 %
 pour passer les portes). Classement mondial de l'Ascension (cran, puis Mog) sur le tableau de la place.
 
+**Livré (D139)** — réglages dans `src/shared/Config/Ascension.luau` :
+- par cran : vie du dieu +8 %, dégâts +4 %, pauses −3 % (au plus −30 %) ;
+- règles cumulées, une par cran : 1 colonnes dès l'échauffement · 2 cinq éclairs · 3 anneaux en manche 2 · 4 il
+  enchaîne parfois deux attaques (30 %) · 5 dalles en manche 3 · 6 orage à 2 cercles sûrs · 7 char de shake à
+  l'échauffement · 8 cercle sacré plus rare · 9 javelots plus rapides, +20 % d'enchaînements · 10 suplex final plus
+  rapide ;
+- Cash ❓ : 1 500, 2 000 … 6 000 ; titres : Ascended, Cloud Lifter, Sky Pumper, Storm Flexer, Star Bencher, Comet
+  Curler, Nebula Bro, Galaxy Gainer, Cosmic Mogger, Beyond Gods ;
+- corps : +1,2 % par cran, +12 % au maximum (divergence : +15 % ne passerait plus la plus petite porte, D139) ;
+- aura : anneau, étincelles, lumière ; orbes dès le cran 3 ; auréole dès le 6 ; éclairs dès le 8 ; arc-en-ciel au 10.
+
 ## 5. Clubs de gym (mondiaux)
 
 - **Créer** un club (coût en Cash ❓, à partir du stade 2) : nom libre (3 à 20 caractères) filtré par Roblox
