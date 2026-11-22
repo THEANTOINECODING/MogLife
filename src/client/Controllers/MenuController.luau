@@ -37,6 +37,7 @@ local EmoteController
 local WeeklyController
 local RewardsController
 local MasteryController
+local ClubController
 local HouseController
 local SettingsController
 local SoundController
@@ -419,6 +420,19 @@ local function buildGui()
 			end,
 		},
 		{
+			-- Clubs de gym (D139) : pastille quand une part du coffre est à réclamer ou une invitation pas vue
+			id = "Club",
+			icon = Texts.Get("Menu.IconClub"),
+			caption = Texts.Get("Menu.Club"),
+			color = Color3.fromRGB(40, 170, 150),
+			action = function()
+				ClubController.Open()
+			end,
+			badge = function()
+				return ClubController.HasClaim()
+			end,
+		},
+		{
 			-- Nouveautés, pack de départ, groupe et codes (D131) : pastille tant que la version n'est pas vue
 			id = "News",
 			icon = Texts.Get("Menu.IconNews"),
@@ -483,6 +497,7 @@ function MenuController.Init(controllers)
 	WeeklyController = controllers.WeeklyController
 	RewardsController = controllers.RewardsController
 	MasteryController = controllers.MasteryController
+	ClubController = controllers.ClubController
 	HouseController = controllers.HouseController
 	SettingsController = controllers.SettingsController
 	SoundController = controllers.SoundController

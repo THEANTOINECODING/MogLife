@@ -100,3 +100,10 @@ pour passer les portes). Classement mondial de l'Ascension (cran, puis Mog) sur 
   pour le bonus d'équipe (même plafond, pas de cumul).
 - **Mog du club de la semaine** : le Mog des exercices de tous les membres s'additionne. Coffre du club à 3 paliers
   (chaque membre réclame sa part) et **classement mondial des clubs** de la semaine (fenêtre Club et tableau).
+
+**Livré (D139)** — réglages dans `src/shared/Config/Clubs.luau` (tous ❓) :
+- création : 5 000 Cash, dès Gym Rat ; 12 icônes, 8 couleurs ; nom refusé si le filtre de Roblox le modifie ;
+- 10 membres ; code de 6 caractères ; invitation valable 25 s ; étiquette sous le surnom à moins de 60 studs ;
+- coffre : paliers 10 k / 60 k / 250 k Mog du club ; part = 1 / 2,5 / 5 × la base du stade du membre (40 → 700
+  Cash) ; une part par palier et par semaine et par joueur, même en changeant de club ;
+- classement : 10 meilleurs clubs de la semaine, dans la fenêtre Club seulement (pas encore sur le tableau ❓).

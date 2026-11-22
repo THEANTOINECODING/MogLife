@@ -43,6 +43,7 @@ local ORDER = {
 	"MogRushService",
 	"MasteryService",
 	"DailyService",
+	"ClubService",
 	"BadgeAwardService",
 	"DevService",
 }

@@ -87,6 +87,10 @@ local NAMES = {
 	"DailyClaim", -- client -> serveur : (what: "Quest" | "Bonus" | "Calendar", index: number?) réclamer
 	"DailyReward", -- serveur -> client : ({ kind, rewards = { { kind, amount, item?, day? } } }) récompense versée
 	"KevinMog", -- client -> serveur : () « MOG » pendant l'Invasion de Kevins ; serveur -> client : ({ ok, reason?, cash?, king?, cooldown? })
+	"ClubAction", -- client -> serveur : (action: "Get" | "Create" | "Join" | "Leave" | "Claim" | "Invite" | "Answer", payload) clubs (D139)
+	"ClubState", -- serveur -> client : ({ club?, ranking, stage, cash, week, weekEnds }) état des clubs du joueur
+	"ClubInvite", -- serveur -> client : ({ from, name, icon, color, members, max, time }) invitation dans un club
+	"ClubReward", -- serveur -> client : ({ tier, cash }) part du coffre du club réclamée
 }
 
 local isServer = RunService:IsServer()
@@ -196,4 +200,8 @@ return remotes :: {
 	DailyClaim: RemoteEvent,
 	DailyReward: RemoteEvent,
 	KevinMog: RemoteEvent,
+	ClubAction: RemoteEvent,
+	ClubState: RemoteEvent,
+	ClubInvite: RemoteEvent,
+	ClubReward: RemoteEvent,
 }

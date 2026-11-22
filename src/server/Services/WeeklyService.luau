@@ -35,6 +35,11 @@ function WeeklyService.WeekIndex(t: number): number
 	return (t - FIRST_MONDAY) // WEEK
 end
 
+-- Fin de la semaine en cours (os.time du lundi suivant, 00:00 UTC) : clubs de la semaine (D139)
+function WeeklyService.WeekEnds(): number
+	return FIRST_MONDAY + (WeeklyService.WeekIndex(os.time()) + 1) * WEEK
+end
+
 -- Jour de la semaine : 1 = lundi … 7 = dimanche
 local function weekDay(t: number): number
 	return ((t - FIRST_MONDAY) % WEEK) // DAY + 1

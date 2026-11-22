@@ -38,6 +38,7 @@ local WeeklyService
 local PurchaseService
 local RewardsService
 local MogRushService
+local ClubService
 local MasteryService
 local DailyService
 
@@ -149,6 +150,7 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 				* MasteryService.Multiplier(p, exerciseId) -- D139 : +2 % par niveau de maîtrise de la machine
 			StatsService.Add(p, "Mog", gain)
 			MogRushService.Record(p, gain) -- D132 : classement mondial de la manche de 30 min
+			ClubService.Record(p, gain) -- D139 : Mog du club de la semaine
 			Analytics.Step(p, DataService.Get(p), "FirstRep")
 			SocialService.OnLifterRep(p, gain, quality)
 			-- Les muscles travaillés gonflent (D40)
@@ -325,6 +327,7 @@ function ExerciseService.Init(services)
 	PurchaseService = services.PurchaseService
 	RewardsService = services.RewardsService
 	MogRushService = services.MogRushService
+	ClubService = services.ClubService
 	MasteryService = services.MasteryService
 	DailyService = services.DailyService
 end

@@ -220,11 +220,17 @@ end
 
 -- ------------------------------------------------------------------ bonus d'équipe
 
+-- Amis Roblox présents, et (D139) membres du même club de gym présents : chacun ne compte qu'une fois
 local function friendCount(player: Player): number
 	local count = 0
-	for other in friends[player] or {} do
-		if other.Parent == Players then
-			count += 1
+	local club = player:GetAttribute("ClubCode")
+	for _, other in Players:GetPlayers() do
+		if other ~= player then
+			local friend = friends[player] ~= nil and friends[player][other] == true
+			local clubmate = club ~= nil and other:GetAttribute("ClubCode") == club
+			if friend or clubmate then
+				count += 1
+			end
 		end
 	end
 	return count
@@ -249,6 +255,11 @@ local function linkFriends(a: Player, b: Player)
 	friends[b][a] = true
 	refreshFriendBonus(a)
 	refreshFriendBonus(b)
+end
+
+-- Le club de gym d'un joueur a changé (ClubService) : son bonus d'équipe est recalculé
+function RewardsService.RefreshTeamBonus(player: Player)
+	refreshFriendBonus(player)
 end
 
 function RewardsService.FriendMultiplier(player: Player): number

@@ -10,6 +10,8 @@ return {
 		Stage = 1, -- index dans Stages.List
 		BossesBeaten = {},
 		PumpGodWins = 0, -- victoires contre le Dieu du Pump au Colisée (titre, laurier, statue dorée, D93)
+		-- Club de gym (D139, Config/Clubs.luau) : code du club ("" sans club), parts du coffre réclamées cette semaine
+		Club = { Code = "", ChestWeek = 0, Claimed = {} },
 		Ascension = 0, -- crans d'Ascension franchis au-dessus du GOD MOGGER (D139, Config/Ascension.luau)
 		HelpsDone = {}, -- aides déjà réussies au moins une fois (réplique unique la première fois)
 		HelpReadyAt = {}, -- heure serveur où chaque aide redevient disponible (délai Helps.Cooldown, D108)
