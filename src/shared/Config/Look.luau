@@ -211,6 +211,9 @@ do
 	table.insert(Look.RewardTitles, { id = Mastery.AllTitle, unlock = Mastery.AllTitle })
 end
 
+-- Titre de l'Invasion de Kevins (D139) : le meilleur moggeur d'une invasion gagnée
+table.insert(Look.RewardTitles, { id = "KevinBuster", unlock = "KevinBuster" })
+
 -- Titres du calendrier (D139, Config/Daily.luau TitleDays) : jours joués au total
 do
 	local Daily = require(script.Parent.Daily)

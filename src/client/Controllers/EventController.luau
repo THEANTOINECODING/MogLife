@@ -92,6 +92,20 @@ local function counterText(kind: string): string
 		local piano = CollectionService:GetTagged("EventPiano")[1]
 		local hits = piano and piano:GetAttribute("Hits")
 		return if typeof(hits) == "number" then Texts.Get("Event.RunawayPiano.Left", { count = hits }) else ""
+	elseif kind == "KevinInvasion" then
+		-- Compteur commun du serveur (attributs du dossier des événements), puis les mogs qu'il reste au King
+		local events = workspace:FindFirstChild("CityEvents")
+		if not events then
+			return ""
+		end
+		local kingHp = events:GetAttribute("KingHp")
+		if typeof(kingHp) == "number" then
+			return Texts.Get("Event.KevinInvasion.KingLeft", { count = math.max(kingHp, 0) })
+		end
+		local count, goal = events:GetAttribute("KevinCount"), events:GetAttribute("KevinGoal")
+		if typeof(count) == "number" and typeof(goal) == "number" then
+			return Texts.Get("Event.KevinInvasion.Left", { count = count, goal = goal })
+		end
 	end
 	return ""
 end

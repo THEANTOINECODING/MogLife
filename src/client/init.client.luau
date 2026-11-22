@@ -25,6 +25,7 @@ local ORDER = {
 	"EmoteController",
 	"EventController",
 	"EventFxController",
+	"KevinInvasionController",
 	"WeeklyController",
 	"SettingsController",
 	"GamepadController",

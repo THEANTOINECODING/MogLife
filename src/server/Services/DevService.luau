@@ -73,7 +73,7 @@ local commands = {
 		HelpService.StartHelp(player, helpId)
 		return true
 	end,
-	-- Lance un événement de ville tout de suite (kind : GoldenDumbbells, FreeShakes, RunawayPiano)
+	-- Lance un événement de ville tout de suite (kind : GoldenDumbbells, FreeShakes, RunawayPiano, KevinInvasion)
 	StartEvent = function(_player: Player, kind: string)
 		EventService.Stop()
 		return EventService.Run(kind)

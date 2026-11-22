@@ -86,6 +86,7 @@ local NAMES = {
 	"DailyState", -- serveur -> client : (état des quêtes du jour et du calendrier, D139)
 	"DailyClaim", -- client -> serveur : (what: "Quest" | "Bonus" | "Calendar", index: number?) réclamer
 	"DailyReward", -- serveur -> client : ({ kind, rewards = { { kind, amount, item?, day? } } }) récompense versée
+	"KevinMog", -- client -> serveur : () « MOG » pendant l'Invasion de Kevins ; serveur -> client : ({ ok, reason?, cash?, king?, cooldown? })
 }
 
 local isServer = RunService:IsServer()
@@ -194,4 +195,5 @@ return remotes :: {
 	DailyState: RemoteEvent,
 	DailyClaim: RemoteEvent,
 	DailyReward: RemoteEvent,
+	KevinMog: RemoteEvent,
 }

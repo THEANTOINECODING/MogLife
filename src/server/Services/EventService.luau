@@ -8,6 +8,10 @@
 --   un shake gratuit (boost) par joueur, en le touchant une fois posé.
 -- - RunawayPiano : un piano fuit les joueurs autour de la fontaine (attributs Mood et Hits) ; le plaquer (prompt)
 --   le sonne ; au dernier plaquage il s'arrête. Le dernier plaqueur gagne, les autres reçoivent une part.
+-- - KevinInvasion (D139) : des clones de Kevin (modèle à squelette) se posent autour de la fontaine ; chacun prend
+--   une pose à des moments tirés par le serveur (attributs PoseStart / PoseEnd, heure serveur). Le client envoie
+--   seulement « MOG » (KevinMog) ; le serveur cherche le Kevin à portée qui pose : soufflé (Cash), sinon raté (court
+--   délai). Compteur commun, puis King Kevin (points de vie), à battre ensemble avant la fin.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -20,12 +24,13 @@ local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local EVENT_TAG = "CityEventObject"
-local KINDS = { "GoldenDumbbells", "FreeShakes", "RunawayPiano" }
+local KINDS = { "GoldenDumbbells", "FreeShakes", "RunawayPiano", "KevinInvasion" }
 
 local DataService
 local StatsService
 local BoostService
 local WeeklyService
+local LookService
 
 type Event = {
 	kind: string,
@@ -38,6 +43,7 @@ type Event = {
 local folder: Folder
 local active: Event? = nil
 local tackle: ((Player) -> ())? = nil -- plaquage du piano en cours (bouton « Tackle! », commandes de test)
+local mogKevin: ((Player) -> ())? = nil -- « MOG » pendant l'Invasion de Kevins
 local rng = Random.new()
 
 local EventService = {}
@@ -475,10 +481,351 @@ local function runawayPiano(event: Event)
 	return { hits = hits }
 end
 
+-- ------------------------------------------------------------------ Invasion de Kevins (D139)
+
+type Kevin = {
+	model: Model,
+	body: BasePart,
+	id: number,
+	king: boolean,
+	state: string, -- "In" (sur la place), "Mogged" (soufflé), "Flee" (s'enfuit à l'arrivée du King)
+	poseStart: number, -- heure serveur du début de la pose (après sa préparation)
+	poseEnd: number,
+	hp: number, -- King Kevin seulement
+	hitBy: { [Player]: boolean }, -- King Kevin : un mog par joueur et par pose
+}
+
+local function kevinInvasion(event: Event)
+	local cfg = Events.KevinInvasion
+	local kingCfg = cfg.King
+	local models = ServerStorage:FindFirstChild("NpcModels")
+	local template = models and models:FindFirstChild(cfg.Model)
+	if not template or not template:IsA("Model") or not template.PrimaryPart then
+		warn(`[EventService] Missing NPC model {cfg.Model}`)
+		return nil
+	end
+	local playerCount = math.max(#Players:GetPlayers(), 1)
+	local goal = math.min(cfg.Goal.Base + cfg.Goal.PerPlayer * playerCount, cfg.Goal.Max)
+	local kevins: { [Model]: Kevin } = {}
+	local nextId = 0
+	local count = 0
+	local mogs: { [Player]: number } = {}
+	local cooldown: { [Player]: number } = {}
+	local king: Kevin? = nil
+	local won = false
+	local alive = true
+	folder:SetAttribute("KevinCount", 0)
+	folder:SetAttribute("KevinGoal", goal)
+
+	local function serverNow(): number
+		return workspace:GetServerTimeNow()
+	end
+
+	-- Prochaine pose : préparation (Charge) puis pose tenue (PoseTime), après une attente tirée au hasard
+	local function schedule(kevin: Kevin, from: number)
+		local c = if kevin.king then kingCfg else cfg
+		kevin.poseStart = from + rng:NextNumber(c.PoseEvery[1], c.PoseEvery[2]) + c.Charge
+		kevin.poseEnd = kevin.poseStart + c.PoseTime
+		kevin.hitBy = {}
+		kevin.model:SetAttribute("PoseId", rng:NextInteger(1, 4))
+		kevin.model:SetAttribute("PoseStart", kevin.poseStart)
+		kevin.model:SetAttribute("PoseEnd", kevin.poseEnd)
+	end
+
+	-- Sol dégagé dans l'anneau, assez loin des autres Kevins
+	local function freeSpot(inner: number, outer: number, spacing: number): Vector3?
+		for _ = 1, 40 do
+			local angle = rng:NextNumber() * math.pi * 2
+			local distance = inner + rng:NextNumber() * (outer - inner)
+			local ground =
+				openGround(Events.Center + Vector3.new(math.cos(angle) * distance, 0, math.sin(angle) * distance))
+			if ground then
+				local clear = true
+				for _, other in kevins do
+					if ((other.body.Position - ground) * Vector3.new(1, 0, 1)).Magnitude < spacing then
+						clear = false
+						break
+					end
+				end
+				if clear then
+					return ground
+				end
+			end
+		end
+		return nil
+	end
+
+	local function spawnKevin(isKing: boolean): Kevin?
+		local ground = if isKing
+			then freeSpot(cfg.Ring[1] + 4, (cfg.Ring[1] + cfg.Ring[2]) / 2, 0)
+			else freeSpot(cfg.Ring[1], cfg.Ring[2], cfg.Spacing)
+		if not ground then
+			return nil
+		end
+		local model = template:Clone()
+		for _, descendant in model:GetDescendants() do
+			if descendant:IsA("BasePart") then
+				descendant.Anchored = true
+				descendant.CanCollide = false
+				descendant.CanTouch = false
+				descendant.CanQuery = false
+			end
+		end
+		if isKing then
+			model:ScaleTo(kingCfg.Scale)
+		end
+		local body = model.PrimaryPart :: BasePart
+		-- Tourné vers la fontaine, pieds posés sur le sol (on oriente le corps, pas le pivot importé)
+		local pivotFromBody = body.CFrame:ToObjectSpace(model:GetPivot())
+		local center = Events.Center
+		model:PivotTo(CFrame.lookAt(ground, Vector3.new(center.X, ground.Y, center.Z)) * pivotFromBody)
+		model:PivotTo(
+			model:GetPivot()
+				+ Vector3.new(
+					ground.X - body.Position.X,
+					ground.Y + body.Size.Y / 2 - body.Position.Y,
+					ground.Z - body.Position.Z
+				)
+		)
+		-- Streaming : le modèle arrive entier chez les clients (corps et os ensemble) ; le King est envoyé à tous
+		model.ModelStreamingMode = if isKing then Enum.ModelStreamingMode.Persistent else Enum.ModelStreamingMode.Atomic
+		nextId += 1
+		model.Name = if isKing then "KingKevin" else "InvaderKevin"
+		model:SetAttribute("KevinId", nextId)
+		model:SetAttribute("King", isKing)
+		model:SetAttribute("State", "In")
+		model:SetAttribute("SpawnedAt", serverNow())
+		local kevin: Kevin = {
+			model = model,
+			body = body,
+			id = nextId,
+			king = isKing,
+			state = "In",
+			poseStart = 0,
+			poseEnd = 0,
+			hp = 0,
+			hitBy = {},
+		}
+		if isKing then
+			kevin.hp = kingCfg.Hp.Base + kingCfg.Hp.PerPlayer * playerCount
+			model:SetAttribute("Hp", kevin.hp)
+			model:SetAttribute("MaxHp", kevin.hp)
+			CollectionService:AddTag(body, EVENT_TAG) -- repère au-dessus de lui, visible de loin
+		end
+		schedule(kevin, serverNow() + 0.8) -- il atterrit d'abord (le client le fait tomber du ciel)
+		CollectionService:AddTag(model, "EventKevin")
+		model.Parent = folder
+		kevins[model] = kevin
+		return kevin
+	end
+
+	-- Plus visé : il s'envole ou s'enfuit chez les clients, puis disparaît
+	local function removeLater(kevin: Kevin, delay: number)
+		kevins[kevin.model] = nil
+		task.delay(delay, function()
+			kevin.model:Destroy()
+		end)
+	end
+
+	local function onField(): number
+		local n = 0
+		for _, kevin in kevins do
+			if not kevin.king then
+				n += 1
+			end
+		end
+		return n
+	end
+
+	local function refill()
+		if not alive or king then
+			return
+		end
+		while onField() < cfg.OnField do
+			if not spawnKevin(false) then
+				break
+			end
+		end
+	end
+
+	-- King Kevin : les petits s'enfuient, le géant arrive
+	local function summonKing()
+		if king or not alive then
+			return
+		end
+		for _, kevin in kevins do
+			if kevin.state == "In" then
+				kevin.state = "Flee"
+				kevin.model:SetAttribute("State", "Flee")
+				removeLater(kevin, cfg.FleeTime)
+			end
+		end
+		king = spawnKevin(true)
+		if king then
+			folder:SetAttribute("KingHp", king.hp)
+			announce("KevinInvasion", "King", { hp = king.hp, position = king.body.Position })
+		end
+	end
+
+	-- King Kevin battu : chaque participant reçoit le bonus de victoire, le meilleur moggeur gagne le titre
+	local function reward()
+		local best = 0
+		for _, n in mogs do
+			best = math.max(best, n)
+		end
+		for participant, n in mogs do
+			if participant.Parent then
+				local cash = cashFor(participant, cfg.VictoryCashByStage)
+				StatsService.Add(participant, "Cash", cash)
+				Remotes.Notify:FireClient(participant, { key = "Event.KevinInvasion.Victory", args = { cash = cash } })
+				if n == best and n >= cfg.TitleMin then
+					Remotes.Notify:FireClient(participant, { key = "Event.KevinInvasion.Best", args = { count = n } })
+					local data = DataService.Get(participant)
+					if data and not data.Unlocks.KevinBuster then
+						data.Unlocks.KevinBuster = true
+						LookService.CheckTitles(participant)
+					end
+				end
+			end
+		end
+	end
+
+	local function reply(player: Player, result: { [string]: any })
+		Remotes.KevinMog:FireClient(player, result)
+	end
+
+	-- « MOG » d'un joueur : le Kevin à portée qui pose le plus près est soufflé ; sinon raté (court délai)
+	mogKevin = function(player: Player)
+		if not alive or (cooldown[player] or 0) > os.clock() then
+			return
+		end
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not root or not humanoid or humanoid.Health <= 0 then
+			return
+		end
+		local now = serverNow()
+		local best: Kevin?, bestDistance, inReach = nil, math.huge, false
+		for _, kevin in kevins do
+			if kevin.state == "In" then
+				local reach = if kevin.king then kingCfg.Reach else cfg.MogReach
+				local distance = ((kevin.body.Position - root.Position) * Vector3.new(1, 0, 1)).Magnitude
+				if distance <= reach then
+					inReach = true
+					local posing = now >= kevin.poseStart - cfg.Grace
+						and now <= kevin.poseEnd + cfg.Grace
+						and not kevin.hitBy[player]
+					if posing and distance < bestDistance then
+						best, bestDistance = kevin, distance
+					end
+				end
+			end
+		end
+		if not best then
+			if inReach then
+				cooldown[player] = os.clock() + cfg.MissCooldown
+				reply(player, { ok = false, reason = "Early", cooldown = cfg.MissCooldown })
+			else
+				reply(player, { ok = false, reason = "Far" })
+			end
+			return
+		end
+		local target = best
+		cooldown[player] = os.clock() + cfg.MogCooldown
+		joined(player)
+		mogs[player] = (mogs[player] or 0) + 1
+		local flyDir = flat(target.body.Position - root.Position)
+		if target.king then
+			target.hitBy[player] = true
+			target.hp -= 1
+			target.model:SetAttribute("Hp", target.hp)
+			target.model:SetAttribute("HitAt", now)
+			folder:SetAttribute("KingHp", target.hp)
+			reply(player, { ok = true, king = true, id = target.id })
+			if target.hp > 0 then
+				announce("KevinInvasion", "KingHit", { hp = target.hp, userId = player.UserId })
+				return
+			end
+			target.state = "Mogged"
+			target.model:SetAttribute("FlyDir", flyDir)
+			target.model:SetAttribute("State", "Mogged")
+			removeLater(target, cfg.FlyTime * 2)
+			won = true
+			reward()
+			announce("KevinInvasion", "KingDown", {
+				name = player.DisplayName,
+				userId = player.UserId,
+				position = target.body.Position,
+			})
+			endSoon(event)
+			return
+		end
+		target.state = "Mogged"
+		target.model:SetAttribute("FlyDir", flyDir)
+		target.model:SetAttribute("State", "Mogged")
+		removeLater(target, cfg.FlyTime)
+		count += 1
+		folder:SetAttribute("KevinCount", count)
+		local cash = cashFor(player, cfg.CashByStage)
+		StatsService.Add(player, "Cash", cash)
+		reply(player, { ok = true, id = target.id, cash = cash })
+		announce("KevinInvasion", "Mogged", {
+			position = target.body.Position,
+			userId = player.UserId,
+			count = count,
+			goal = goal,
+		})
+		if count >= goal then
+			summonKing()
+		else
+			task.delay(cfg.RespawnDelay, refill)
+		end
+	end
+
+	-- Première vague étalée sur quelques secondes (ils tombent du ciel l'un après l'autre)
+	for index = 1, cfg.OnField do
+		task.delay(cfg.SpawnStagger * (index - 1) / cfg.OnField, function()
+			if alive and not king then
+				spawnKevin(false)
+			end
+		end)
+	end
+	task.delay(cfg.Duration - kingCfg.StartsBefore, summonKing)
+	-- Poses suivantes : dès qu'une pose est finie, la prochaine est tirée
+	task.spawn(function()
+		while alive do
+			local now = serverNow()
+			for _, kevin in kevins do
+				if kevin.state == "In" and now > kevin.poseEnd + cfg.Grace then
+					schedule(kevin, now)
+				end
+			end
+			task.wait(0.1)
+		end
+	end)
+
+	event.cleanup[#event.cleanup + 1] = function()
+		alive = false
+		mogKevin = nil
+		if king and not won then
+			announce("KevinInvasion", "Escaped")
+		end
+		for _, child in folder:GetChildren() do
+			child:Destroy()
+		end
+		for _, attribute in { "KevinCount", "KevinGoal", "KingHp" } do
+			folder:SetAttribute(attribute, nil)
+		end
+	end
+	return { goal = goal }
+end
+
 local STARTERS = {
 	GoldenDumbbells = goldenDumbbells,
 	FreeShakes = freeShakes,
 	RunawayPiano = runawayPiano,
+	KevinInvasion = kevinInvasion,
 }
 
 -- ------------------------------------------------------------------ déroulement
@@ -542,12 +889,18 @@ function EventService.Init(services)
 	StatsService = services.StatsService
 	BoostService = services.BoostService
 	WeeklyService = services.WeeklyService
+	LookService = services.LookService
 end
 
 function EventService.Start()
 	folder = Instance.new("Folder")
 	folder.Name = "CityEvents"
 	folder.Parent = workspace
+	Remotes.KevinMog.OnServerEvent:Connect(function(player)
+		if mogKevin then
+			mogKevin(player)
+		end
+	end)
 	-- Un joueur qui arrive pendant un événement le voit aussi
 	DataService.PlayerLoaded:Connect(function(player)
 		if active then

@@ -62,6 +62,9 @@ Appuyer au mauvais moment fait rater (court délai). Le serveur décide (horaire
 - Dernières 25 secondes : **King Kevin**, un Kevin géant ; chaque mog réussi lui retire des points ; il faut le
   mogger ensemble (points selon le nombre de joueurs, faisable seul).
 - Récompense : Cash pour chaque Kevin moggé, bonus de victoire du serveur, titre « Kevin Buster » au meilleur.
+- Réglages livrés (❓, `Config/Events.luau` `KevinInvasion`) : 90 s ; 12 Kevins à la fois ; objectif 10 + 5 par
+  joueur ; préparation 0,7 s puis pose 1,5 s ; portée 16 studs ; raté : 0,9 s de blocage ; King Kevin au compteur ou
+  25 s avant la fin, 4 + 2 mogs par joueur, un mog par joueur et par pose.
 
 ## 4. Ascension (après le GOD MOGGER)
 
