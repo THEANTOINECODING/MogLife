@@ -83,6 +83,9 @@ local NAMES = {
 	"MogRushState", -- serveur -> client : ({ round, endsAt, top, podium, you = { score, rank? } }) tableau mondial (D132)
 	"MasteryState", -- serveur -> client : ({ [exerciseId]: xp }) XP de maîtrise de chaque machine (D139)
 	"MasteryUp", -- serveur -> client : ({ exercise, level, bonus, title?, allTitle }) niveau de maîtrise franchi
+	"DailyState", -- serveur -> client : (état des quêtes du jour et du calendrier, D139)
+	"DailyClaim", -- client -> serveur : (what: "Quest" | "Bonus" | "Calendar", index: number?) réclamer
+	"DailyReward", -- serveur -> client : ({ kind, rewards = { { kind, amount, item?, day? } } }) récompense versée
 }
 
 local isServer = RunService:IsServer()
@@ -188,4 +191,7 @@ return remotes :: {
 	MogRushState: RemoteEvent,
 	MasteryState: RemoteEvent,
 	MasteryUp: RemoteEvent,
+	DailyState: RemoteEvent,
+	DailyClaim: RemoteEvent,
+	DailyReward: RemoteEvent,
 }

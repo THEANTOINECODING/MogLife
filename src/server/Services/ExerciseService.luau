@@ -39,6 +39,7 @@ local PurchaseService
 local RewardsService
 local MogRushService
 local MasteryService
+local DailyService
 
 local ExerciseService = {}
 
@@ -120,6 +121,9 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 
 	-- XP de maîtrise au début de la série : l'écran de fin montre la barre qui se remplit (D139)
 	local masteryStart = MasteryService.Xp(player, exerciseId)
+	-- Quête du jour « combo maximal » : comptée une fois par série (D139)
+	local maxCombo = Balance.Combo.Steps[#Balance.Combo.Steps].multiplier
+	local onFireCounted = false
 	local started = MinigameService.StartRun(player, {
 		kind = "Exercise",
 		id = exerciseId,
@@ -150,6 +154,11 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 			-- Les muscles travaillés gonflent (D40)
 			BodyService.Pump(p, exerciseId, quality)
 			MasteryService.AddRep(p, exerciseId, quality)
+			DailyService.Track(p, "MogEarned", gain)
+			if combo >= maxCombo and not onFireCounted then
+				onFireCounted = true
+				DailyService.Track(p, "OnFire")
+			end
 			if quality == "Perfect" then
 				WeeklyService.Track(p, "PerfectReps")
 			end
@@ -171,6 +180,11 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 			end
 			TutorialService.OnEvent(p, "SeriesCompleted", exerciseId)
 			WeeklyService.Track(p, "SeriesDone")
+			DailyService.Track(p, `Series.{exerciseId}`)
+			local letter = if score then MinigameService.Grade(score) else nil
+			if letter == "S" or letter == "A" then
+				DailyService.Track(p, "GradeAPlus")
+			end
 			Analytics.Event(p, "SeriesCompleted", score or 0, exerciseId)
 			if score and MinigameService.Grade(score) == "S" then
 				WeeklyService.Track(p, "GradeS")
@@ -312,6 +326,7 @@ function ExerciseService.Init(services)
 	RewardsService = services.RewardsService
 	MogRushService = services.MogRushService
 	MasteryService = services.MasteryService
+	DailyService = services.DailyService
 end
 
 function ExerciseService.Start()

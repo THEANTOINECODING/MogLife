@@ -19,6 +19,7 @@ local Analytics = require(script.Parent.Parent.Analytics)
 local DataService
 local LookService
 local SocialService
+local DailyService
 
 local MasteryService = {}
 
@@ -93,6 +94,7 @@ local function grant(player: Player, exerciseId: string, amount: number)
 	local before = xpOf(data, exerciseId)
 	local after = before + amount
 	data.Mastery[exerciseId] = after
+	DailyService.Track(player, "MasteryXp", amount) -- quête du jour (D139)
 	local fromLevel, toLevel = Mastery.LevelFor(before), Mastery.LevelFor(after)
 	if toLevel > fromLevel then
 		syncUnlocks(player, data)
@@ -136,6 +138,7 @@ function MasteryService.Init(services)
 	DataService = services.DataService
 	LookService = services.LookService
 	SocialService = services.SocialService
+	DailyService = services.DailyService
 end
 
 function MasteryService.Start()

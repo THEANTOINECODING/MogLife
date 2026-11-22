@@ -419,6 +419,11 @@ export type CelebrateOptions = {
 
 local busy = false
 
+-- Une célébration plein écran est-elle en cours ? (pour les mettre en file d'attente)
+function ShopArt.IsBusy(): boolean
+	return busy
+end
+
 -- Rideau sombre, rayons géants, la récompense qui jaillit et rebondit, le montant qui défile, une gerbe d'icônes, puis
 -- tout se replie (`onDone` : par exemple l'envol des pièces vers le compteur). Une seule à la fois.
 function ShopArt.Celebrate(options: CelebrateOptions)

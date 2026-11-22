@@ -29,6 +29,19 @@ return {
 		Receipts = {}, -- achats Robux déjà accordés : PurchaseId -> os.time() (D122, PurchaseService, jamais deux fois)
 		Records = {}, -- meilleure note de série par exercice (0 à 100)
 		Mastery = {}, -- XP de maîtrise par exercice (D139, Config/Mastery.luau, MasteryService)
+		-- Quêtes du jour et calendrier (D139, DailyService, Config/Daily.luau). Day = jour UTC des quêtes (os.time() //
+		-- 86 400) ; Quests = { { id, exercise?, target } } ; Progress / Claimed par quête ; Bonus = aliments des 3 quêtes
+		-- réclamés ; Played = jours joués au total ; LastPlayedDay = dernier jour compté ; ClaimedDays = cases réclamées
+		Daily = {
+			Day = 0,
+			Quests = {},
+			Progress = {},
+			Claimed = {},
+			Bonus = false,
+			Played = 0,
+			LastPlayedDay = 0,
+			ClaimedDays = 0,
+		},
 		-- D131 : récompenses débloquées une fois (titres exclusifs) : "DayOne" (pack de départ), "GymFamily" (groupe),
 		-- "Recruiter" (ami invité) -> true
 		Unlocks = {},

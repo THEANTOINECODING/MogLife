@@ -26,6 +26,7 @@ export type Item = {
 	pieces: { Piece },
 	swatch: Color3?, -- couleur d'aperçu si l'objet n'a pas de blocs de secours
 	setId: string?, -- ensemble auquel appartient la pièce
+	reward: string?, -- exclusif sans prix ni boss (D139) : clé de texte qui dit comment l'obtenir
 }
 
 local StyleSets = require(script.Parent.StyleSets)
@@ -370,6 +371,7 @@ for order, entry in Luxury.List do
 	StyleItems[entry.id] = {
 		category = entry.category,
 		price = entry.price,
+		reward = entry.reward,
 		order = order,
 		pieces = {},
 		swatch = entry.fx.colors[1],

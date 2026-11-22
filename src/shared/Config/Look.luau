@@ -211,4 +211,12 @@ do
 	table.insert(Look.RewardTitles, { id = Mastery.AllTitle, unlock = Mastery.AllTitle })
 end
 
+-- Titres du calendrier (D139, Config/Daily.luau TitleDays) : jours joués au total
+do
+	local Daily = require(script.Parent.Daily)
+	for _, days in Daily.TitleDays do
+		table.insert(Look.RewardTitles, { id = `Calendar{days}`, unlock = `Calendar{days}` })
+	end
+end
+
 return Look

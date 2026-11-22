@@ -219,6 +219,29 @@ local function onEat(player: Player, boostId: unknown)
 	})
 end
 
+-- Meilleur aliment débloqué à ce stade (récompenses des quêtes du jour et du calendrier, D139)
+function BoostService.BestUnlocked(stage: number): string
+	local bestId, best = "ProteinShake", nil
+	for id, boost in Boosts do
+		if boost.requiredStage <= stage and (not best or boost.mogMultiplier > best.mogMultiplier) then
+			bestId, best = id, boost
+		end
+	end
+	return bestId
+end
+
+-- Aliments offerts, rangés dans la réserve du joueur (il les mange quand il veut). Renvoie true si donnés.
+function BoostService.GiveStock(player: Player, boostId: string, count: number): boolean
+	local data = DataService.Get(player)
+	if not data or not Boosts[boostId] or count < 1 then
+		return false
+	end
+	local stock = stockOf(data)
+	stock[boostId] = (stock[boostId] or 0) + math.floor(count)
+	sendState(player)
+	return true
+end
+
 -- Boost offert (événement de ville) : jamais à la place d'un boost plus fort déjà actif. Renvoie true si donné.
 function BoostService.Grant(player: Player, boostId: string): boolean
 	local boost = Boosts[boostId]

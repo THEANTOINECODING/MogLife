@@ -468,6 +468,9 @@ function render()
 				text = Texts.Get("Shop.Buy", { price = price })
 				color = if affordable then Color3.fromRGB(80, 80, 95) else Color3.fromRGB(110, 50, 50)
 			end
+		elseif item.reward then
+			-- Exclusif (D139) : pas à vendre, la case dit comment l'obtenir
+			text, color = Texts.Get(item.reward), Color3.fromRGB(60, 60, 60)
 		else
 			text = Texts.Get("Shop.BossReward", { boss = Texts.Get(`Boss.{item.bossId}`) })
 			color = Color3.fromRGB(60, 60, 60)

@@ -22,7 +22,8 @@ export type Fx = {
 export type Entry = {
 	id: string,
 	category: "Trail" | "Aura" | "Entrance",
-	price: number,
+	price: number?, -- nil : exclusif, jamais vendu (récompense, D139)
+	reward: string?, -- exclusif : clé de texte qui dit comment l'obtenir (boutique)
 	fx: Fx,
 }
 
@@ -223,6 +224,76 @@ local List: { Entry } = {
 		},
 	},
 }
+
+-- Exclusifs du calendrier (D139, Config/Daily.luau) : jamais vendus, gagnés aux cases 7, 14, 21 et 30
+local Exclusives: { Entry } = {
+	{
+		id = "LoyalStreak",
+		category = "Trail",
+		reward = "Shop.Reward.Calendar7",
+		fx = {
+			texture = "",
+			colors = { rgb(255, 245, 210), rgb(255, 196, 60), rgb(255, 120, 40) },
+			size = 0,
+			rate = 0,
+			lifetime = 0.9,
+			speed = 0,
+			width = 1.8,
+			light = 0.55,
+		},
+	},
+	{
+		id = "DevotionGlow",
+		category = "Aura",
+		reward = "Shop.Reward.Calendar14",
+		fx = {
+			texture = TEX.Sparkle,
+			colors = { rgb(255, 200, 120), rgb(255, 130, 200) },
+			size = 0.8,
+			rate = 7,
+			lifetime = 1.8,
+			speed = 1.2,
+			spread = 180,
+			light = 0.9,
+			rotSpeed = 60,
+		},
+	},
+	{
+		id = "CalendarConfetti",
+		category = "Entrance",
+		reward = "Shop.Reward.Calendar21",
+		fx = {
+			texture = TEX.Sparkle,
+			colors = { rgb(255, 255, 255), rgb(255, 70, 90), rgb(255, 210, 60) },
+			size = 1,
+			rate = 70,
+			lifetime = 1.8,
+			speed = 32,
+			spread = 40,
+			rotSpeed = 260,
+			light = 0.4,
+		},
+	},
+	{
+		id = "LoyalCrown",
+		category = "Aura",
+		reward = "Shop.Reward.Calendar30",
+		fx = {
+			texture = TEX.Sparkle,
+			colors = { rgb(255, 230, 120), rgb(255, 255, 255), rgb(255, 170, 40) },
+			size = 1.1,
+			rate = 12,
+			lifetime = 1.4,
+			speed = 2.2,
+			spread = 180,
+			light = 1,
+			rotSpeed = 140,
+		},
+	},
+}
+for _, entry in Exclusives do
+	table.insert(List, entry)
+end
 
 local ById: { [string]: Entry } = {}
 for _, entry in List do

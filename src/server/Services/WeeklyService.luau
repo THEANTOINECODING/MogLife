@@ -23,6 +23,7 @@ type Challenge = { id: string, stat: string, target: number }
 local DataService
 local StatsService
 local LookService
+local DailyService
 
 local lastTick: { [Player]: number } = {}
 local lastClaim: { [Player]: number } = {}
@@ -231,6 +232,8 @@ function WeeklyService.Track(player: Player, stat: string, amount: number?)
 		return
 	end
 	rollover(player, data)
+	-- Les quêtes du jour suivent les mêmes compteurs (D139)
+	DailyService.Track(player, stat, amount)
 	local weekly = data.Weekly
 	local before = {}
 	for index in weekly.Challenges do
@@ -275,6 +278,10 @@ local function tick(player: Player)
 		weekly.Days[key] = true
 		notify(player, "Weekly.DayStamped", { count = stamps(weekly) })
 		WeeklyService.Refresh(player)
+	end
+	-- Calendrier (D139) : une case par jour joué (DailyService ignore un jour déjà compté)
+	if weekly.Seconds >= Weekly.MinutesForDay * 60 then
+		DailyService.DayPlayed(player)
 	end
 end
 
@@ -328,6 +335,7 @@ function WeeklyService.Init(services)
 	DataService = services.DataService
 	StatsService = services.StatsService
 	LookService = services.LookService
+	DailyService = services.DailyService
 end
 
 function WeeklyService.Start()
