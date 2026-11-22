@@ -37,6 +37,7 @@ local COMBO_COLORS = {
 local player = Players.LocalPlayer
 
 local UIController
+local MasteryController
 -- Vitesse et saut d'origine, mémorisés pendant qu'un run bloque le personnage
 -- Valeurs de déplacement d'avant le blocage, pour CE personnage-là (un nouveau personnage a les siennes)
 local savedMovement: { humanoid: Humanoid, walkSpeed: number, jumpHeight: number, jumpPower: number }? = nil
@@ -59,6 +60,8 @@ local GRADE_COLORS = {
 	C = Color3.fromRGB(200, 200, 200),
 }
 local GRADE_STARS = { S = 3, A = 2, B = 1, C = 0 }
+-- Hauteur de l'écran de fin de série (D139 : + la barre de maîtrise)
+local END_HEIGHT = 300
 local lastExerciseId: string? = nil
 local pendingContinue = false
 
@@ -598,6 +601,8 @@ local function onEnded(update)
 		else
 			recordLabel.Text = ""
 		end
+		-- Maîtrise : l'XP gagné défile dans la barre (rien pour une aide)
+		MasteryController.ShowEnd(if update.kind == "Exercise" then update.mastery else nil)
 		endPanel.Visible = true
 		-- La note tombe avec un rebond
 		gradeLabel.Size = UDim2.fromOffset(170, 170)
@@ -619,14 +624,16 @@ local function buildGui()
 		Name = "EndPanel",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, 260) else UDim2.fromOffset(440, 260),
+		Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, END_HEIGHT) else UDim2.fromOffset(440, END_HEIGHT),
 		BackgroundColor3 = Color3.fromRGB(20, 20, 20),
 		BackgroundTransparency = 0.15,
 		Visible = false,
 		Parent = gui,
 	}, { Ui.corner(UDim.new(0, 16)) })
 	Ui.watchViewport(function()
-		endPanel.Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, 260) else UDim2.fromOffset(440, 260)
+		endPanel.Size = if Ui.isPhonePortrait()
+			then UDim2.new(1, -20, 0, END_HEIGHT)
+			else UDim2.fromOffset(440, END_HEIGHT)
 	end)
 	Ui.fitToScreen(endPanel, 24)
 
@@ -664,6 +671,9 @@ local function buildGui()
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Parent = endPanel,
 	})
+
+	-- Barre de maîtrise de la machine (D139) : sous la note, sur toute la largeur
+	MasteryController.MountEndBar(endPanel, UDim2.fromOffset(16, 150), UDim2.new(1, -32, 0, 42))
 
 	continueButton = Ui.button({
 		Name = "Continue",
@@ -783,6 +793,7 @@ function MinigameController.Init(controllers)
 	MinigameKit.SetSoundPlayer(controllers.SoundController.Play)
 	SprintController = controllers.SprintController
 	UIController = controllers.UIController
+	MasteryController = controllers.MasteryController
 end
 
 function MinigameController.Start()

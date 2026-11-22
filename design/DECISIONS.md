@@ -2,6 +2,13 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-11-22 — Demande d'Antoine : « met en place les 5 » (faire durer le jeu beaucoup plus longtemps, sans le ralentir)
+
+- **D139 — Cinq fonctionnalités de retour et de fin de jeu, conçues dans `02_MECANIQUES/RETOUR_ET_FIN_DE_JEU.md`.** Maîtrise des exercices, quêtes du jour et calendrier, Invasion de Kevins, Ascension, clubs de gym. Choix d'Antoine : Ascension = seuils de Mog **et** revanche du Dieu du Pump plus dure à chaque cran ; clubs mondiaux à **nom libre filtré** ; maîtrise = style **et** +2 % de Mog par niveau ; calendrier sans série à tenir (rien n'est perdu).
+  - **Maîtrise des exercices, livrée** (`Config/Mastery.luau`, `MasteryService`, `MasteryController`) : 10 rangs par machine (Bronze → Legend), XP par répétition (Perfect 3, Good 2) et par note de fin de série (S 20 … C 2) ; +2 % de Mog par niveau sur la machine ; aura de maîtrise au sol autour de la machine pendant la série, visible par tous (anneau qui tourne, étincelles, lumière ; flammes dès Diamond, éclairs à Legend) ; barre de maîtrise sur l'écran de fin de série ; célébration plein écran à chaque rang ; fenêtre « Mastery » dans le menu (pastille après un rang pas encore vu) ; 13 titres (Emerald et Legend de chaque machine, « Mastery Machine »).
+  - **Vérifié dans Studio** (son coupé, sans image : la capture de Studio expire) : séries jouées par un pilote, XP exact (67 pour 15 Perfect, 5 Good et la note A), barre de fin de série à 67 %, passage Bronze puis Emerald, célébration et ses textes, titre « Rope Wizard » débloqué et annoncé, niveau publié aux autres joueurs, aura créée, qui tourne, apparaît, s'efface et disparaît, fenêtre Mastery remplie (6 cartes justes). Sauvegarde d'Antoine restaurée (Mog, maîtrise, titres, défis de la semaine). Pas vu à l'écran.
+  - ⚠️ **Simulation** (`tools/simulate_economy.luau` compte maintenant la maîtrise) : le joueur précis est prêt pour le Dieu du Pump à **1 h 55** (2 h 03 sans maîtrise), le joueur moyen à 2 h 22 (2 h 29). C'est sous l'objectif d'Antoine de 2 h minimum pour un joueur précis. ❓ À trancher par Antoine (relever le seuil du Dieu du Pump, réduire le bonus, ou accepter).
+
 ## 2026-11-22 — Retours de test d'Antoine : croissance trop rapide, finale du Dieu du Pump « complètement nulle », combattant pas animé
 
 - **D138 — Croissance lente puis accélérée, finale refaite, combattant animé.**

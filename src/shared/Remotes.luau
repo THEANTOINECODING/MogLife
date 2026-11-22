@@ -81,6 +81,8 @@ local NAMES = {
 	"RewardsAction", -- client -> serveur : (action: "SeeNews" | "ClaimGroup" | "Redeem" | "BuyStarter", arg?) (D131)
 	"RewardsPopup", -- serveur -> client : ({ kind: "Starter" | "Away", ... }) offre du pack de départ, gain pendant l'absence
 	"MogRushState", -- serveur -> client : ({ round, endsAt, top, podium, you = { score, rank? } }) tableau mondial (D132)
+	"MasteryState", -- serveur -> client : ({ [exerciseId]: xp }) XP de maîtrise de chaque machine (D139)
+	"MasteryUp", -- serveur -> client : ({ exercise, level, bonus, title?, allTitle }) niveau de maîtrise franchi
 }
 
 local isServer = RunService:IsServer()
@@ -184,4 +186,6 @@ return remotes :: {
 	RewardsAction: RemoteEvent,
 	RewardsPopup: RemoteEvent,
 	MogRushState: RemoteEvent,
+	MasteryState: RemoteEvent,
+	MasteryUp: RemoteEvent,
 }

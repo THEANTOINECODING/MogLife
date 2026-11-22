@@ -187,4 +187,28 @@ local Look = {
 	FutureStage = "GodMogger",
 }
 
+-- Titres de maîtrise (D139, Config/Mastery.luau) : pour chaque machine, dans l'ordre de déblocage, un titre par
+-- niveau de Mastery.TitleLevels ; puis le titre « toutes les machines au maximum ». Débloqués dans data.Unlocks.
+do
+	local Exercises = require(script.Parent.Exercises)
+	local Mastery = require(script.Parent.Mastery)
+	local order = {}
+	for exerciseId, exercise in Exercises do
+		table.insert(order, { id = exerciseId, stage = exercise.requiredStage })
+	end
+	table.sort(order, function(a, b)
+		return a.stage < b.stage or (a.stage == b.stage and a.id < b.id)
+	end)
+	for _, titleLevel in Mastery.TitleLevels do
+		for _, exercise in order do
+			local id = `Mastery{exercise.id}{titleLevel}`
+			table.insert(
+				Look.RewardTitles,
+				{ id = id, unlock = id, mastery = { exercise = exercise.id, level = titleLevel } }
+			)
+		end
+	end
+	table.insert(Look.RewardTitles, { id = Mastery.AllTitle, unlock = Mastery.AllTitle })
+end
+
 return Look

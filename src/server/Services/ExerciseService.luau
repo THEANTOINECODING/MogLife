@@ -38,6 +38,7 @@ local WeeklyService
 local PurchaseService
 local RewardsService
 local MogRushService
+local MasteryService
 
 local ExerciseService = {}
 
@@ -117,6 +118,8 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 		return
 	end
 
+	-- XP de maîtrise au début de la série : l'écran de fin montre la barre qui se remplit (D139)
+	local masteryStart = MasteryService.Xp(player, exerciseId)
 	local started = MinigameService.StartRun(player, {
 		kind = "Exercise",
 		id = exerciseId,
@@ -139,12 +142,14 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 				* FurnitureService.RestMultiplier(p)
 				* RewardsService.FriendMultiplier(p) -- D131 : bonus d'équipe (amis Roblox présents)
 				* RewardsService.GoldenMultiplier() -- D131 : Golden Pump Hour
+				* MasteryService.Multiplier(p, exerciseId) -- D139 : +2 % par niveau de maîtrise de la machine
 			StatsService.Add(p, "Mog", gain)
 			MogRushService.Record(p, gain) -- D132 : classement mondial de la manche de 30 min
 			Analytics.Step(p, DataService.Get(p), "FirstRep")
 			SocialService.OnLifterRep(p, gain, quality)
 			-- Les muscles travaillés gonflent (D40)
 			BodyService.Pump(p, exerciseId, quality)
+			MasteryService.AddRep(p, exerciseId, quality)
 			if quality == "Perfect" then
 				WeeklyService.Track(p, "PerfectReps")
 			end
@@ -158,6 +163,9 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 				setOccupant(station, nil)
 			end
 			SocialService.EndSeries(p)
+			-- Maîtrise : bonus de la note seulement pour une série finie et notée
+			local grade = if reason == "Completed" and score then MinigameService.Grade(score) else nil
+			local mastery = MasteryService.EndSeries(p, exerciseId, masteryStart, grade)
 			if reason ~= "Completed" then
 				return nil
 			end
@@ -171,7 +179,7 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 			-- Record personnel de l'exercice (D51)
 			local playerData = DataService.Get(p)
 			if not score or not playerData then
-				return nil
+				return { mastery = mastery }
 			end
 			local best = playerData.Records[exerciseId]
 			local newRecord = best == nil or score > best
@@ -179,7 +187,7 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 				playerData.Records[exerciseId] = score
 				Remotes.Records:FireClient(p, playerData.Records)
 			end
-			return { record = if newRecord then score else best, newRecord = newRecord }
+			return { record = if newRecord then score else best, newRecord = newRecord, mastery = mastery }
 		end,
 	})
 	-- Les autres joueurs peuvent le parer pendant la série
@@ -303,6 +311,7 @@ function ExerciseService.Init(services)
 	PurchaseService = services.PurchaseService
 	RewardsService = services.RewardsService
 	MogRushService = services.MogRushService
+	MasteryService = services.MasteryService
 end
 
 function ExerciseService.Start()

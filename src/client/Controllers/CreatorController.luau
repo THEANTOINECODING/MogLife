@@ -12,6 +12,7 @@ local StarterGui = game:GetService("StarterGui")
 local UserInputService = game:GetService("UserInputService")
 
 local LookConfig = require(ReplicatedStorage.Shared.Config.Look)
+local Mastery = require(ReplicatedStorage.Shared.Config.Mastery)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
 local StyleItems = require(ReplicatedStorage.Shared.Config.StyleItems)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
@@ -331,6 +332,11 @@ local function fillContent()
 					{ title = name, count = entry.trophies }
 				)
 				elseif entry.godWins then Texts.Get("Creator.TitleNeedsGod", { title = name })
+				elseif entry.mastery then Texts.Get("Creator.TitleNeedsMastery", {
+					title = name,
+					exercise = Texts.Get(`Exercise.{entry.mastery.exercise}`),
+					rank = Texts.Get(`Mastery.Rank.{Mastery.Ranks[entry.mastery.level].id}`),
+				})
 				elseif entry.unlock then Texts.Get(`Creator.TitleNeeds.{entry.unlock}`, { title = name })
 				else Texts.Get("Creator.TitleNeedsWins", { title = name, count = entry.duelWins })
 			local button = Ui.button({

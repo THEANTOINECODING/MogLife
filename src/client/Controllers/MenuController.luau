@@ -36,6 +36,7 @@ local StoreController
 local EmoteController
 local WeeklyController
 local RewardsController
+local MasteryController
 local HouseController
 local SettingsController
 local SoundController
@@ -405,6 +406,19 @@ local function buildGui()
 			end,
 		},
 		{
+			-- Maîtrise des machines (D139) : pastille après une montée de niveau pas encore vue
+			id = "Mastery",
+			icon = Texts.Get("Menu.IconMastery"),
+			caption = Texts.Get("Menu.Mastery"),
+			color = Color3.fromRGB(255, 160, 25),
+			action = function()
+				MasteryController.Open()
+			end,
+			badge = function()
+				return MasteryController.HasNews()
+			end,
+		},
+		{
 			-- Nouveautés, pack de départ, groupe et codes (D131) : pastille tant que la version n'est pas vue
 			id = "News",
 			icon = Texts.Get("Menu.IconNews"),
@@ -468,6 +482,7 @@ function MenuController.Init(controllers)
 	EmoteController = controllers.EmoteController
 	WeeklyController = controllers.WeeklyController
 	RewardsController = controllers.RewardsController
+	MasteryController = controllers.MasteryController
 	HouseController = controllers.HouseController
 	SettingsController = controllers.SettingsController
 	SoundController = controllers.SoundController

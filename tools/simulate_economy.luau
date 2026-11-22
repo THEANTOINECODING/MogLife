@@ -20,6 +20,7 @@ local Helps = require(Config.Helps)
 local StyleItems = require(Config.StyleItems)
 local Boosts = require(Config.Boosts)
 local Events = require(Config.Events)
+local Mastery = require(Config.Mastery)
 
 local BOSS = Balance.Boss
 local LAST_STAGE = 6 -- Pump God est annoncé mais pas encore jouable
@@ -234,6 +235,7 @@ local function simulate(baseProfile)
 	local owned, cooldowns, helpsDone, milestones, reached, styledStage = {}, {}, {}, {}, {}, {}
 	local cashEarned, cashSpent, cashLost, eventCash, helpCash, boostCash = 0, 0, 0, 0, 0, 0
 	local longestTraining, trainingStreak, seriesSinceHelp, seriesCount = 0, 0, 0, 0
+	local masteryXp: { [string]: number } = {} -- XP de maîtrise de chaque machine (D139)
 	local nextEvent, eventNumber, eventsCaught = Events.FirstDelay, 0, 0
 	local boostId, boostEnds = nil, 0
 	local partnerMog, boughtBoosts, defeats, mogLost = 0, 0, 0, 0
@@ -416,17 +418,35 @@ local function simulate(baseProfile)
 		seriesCount += 1
 		local spotted = profile.spotter and seriesCount % 2 == 0
 		local streak = 0
+		local points = 0
 		for rep = 1, Balance.SeriesLength do
 			local q = quality()
+			points += Balance.Grade.Points[q] or 0
+			-- D139 : maîtrise de la machine (+2 % par niveau), gagnée à chaque répétition
+			local masteryBonus = 1 + Mastery.LevelFor(masteryXp[id] or 0) * Mastery.BonusPerLevel
+			masteryXp[id] = (masteryXp[id] or 0) + (Mastery.RepXp[q] or 0)
 			streak = if q == "Miss" then 0 else streak + 1
 			local boost = if boostId and t + rep * exercise.repInterval < boostEnds
 				then Boosts[boostId].mogMultiplier
 				else 1
 			local spot = if spotted then 1 + Balance.Spot.LifterBonus else 1
-			local gain = mogPerRep(exercise, stage) * Balance.Quality[q] * comboMultiplier(streak) * boost * spot
+			local gain = mogPerRep(exercise, stage)
+				* Balance.Quality[q]
+				* comboMultiplier(streak)
+				* boost
+				* spot
+				* masteryBonus
 			mog += gain
 			if spotted then
 				partnerMog += gain * Balance.Spot.SpotterShare
+			end
+		end
+		-- Bonus de maîtrise de la note de fin de série (même barème que MinigameService.Grade)
+		local score = points / Balance.SeriesLength
+		for _, entry in Balance.Grade.Letters do
+			if score >= entry.min then
+				masteryXp[id] += Mastery.GradeXp[entry.letter] or 0
+				break
 			end
 		end
 		t += duration

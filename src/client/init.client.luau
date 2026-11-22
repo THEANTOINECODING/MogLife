@@ -45,6 +45,7 @@ local ORDER = {
 	"PremiumMotionController",
 	"RewardsController",
 	"MogRushController",
+	"MasteryController",
 	"MenuController",
 }
 

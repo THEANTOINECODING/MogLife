@@ -28,6 +28,7 @@ return {
 		Secrets = {}, -- secrets de la ville trouvés : secretId -> true (D121, Config/Secrets.luau)
 		Receipts = {}, -- achats Robux déjà accordés : PurchaseId -> os.time() (D122, PurchaseService, jamais deux fois)
 		Records = {}, -- meilleure note de série par exercice (0 à 100)
+		Mastery = {}, -- XP de maîtrise par exercice (D139, Config/Mastery.luau, MasteryService)
 		-- D131 : récompenses débloquées une fois (titres exclusifs) : "DayOne" (pack de départ), "GymFamily" (groupe),
 		-- "Recruiter" (ami invité) -> true
 		Unlocks = {},
