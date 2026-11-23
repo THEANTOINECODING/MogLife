@@ -68,6 +68,10 @@ local function onTakeBus(player: Player, stopId: unknown)
 	if typeof(stopId) ~= "string" then
 		return
 	end
+	-- Zone de saison fermée : pas de bus pour y aller (D140, SeasonService)
+	if stopId == "Season" and workspace:GetAttribute("SeasonOpen") ~= true then
+		return
+	end
 	local stop = findStop(stopId)
 	if not stop or not nearAnyStop(player) or not canTravel(player, TRAVEL.BusCooldown) then
 		return

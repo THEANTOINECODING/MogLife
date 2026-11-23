@@ -627,8 +627,11 @@ local function onBossUpdate(update)
 		local name = bossName(update.bossId)
 		task.delay(outro + 1.6, function()
 			if update.firstWin then
+				-- Boss de saison (D140) : pas de nouveau stade, la récompense de la saison à la place
 				local lines = {
-					Texts.Get("Boss.NewStage", { stage = Texts.Get(`Stage.{update.stageId}`) }),
+					if update.season
+						then Texts.Get(`Season.Reward.{update.bossId}`)
+						else Texts.Get("Boss.NewStage", { stage = Texts.Get(`Stage.{update.stageId}`) }),
 					Texts.Get("Boss.RewardCash", { cash = update.cash }),
 				}
 				if update.styleItem then

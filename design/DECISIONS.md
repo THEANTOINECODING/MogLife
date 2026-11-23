@@ -2,6 +2,11 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-11-22 — Demande d'Antoine : village de Noël à l'opposé du Colisée, trois boss, trois mini-jeux
+
+- **D140 — Zone de saison « Swole Pole » (Noël), conçue dans `02_MECANIQUES/SAISONS.md`.** Au coin nord-est, à l'opposé du Colisée ; remplaçable à chaque saison (Pâques, été…). Trois boss de saison qui ne font pas monter de stade : Jingles, chef des lutins (après Brayan, Mog-off `Snowball`), Blitz, le renne bodybuildé (après Monsieur Pas-Les-Jambes, Mog-off `Antlers`), Swole Santa (après le Dieu du Pump, combat à la patinoire et finale `SleighLift`). Récompenses : maison de Noël, bois de renne et nez rouge, tenue de Père Noël de qualité Robux. Choix d'Antoine : Mog-off + combat d'arène pour Santa ; ouverte du 1er décembre au 6 janvier (UTC) seulement ; décoration complète de la maison, activable ; défaites comme les boss de stade.
+  - **Divergence** : le renne ne s'appelle pas Rudolph (personnage protégé, règle 6 du projet : pas de copie) ; nom proposé : Blitz ❓.
+
 ## 2026-11-22 — Demande d'Antoine : « met en place les 5 » (faire durer le jeu beaucoup plus longtemps, sans le ralentir)
 
 - **D139 — Cinq fonctionnalités de retour et de fin de jeu, conçues dans `02_MECANIQUES/RETOUR_ET_FIN_DE_JEU.md`.** Maîtrise des exercices, quêtes du jour et calendrier, Invasion de Kevins, Ascension, clubs de gym. Choix d'Antoine : Ascension = seuils de Mog **et** revanche du Dieu du Pump plus dure à chaque cran ; clubs mondiaux à **nom libre filtré** ; maîtrise = style **et** +2 % de Mog par niveau ; calendrier sans série à tenir (rien n'est perdu).

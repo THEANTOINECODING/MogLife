@@ -942,6 +942,8 @@ def plot(index, side, offset):
     c.append(P(F, "Hydrant", (-25, WALK_TOP + 0.9, -2.5), (1.8, 0.9, 0.9), (200, 40, 40), "Metal",
                shape="Cylinder", roll=90))
     wrap(c, n0, F, "HydrantSlot", (-25, WALK_TOP, -2.5), "Hydrant", yaw=180)
+    # Décoration de saison (maison de Noël, D140) : SeasonService la range et ne la sort que chez qui l'a gagnée
+    c.append(season_house(F, G, H, index))
     return model(f"Plot{index:02d}", c, tags=["Plot"], attributes={"PlotIndex": index})
 
 
@@ -1019,8 +1021,9 @@ def ring():
         # Arrêt de bus au bout de l'allée
         c += bus_stop(S, f"BusStop{side}", (20, WALK_TOP, WALK_IN[0] + 4), BUS_STOPS[side], yaw=180)
         # Bordure de la ville : grande haie et rangée d'arbres derrière les maisons
-        # (coin sud-ouest : ouverture pour la porte triomphale du Colisée du Pump, D89)
-        gap_end = {"S": 1, "W": -1}.get(side, 0)
+        # (coin sud-ouest : ouverture pour la porte triomphale du Colisée du Pump, D89 ;
+        #  coin nord-est : porte de la zone de saison, D140)
+        gap_end = {"S": 1, "W": -1, "N": 1, "E": -1}.get(side, 0)
         length = 2 * BORDER + 2 - (GATE_GAP if gap_end else 0)
         c.append(P(S, f"BorderHedge{side}", (-gap_end * GATE_GAP / 2, 3, BORDER), (length, 6, 2), HEDGE, "Grass"))
         for i, s in enumerate(range(-200, 201, 40)):
@@ -2026,28 +2029,38 @@ def wall_outline():
     """Points du contour (sens horaire vu du ciel), chaque côté découpé en modules : liste de (a, b, dedans)
     où dedans est le point vers lequel les colosses regardent."""
     R, c = COLO_WALL, COLO_CENTER
+    Rs, cs = SEASON_WALL, SEASON_CENTER
     t = TOWN_WALL
     j = c[1] + math.sqrt(R * R - (t + c[0]) ** 2)  # croisement du carré et du cercle (x = -t ou z = -t)
+    js = cs[1] - math.sqrt(Rs * Rs - (t - cs[0]) ** 2)  # croisement avec le cercle de la zone de saison (x/z = t)
     town = (0.0, 0.0)
-    runs = [((-t, j), (-t, t)), ((-t, t), (t, t)), ((t, t), (t, -t)), ((t, -t), (j, -t))]
     out = []
-    for a, b in runs:
-        length = math.dist(a, b)
-        n = math.ceil(length / WALL["module"]["width"])
+
+    def run(a, b):
+        n = math.ceil(math.dist(a, b) / WALL["module"]["width"])
         for k in range(n):
             p0 = [a[i] + (b[i] - a[i]) * k / n for i in range(2)]
             p1 = [a[i] + (b[i] - a[i]) * (k + 1) / n for i in range(2)]
             out.append((p0, p1, town))
+
+    def arc(center, radius, a0, a1):
+        """Arc par l'extérieur (sens horaire vu du ciel), les colosses regardent le centre du cercle."""
+        step = 2 * math.asin(WALL["module"]["width"] / 2 / radius)
+        n = math.ceil(abs(a1 - a0) / step)
+        for k in range(n):
+            u0, u1 = a0 + (a1 - a0) * k / n, a0 + (a1 - a0) * (k + 1) / n
+            p0 = [center[0] + radius * math.cos(u0), center[1] + radius * math.sin(u0)]
+            p1 = [center[0] + radius * math.cos(u1), center[1] + radius * math.sin(u1)]
+            out.append((p0, p1, center))
+
+    run((-t, j), (-t, t))
+    run((-t, t), (js, t))
+    # arc autour de la zone de saison, du croisement nord au croisement est
+    arc(cs, Rs, math.atan2(t - cs[1], js - cs[0]), math.atan2(js - cs[1], t - cs[0]) - 2 * math.pi)
+    run((t, js), (t, -t))
+    run((t, -t), (j, -t))
     # arc autour du Colisée, du croisement sud au croisement ouest, par l'extérieur
-    a0 = math.atan2(-t - c[1], j - c[0])
-    a1 = math.atan2(j - c[1], -t - c[0]) - 2 * math.pi
-    step = 2 * math.asin(WALL["module"]["width"] / 2 / R)
-    n = math.ceil(abs(a1 - a0) / step)
-    for k in range(n):
-        u0, u1 = a0 + (a1 - a0) * k / n, a0 + (a1 - a0) * (k + 1) / n
-        p0 = [c[0] + R * math.cos(u0), c[1] + R * math.sin(u0)]
-        p1 = [c[0] + R * math.cos(u1), c[1] + R * math.sin(u1)]
-        out.append((p0, p1, c))
+    arc(c, R, math.atan2(-t - c[1], j - c[0]), math.atan2(j - c[1], -t - c[0]) - 2 * math.pi)
     return out
 
 
@@ -2226,13 +2239,25 @@ def separate_coplanar(root):
     return moved
 
 
+# ------------------------------------------------------------------ 6. zone de saison (D140)
+# Le contenu de la saison en cours est dans tools/seasons/<saison>.py (season_zone, season_house, SEASON_CENTER,
+# SEASON_WALL) : changer de saison = changer ce nom de fichier.
+SEASON_FILE = "christmas.py"
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seasons", SEASON_FILE), encoding="utf-8") as _f:
+    exec(compile(_f.read(), SEASON_FILE, "exec"))
+
+
 if __name__ == "__main__":
     out = os.path.join(WORLD, "Map")
     written = set()
     plots = [plot(i, side, offset) for i, (side, offset) in enumerate(plot_list(), start=1)]
     town = [ring(), downtown(), colosseum(), statue_wall()]
+    season = season_zone()
     # Toute la carte d'un coup : les faces superposées entre deux fichiers (allée d'une maison et trottoir) comptent
-    print(separate_coplanar({"children": plots + town}), "faces superposées séparées")
+    print(separate_coplanar({"children": plots + town + [season]}), "faces superposées séparées")
+    path = os.path.join(out, "Season", "Season.model.json")
+    write(path, season)
+    written.add(os.path.normpath(path))
     for i, node in enumerate(plots, start=1):
         path = os.path.join(out, "Plots", f"Plot{i:02d}.model.json")
         write(path, node)

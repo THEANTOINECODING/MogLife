@@ -1,0 +1,84 @@
+# Zone de saison : Swole Pole, le village de Noël (D140)
+
+Demande d'Antoine (22/11/2026) : un endroit **à l'opposé du Colisée**, vu comme un événement de mise à jour, dans
+l'esprit de Noël, avec **trois boss** musclés dans le style MOG LIFE, **trois nouveaux mini-jeux** et trois
+récompenses. La zone sera **remplacée** au fil de l'année (lapin de Pâques, camp des surfeurs l'été…). Décision :
+D140 (`DECISIONS.md`). Tous les chiffres sont des hypothèses ❓, dans `src/shared/Config/Seasons.luau`.
+
+Choix d'Antoine (22/11) :
+- Combats : **Mog-off** pour le chef des lutins et le renne, **combat d'arène en direct** pour le Père Noël (comme le
+  Dieu du Pump) avec sa propre finale.
+- Période : **seulement en décembre** (du 1er décembre au 6 janvier, heure UTC) ; fermée le reste du temps. Les
+  objets gagnés restent pour toujours.
+- Maison : **décoration complète**, visible par tous, que le propriétaire allume ou éteint.
+- Défaite : **comme les boss de stade** (Cash et 15 % du Mog perdus, jamais sous le Mog du stade atteint ; défaite
+  automatique si le Mog demandé manque ; rien en revanche contre un boss déjà battu).
+
+## 1. Une zone de saison, remplaçable
+
+- **Place** : coin nord-est, à l'opposé du Colisée (sud-ouest). Une porte dans la haie de la ville, au coin, mène au
+  village par une allée. Le Mur des Colosses fait le tour de la zone (un second cercle, comme autour du Colisée).
+- **Ce qui reste d'une saison à l'autre** : l'emplacement, le mur, la porte, l'allée, l'arrêt de bus ; le moteur des
+  boss de saison (`SeasonService`, `BossService`) ; la règle « fermée hors saison ».
+- **Ce qui change** : le contenu du dossier `world/Map/Season/` (généré par `tools/build_map.py`) et la saison
+  décrite dans `Config/Seasons.luau` (dates, boss, récompenses, couleurs, textes).
+- **Hors saison** : un mur de neige ferme la porte, un panneau dit quand la zone ouvre ; les boss ne peuvent pas être
+  défiés (le serveur vérifie la date) ; les récompenses déjà gagnées restent portées et utilisables.
+- **Dans Studio** : `DevCommands` « Season » force l'ouverture ou la fermeture pour tester.
+
+## 2. Le village
+
+Ambiance Noël de bout en bout : sol et toits enneigés, sapins décorés, guirlandes qui clignotent, sucres d'orge
+géants, cadeaux empilés, lanternes chaudes, neige qui tombe dans la zone, ambiance sonore propre.
+- **L'allée des sucres d'orge** depuis la porte, bordée de lanternes et de bonshommes de neige musclés.
+- **L'atelier des lutins** (chef des lutins) : maison en pain d'épices, tapis roulant de cadeaux, établi.
+- **L'écurie des rennes** (renne) : grange rouge, mangeoire, haltères en bois.
+- **La patinoire du Père Noël** (Père Noël) : piste de glace ronde, sapin géant au centre, gradins de neige.
+
+## 3. Les boss
+
+| Boss | Débloqué après | Mog demandé ❓ | Combat | Récompense de première victoire |
+|---|---|---:|---|---|
+| **Jingles, chef des lutins** | Brayan le Bronzé | 2 500 | Mog-off, mini-jeu `Snowball` | Maison de Noël + 150 Cash |
+| **Blitz, le renne bodybuildé** ❓ nom | Monsieur Pas-Les-Jambes | 25 000 | Mog-off, mini-jeu `Antlers` | Bois de renne et nez rouge (accessoire) + 400 Cash |
+| **Swole Santa** | Le Dieu du Pump | 100 000 | Combat à la patinoire + finale `SleighLift` | Tenue de Père Noël (qualité Robux) + 1 500 Cash |
+
+- Nom du renne : « Rudolph the Red-Nosed Reindeer » est un personnage protégé ; on garde l'idée du nez rouge sous un
+  nom original (Blitz, d'après Blitzen, renne d'un poème de 1823 libre de droits). ❓ Antoine peut en choisir un autre.
+- Les boss de saison **ne font pas monter de stade** : ce sont des défis à côté de la progression.
+- Victoires, revanches et défaites suivent les règles des boss de stade (`BOSS.md`), dont le D131 (plus de perte de Mog
+  après plusieurs défaites d'affilée).
+- Chaque boss a sa présentation la première fois qu'on l'approche.
+
+## 4. Les mini-jeux (gestes jamais utilisés ailleurs)
+
+### Jingles : `Snowball` (bataille de boules de neige)
+Geste : **lance-pierre**. Poser le pouce, tirer en arrière (la flèche de visée montre l'arc), lâcher pour lancer. Un
+lutin surgit derrière un des murs de neige ; le toucher en plein = Perfect, de justesse = Good, à côté ou trop tard =
+raté. Souris : même geste ; manette : stick pour viser, A pour lancer.
+- Manche 2 : des lutins **porteurs de cadeaux** surgissent aussi, à ne pas toucher.
+- Manche 3 : **vent** (la flèche en haut montre sa force) qui dévie la boule ; lutins qui se déplacent.
+
+### Blitz : `Antlers` (corne contre corne)
+Geste : **tourner**. Le doigt fait le tour du centre (comme un volant ou une molette) pour faire pivoter nos bois ;
+il faut les **caler sur l'angle des bois de Blitz** et tenir un court instant. Vite et pile = Perfect. Clavier :
+gauche/droite ; manette : stick (l'angle du stick).
+- Manche 2 : Blitz **force** : son angle glisse pendant qu'on le suit.
+- Manche 3 : **double prise** : deux angles à caler d'affilée, moins de temps.
+
+### Swole Santa : combat à la patinoire, puis `SleighLift`
+Trois manches d'attaques à esquiver sur la glace (on glisse un peu) : cadeaux qui tombent (ombre au sol), boules de
+neige géantes qui roulent, charge du traîneau, sucres d'orge boomerang, tempête de neige où seuls les cercles de
+lanternes protègent. Il prend des coups quand on touche ses points faibles (cloches dorées qui apparaissent).
+Finale « **Soulever le traîneau** » : geste à **deux pouces en équilibre** : appuyer à gauche et à droite pour lever
+chaque bout du traîneau chargé de Santa ; la barre doit rester droite pendant qu'elle monte. Penché trop longtemps :
+le traîneau retombe, on recommence plus vite.
+
+## 5. Les récompenses
+
+- **Maison de Noël** (`Unlocks.XmasHouse`) : neige sur le toit, guirlandes lumineuses qui clignotent sur le toit et
+  la façade, couronne sur la porte, sapin décoré et bonhomme de neige musclé dans le jardin. Visible par tous ; le
+  propriétaire l'allume ou l'éteint (réglage sauvegardé). Elle reste toute l'année.
+- **Bois de renne et nez rouge** (accessoire, catégorie Accessory) : se porte comme les autres objets de style.
+- **Tenue de Père Noël** : ensemble complet (haut, bas) au niveau des tenues Robux (silhouette, détails, effet
+  « neige dorée » visible par tous), jamais vendu. Bonnet compris.

@@ -10,6 +10,7 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Throttle = require(script.Parent.Parent.Throttle)
 
 local DataService
+local SeasonService
 
 local lastChange: { [Player]: number } = {}
 
@@ -35,6 +36,10 @@ local function onSet(player: Player, key: unknown, value: unknown)
 	if data then
 		data.Settings[key] = value
 	end
+	if key == "XmasHouse" then
+		-- D140 : la décoration de Noël de sa maison s'allume ou s'éteint chez tout le monde
+		SeasonService.RefreshHouse(player)
+	end
 	if key == "Duels" then
 		-- Les autres clients ne proposent plus de duel à ce joueur
 		player:SetAttribute("DuelsOff", if value then nil else true)
@@ -43,6 +48,7 @@ end
 
 function SettingsService.Init(services)
 	DataService = services.DataService
+	SeasonService = services.SeasonService
 end
 
 function SettingsService.Start()

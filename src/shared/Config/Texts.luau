@@ -57,6 +57,8 @@ local STRINGS: { [string]: string } = {
 	["Minigame.Hint.Swipe"] = "Swipe up when the melon lands in your hands!",
 	["Minigame.Hint.Tilt"] = "Slide down to the green line, then let go to stand up!",
 	["Minigame.Hint.Twist"] = "Tap the lid to let the air out, then swipe to twist it open!",
+	["Minigame.Hint.Snowball"] = "Pull back, then let go to hit the elf!",
+	["Minigame.Hint.Antlers"] = "Spin your finger around to lock your antlers on his!",
 	["Minigame.Hint.Wobble"] = "Swipe toward the fist when it hits you!",
 	["Minigame.Hint.Trace"] = "Start on the green dot and trace the pose before time runs out!",
 	-- Surprises des mini-jeux (D81), annoncées la première fois qu'elles arrivent
@@ -88,6 +90,10 @@ local STRINGS: { [string]: string } = {
 	["Minigame.Twist.Reaction.Four"] = "Now he points up and down too!",
 	["Minigame.Twist.Reaction.Feint"] = "Gray arrow: it's a trick, wait!",
 	["Minigame.Twist.Spotlight.Cloud"] = "Clouds block the sun, dodge them!",
+	["Minigame.Twist.Snowball.Gift"] = "Don't hit the elf carrying a gift!",
+	["Minigame.Twist.Snowball.Wind"] = "Wind! Aim against it!",
+	["Minigame.Twist.Antlers.Push"] = "He pushes back! Follow his antlers!",
+	["Minigame.Twist.Antlers.Double"] = "Double lock: two angles in a row!",
 	["Minigame.Twist.Beats.Long"] = "Long note: hold until the end!",
 	["Minigame.Twist.Wobble.Up"] = "Punches come from above too!",
 	["Minigame.Twist.Wobble.Double"] = "Double punch!",
@@ -254,6 +260,9 @@ local STRINGS: { [string]: string } = {
 	["BossLine.NoLegs"] = "Legs are a myth. Balance is a lifestyle.",
 	["BossLine.BlockKing"] = "Kneel before the fan. The fan is the crown.",
 	["BossLine.PumpGod"] = "Come to my Colosseum, little bicep. The crowd wants a show.",
+	["BossLine.ElfChief"] = "I wrap a thousand gifts a day. With my biceps.",
+	["BossLine.Reindeer"] = "My nose glows. My antlers lift. Your sleigh is mine.",
+	["BossLine.Santa"] = "Ho ho HOLD UP. You think you're on the strong list?",
 	-- Mise en scène du Mog-off (D50)
 	["Boss.Vs"] = "VS",
 	["Boss.You"] = "YOU",
@@ -484,6 +493,18 @@ local STRINGS: { [string]: string } = {
 	["BossTaunt.NoLegs.Behind"] = "I'm... losing my balance. Literally.",
 	["BossTaunt.BlockKing.Ahead"] = "The fan approves. Barely.",
 	["BossTaunt.BlockKing.Behind"] = "Fan! Turn up the fan! FASTER!",
+	["BossSpecial.ElfChief"] = "BLIZZARD BLAST!",
+	["BossSpecial.ElfChief.Hint"] = "The elves are throwing everything!",
+	["BossTaunt.ElfChief.Ahead"] = "Too slow! The workshop never sleeps!",
+	["BossTaunt.ElfChief.Behind"] = "Snow in my ears! Not fair!",
+	["BossSpecial.Reindeer"] = "RED NOSE BEAM!",
+	["BossSpecial.Reindeer.Hint"] = "His nose lights up the whole sky!",
+	["BossTaunt.Reindeer.Ahead"] = "I pull a sleigh around the world. You're light.",
+	["BossTaunt.Reindeer.Behind"] = "My antlers... they're bending!",
+	["BossSpecial.Santa"] = "HO HO HOLD!",
+	["BossSpecial.Santa.Hint"] = "The jolly giant flexes!",
+	["BossTaunt.Santa.Ahead"] = "Coal for you, little bicep!",
+	["BossTaunt.Santa.Behind"] = "My beard! You'll pay in cookies!",
 
 	-- Habitants et aides
 	["Npc.Mom"] = "Mom",
@@ -646,6 +667,7 @@ local STRINGS: { [string]: string } = {
 	["Bus.Stop.Park"] = "Park",
 	["Bus.Stop.Arena"] = "Boss Arena",
 	["Bus.Stop.Colosseum"] = "Colosseum",
+	["Bus.Stop.Season"] = "Swole Pole",
 	["Colosseum.PortalTo"] = "Rise to the Colosseum",
 	["Colosseum.PortalBack"] = "Back to town",
 	["Colosseum.PortalName"] = "Golden portal",
@@ -721,6 +743,7 @@ local STRINGS: { [string]: string } = {
 	["Icon.Park"] = "🌳",
 	["Icon.Arena"] = "🏆",
 	["Icon.Colosseum"] = "🏛️",
+	["Icon.Season"] = "🎄",
 	["Icon.Home"] = "🏠",
 	["Guide.Marker"] = "⬇",
 
@@ -919,6 +942,17 @@ local STRINGS: { [string]: string } = {
 	["Boss.NoLegs"] = "Mr. No-Legs",
 	["Boss.BlockKing"] = "King of the Block",
 	["Boss.PumpGod"] = "The Pump God",
+	["Boss.ElfChief"] = "Jingles, Head Elf",
+	["Boss.Reindeer"] = "Blitz, the Ripped Reindeer",
+	["Boss.Santa"] = "Swole Santa",
+	-- Zone de saison (D140, SeasonService, SeasonController)
+	["Season.Name.Christmas"] = "SWOLE POLE",
+	["Season.Welcome.Christmas"] = "Welcome to SWOLE POLE! Three festive bosses await.",
+	["Season.Closed.Christmas"] = "SWOLE POLE is snowed in. Opens in {time}!",
+	["Season.Reward.ElfChief"] = "Christmas house unlocked! Snow, lights and a tree on your home.",
+	["Season.Reward.Reindeer"] = "Reindeer antlers and red nose unlocked!",
+	["Season.Reward.Santa"] = "Santa suit unlocked!",
+	["Season.HouseHint"] = "Turn your Christmas house on or off in Settings.",
 
 	-- Menu de création de personnage (D55)
 	["Creator.Title"] = "Create your character",
@@ -1151,6 +1185,8 @@ local STRINGS: { [string]: string } = {
 	["Duel.Ok"] = "Nice!",
 	["Settings.Duels"] = "Duel invites",
 	["Settings.Duels.Hint"] = "Let other players challenge you to an arm wrestle",
+	["Settings.XmasHouse"] = "Christmas house",
+	["Settings.XmasHouse.Hint"] = "Snow, lights, tree and snowman on your house",
 
 	-- Récompenses de la semaine (D67)
 	-- Quêtes du jour et calendrier (D139)

@@ -13,7 +13,9 @@ local Ui = require(script.Parent.Parent.Ui)
 
 local STOP_TAG = "BusStop"
 -- Ordre d'affichage des destinations du bus
-local STOPS = { "Plaza", "Shops", "Gym", "Park", "Arena", "Colosseum" }
+local STOPS = { "Plaza", "Shops", "Gym", "Park", "Arena", "Colosseum", "Season" }
+-- Arrêt de la zone de saison (D140) : seulement pendant la saison (attribut SeasonOpen de Workspace)
+local SEASON_STOP = "Season"
 
 local player = Players.LocalPlayer
 
@@ -36,7 +38,7 @@ local function openBus(currentStop: string?)
 		end
 	end
 	for index, stopId in STOPS do
-		if stopId == currentStop then
+		if stopId == currentStop or (stopId == SEASON_STOP and workspace:GetAttribute("SeasonOpen") ~= true) then
 			continue
 		end
 		local button = Ui.button({
@@ -63,7 +65,7 @@ local function buildGui()
 		Name = "Bus",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.55),
-		Size = UDim2.fromOffset(360, 360),
+		Size = UDim2.fromOffset(360, 420),
 		Visible = false,
 		Parent = gui,
 	})

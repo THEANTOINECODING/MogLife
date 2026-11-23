@@ -64,6 +64,35 @@ local Npcs: { [string]: Look } = {
 		head = 1,
 	},
 
+	-- Boss de saison (D140) : provisoires, en attendant leurs modèles (tools/blender/build_bosses.py)
+	ElfChief = {
+		skin = rgb(255, 210, 180),
+		torso = rgb(40, 150, 70), -- veste de lutin verte
+		legs = rgb(200, 40, 50), -- collants rayés rouges
+		width = 1.5,
+		height = 0.85, -- petit mais énorme
+		depth = 1.3,
+		head = 1.15,
+	},
+	Reindeer = {
+		skin = rgb(140, 90, 55), -- pelage brun
+		torso = rgb(140, 90, 55),
+		legs = rgb(95, 60, 35),
+		width = 1.8,
+		height = 1.2,
+		depth = 1.5,
+		head = 1,
+	},
+	Santa = {
+		skin = rgb(250, 205, 180),
+		torso = rgb(215, 30, 40), -- manteau rouge
+		legs = rgb(215, 30, 40),
+		width = 2,
+		height = 1.35,
+		depth = 1.7,
+		head = 1.05,
+	},
+
 	-- Habitants
 	Lifeguard = {
 		skin = rgb(220, 170, 130),

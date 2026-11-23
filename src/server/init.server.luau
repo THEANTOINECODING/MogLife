@@ -15,6 +15,7 @@ local ORDER = {
 	"PropService",
 	"DoorService",
 	"PlotService",
+	"SeasonService",
 	"FurnitureService",
 	"HouseService",
 	"TravelService",

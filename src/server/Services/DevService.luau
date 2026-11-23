@@ -22,6 +22,7 @@ local WeeklyService
 local PumpGodService
 local PurchaseService
 local ClubService
+local SeasonService
 
 local DevService = {}
 
@@ -59,6 +60,10 @@ local commands = {
 	-- Combat du Dieu du Pump au Colisée (tranche 2, D90) : action "Start" ou "Stop"
 	-- action : "Start" (value = cran d'Ascension, D139 ; rien = combat normal), "Stop", "Round" (value = manche,
 	-- 4 = finale), "Cheer" (value = encouragements simulés), "Win" (victoire immédiate : récompenses, cérémonie)
+	-- Zone de saison (D140) : "Open" force l'ouverture, "Close" la fermeture, "Auto" revient à la date
+	Season = function(_player: Player, mode: string)
+		return SeasonService.DevForce(mode)
+	end,
 	-- Clubs : compte `amount` Mog d'exercice pour le club du joueur (comme une série), "Flush" envoie tout de suite
 	-- le Mog en attente et relit le classement
 	Club = function(player: Player, action: string, amount: number?)
@@ -141,6 +146,7 @@ function DevService.Init(services)
 	PumpGodService = services.PumpGodService
 	PurchaseService = services.PurchaseService
 	ClubService = services.ClubService
+	SeasonService = services.SeasonService
 end
 
 function DevService.Start()

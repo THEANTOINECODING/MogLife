@@ -11,6 +11,7 @@ Ce dossier est la source de vérité du jeu. Un fichier = un sujet.
 | [02_MECANIQUES/AIDES.md](02_MECANIQUES/AIDES.md) | Aider la ville pour gagner du Cash | On crée une aide ou un habitant |
 | [02_MECANIQUES/DUELS.md](02_MECANIQUES/DUELS.md) | Duels entre joueurs : bras de fer | On touche aux duels |
 | [02_MECANIQUES/PERSONNAGE.md](02_MECANIQUES/PERSONNAGE.md) | Personnage cartoon et boutique de style | On touche au corps, aux habits, aux coupes |
+| [02_MECANIQUES/SAISONS.md](02_MECANIQUES/SAISONS.md) | Zone de saison remplaçable : village de Noël, 3 boss, 3 mini-jeux, récompenses (D140) | On touche à la zone de saison ou à un événement de l'année |
 | [02_MECANIQUES/RETOUR_ET_FIN_DE_JEU.md](02_MECANIQUES/RETOUR_ET_FIN_DE_JEU.md) | Maîtrise, quêtes du jour, calendrier, Invasion de Kevins, Ascension, clubs (D139) | On touche à la fin de jeu ou aux raisons de revenir |
 | [03_PROGRESSION.md](03_PROGRESSION.md) | Stats, économie, rangs, rythme | On touche aux chiffres |
 | [04_MONDE_PNJ.md](04_MONDE_PNJ.md) | Ville, quartiers, personnages, humour | On crée du contenu |

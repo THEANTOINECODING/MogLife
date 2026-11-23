@@ -9,6 +9,7 @@ return {
 		Cash = 0,
 		Stage = 1, -- index dans Stages.List
 		BossesBeaten = {},
+		SeasonBosses = {}, -- boss de saison battus au moins une fois (D140, Config/Seasons.luau), pour toujours
 		PumpGodWins = 0, -- victoires contre le Dieu du Pump au Colisée (titre, laurier, statue dorée, D93)
 		-- Club de gym (D139, Config/Clubs.luau) : code du club ("" sans club), parts du coffre réclamées cette semaine
 		Club = { Code = "", ChestWeek = 0, Claimed = {} },
@@ -408,6 +409,26 @@ return {
 			CloudSpeed = 0.25,
 			PerfectInside = 0.8,
 			GoodInside = 0.5,
+		},
+		-- Jingles, chef des lutins (D140) : lance-pierre de boules de neige sur les lutins qui surgissent
+		Snowball = {
+			FirstDelay = 0.7, -- secondes avant le premier lutin
+			ShowTime = 1.9, -- secondes où un lutin reste sorti (× 0,5 + 0,5 × timingScale : moins aux dernières manches)
+			Gap = 0.45, -- secondes entre deux lutins
+			PopSpeed = 12, -- vitesse à laquelle il sort et rentre
+			AimGain = 2.4, -- tirer d'un quart de la zone envoie la boule aux trois quarts
+			ArcHeight = 0.25, -- hauteur de l'arc de la trajectoire (part de la distance)
+			MinPull = 18, -- pixels : un tir plus court est annulé
+			KeySpeed = 0.9, -- vitesse de la cible au clavier et au stick (zone par seconde)
+			FlightTime = 0.32,
+			PerfectRadius = 0.045, -- distance au centre du lutin (part de la zone, × timingScale)
+			GoodRadius = 0.1,
+			GiftLevel = 1, -- manche 2 : lutins porteurs de cadeaux à ne pas toucher
+			GiftChance = 0.55,
+			WindLevel = 2, -- manche 3 : vent qui dévie la boule, lutins qui bougent
+			WindMax = 0.08,
+			SlideSpeed = 1.6,
+			SlideRange = 0.06,
 		},
 		-- Coach Turbo : deux pistes, toucher le côté de la note quand elle touche la ligne
 		Beats = {

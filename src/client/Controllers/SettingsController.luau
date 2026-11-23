@@ -140,7 +140,8 @@ local function buildGui()
 		BorderSizePixel = 0,
 		ScrollingDirection = Enum.ScrollingDirection.Y,
 		ScrollBarThickness = 6,
-		CanvasSize = UDim2.fromOffset(0, #Settings.List * 64),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(),
 		Parent = panel,
 	})
 	Ui.create("UIListLayout", {
@@ -199,6 +200,15 @@ local function buildGui()
 			Parent = row,
 		})
 		switches[key] = { track = track, knob = knob, label = stateLabel }
+		-- Réglage d'une récompense (D140 : maison de Noël) : visible seulement une fois débloqué
+		local required = Settings.Requires[key]
+		if required then
+			local function refresh()
+				row.Visible = player:GetAttribute(required) == true
+			end
+			player:GetAttributeChangedSignal(required):Connect(refresh)
+			refresh()
+		end
 		track.Activated:Connect(function()
 			toggle(key)
 		end)

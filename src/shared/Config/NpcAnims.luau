@@ -60,6 +60,10 @@ return {
 		BlockKing = { bob = 0.08, bobSpeed = 0.2, turn = 8, turnSpeed = 0.1, sparkle = "Wind" },
 		-- flex : tient le double biceps avec ses os (son modèle est en bras en A, D90)
 		PumpGod = { float = 0.8, bobSpeed = 0.25, turn = 10, turnSpeed = 0.08, sparkle = "Glow", flex = true },
+		-- Boss de saison (D140)
+		ElfChief = { hopEvery = 1.1, hopHeight = 0.4, sway = 4, swaySpeed = 1.1 }, -- toujours pressé
+		Reindeer = { bob = 0.06, bobSpeed = 0.35, turn = 14, turnSpeed = 0.2, sparkle = "Shine" },
+		Santa = { bob = 0.08, bobSpeed = 0.25, sway = 3, swaySpeed = 0.35, flex = true },
 		-- Habitants
 		Mom = { bob = 0.05, bobSpeed = 0.5, sway = 3, swaySpeed = 0.8 }, -- elle s'agite avec son bocal
 		Courier = { bob = 0.05, bobSpeed = 0.9, turn = 25, turnSpeed = 0.6 }, -- stressé, il regarde partout

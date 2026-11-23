@@ -13,5 +13,10 @@ return {
 		"Names", -- noms au-dessus des autres joueurs
 		"Players", -- afficher les autres joueurs (les masquer allège l'écran et le téléphone)
 		"Duels", -- recevoir des invitations de duel (bras de fer)
+		"XmasHouse", -- décoration de Noël de sa maison, visible par tous (D140 : récompense de Jingles)
+	},
+	-- Réglages qui n'apparaissent qu'une fois débloqués : réglage -> attribut du joueur posé par le serveur
+	Requires = {
+		XmasHouse = "XmasHouse",
 	},
 }

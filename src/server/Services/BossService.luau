@@ -2,6 +2,8 @@
 -- sur le mini-jeu PROPRE au boss, boss qui joue en direct, manches de plus en plus dures,
 -- défaite automatique si le Mog est insuffisant, montée de stade à la victoire.
 -- Voir design/02_MECANIQUES/BOSS.md.
+-- Boss de saison (D140, Config/Seasons.luau) : mêmes Mog-off et mêmes règles, mais ils ne font pas monter de stade ;
+-- débloqués par un boss de stade battu, défiables seulement pendant la saison (SeasonService), récompense propre.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -11,6 +13,7 @@ local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local PumpGod = require(ReplicatedStorage.Shared.Config.PumpGod)
 local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
+local Seasons = require(ReplicatedStorage.Shared.Config.Seasons)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Drip = require(ReplicatedStorage.Shared.Drip)
@@ -47,6 +50,7 @@ local PumpGodService
 local AscensionService
 local PurchaseService
 local RewardsService
+local SeasonService
 
 -- Un même boss peut avoir plusieurs emplacements (Kevin dans le garage de chaque maison)
 local spots: { [string]: { BasePart } } = {}
@@ -55,6 +59,24 @@ local fights: { [Player]: Fight } = {}
 local lastChallenge: { [Player]: number } = {}
 
 local BossService = {}
+
+-- Boss de stade (et l'index du stade qu'il garde) ou boss de saison (troisième valeur)
+local function findBoss(bossId: string): (any, number?, Seasons.SeasonBoss?)
+	local boss, stageIndex = Stages.FindBoss(bossId)
+	if boss then
+		return boss, stageIndex, nil
+	end
+	local seasonBoss = Seasons.FindBoss(bossId)
+	return seasonBoss, nil, seasonBoss
+end
+
+-- Le joueur a-t-il déjà battu ce boss (stade ou saison) ?
+local function hasBeaten(data, bossId: string, seasonBoss: Seasons.SeasonBoss?): boolean
+	if seasonBoss then
+		return typeof(data.SeasonBosses) == "table" and data.SeasonBosses[bossId] == true
+	end
+	return data.BossesBeaten[bossId] == true
+end
 
 -- D131 : après BOSS.MogLossDefeatsMax défaites d'affilée contre ce boss, un vrai combat perdu ne coûte plus de Mog
 local function lossFree(data, bossId: string): boolean
@@ -82,7 +104,37 @@ end
 
 -- Première victoire : stade suivant, Cash du boss, récompense de style (idempotent : BossesBeaten). Partagée par le
 -- Mog-off gagné et la victoire achetée en Robux (D122). Renvoie le message « Victory » à envoyer au joueur, ou nil.
+local function grantSeasonWin(player: Player, boss: Seasons.SeasonBoss): { [string]: any }?
+	local data = DataService.Get(player)
+	if not data or hasBeaten(data, boss.id, boss) or data.BossesBeaten[boss.after] ~= true then
+		return nil
+	end
+	if typeof(data.SeasonBosses) ~= "table" then
+		data.SeasonBosses = {}
+	end
+	data.SeasonBosses[boss.id] = true
+	if typeof(data.BossLossStreak) == "table" then
+		data.BossLossStreak[boss.id] = nil
+	end
+	Analytics.Event(player, "SeasonBossWon", 0, boss.id)
+	data.Cash += boss.firstWinCash
+	SeasonService.Reward(player, boss)
+	return {
+		state = "Victory",
+		bossId = boss.id,
+		firstWin = true,
+		season = true,
+		cash = boss.firstWinCash,
+		styleItem = boss.styleReward,
+		unlock = boss.unlockReward,
+	}
+end
+
 local function grantFirstWin(player: Player, bossId: string): { [string]: any }?
+	local seasonBoss = Seasons.FindBoss(bossId)
+	if seasonBoss then
+		return grantSeasonWin(player, seasonBoss)
+	end
 	local data = DataService.Get(player)
 	local boss, stageIndex = Stages.FindBoss(bossId)
 	if not data or not boss or not stageIndex then
@@ -127,21 +179,27 @@ end
 -- État du joueur face à un boss : prêt, déjà battu (revanche), et pertes annoncées
 local function assess(player: Player, bossId: string)
 	local data = DataService.Get(player)
-	local boss, stageIndex = Stages.FindBoss(bossId)
-	if not data or not boss or not stageIndex then
+	local boss, stageIndex, seasonBoss = findBoss(bossId)
+	if not data or not boss or not (stageIndex or seasonBoss) then
 		return nil
 	end
-	local beaten = data.BossesBeaten[bossId] == true
-	local isCurrent = stageIndex == data.Stage
+	-- Boss de saison : seulement pendant la saison
+	if seasonBoss and not SeasonService.IsOpen() then
+		return nil
+	end
+	local beaten = hasBeaten(data, bossId, seasonBoss)
+	-- Boss de saison : « son » boss de stade doit être battu (sinon, comme un boss d'un stade à venir)
+	local isCurrent = if seasonBoss then data.BossesBeaten[seasonBoss.after] == true else stageIndex == data.Stage
 	local ready = beaten or (isCurrent and data.Mog >= boss.mogRequired)
 	local currentStage = Stages.List[data.Stage]
 	-- D139 : au temple, le GOD MOGGER qui a le Mog du prochain cran tente l'Ascension (aucun Mog perdu ❓)
-	local ascension = if boss.arena then AscensionService.Next(player) else nil
+	local ascension = if boss.arena and not seasonBoss then AscensionService.Next(player) else nil
 	local ascending = ascension ~= nil and ascension.ready
 	return {
 		boss = boss,
 		ascension = ascension,
 		ascending = ascending,
+		season = seasonBoss ~= nil,
 		ready = ready,
 		beaten = beaten,
 		-- Perte si le joueur n'est pas prêt (défaite automatique)
@@ -158,7 +216,11 @@ local function assess(player: Player, bossId: string)
 			elseif beaten then 0
 			else StatsService.MogLoss(data, BOSS.DefeatMogShare),
 		autoMogLoss = StatsService.MogLoss(data, BOSS.DefeatMogShare),
-		blockingBossId = if not isCurrent and not beaten and currentStage.boss then currentStage.boss.id else nil,
+		blockingBossId = if isCurrent or beaten
+			then nil
+			elseif seasonBoss then seasonBoss.after
+			elseif currentStage.boss then currentStage.boss.id
+			else nil,
 		mog = data.Mog,
 		drip = Drip.Bonus(data.StyleEquipped), -- D111
 	}
@@ -172,8 +234,8 @@ end
 local function finishFight(player: Player, fight: Fight)
 	endFight(player)
 	local data = DataService.Get(player)
-	local boss, stageIndex = Stages.FindBoss(fight.bossId)
-	if not data or not boss or not stageIndex then
+	local boss, stageIndex, seasonBoss = findBoss(fight.bossId)
+	if not data or not boss or not (stageIndex or seasonBoss) then
 		return
 	end
 
@@ -204,7 +266,7 @@ local function finishFight(player: Player, fight: Fight)
 			{ state = "Defeat", bossId = fight.bossId, cash = fight.stakes, mog = mogLost }
 		)
 		-- D122 : un boss qu'on n'arrive pas à battre peut être passé en Robux (première victoire seulement)
-		if data.BossesBeaten[fight.bossId] ~= true and stageIndex == data.Stage then
+		if not seasonBoss and data.BossesBeaten[fight.bossId] ~= true and stageIndex == data.Stage then
 			PurchaseService.OfferBossWin(player, fight.bossId)
 		end
 		return
@@ -221,7 +283,9 @@ local function finishFight(player: Player, fight: Fight)
 	end
 	WeeklyService.Track(player, "MogOffsWon")
 
-	local firstWin = data.BossesBeaten[fight.bossId] ~= true and stageIndex == data.Stage
+	local firstWin = if seasonBoss
+		then not hasBeaten(data, fight.bossId, seasonBoss)
+		else data.BossesBeaten[fight.bossId] ~= true and stageIndex == data.Stage
 	if not firstWin then
 		Remotes.BossUpdate:FireClient(player, { state = "Victory", bossId = fight.bossId, firstWin = false })
 		return
@@ -231,6 +295,9 @@ local function finishFight(player: Player, fight: Fight)
 	local victory = grantFirstWin(player, fight.bossId)
 	if victory then
 		Remotes.BossUpdate:FireClient(player, victory)
+	end
+	if seasonBoss then
+		return
 	end
 	-- Le mentor annonce ce qui se débloque ; le tutoriel se termine sur Kevin
 	TutorialService.OnEvent(player, "BossBeaten", fight.bossId)
@@ -322,7 +389,7 @@ end
 
 -- Le boss joue sa manche en direct : une répétition par intervalle, tirée selon son niveau
 local function playBoss(player: Player, fight: Fight, interval: number, token: number)
-	local boss = Stages.FindBoss(fight.bossId)
+	local boss = findBoss(fight.bossId)
 	if not boss then
 		return
 	end
@@ -364,7 +431,7 @@ local function playBoss(player: Player, fight: Fight, interval: number, token: n
 end
 
 function startRound(player: Player, fight: Fight)
-	local boss = Stages.FindBoss(fight.bossId)
+	local boss = findBoss(fight.bossId)
 	if not boss then
 		endFight(player)
 		return
@@ -471,6 +538,11 @@ local function onChallenge(player: Player, bossId: unknown)
 	end
 
 	-- Dernier boss : pas de Mog-off, le combat a lieu au Colisée du Pump (D94)
+	if state.boss.arena and state.season then
+		-- Swole Santa : combat à la patinoire (pas encore construit, D140)
+		Remotes.BossUpdate:FireClient(player, { state = "ArenaBusy", bossId = bossId })
+		return
+	end
 	if state.boss.arena then
 		local level = if state.ascending and state.ascension then state.ascension.level else nil
 		local started = PumpGodService.Challenge(player, level)
@@ -516,7 +588,7 @@ local function setupSpot(spot: Instance)
 		return
 	end
 	local bossId = spot:GetAttribute("BossId")
-	if typeof(bossId) ~= "string" or not Stages.FindBoss(bossId) then
+	if typeof(bossId) ~= "string" or not findBoss(bossId) then
 		warn(`[BossService] BossSpot {spot:GetFullName()} has an invalid BossId`)
 		return
 	end
@@ -528,7 +600,7 @@ local function setupSpot(spot: Instance)
 	models[spot] = model
 
 	-- Boss annoncé mais pas encore jouable : une statue qui nargue le joueur, sans défi
-	local boss = Stages.FindBoss(bossId)
+	local boss = findBoss(bossId)
 	if boss and boss.comingSoon then
 		return
 	end
@@ -602,6 +674,7 @@ function BossService.ShowChallenge(player: Player, bossId: string)
 		blockingBossId = state.blockingBossId,
 		drip = state.drip,
 		ascension = state.ascension,
+		season = state.season,
 	})
 end
 
@@ -616,6 +689,7 @@ function BossService.Init(services)
 	AscensionService = services.AscensionService
 	PurchaseService = services.PurchaseService
 	RewardsService = services.RewardsService
+	SeasonService = services.SeasonService
 end
 
 -- Première rencontre avec chaque boss : présentation en cinématique (D53), une seule fois par joueur
@@ -631,8 +705,13 @@ local function checkMeetings()
 				continue
 			end
 			-- Un boss déjà battu n'a pas besoin d'être présenté
-			if data.BossesBeaten[bossId] then
+			local _, _, seasonBoss = findBoss(bossId)
+			if hasBeaten(data, bossId, seasonBoss) then
 				data.Tips[key] = true
+				continue
+			end
+			-- Boss de saison : pas de présentation hors saison (la porte est fermée)
+			if seasonBoss and not SeasonService.IsOpen() then
 				continue
 			end
 			for _, spot in list do
