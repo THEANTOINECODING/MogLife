@@ -66,7 +66,7 @@ local Christmas: Season = {
 
 local Seasons = {
 	Current = Christmas,
-	-- Décoration de Noël des maisons (récompense de Jingles) : guirlandes qui clignotent (SeasonController)
+	-- Guirlandes qui clignotent (SeasonController) : maisons de Noël (récompense de Jingles) et ampoules du village
 	XmasHouse = {
 		BlinkEvery = 0.6, -- secondes entre deux changements de couleur des guirlandes
 		Colors = {
@@ -77,12 +77,48 @@ local Seasons = {
 		},
 		LightDistance = 120, -- studs : au-delà, les guirlandes d'une maison ne clignotent plus (téléphones)
 	},
-	-- Neige qui tombe sur le village (SeasonController, zone tag "SeasonSnow")
-	Snowfall = {
-		Rate = 60, -- flocons par seconde sur toute la zone
-		Lifetime = NumberRange.new(9, 12),
-		Speed = NumberRange.new(5, 8),
-		Size = 0.3,
+	-- Effets du village pendant la saison (src/client/SeasonFx.luau) ; ❓ réglages de départ, à ajuster à l'œil
+	Fx = {
+		Distance = 320, -- studs : au-delà, les effets d'un objet s'éteignent (téléphones)
+		-- Neige : un nuage qui suit la caméra dans la zone (tag "SeasonSnow"), gros flocons doux + fine neige
+		Snow = {
+			Area = 140, -- côté du nuage (studs)
+			Above = 42, -- hauteur du nuage au-dessus de la caméra
+			Big = { Rate = 45, Size = 0.55, Speed = NumberRange.new(4, 6), Lifetime = NumberRange.new(9, 11) },
+			Small = { Rate = 110, Size = 0.22, Speed = NumberRange.new(6, 9), Lifetime = NumberRange.new(6, 8) },
+			Wind = Vector3.new(1.2, 0, 0.6), -- dérive des flocons
+		},
+		-- Aura du grand sapin (tag "SeasonTreeFx", attributs Height et Radius)
+		Tree = {
+			SparkRate = 30, -- étincelles dorées qui montent autour du sapin
+			SparkSize = 0.7,
+			SparkLifetime = NumberRange.new(2.5, 4),
+			Rise = 1.6, -- accélération vers le haut des étincelles
+			Ribbons = 3, -- traînées lumineuses qui tournent en spirale jusqu'à l'étoile
+			RibbonTurns = 0.22, -- tours par seconde
+			RibbonClimb = 0.09, -- part de la hauteur montée par seconde
+			RingPulse = 1.4, -- secondes par pulsation de l'anneau au sol
+			LightRange = 42,
+			LightBrightness = NumberRange.new(1.2, 2.4),
+			Gold = Color3.fromRGB(255, 210, 110),
+			White = Color3.fromRGB(255, 250, 225),
+		},
+		-- Étoiles (tag "SeasonStar", attribut Size) : scintillement, poussière d'étoile, lumière qui pulse
+		Star = {
+			TwinkleRate = 2.5,
+			DustRate = 10,
+			Pulse = 1.1, -- secondes par pulsation
+			LightRange = 7, -- multiplié par la taille de l'étoile
+			LightBrightness = NumberRange.new(1, 3),
+			Color = Color3.fromRGB(255, 226, 120),
+		},
+		-- Fumée de cheminée (tag "SeasonChimney")
+		Smoke = {
+			Rate = 3,
+			Size = NumberRange.new(1.4, 6),
+			Lifetime = NumberRange.new(5, 7),
+			Color = Color3.fromRGB(225, 228, 235),
+		},
 	},
 }
 

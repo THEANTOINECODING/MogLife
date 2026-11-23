@@ -2,7 +2,7 @@
 	Range les décors importés depuis Blender dans ServerStorage.Props (là où PropService et FurnitureService
 	les cherchent). À coller dans la barre de commande de Studio (Affichage > Barre de commande), en mode édition,
 	juste après l'import de assets/export/props/MogLife_AllProps.fbx, MogLife_Buildings.fbx, Props_Colosseum.fbx, Props_Colosseum_Portal.fbx
-	ou Props_StatueWall.fbx
+	ou Props_StatueWall.fbx, ou Props_Season.fbx (village de saison, D140)
 	(Accueil > Importer 3D).
 
 	- Prend le modèle importé (« props », « MogLife_AllProps » ou « MogLife_Buildings » dans Workspace) et ses MeshParts.
@@ -22,6 +22,19 @@ local PALETTE = "rbxassetid://123907474681522" -- assets/export/props/MogProps_P
 -- Le Colisée du Pump (D89) et son portail (D105) ont leurs propres couleurs (grès, marbre, velums) : palette à part
 local COLOSSEUM_PALETTE = "rbxassetid://121502714741030" -- assets/export/props/Colosseum_Palette.png
 
+-- Village de saison SWOLE POLE (D140) : palette propre, et une vraie matière Roblox selon la fin du nom de la pièce
+local SEASON_PALETTE = "rbxassetid://135672602560444" -- assets/export/props/Season_Palette.png
+local SEASON = {
+	Snow = { Material = Enum.Material.Snow, Color = Color3.fromRGB(242, 247, 255) },
+	Ice = { Material = Enum.Material.Glacier, Color = Color3.fromRGB(168, 214, 245), Transparency = 0.12 },
+	Glow = { Material = Enum.Material.Neon, Color = Color3.fromRGB(255, 198, 120), Glow = true },
+	Gold = { Material = Enum.Material.Foil, Color = Color3.fromRGB(232, 182, 60) },
+	Bulb1 = { Material = Enum.Material.Neon, Color = Color3.fromRGB(255, 70, 70), Glow = true },
+	Bulb2 = { Material = Enum.Material.Neon, Color = Color3.fromRGB(80, 230, 110), Glow = true },
+	Bulb3 = { Material = Enum.Material.Neon, Color = Color3.fromRGB(255, 210, 60), Glow = true },
+	Bulb4 = { Material = Enum.Material.Neon, Color = Color3.fromRGB(90, 170, 255), Glow = true },
+}
+
 -- Mur des Colosses (D107) : pas de texture, une matière Roblox par pièce selon la fin de son nom
 local STATUE_WALL = {
 	Gold = { Material = Enum.Material.Foil, Color = Color3.fromRGB(214, 164, 52) },
@@ -29,7 +42,8 @@ local STATUE_WALL = {
 	Marble = { Material = Enum.Material.Marble, Color = Color3.fromRGB(240, 226, 196) }, -- ivoire (D108)
 }
 
-local imported = workspace:FindFirstChild("Props_StatueWall")
+local imported = workspace:FindFirstChild("Props_Season")
+	or workspace:FindFirstChild("Props_StatueWall")
 	or workspace:FindFirstChild("Props_Colosseum")
 	or workspace:FindFirstChild("Props_Colosseum_Portal")
 	or workspace:FindFirstChild("props")
@@ -77,6 +91,20 @@ for _, part in imported:GetDescendants() do
 			part.CastShadow = look ~= STATUE_WALL.Glow
 			-- Des blocs invisibles font la collision du mur (build_map) : pas de calcul de collision sur ces meshes
 			part.CollisionFidelity = Enum.CollisionFidelity.Box
+		elseif imported.Name == "Props_Season" then
+			local look = SEASON[part.Name:match("_(%w+)$") or ""]
+			if look then
+				part.TextureID = ""
+				part.Material = look.Material
+				part.Color = look.Color
+				part.Transparency = look.Transparency or 0
+				part.CastShadow = not look.Glow
+			else
+				part.TextureID = SEASON_PALETTE
+			end
+			-- Des blocs invisibles font les collisions du village (tools/seasons/christmas.py)
+			part.CollisionFidelity = Enum.CollisionFidelity.Box
+			part.CanCollide = false
 		elseif imported.Name == "Props_Colosseum" or imported.Name == "Props_Colosseum_Portal" then
 			part.TextureID = COLOSSEUM_PALETTE
 		elseif part.TextureID == "" then

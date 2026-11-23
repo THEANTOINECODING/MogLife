@@ -35,6 +35,14 @@ géants, cadeaux empilés, lanternes chaudes, neige qui tombe dans la zone, ambi
 - **L'écurie des rennes** (renne) : grange rouge, mangeoire, haltères en bois.
 - **La patinoire du Père Noël** (Père Noël) : piste de glace ronde, sapin géant au centre, gradins de neige.
 
+**Réalisation (v2, novembre 2026).** Tout le village est modelé dans Blender (`tools/blender/props_season.py`,
+export `Props_Season.fbx`) ; la carte le pose avec `tools/seasons/christmas.py`. Les pièces dont le nom finit par
+`_Snow`, `_Ice`, `_Glow`, `_Gold`, `_Bulb1…4` reçoivent une vraie matière Roblox (neige, glace, néon, or, ampoules).
+Effets pendant la saison, côté client (`src/client/SeasonFx.luau`, réglages `Seasons.Fx`) : neige en deux couches
+qui suit la caméra, aura du grand sapin (étincelles dorées qui montent, traînées en spirale jusqu'à l'étoile, anneau
+qui pulse au sol, lumière chaude), étoiles qui scintillent, fumée de la cheminée de l'atelier, ampoules 3D qui
+clignotent. Les effets s'éteignent loin de la caméra (téléphones).
+
 ## 3. Les boss
 
 | Boss | Débloqué après | Mog demandé ❓ | Combat | Récompense de première victoire |

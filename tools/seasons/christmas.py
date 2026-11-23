@@ -212,230 +212,251 @@ def season_house(F, G, H, index):
     return folder("XmasDeco", c)
 
 
-# ------------------------------------------------------------------ le village
-def season_gate():
-    """Porte de la haie au coin nord-est : arche en sucres d'orge, mur de neige (fermé hors saison), panneau."""
-    gate_at = (BORDER - SEASON_GATE_GAP / 2 - 0.5, BORDER - SEASON_GATE_GAP / 2 - 0.5)
-    Fg = Frame((gate_at[0], GROUND, gate_at[1]), SEASON_YAW)
-    c = []
-    for sx in (-1, 1):
-        c += candy_cane(Fg, f"GateCane{sx}", (sx * 10.5, 0, 0), height=14, yaw=90 if sx < 0 else -90)
-        c.append(P(Fg, f"GatePier{sx}", (sx * 10.5, 7, 0), (2.4, 14, 2.4), WHITE, transparency=1, extra=INVISIBLE))
-    c.append(deco(Fg, "GateBeam", (0, 15.4, 0), (24, 1.6, 1.6), PINE, "Grass"))
-    for k in range(13):
-        c.append(bulb(Fg, f"GateBulb{k}", (-11 + k * 1.83, 14.5, -0.95), k))
-    c.append(ball(Fg, "GateBow", (0, 15.6, -1.0), 2.0, CANDY_RED, "Fabric"))
-    # Mur de neige (tag SeasonGate) : plein et solide hors saison, retiré pendant la saison (SeasonService)
-    c.append(P(Fg, "SeasonGateWall", (0, 4.5, 0), (19, 9, 3), SNOW, "Snow", tags=["SeasonGate"]))
-    # Panneau (le client y écrit « ouvre dans … » ou le nom de la saison, SeasonController)
-    c.append(P(Fg, "SeasonSign", (0, 11.2, -1.2), (1, 1, 1), WHITE, transparency=1, collide=False,
-               tags=["SeasonSign"], extra=INVISIBLE))
-    return c, Fg, gate_at
+# ------------------------------------------------------------------ le village (décors Blender, D140 v2)
+# Pièces modélisées dans tools/blender/props_season.py ; leur place dans le repère du village est dans le manifest.
+with open(os.path.join(ROOT, "assets", "export", "props", "season_manifest.json"), encoding="utf-8") as _f:
+    _SEASON = json.load(_f)
+SEASON_PIECES = _SEASON["pieces"]
+SL = _SEASON["layout"]
+INVIS = {"CanQuery": False, "CanTouch": False}
+SUFFIXES = {"Snow", "Ice", "Glow", "Gold", "Bulb1", "Bulb2", "Bulb3", "Bulb4"}
 
 
-def workshop(F, name):
-    """Atelier des lutins en pain d'épices (façade vers -Z local, 24 × 18, murs de 11)."""
+def _parts_of(prefix):
+    return [p for p in sorted(SEASON_PIECES)
+            if p == prefix or (p.startswith(prefix + "_") and p[len(prefix) + 1:] in SUFFIXES)]
+
+
+def season_pieces(V, prefix):
+    """Un grand décor posé à sa place (le décor et ses pièces de neige, glace, lumières…)."""
     c = []
-    w, d, h = 24, 18, 11
-    door = 7
-    c.append(P(F, name + "Floor", (0, 0.2, d / 2), (w, 0.4, d), (150, 92, 50), "WoodPlanks"))
-    side = (w - door) / 2
-    for sx in (-1, 1):
-        c.append(P(F, f"{name}Front{sx}", (sx * (door / 2 + side / 2), h / 2, 0.5), (side, h, 1), GINGER, "Sand"))
-    c.append(P(F, name + "FrontTop", (0, h - 1.5, 0.5), (door, 3, 1), GINGER, "Sand"))
-    c.append(P(F, name + "Back", (0, h / 2, d - 0.5), (w, h, 1), GINGER, "Sand"))
-    for sx in (-1, 1):
-        c.append(P(F, f"{name}Side{sx}", (sx * (w / 2 - 0.5), h / 2, d / 2), (1, h, d), GINGER, "Sand"))
-    # Toit à deux pentes (coins de pain d'épices), neige et glaçage
-    rise = 7
-    for sx in (-1, 1):
-        c.append(W(F, f"{name}Roof{sx}", (sx * w / 4, h + rise / 2, d / 2), (d + 2, rise, w / 2 + 1), GINGER_DARK,
-                   "Sand", yaw=90 * sx))
-        sl = math.degrees(math.atan2(rise, w / 2 + 1))
-        c.append(deco(F, f"{name}RoofSnow{sx}", (sx * (w / 4 + 0.15), h + rise / 2 + 0.35, d / 2),
-                      (math.hypot(rise, w / 2 + 1) + 0.3, 0.5, d + 2.4), SNOW, "Snow", roll=-sx * sl))
-    c.append(P(F, name + "Gable", (0, h + rise / 2, 0.5), (w, rise, 1), GINGER, "Sand"))
-    # Glaçage : liserés blancs, fenêtres en sucre d'orge, porte rouge, cheminée
-    c.append(deco(F, name + "IcingTop", (0, h + 0.1, -0.1), (w + 0.4, 0.5, 0.4), ICING))
-    for sx in (-1, 1):
-        c.append(deco(F, f"{name}IcingCorner{sx}", (sx * (w / 2 - 0.1), h / 2, -0.1), (0.5, h, 0.5), ICING))
-        wx = sx * (door / 2 + side / 2)
-        c.append(deco(F, f"{name}Window{sx}", (wx, 6, -0.05), (3.4, 3.4, 0.2), (255, 205, 110), "Neon"))
-        c.append(deco(F, f"{name}WindowBar{sx}", (wx, 6, -0.2), (3.6, 0.35, 0.2), ICING))
-        c.append(deco(F, f"{name}WindowBarV{sx}", (wx, 6, -0.2), (0.35, 3.6, 0.2), ICING))
-        for j in range(4):
-            c.append(ball(F, f"{name}Gum{sx}_{j}", (wx - 1.5 + j, 8.2, -0.3), 0.55, BULB_COLORS[(j + sx) % 4]))
-    c.append(deco(F, name + "Sign", (0, h + 2.2, -0.2), (6, 2, 0.3), CANDY_RED, "Fabric"))
-    c.append(P(F, name + "Chimney", (w / 4, h + rise + 1, d * 0.7), (2.6, 5, 2.6), (150, 60, 50), "Brick"))
-    c.append(deco(F, name + "ChimneySnow", (w / 4, h + rise + 3.6, d * 0.7), (3.0, 0.5, 3.0), SNOW, "Snow"))
-    # Intérieur chaud : établi, tapis roulant de cadeaux, lumière
-    c.append(deco(F, name + "Bench", (-6, 1.8, d - 3), (8, 0.6, 3), (150, 92, 50), "WoodPlanks"))
-    c.append(deco(F, name + "Belt", (5, 1.4, d - 3), (10, 0.4, 2.6), (40, 40, 46), "Rubber"))
-    for j in range(4):
-        c += gift(F, f"{name}BeltGift{j}", (1.5 + j * 2.4, 1.6, d - 3), (1.4, 1.2, 1.4),
-                  BULB_COLORS[j % 4], yaw=j * 25)
-    c.append(deco(F, name + "Lamp", (0, h - 0.6, d / 2), (2, 0.4, 2), (255, 220, 160), "Neon",
-                  children=[light((255, 200, 140), 1.2, 26)]))
+    for prop in _parts_of(prefix):
+        m = SEASON_PIECES[prop]
+        cx, cy = m["center"]
+        c.append(prop_slot(V, prop, (cx, m["bottom"], cy), prop, collide=False))
     return c
 
 
-def stable(F, name):
-    """Écurie des rennes : grange rouge, portes blanches en X, bottes de foin, haltères en bois (façade vers -Z)."""
+def season_prop(F, name, local, prefix, yaw=0, height=None):
+    """Un petit décor répété (construit à l'origine dans Blender) et ses pièces de matière, posé en `local`."""
     c = []
-    w, d, h = 26, 20, 12
-    door = 9
-    red, white = (170, 40, 40), (245, 240, 232)
-    c.append(P(F, name + "Floor", (0, 0.2, d / 2), (w, 0.4, d), (160, 130, 80), "WoodPlanks"))
-    side = (w - door) / 2
-    for sx in (-1, 1):
-        c.append(P(F, f"{name}Front{sx}", (sx * (door / 2 + side / 2), h / 2, 0.5), (side, h, 1), red, "WoodPlanks"))
-        c.append(P(F, f"{name}Side{sx}", (sx * (w / 2 - 0.5), h / 2, d / 2), (1, h, d), red, "WoodPlanks"))
-        # Battants ouverts, en X blanc
-        G = F.child((sx * (door / 2 + 2.2), 0, -0.9), 0)
-        c.append(deco(G, f"{name}Leaf{sx}", (0, 4.2, 0), (4.4, 8.4, 0.3), red, "WoodPlanks"))
-        for j, ang in enumerate((47, -47)):
-            c.append(deco(G, f"{name}LeafX{sx}{j}", (0, 4.2, -0.2), (0.45, 11.5, 0.15), white, "WoodPlanks",
-                          roll=ang))
-    c.append(P(F, name + "FrontTop", (0, h - 1.6, 0.5), (door, 3.2, 1), red, "WoodPlanks"))
-    c.append(P(F, name + "Back", (0, h / 2, d - 0.5), (w, h, 1), red, "WoodPlanks"))
-    rise = 6
-    for sx in (-1, 1):
-        c.append(W(F, f"{name}Roof{sx}", (sx * w / 4, h + rise / 2, d / 2), (d + 2, rise, w / 2 + 1), (70, 60, 60),
-                   "Slate", yaw=90 * sx))
-        sl = math.degrees(math.atan2(rise, w / 2 + 1))
-        c.append(deco(F, f"{name}RoofSnow{sx}", (sx * (w / 4 + 0.15), h + rise / 2 + 0.35, d / 2),
-                      (math.hypot(rise, w / 2 + 1) + 0.3, 0.5, d + 2.4), SNOW, "Snow", roll=-sx * sl))
-    c.append(P(F, name + "Gable", (0, h + rise / 2, 0.5), (w, rise, 1), red, "WoodPlanks"))
-    c.append(deco(F, name + "Trim", (0, h + 0.1, -0.1), (w + 0.4, 0.5, 0.4), white, "WoodPlanks"))
-    c.append(deco(F, name + "Loft", (0, h + 2.2, -0.15), (3, 3, 0.3), (255, 205, 110), "Neon"))
-    # Intérieur : foin, mangeoire, haltère en rondins
-    for j, (x, z) in enumerate(((-9, 15), (-6.5, 16), (8, 15.5))):
-        c.append(deco(F, f"{name}Hay{j}", (x, 1.4, z), (3, 2, 2.2), (220, 190, 90), "Grass", yaw=j * 30))
-    c.append(deco(F, name + "Trough", (0, 1.2, d - 2), (8, 1.4, 1.8), (120, 80, 50), "WoodPlanks"))
-    c.append(deco(F, name + "LogBar", (6, 1.0, 6), (6, 0.5, 0.5), (110, 70, 40), "Wood", shape="Cylinder"))
-    for sx in (-1, 1):
-        c.append(deco(F, f"{name}LogPlate{sx}", (6 + sx * 2.6, 1.0, 6), (0.8, 2.2, 2.2), (130, 85, 50), "Wood",
-                      shape="Cylinder"))
-    c.append(deco(F, name + "Lamp", (0, h - 0.6, d / 2), (2, 0.4, 2), (255, 220, 160), "Neon",
-                  children=[light((255, 200, 140), 1.2, 26)]))
-    # Couronne géante sur le pignon
-    for j in range(14):
-        a = j / 14 * 2 * math.pi
-        c.append(ball(F, f"{name}Wreath{j}", (math.cos(a) * 1.8, h + 2.6 + math.sin(a) * 1.8, -0.4), 1.0,
-                      PINE if j % 2 else PINE_DARK))
-    c.append(ball(F, name + "WreathBow", (0, h + 0.8, -0.5), 0.9, CANDY_RED))
-    return c
-
-
-def boss_stage(F, name, local, boss_id, yaw, color):
-    """Estrade de glace d'un boss de saison (12 × 12) avec sa dalle de défi (BossSpot) et un cercle doré."""
+    parts = [SEASON_PIECES[p] for p in _parts_of(prefix)]
+    full = max(m["bottom"] + m["size"][2] for m in parts) - min(m["bottom"] for m in parts)
+    k = (height / full) if height else 1.0
     G = F.child(local, yaw)
-    c = [
-        P(G, name + "Stage", (0, 0.6, 0), (12, 1, 12), color, "Ice"),
-        deco(G, name + "Trim", (0, 1.12, 0), (12.4, 0.12, 12.4), GOLD_STAR, "Metal"),
-        spot(G, name + "Spot", (0, 1.6, 0), (8, 1, 8), SPOT_BOSS, "BossSpot", {"BossId": boss_id}),
-    ]
-    for j, (x, z) in enumerate(((-6.6, -6.6), (6.6, -6.6), (-6.6, 6.6), (6.6, 6.6))):
-        c += candy_cane(G, f"{name}Cane{j}", (x, 0, z), height=4.5, yaw=45 + j * 90)
+    for prop in _parts_of(prefix):
+        m = SEASON_PIECES[prop]
+        cx, cy = m["center"]
+        h = m["size"][2] * k if height else None
+        c.append(prop_slot(G, f"{name}{prop[len(prefix):]}", (cx * k, m["bottom"] * k, cy * k), prop,
+                           collide=False, height=h))
+    return c
+
+
+def collider(F, name, local, size, yaw=0):
+    """Bloc invisible qui fait la collision d'un décor (les maillages, eux, ne collisionnent pas)."""
+    return P(F, name, local, size, WHITE, yaw=yaw, transparency=1, extra=INVIS)
+
+
+def round_collider(F, name, local, diameter, height):
+    return P(F, name, local, (height, diameter, diameter), WHITE, roll=90, shape="Cylinder", transparency=1,
+             extra=INVIS)
+
+
+def fx_point(F, name, local, tag, attributes=None):
+    return P(F, name, local, (1, 1, 1), WHITE, transparency=1, collide=False, tags=[tag], extra=INVIS,
+             attributes=attributes)
+
+
+def lamp_light(F, name, local, range_=24, brightness=1.3):
+    """Lumière chaude d'une lanterne (allumée la nuit, tag StreetLight)."""
+    return P(F, name, local, (0.4, 0.4, 0.4), WHITE, transparency=1, collide=False, tags=["StreetLight"],
+             extra=INVIS, children=[light((255, 205, 140), brightness, range_)])
+
+
+def face_to(x, z, tx, tz):
+    """Angle (yaw) pour que le -Z local d'un objet en (x, z) regarde vers (tx, tz)."""
+    return math.degrees(math.atan2(-(tx - x), -(tz - z)))
+
+
+def season_gate(V):
+    """La porte (pièce Blender) et ce qui la fait vivre : mur de neige fermé hors saison, panneau, piliers solides."""
+    y = SL["gate_y"]
+    c = season_pieces(V, "Season_Gate")
+    for sx in (-1, 1):
+        c.append(collider(V, f"GatePier{sx}", (sx * 10.5, 10, y), (4.4, 20, 4.4)))
+    c.append(P(V, "SeasonGateWall", (0, 4.5, y), (17, 9, 3), SNOW, "Snow", tags=["SeasonGate"]))
+    c.append(fx_point(V, "SeasonSign", (0, 11.5, y - 1.5), "SeasonSign"))
+    return c
+
+
+def buildings(V):
+    c = []
+    # Atelier de Jingles (façade vers +X, porte de 7)
+    wx, wy = SL["workshop"]
+    c += season_pieces(V, "Season_Workshop")
+    c.append(collider(V, "WorkshopBack", (wx - 10, 7.5, wy), (1.2, 13, 26)))
+    for sz in (-1, 1):
+        c.append(collider(V, f"WorkshopSide{sz}", (wx, 7.5, wy + sz * 12.5), (20, 13, 1.2)))
+        c.append(collider(V, f"WorkshopFront{sz}", (wx + 10, 7.5, wy + sz * 8.25), (1.2, 13, 9.5)))
+    c.append(lamp_light(V, "WorkshopLight", (wx, 10, wy), 34, 1.4))
+    c.append(fx_point(V, "WorkshopChimney", (wx + 3.5, 25, wy - 6.5), "SeasonChimney"))
+    # Écurie de Blitz (façade vers -X, porte de 10)
+    sx_, sy_ = SL["stable"]
+    c += season_pieces(V, "Season_Stable")
+    c.append(collider(V, "StableBack", (sx_ + 11, 8, sy_), (1.2, 14, 28)))
+    for sz in (-1, 1):
+        c.append(collider(V, f"StableSide{sz}", (sx_, 8, sy_ + sz * 13.6), (22, 14, 1.2)))
+        c.append(collider(V, f"StableFront{sz}", (sx_ - 11, 8, sy_ + sz * 9.5), (1.2, 14, 9)))
+    c.append(lamp_light(V, "StableLight", (sx_, 10, sy_), 34, 1.4))
+    return c
+
+
+def boss_stages(V):
+    """Estrades des boss (pièces Blender), leur collision et la dalle de défi (BossSpot, invisible) posée dessus."""
+    c = []
+    top = SL["stage_top"]
+    px, pz = SL["plaza"]
+    for prefix, key, boss_id in (("Season_ElfStage", "elf_stage", "ElfChief"),
+                                 ("Season_ReindeerStage", "reindeer_stage", "Reindeer"),
+                                 ("Season_SantaStage", "santa_stage", "Santa")):
+        x, z = SL[key]
+        c += season_pieces(V, prefix)
+        if boss_id == "Reindeer":
+            c.append(round_collider(V, boss_id + "Stage", (x, top / 2, z), 13, top))
+        elif boss_id == "Santa":
+            c.append(collider(V, boss_id + "Stage", (x, top / 2, z), (14, top, 12)))
+        else:
+            c.append(collider(V, boss_id + "Stage", (x, top / 2, z), (12, top, 12)))
+        # Le boss regarde la place (Santa : l'allée, dos à son trône)
+        yaw = 0 if boss_id == "Santa" else face_to(x, z, px, pz)
+        slab = spot(V, boss_id + "Spot", (x, top + 0.1, z), (8, 0.2, 8), SPOT_BOSS, "BossSpot", {"BossId": boss_id},
+                    yaw=yaw)
+        slab["properties"]["Transparency"] = 1
+        slab["properties"]["CanCollide"] = False
+        c.append(slab)
     return c
 
 
 def season_zone():
-    """Le village SWOLE POLE : allée des sucres d'orge, place au grand sapin, atelier de Jingles, écurie de Blitz,
-    patinoire de Swole Santa au fond, forêt de sapins enneigés, neige qui tombe."""
+    """Le village SWOLE POLE : porte en sucres d'orge, allée de pavés givrés, place au sapin géant et marché de
+    Noël, atelier de Jingles, écurie de Blitz, patinoire et trône de Swole Santa, forêt de sapins enneigés."""
     c = []
     V = Frame((SEASON_CENTER[0], GROUND, SEASON_CENTER[1]), SEASON_YAW)
     rnd = random.Random(140)
-    # Sol de neige (au-dessus de l'herbe de la ville)
+    # Sol de neige (collision) ; tout le reste est posé dessus
     c.append(disc(V, "SnowGround", (0, 0.04, 0), SEASON_WALL * 2 + 6, 0.16, SNOW, "Snow", collide=True))
-    gate, Fg, gate_at = season_gate()
-    c += gate
-    # Allée des sucres d'orge : de la porte à la place
-    start = math.hypot(SEASON_CENTER[0] - gate_at[0], SEASON_CENTER[1] - gate_at[1])
-    lane_end = 44
-    Fl = V.child((0, 0, 0))
+    c += season_gate(V)
+    for prefix in ("Season_Lane", "Season_LaneBanks", "Season_Plaza", "Season_GiantTree", "Season_Rink",
+                   "Season_RinkIce", "Season_RinkTree"):
+        c += season_pieces(V, prefix)
+    c += buildings(V)
+    c += boss_stages(V)
+    px, pz = SL["plaza"]
+    rx, rz = SL["rink"]
+    # Collisions : bac du grand sapin, glace de la patinoire (glissante, SeasonController), sapin de la patinoire
+    c.append(round_collider(V, "GiantTreeBase", (px, 0.8, pz), 13, 1.6))
+    rink = round_collider(V, "RinkFloor", (rx, 0.25, rz), SL["rink_r"] * 2, 0.3)
+    rink["properties"]["Tags"] = {"Tags": ["SeasonRink"]}
+    c.append(rink)
+    c.append(round_collider(V, "RinkTreeBase", (rx, 1.0, rz), 6.4, 1.6))
+    # Effets (SeasonController) : aura du grand sapin, étoiles qui scintillent, fumée de cheminée
+    c.append(fx_point(V, "GiantTreeFx", (px, 1.5, pz), "SeasonTreeFx", {"Height": 36.0, "Radius": 12.0}))
+    c.append(fx_point(V, "GiantTreeStar", (px, 40.6, pz), "SeasonStar", {"Size": 3.0}))
+    c.append(fx_point(V, "RinkTreeStar", (rx, 23.4, rz), "SeasonStar", {"Size": 1.8}))
+    c.append(fx_point(V, "GateStar", (0, 24.6, SL["gate_y"] - 0.4), "SeasonStar", {"Size": 2.0}))
+    c.append(landmark(V, "SeasonIcon", (px, 52, pz), "Season"))
+    # Allée : lanternes, barrières, sucres d'orge, bonshommes, sapins, statues de glace musclées à l'arrivée
+    y0, y1 = SL["gate_y"] + 8, SL["lane_end"]
     k = 0
-    z = -start + 4
-    while z < -lane_end:
-        c.append(P(Fl, f"Lane{k}", (0, 0.14, z + 3), (12, 0.08, 6.02), ICE if k % 2 else (205, 232, 252), "Ice"))
-        if k % 2 == 0:
+    z = y0
+    while z < y1 - 4:
+        for sx in (-1, 1):
+            if k % 2 == 0:
+                c += season_prop(V, f"LaneLantern{k}{sx}", (sx * 9.6, 0.1, z), "Season_Lantern", yaw=90 * sx)
+                c.append(lamp_light(V, f"LaneLight{k}{sx}", (sx * 9.6, 7.6, z), 22))
+            else:
+                c += season_prop(V, f"LaneFence{k}{sx}", (sx * 10.6, 0.1, z), "Season_Fence", yaw=90)
+                c += season_prop(V, f"LaneCane{k}{sx}", (sx * 8.4, 0.1, z + 3), "Season_Cane", yaw=90 + 90 * sx)
+        if k % 3 == 1:
+            sx = 1 if (k // 3) % 2 else -1
+            c += season_prop(V, f"LaneSnowman{k}", (sx * 16, 0.1, z), "Season_Snowman",
+                             yaw=face_to(sx * 16, z, 0, z))
+        if k % 2 == 1:
             for sx in (-1, 1):
-                c += candy_cane(Fl, f"LaneCane{k}{sx}", (sx * 7.8, 0.1, z + 3), height=5, yaw=0 if sx < 0 else 180)
-        if k % 4 == 1:
-            for sx in (-1, 1):
-                c += lantern(Fl, f"LaneLantern{k}{sx}", (sx * 10, 0.1, z + 3))
-        if k % 6 == 3:
-            sx = 1 if (k // 6) % 2 else -1
-            c += snowman(Fl, f"LaneSnowman{k}", (sx * 14, 0.1, z + 3), yaw=sx * 70, s=1.0)
+                c += season_prop(V, f"LanePine{k}{sx}", (sx * rnd.uniform(22, 30), 0.1, z + rnd.uniform(-3, 3)),
+                                 ("Season_PineA", "Season_PineB", "Season_PineC")[(k + (sx > 0)) % 3],
+                                 yaw=rnd.uniform(0, 360), height=rnd.uniform(14, 22))
         k += 1
-        z += 6
-    # Place du village : grand sapin, cadeaux géants empilés, bancs de neige
-    c.append(disc(V, "Plaza", (0, 0.12, -14), 60, 0.12, (225, 238, 250), "Ice"))
-    c += xtree(V, "GiantTree", (0, 0.2, -14), height=30, k0=1)
-    for j in range(9):
-        a = j / 9 * 2 * math.pi + 0.2
-        r = 10.5 + (j % 2) * 1.6
-        size = (2.2 + (j % 3) * 0.8, 1.8 + (j % 2) * 1.2, 2.2 + ((j + 1) % 3) * 0.8)
-        c += gift(V, f"PlazaGift{j}", (math.cos(a) * r, 0.2, -14 + math.sin(a) * r), size, BULB_COLORS[j % 4],
-                  ribbon=ICING if j % 2 else GOLD_STAR, yaw=j * 37)
-    for j in range(8):
-        a = j / 8 * 2 * math.pi + 0.39
-        c += lantern(V, f"PlazaLantern{j}", (math.cos(a) * 28, 0.12, -14 + math.sin(a) * 28))
-    c.append(landmark(V, "SeasonIcon", (0, 40, -14), "Season"))
-    # Atelier de Jingles (à gauche en arrivant) et son estrade, tournés vers la place
-    W_ = V.child((-62, 0, -6), -90)
-    c += workshop(W_, "Workshop")
-    c += boss_stage(V, "ElfChief", (-40, 0, -6), "ElfChief", -90, (170, 220, 245))
-    # Écurie de Blitz (à droite) et son estrade
-    S_ = V.child((62, 0, -6), 90)
-    c += stable(S_, "Stable")
-    c += boss_stage(V, "Reindeer", (40, 0, -6), "Reindeer", 90, (240, 200, 200))
-    # Patinoire de Swole Santa (au fond) : glace, bourrelet de neige, sapin au centre, gradins de neige
-    rink_z, rink_r = 66, 30
-    c.append(disc(V, "Rink", (0, 0.22, rink_z), rink_r * 2, 0.2, (200, 232, 252), "Glacier", collide=True))
-    n = 36
-    for j in range(n):
-        a = j / n * 2 * math.pi
-        G = V.child((math.sin(a) * (rink_r + 1), 0, rink_z + math.cos(a) * (rink_r + 1)), math.degrees(a))
-        if abs(math.degrees(a) - 180) < 9:
-            continue  # entrée de la patinoire (côté place)
-        c.append(P(G, f"RinkBank{j}", (0, 0.9, 0), (5.6, 1.8, 2.2), SNOW, "Snow"))
-        if j % 3 == 0:
-            c.append(bulb(G, f"RinkBulb{j}", (0, 2.0, 0), j, d=0.6))
-    for j in range(3):
-        for side in (-1, 1):
-            a = math.radians(side * (50 + j * 22))
-            G = V.child((math.sin(a) * (rink_r + 6), 0, rink_z + math.cos(a) * (rink_r + 6)), math.degrees(a))
-            c.append(P(G, f"RinkStand{j}{side}", (0, 1.4, 0), (12, 2.8, 4), SNOW_SHADE, "Snow"))
-            c.append(P(G, f"RinkStandTop{j}{side}", (0, 3.4, 2), (12, 1.4, 2.4), SNOW_SHADE, "Snow"))
-    c += xtree(V, "RinkTree", (0, 0.32, rink_z), height=22, k0=2)
-    # Traîneau de Santa garé près de la patinoire
-    T = V.child((-36, 0, 52), 30)
-    c.append(deco(T, "SleighBody", (0, 2.4, 0), (5, 2.4, 9), CANDY_RED, "SmoothPlastic"))
-    c.append(deco(T, "SleighSeat", (0, 3.4, 2.4), (5, 2, 2.4), (150, 25, 35), "Fabric"))
-    c.append(deco(T, "SleighFront", (0, 3.2, -4.6), (5, 3, 1), CANDY_RED, "SmoothPlastic", pitch=-25))
+        z += 8
     for sx in (-1, 1):
-        c.append(deco(T, f"SleighRunner{sx}", (sx * 2.2, 0.6, 0), (0.4, 0.4, 11), GOLD_STAR, "Metal"))
-        c.append(deco(T, f"SleighTrim{sx}", (sx * 2.55, 3.4, 0), (0.15, 0.4, 9), GOLD_STAR, "Metal"))
-    c += gift(T, "SleighSack", (0, 3.6, 1.0), (3, 2.6, 2.6), (120, 80, 50), ribbon=GOLD_STAR)
-    # Forêt de sapins enneigés et bonshommes de neige tout autour (vue dégagée vers l'allée)
-    for i in range(46):
-        a = i * (360 / 46) + rnd.uniform(-3, 3)
+        c += season_prop(V, f"IceStatue{sx}", (sx * 12, 0.1, y1 + 1), "Season_IceStatue",
+                         yaw=face_to(sx * 12, y1 + 1, 0, y1 - 30))
+    # Marché de Noël autour de la place : 4 chalets tournés vers le sapin, bancs, lanternes, cadeaux
+    for j, (ang, prefix) in enumerate(((215, "Season_ChaletCocoa"), (325, "Season_ChaletCookies"),
+                                       (145, "Season_ChaletCookies"), (35, "Season_ChaletCocoa"))):
+        a = math.radians(ang)
+        r = SL["plaza_r"] + 9
+        x, zz = px + math.cos(a) * r, pz + math.sin(a) * r
+        c += season_prop(V, f"Chalet{j}", (x, 0.1, zz), prefix, yaw=face_to(x, zz, px, pz))
+        c.append(lamp_light(V, f"ChaletLight{j}", (x, 4.5, zz), 16, 0.9))
+    for j in range(8):
+        a = math.radians(j * 45 + 22.5)
+        if j in (1, 2, 5, 6):
+            r = SL["plaza_r"] - 3
+            x, zz = px + math.cos(a) * r, pz + math.sin(a) * r
+            c += season_prop(V, f"PlazaBench{j}", (x, 0.2, zz), "Season_Bench", yaw=face_to(x, zz, px, pz) + 180)
+        r = SL["plaza_r"] + 2
+        x, zz = px + math.cos(a) * r, pz + math.sin(a) * r
+        c += season_prop(V, f"PlazaLantern{j}", (x, 0.1, zz), "Season_Lantern", yaw=j * 45)
+        c.append(lamp_light(V, f"PlazaLight{j}", (x, 7.6, zz), 24))
+    for j, (x, zz) in enumerate(((-22, 24), (22, 24), (-30, -40), (30, -40))):
+        c += season_prop(V, f"PlazaGifts{j}", (px + x, 0.1, pz + zz), ("Season_GiftsA", "Season_GiftsB")[j % 2],
+                         yaw=j * 70)
+    # Autour de la patinoire : traîneau de Santa, cadeaux, bonshommes
+    c += season_prop(V, "Sleigh", (rx - 44, 0.1, rz - 14), "Season_Sleigh", yaw=35)
+    c += season_prop(V, "SleighGifts", (rx - 46, 0.1, rz - 24), "Season_GiftsB", yaw=10)
+    for j, (x, zz) in enumerate(((rx + 44, rz - 16), (rx - 42, rz + 24), (rx + 40, rz + 28))):
+        c += season_prop(V, f"RinkSnowman{j}", (x, 0.1, zz), "Season_Snowman", yaw=face_to(x, zz, rx, rz))
+    # Près des bâtiments
+    ex, ez = SL["elf_stage"]
+    dx, dz = SL["reindeer_stage"]
+    for sz in (-1, 1):
+        c += season_prop(V, f"WorkshopPine{sz}", (SL["workshop"][0] + 4, 0.1, SL["workshop"][1] + sz * 22),
+                         "Season_PineB", yaw=sz * 40, height=15)
+        c += season_prop(V, f"StablePine{sz}", (SL["stable"][0] - 4, 0.1, SL["stable"][1] + sz * 23),
+                         "Season_PineA", yaw=sz * 60, height=17)
+        c += season_prop(V, f"ElfCane{sz}", (ex + 9, 0.1, ez + sz * 9), "Season_Cane", yaw=90, height=7)
+        c += season_prop(V, f"ReindeerLantern{sz}", (dx - 9, 0.1, dz + sz * 9), "Season_Lantern", yaw=-90)
+        c.append(lamp_light(V, f"ReindeerLight{sz}", (dx - 9, 7.6, dz + sz * 9), 22))
+    # Forêt de sapins enneigés tout autour (vue dégagée vers l'allée), congères, bonshommes
+    for i in range(54):
+        a = i * (360 / 54) + rnd.uniform(-2.5, 2.5)
         d = (a + 180) % 360 - 180
-        if abs(abs(d) - 180) < 16:
+        if abs(abs(d) - 180) < 14:
             continue  # l'allée
-        r = rnd.uniform(102, 138)
+        r = rnd.uniform(100, 134)
         ar = math.radians(a)
-        c += pine(V, f"Pine{i}", (math.sin(ar) * r, 0.1, math.cos(ar) * r), rnd.uniform(14, 24), k=i)
-    for i in range(8):
-        a = math.radians(i * 45 + 22)
-        r = rnd.uniform(82, 92)
+        c += season_prop(V, f"Pine{i}", (math.sin(ar) * r, 0.1, math.cos(ar) * r),
+                         ("Season_PineA", "Season_PineB", "Season_PineC")[i % 3], yaw=rnd.uniform(0, 360),
+                         height=rnd.uniform(16, 30))
+    for i in range(18):
+        a = math.radians(i * 20 + 10)
+        if abs(math.degrees(a) % 360 - 180) < 20:
+            continue
+        r = rnd.uniform(84, 96)
+        c += season_prop(V, f"Drift{i}", (math.sin(a) * r, 0.1, math.cos(a) * r),
+                         ("Season_DriftA", "Season_DriftB")[i % 2], yaw=rnd.uniform(0, 360))
+    for i in range(6):
+        a = math.radians(i * 60 + 30)
         if abs(math.degrees(a) % 360 - 180) < 25:
             continue
-        c += snowman(V, f"ForestSnowman{i}", (math.sin(a) * r, 0.1, math.cos(a) * r), yaw=i * 45 + 180, s=1.2)
+        r = rnd.uniform(78, 86)
+        x, zz = math.sin(a) * r, math.cos(a) * r
+        c += season_prop(V, f"ForestSnowman{i}", (x, 0.1, zz), "Season_Snowman", yaw=face_to(x, zz, 0, 0), height=11)
     # Arrêt de bus du village (masqué hors saison)
-    c += bus_stop(V, "BusStopSeason", (-18, 0.1, -60), "Season", yaw=-90)
-    # Neige qui tombe : zone invisible au-dessus du village ; SeasonController y crée l'émetteur pendant la saison
+    c += bus_stop(V, "BusStopSeason", (-18, 0.1, -64), "Season", yaw=-90)
+    # Neige qui tombe : zone invisible au-dessus du village ; SeasonController y crée les émetteurs pendant la saison
     c.append(P(V, "Snowfall", (0, 70, 0), (240, 1, 240), WHITE, transparency=1, collide=False,
                tags=["SeasonSnow"], extra=INVISIBLE))
     return model("Season", c, attributes={"Season": "Christmas"})

@@ -1,0 +1,1276 @@
+{
+ "layout": {
+  "elf_stage": [
+   -40.0,
+   -6.0
+  ],
+  "gate_y": -176.0,
+  "lane_end": -46.0,
+  "lane_width": 12.0,
+  "plaza": [
+   0.0,
+   -14.0
+  ],
+  "plaza_r": 30.0,
+  "reindeer_stage": [
+   40.0,
+   -6.0
+  ],
+  "rink": [
+   0.0,
+   70.0
+  ],
+  "rink_r": 32.0,
+  "santa_stage": [
+   0.0,
+   31.0
+  ],
+  "stable": [
+   64.0,
+   -6.0
+  ],
+  "stage_top": 2.2,
+  "workshop": [
+   -64.0,
+   -6.0
+  ]
+ },
+ "pieces": {
+  "Season_Bench": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    0.035
+   ],
+   "size": [
+    5.4,
+    1.47,
+    3.08
+   ]
+  },
+  "Season_Bench_Snow": {
+   "bottom": 1.86,
+   "center": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    5.2,
+    1.2,
+    0.18
+   ]
+  },
+  "Season_Cane": {
+   "bottom": 0.0,
+   "center": [
+    0.832,
+    0.0
+   ],
+   "size": [
+    2.273,
+    0.64,
+    6.136
+   ]
+  },
+  "Season_ChaletCocoa": {
+   "bottom": 0.0,
+   "center": [
+    -0.0,
+    -0.514
+   ],
+   "size": [
+    12.855,
+    7.628,
+    8.682
+   ]
+  },
+  "Season_ChaletCocoa_Bulb1": {
+   "bottom": 5.17,
+   "center": [
+    -2.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.86
+   ]
+  },
+  "Season_ChaletCocoa_Bulb2": {
+   "bottom": 4.891,
+   "center": [
+    -1.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.71
+   ]
+  },
+  "Season_ChaletCocoa_Bulb3": {
+   "bottom": 4.82,
+   "center": [
+    0.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.56
+   ]
+  },
+  "Season_ChaletCocoa_Bulb4": {
+   "bottom": 4.891,
+   "center": [
+    1.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.71
+   ]
+  },
+  "Season_ChaletCocoa_Glow": {
+   "bottom": 2.6,
+   "center": [
+    0.0,
+    0.6
+   ],
+   "size": [
+    6.8,
+    0.2,
+    2.0
+   ]
+  },
+  "Season_ChaletCocoa_Ice": {
+   "bottom": 4.631,
+   "center": [
+    0.025,
+    -3.3
+   ],
+   "size": [
+    8.29,
+    0.403,
+    0.969
+   ]
+  },
+  "Season_ChaletCocoa_Snow": {
+   "bottom": 0.356,
+   "center": [
+    -0.165,
+    -0.55
+   ],
+   "size": [
+    12.371,
+    7.499,
+    8.55
+   ]
+  },
+  "Season_ChaletCookies": {
+   "bottom": 0.0,
+   "center": [
+    -0.0,
+    -0.514
+   ],
+   "size": [
+    12.855,
+    7.628,
+    8.682
+   ]
+  },
+  "Season_ChaletCookies_Bulb1": {
+   "bottom": 5.17,
+   "center": [
+    -2.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.86
+   ]
+  },
+  "Season_ChaletCookies_Bulb2": {
+   "bottom": 4.891,
+   "center": [
+    -1.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.71
+   ]
+  },
+  "Season_ChaletCookies_Bulb3": {
+   "bottom": 4.82,
+   "center": [
+    0.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.56
+   ]
+  },
+  "Season_ChaletCookies_Bulb4": {
+   "bottom": 4.891,
+   "center": [
+    1.0,
+    -3.1
+   ],
+   "size": [
+    4.501,
+    0.476,
+    0.71
+   ]
+  },
+  "Season_ChaletCookies_Glow": {
+   "bottom": 2.6,
+   "center": [
+    0.0,
+    0.6
+   ],
+   "size": [
+    6.8,
+    0.2,
+    2.0
+   ]
+  },
+  "Season_ChaletCookies_Ice": {
+   "bottom": 4.631,
+   "center": [
+    0.025,
+    -3.3
+   ],
+   "size": [
+    8.29,
+    0.403,
+    0.969
+   ]
+  },
+  "Season_ChaletCookies_Snow": {
+   "bottom": 0.356,
+   "center": [
+    -0.165,
+    -0.55
+   ],
+   "size": [
+    12.371,
+    7.499,
+    8.55
+   ]
+  },
+  "Season_DriftA_Snow": {
+   "bottom": -1.266,
+   "center": [
+    0.224,
+    -0.056
+   ],
+   "size": [
+    10.352,
+    7.316,
+    2.536
+   ]
+  },
+  "Season_DriftB_Snow": {
+   "bottom": -1.097,
+   "center": [
+    0.923,
+    -0.179
+   ],
+   "size": [
+    10.014,
+    6.988,
+    2.357
+   ]
+  },
+  "Season_ElfStage": {
+   "bottom": -0.05,
+   "center": [
+    -39.025,
+    -6.0
+   ],
+   "size": [
+    14.05,
+    15.416,
+    8.957
+   ]
+  },
+  "Season_ElfStage_Bulb1": {
+   "bottom": 7.11,
+   "center": [
+    -44.1,
+    -6.9
+   ],
+   "size": [
+    0.537,
+    4.11,
+    0.985
+   ]
+  },
+  "Season_ElfStage_Bulb2": {
+   "bottom": 7.23,
+   "center": [
+    -44.1,
+    -6.0
+   ],
+   "size": [
+    0.537,
+    4.11,
+    0.6
+   ]
+  },
+  "Season_ElfStage_Bulb3": {
+   "bottom": 7.11,
+   "center": [
+    -44.1,
+    -6.9
+   ],
+   "size": [
+    0.537,
+    7.71,
+    0.985
+   ]
+  },
+  "Season_ElfStage_Bulb4": {
+   "bottom": 7.135,
+   "center": [
+    -44.1,
+    -6.0
+   ],
+   "size": [
+    0.537,
+    7.71,
+    1.315
+   ]
+  },
+  "Season_Fence": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    8.5,
+    0.5,
+    2.6
+   ]
+  },
+  "Season_Fence_Snow": {
+   "bottom": 2.14,
+   "center": [
+    -0.014,
+    -0.005
+   ],
+   "size": [
+    8.712,
+    0.688,
+    0.832
+   ]
+  },
+  "Season_Gate": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    -176.15
+   ],
+   "size": [
+    33.921,
+    4.5,
+    23.208
+   ]
+  },
+  "Season_Gate_Bulb1": {
+   "bottom": 13.81,
+   "center": [
+    -2.625,
+    -177.25
+   ],
+   "size": [
+    16.358,
+    0.578,
+    4.68
+   ]
+  },
+  "Season_Gate_Bulb2": {
+   "bottom": 14.164,
+   "center": [
+    -1.313,
+    -177.25
+   ],
+   "size": [
+    16.358,
+    0.578,
+    3.68
+   ]
+  },
+  "Season_Gate_Bulb3": {
+   "bottom": 14.724,
+   "center": [
+    0.0,
+    -177.25
+   ],
+   "size": [
+    16.358,
+    0.578,
+    2.68
+   ]
+  },
+  "Season_Gate_Bulb4": {
+   "bottom": 14.164,
+   "center": [
+    1.313,
+    -177.25
+   ],
+   "size": [
+    16.358,
+    0.578,
+    3.68
+   ]
+  },
+  "Season_Gate_Glow": {
+   "bottom": 22.82,
+   "center": [
+    0.0,
+    -176.4
+   ],
+   "size": [
+    4.185,
+    1.408,
+    3.98
+   ]
+  },
+  "Season_Gate_Gold": {
+   "bottom": 17.328,
+   "center": [
+    0.0,
+    -176.71
+   ],
+   "size": [
+    22.4,
+    2.82,
+    5.344
+   ]
+  },
+  "Season_Gate_Snow": {
+   "bottom": -1.078,
+   "center": [
+    -0.047,
+    -175.438
+   ],
+   "size": [
+    29.836,
+    5.525,
+    22.969
+   ]
+  },
+  "Season_GiantTree": {
+   "bottom": 0.15,
+   "center": [
+    0.005,
+    -14.127
+   ],
+   "size": [
+    28.534,
+    27.155,
+    38.423
+   ]
+  },
+  "Season_GiantTree_Bulb1": {
+   "bottom": 5.259,
+   "center": [
+    0.963,
+    -14.106
+   ],
+   "size": [
+    25.962,
+    21.135,
+    28.565
+   ]
+  },
+  "Season_GiantTree_Bulb2": {
+   "bottom": 6.792,
+   "center": [
+    -0.224,
+    -13.519
+   ],
+   "size": [
+    23.035,
+    16.845,
+    25.018
+   ]
+  },
+  "Season_GiantTree_Bulb3": {
+   "bottom": 5.368,
+   "center": [
+    -0.304,
+    -12.719
+   ],
+   "size": [
+    17.894,
+    23.716,
+    27.113
+   ]
+  },
+  "Season_GiantTree_Bulb4": {
+   "bottom": 8.135,
+   "center": [
+    0.187,
+    -14.173
+   ],
+   "size": [
+    18.993,
+    23.031,
+    25.018
+   ]
+  },
+  "Season_GiantTree_Glow": {
+   "bottom": 37.935,
+   "center": [
+    0.0,
+    -14.0
+   ],
+   "size": [
+    5.497,
+    1.85,
+    5.228
+   ]
+  },
+  "Season_GiantTree_Gold": {
+   "bottom": 5.104,
+   "center": [
+    -0.313,
+    -13.768
+   ],
+   "size": [
+    20.082,
+    20.626,
+    26.122
+   ]
+  },
+  "Season_GiantTree_Snow": {
+   "bottom": 1.38,
+   "center": [
+    -0.603,
+    -13.847
+   ],
+   "size": [
+    26.168,
+    26.466,
+    28.646
+   ]
+  },
+  "Season_GiftsA": {
+   "bottom": -0.03,
+   "center": [
+    0.156,
+    -0.576
+   ],
+   "size": [
+    6.897,
+    4.879,
+    4.135
+   ]
+  },
+  "Season_GiftsB": {
+   "bottom": -0.03,
+   "center": [
+    0.181,
+    -0.712
+   ],
+   "size": [
+    6.66,
+    4.574,
+    4.111
+   ]
+  },
+  "Season_IceStatue_Ice": {
+   "bottom": 1.171,
+   "center": [
+    0.0,
+    -0.325
+   ],
+   "size": [
+    6.3,
+    3.25,
+    11.729
+   ]
+  },
+  "Season_IceStatue_Snow": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    5.2,
+    4.945,
+    1.2
+   ]
+  },
+  "Season_Lane": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    -109.5
+   ],
+   "size": [
+    13.4,
+    127.02,
+    0.4
+   ]
+  },
+  "Season_LaneBanks_Snow": {
+   "bottom": -0.95,
+   "center": [
+    -0.034,
+    -111.423
+   ],
+   "size": [
+    22.166,
+    125.573,
+    1.905
+   ]
+  },
+  "Season_Lantern": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.451,
+    2.1,
+    9.38
+   ]
+  },
+  "Season_Lantern_Glow": {
+   "bottom": 6.75,
+   "center": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.36,
+    1.36,
+    1.3
+   ]
+  },
+  "Season_Lantern_Snow": {
+   "bottom": 8.268,
+   "center": [
+    -0.002,
+    -0.003
+   ],
+   "size": [
+    1.067,
+    0.986,
+    0.535
+   ]
+  },
+  "Season_PineA": {
+   "bottom": 0.0,
+   "center": [
+    0.003,
+    0.037
+   ],
+   "size": [
+    15.108,
+    14.517,
+    18.432
+   ]
+  },
+  "Season_PineA_Snow": {
+   "bottom": 1.871,
+   "center": [
+    -0.039,
+    -0.007
+   ],
+   "size": [
+    14.687,
+    14.224,
+    12.083
+   ]
+  },
+  "Season_PineB": {
+   "bottom": 0.0,
+   "center": [
+    0.002,
+    0.049
+   ],
+   "size": [
+    11.754,
+    11.236,
+    13.79
+   ]
+  },
+  "Season_PineB_Snow": {
+   "bottom": 1.503,
+   "center": [
+    -0.367,
+    -0.009
+   ],
+   "size": [
+    10.409,
+    10.967,
+    8.819
+   ]
+  },
+  "Season_PineC": {
+   "bottom": 0.0,
+   "center": [
+    0.004,
+    0.016
+   ],
+   "size": [
+    18.472,
+    17.715,
+    23.1
+   ]
+  },
+  "Season_PineC_Snow": {
+   "bottom": 2.319,
+   "center": [
+    -0.014,
+    0.101
+   ],
+   "size": [
+    17.529,
+    16.965,
+    15.277
+   ]
+  },
+  "Season_Plaza": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    -14.0
+   ],
+   "size": [
+    61.27,
+    61.27,
+    0.7
+   ]
+  },
+  "Season_Plaza_Snow": {
+   "bottom": 0.65,
+   "center": [
+    0.0,
+    -14.0
+   ],
+   "size": [
+    61.382,
+    61.382,
+    0.3
+   ]
+  },
+  "Season_ReindeerStage": {
+   "bottom": -0.215,
+   "center": [
+    40.0,
+    -5.363
+   ],
+   "size": [
+    16.689,
+    15.926,
+    2.539
+   ]
+  },
+  "Season_ReindeerStage_Snow": {
+   "bottom": -0.613,
+   "center": [
+    39.886,
+    -0.17
+   ],
+   "size": [
+    3.85,
+    3.314,
+    1.61
+   ]
+  },
+  "Season_Rink": {
+   "bottom": 0.0,
+   "center": [
+    0.284,
+    70.268
+   ],
+   "size": [
+    66.331,
+    65.62,
+    9.0
+   ]
+  },
+  "Season_RinkIce_Ice": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    70.0
+   ],
+   "size": [
+    64.0,
+    64.0,
+    0.3
+   ]
+  },
+  "Season_RinkTree": {
+   "bottom": 0.3,
+   "center": [
+    -0.004,
+    69.984
+   ],
+   "size": [
+    16.789,
+    16.143,
+    21.371
+   ]
+  },
+  "Season_RinkTree_Bulb1": {
+   "bottom": 2.472,
+   "center": [
+    0.026,
+    68.691
+   ],
+   "size": [
+    11.983,
+    7.792,
+    15.087
+   ]
+  },
+  "Season_RinkTree_Bulb2": {
+   "bottom": 5.142,
+   "center": [
+    0.0,
+    70.0
+   ],
+   "size": [
+    5.095,
+    10.184,
+    9.388
+   ]
+  },
+  "Season_RinkTree_Bulb3": {
+   "bottom": 3.31,
+   "center": [
+    -0.697,
+    70.586
+   ],
+   "size": [
+    6.938,
+    11.387,
+    14.151
+   ]
+  },
+  "Season_RinkTree_Bulb4": {
+   "bottom": 4.771,
+   "center": [
+    0.0,
+    69.636
+   ],
+   "size": [
+    10.184,
+    5.822,
+    9.937
+   ]
+  },
+  "Season_RinkTree_Glow": {
+   "bottom": 21.296,
+   "center": [
+    0.0,
+    70.0
+   ],
+   "size": [
+    3.234,
+    1.088,
+    3.075
+   ]
+  },
+  "Season_RinkTree_Gold": {
+   "bottom": 2.652,
+   "center": [
+    -0.026,
+    69.478
+   ],
+   "size": [
+    11.983,
+    11.516,
+    14.727
+   ]
+  },
+  "Season_RinkTree_Snow": {
+   "bottom": 0.3,
+   "center": [
+    0.095,
+    70.024
+   ],
+   "size": [
+    16.04,
+    15.569,
+    16.355
+   ]
+  },
+  "Season_Rink_Bulb1": {
+   "bottom": 6.81,
+   "center": [
+    0.672,
+    71.109
+   ],
+   "size": [
+    65.663,
+    63.197,
+    1.88
+   ]
+  },
+  "Season_Rink_Bulb2": {
+   "bottom": 6.81,
+   "center": [
+    0.453,
+    71.664
+   ],
+   "size": [
+    65.224,
+    62.974,
+    1.88
+   ]
+  },
+  "Season_Rink_Bulb3": {
+   "bottom": 6.81,
+   "center": [
+    0.233,
+    71.229
+   ],
+   "size": [
+    64.785,
+    62.548,
+    1.88
+   ]
+  },
+  "Season_Rink_Bulb4": {
+   "bottom": 6.81,
+   "center": [
+    0.014,
+    71.109
+   ],
+   "size": [
+    64.346,
+    62.753,
+    1.88
+   ]
+  },
+  "Season_Rink_Glow": {
+   "bottom": 8.6,
+   "center": [
+    0.672,
+    71.331
+   ],
+   "size": [
+    66.255,
+    64.262,
+    1.2
+   ]
+  },
+  "Season_Rink_Snow": {
+   "bottom": 0.0,
+   "center": [
+    0.0,
+    77.734
+   ],
+   "size": [
+    86.364,
+    76.797,
+    10.075
+   ]
+  },
+  "Season_SantaStage": {
+   "bottom": -0.265,
+   "center": [
+    -0.049,
+    31.941
+   ],
+   "size": [
+    18.562,
+    19.483,
+    11.465
+   ]
+  },
+  "Season_SantaStage_Glow": {
+   "bottom": 10.506,
+   "center": [
+    0.0,
+    36.6
+   ],
+   "size": [
+    3.043,
+    1.024,
+    2.894
+   ]
+  },
+  "Season_SantaStage_Gold": {
+   "bottom": 10.7,
+   "center": [
+    0.0,
+    36.0
+   ],
+   "size": [
+    9.0,
+    1.8,
+    1.8
+   ]
+  },
+  "Season_Sleigh": {
+   "bottom": 1.2,
+   "center": [
+    0.0,
+    0.3
+   ],
+   "size": [
+    5.0,
+    12.0,
+    5.783
+   ]
+  },
+  "Season_Sleigh_Gold": {
+   "bottom": 0.077,
+   "center": [
+    0.0,
+    -0.597
+   ],
+   "size": [
+    5.52,
+    13.998,
+    6.227
+   ]
+  },
+  "Season_Snowman": {
+   "bottom": -0.02,
+   "center": [
+    0.0,
+    -0.46
+   ],
+   "size": [
+    6.166,
+    3.48,
+    8.62
+   ]
+  },
+  "Season_Snowman_Snow": {
+   "bottom": 0.04,
+   "center": [
+    0.006,
+    -0.01
+   ],
+   "size": [
+    6.692,
+    3.737,
+    7.652
+   ]
+  },
+  "Season_Stable": {
+   "bottom": 0.0,
+   "center": [
+    62.15,
+    -6.0
+   ],
+   "size": [
+    27.7,
+    30.459,
+    23.533
+   ]
+  },
+  "Season_Stable_Bulb1": {
+   "bottom": 12.49,
+   "center": [
+    51.8,
+    -7.25
+   ],
+   "size": [
+    0.612,
+    24.644,
+    1.02
+   ]
+  },
+  "Season_Stable_Bulb2": {
+   "bottom": 12.57,
+   "center": [
+    51.8,
+    -3.5
+   ],
+   "size": [
+    0.612,
+    24.644,
+    1.24
+   ]
+  },
+  "Season_Stable_Bulb3": {
+   "bottom": 12.49,
+   "center": [
+    51.8,
+    -4.75
+   ],
+   "size": [
+    0.612,
+    24.644,
+    1.02
+   ]
+  },
+  "Season_Stable_Bulb4": {
+   "bottom": 12.57,
+   "center": [
+    51.8,
+    -6.0
+   ],
+   "size": [
+    0.612,
+    24.644,
+    1.24
+   ]
+  },
+  "Season_Stable_Glow": {
+   "bottom": 1.0,
+   "center": [
+    63.15,
+    -6.0
+   ],
+   "size": [
+    21.5,
+    10.0,
+    18.0
+   ]
+  },
+  "Season_Stable_Ice": {
+   "bottom": 12.3,
+   "center": [
+    64.0,
+    -6.019
+   ],
+   "size": [
+    23.98,
+    30.362,
+    1.6
+   ]
+  },
+  "Season_Stable_Snow": {
+   "bottom": 14.968,
+   "center": [
+    64.0,
+    -6.0
+   ],
+   "size": [
+    23.8,
+    29.73,
+    8.986
+   ]
+  },
+  "Season_Workshop": {
+   "bottom": 0.0,
+   "center": [
+    -63.91,
+    -6.0
+   ],
+   "size": [
+    23.38,
+    29.62,
+    25.8
+   ]
+  },
+  "Season_Workshop_Bulb1": {
+   "bottom": 12.39,
+   "center": [
+    -53.1,
+    -7.943
+   ],
+   "size": [
+    0.612,
+    23.958,
+    7.94
+   ]
+  },
+  "Season_Workshop_Bulb2": {
+   "bottom": 12.926,
+   "center": [
+    -53.1,
+    -6.971
+   ],
+   "size": [
+    0.612,
+    23.958,
+    8.091
+   ]
+  },
+  "Season_Workshop_Bulb3": {
+   "bottom": 13.467,
+   "center": [
+    -53.1,
+    -6.0
+   ],
+   "size": [
+    0.612,
+    23.958,
+    8.243
+   ]
+  },
+  "Season_Workshop_Bulb4": {
+   "bottom": 12.926,
+   "center": [
+    -53.1,
+    -5.029
+   ],
+   "size": [
+    0.612,
+    23.958,
+    8.091
+   ]
+  },
+  "Season_Workshop_Glow": {
+   "bottom": 0.8,
+   "center": [
+    -63.125,
+    -6.0
+   ],
+   "size": [
+    19.55,
+    20.5,
+    17.6
+   ]
+  },
+  "Season_Workshop_Gold": {
+   "bottom": 10.4,
+   "center": [
+    -53.15,
+    -6.075
+   ],
+   "size": [
+    0.2,
+    2.55,
+    1.2
+   ]
+  },
+  "Season_Workshop_Ice": {
+   "bottom": 10.9,
+   "center": [
+    -64.0,
+    -5.981
+   ],
+   "size": [
+    22.58,
+    29.162,
+    1.6
+   ]
+  },
+  "Season_Workshop_Snow": {
+   "bottom": 12.872,
+   "center": [
+    -63.994,
+    -5.998
+   ],
+   "size": [
+    24.524,
+    29.454,
+    13.899
+   ]
+  }
+ }
+}
