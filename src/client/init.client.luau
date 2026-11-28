@@ -37,6 +37,7 @@ local ORDER = {
 	"ColosseumController",
 	"StatueWallController",
 	"PumpGodController",
+	"SantaController",
 	"AuraController",
 	"AscensionController",
 	"ShopTourController",

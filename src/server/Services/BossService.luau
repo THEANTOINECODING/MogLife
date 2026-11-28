@@ -51,6 +51,7 @@ local AscensionService
 local PurchaseService
 local RewardsService
 local SeasonService
+local SantaService
 
 -- Un même boss peut avoir plusieurs emplacements (Kevin dans le garage de chaque maison)
 local spots: { [string]: { BasePart } } = {}
@@ -205,14 +206,14 @@ local function assess(player: Player, bossId: string)
 		-- Perte si le joueur n'est pas prêt (défaite automatique)
 		autoLoss = cashLoss(data.Cash, data.Stage, BOSS.DefeatCashLossPercent, BOSS.DefeatCashLossCap),
 		-- Perte si le joueur perd le Mog-off (aucune en revanche) ; au Colisée, c'est du Mog, même en revanche (D89)
-		fightLoss = if beaten or boss.arena
+		fightLoss = if beaten or (boss.arena and not seasonBoss)
 			then 0
 			else cashLoss(data.Cash, data.Stage, BOSS.MogOffLossPercent, BOSS.MogOffLossCap),
 		-- Mog perdu (D110 : 15 %, jamais sous le Mog du stade atteint) ; aucun en revanche. Au Colisée : PumpGod.
 		mogLoss = if lossFree(data, bossId)
 			then 0
 			elseif ascending then math.floor(data.Mog * Ascension.DefeatMogShare)
-			elseif boss.arena then math.floor(data.Mog * PumpGod.DefeatMogShare)
+			elseif boss.arena and not seasonBoss then math.floor(data.Mog * PumpGod.DefeatMogShare)
 			elseif beaten then 0
 			else StatsService.MogLoss(data, BOSS.DefeatMogShare),
 		autoMogLoss = StatsService.MogLoss(data, BOSS.DefeatMogShare),
@@ -539,8 +540,15 @@ local function onChallenge(player: Player, bossId: unknown)
 
 	-- Dernier boss : pas de Mog-off, le combat a lieu au Colisée du Pump (D94)
 	if state.boss.arena and state.season then
-		-- Swole Santa : combat à la patinoire (pas encore construit, D140)
-		Remotes.BossUpdate:FireClient(player, { state = "ArenaBusy", bossId = bossId })
+		-- Swole Santa : combat en direct à la patinoire (SantaService), pertes comme un boss de stade
+		local started = SantaService.Challenge(player, bossId, models[spot], {
+			cash = state.fightLoss,
+			mog = if state.beaten or state.mogLoss == 0 then 0 else BOSS.DefeatMogShare,
+		})
+		Remotes.BossUpdate:FireClient(
+			player,
+			{ state = if started then "Arena" else "ArenaBusy", bossId = bossId, season = true }
+		)
 		return
 	end
 	if state.boss.arena then
@@ -649,8 +657,41 @@ function BossService.GrantPurchasedWin(player: Player, bossId: string): boolean
 	return true
 end
 
+-- Fin d'un combat de saison en direct (Swole Santa, SantaService) : mêmes règles qu'un Mog-off de boss de stade
+-- (défaite : Cash et part de Mog annoncés, D131 compris ; victoire : récompense de la première victoire).
+function BossService.EndSeasonArena(player: Player, bossId: string, won: boolean, stakes: { cash: number, mog: number })
+	local data = DataService.Get(player)
+	local seasonBoss = Seasons.FindBoss(bossId)
+	if not data or not seasonBoss then
+		return
+	end
+	Analytics.Event(player, if won then "BossWon" else "BossLost", 0, bossId)
+	BossService.RecordFightResult(player, bossId, won)
+	if not won then
+		if stakes.cash > 0 then
+			StatsService.Add(player, "Cash", -stakes.cash)
+		end
+		local mogLost = if stakes.mog > 0 then StatsService.LoseMog(player, stakes.mog) else 0
+		Remotes.BossUpdate:FireClient(player, { state = "Defeat", bossId = bossId, cash = stakes.cash, mog = mogLost })
+		return
+	end
+	for _, spot in spots[bossId] or {} do
+		local model = models[spot]
+		if model and model.Parent then
+			task.delay(BOSS.VictoryLaunchDelay, function()
+				if model.Parent then
+					Npc.LaunchAndReturn(model, 80, 5)
+				end
+			end)
+		end
+	end
+	WeeklyService.Track(player, "MogOffsWon")
+	local victory = if hasBeaten(data, bossId, seasonBoss) then nil else grantFirstWin(player, bossId)
+	Remotes.BossUpdate:FireClient(player, victory or { state = "Victory", bossId = bossId, firstWin = false })
+end
+
 function BossService.IsFighting(player: Player): boolean
-	return fights[player] ~= nil or PumpGodService.IsFighting(player)
+	return fights[player] ~= nil or PumpGodService.IsFighting(player) or SantaService.IsFighting(player)
 end
 
 -- Envoie la fenêtre de défi au joueur (prompt du boss ; aussi utilisé par les tests de DevService)
@@ -690,6 +731,7 @@ function BossService.Init(services)
 	PurchaseService = services.PurchaseService
 	RewardsService = services.RewardsService
 	SeasonService = services.SeasonService
+	SantaService = services.SantaService
 end
 
 -- Première rencontre avec chaque boss : présentation en cinématique (D53), une seule fois par joueur

@@ -604,7 +604,7 @@ local function onBossUpdate(update)
 		hidePanel()
 		MinigameController.SetGameplayLocked(false, "Boss")
 		if update.state == "ArenaBusy" then
-			UIController.Toast(Texts.Get("Boss.ArenaBusy"), 3)
+			UIController.Toast(Texts.Get(if update.season then "Boss.RinkBusy" else "Boss.ArenaBusy"), 3)
 		end
 	elseif update.state == "Mogged" then
 		hidePanel()

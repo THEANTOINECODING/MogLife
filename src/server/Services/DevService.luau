@@ -23,6 +23,7 @@ local PumpGodService
 local PurchaseService
 local ClubService
 local SeasonService
+local SantaService
 
 local DevService = {}
 
@@ -86,6 +87,11 @@ local commands = {
 		end
 		return PumpGodService.Begin(player, value)
 	end,
+	-- Combat de Swole Santa (D140) sans enjeu ni récompense : "Start", "Round" (value = manche, 4 = finale), "Win",
+	-- "Lose", "State" (vie, manche, phase)
+	Santa = function(player: Player, action: string, value: number?)
+		return SantaService.Dev(player, action, value)
+	end,
 	-- Simule le déclenchement du prompt d'un habitant (les prompts ne marchent pas si Studio est réduit)
 	StartHelp = function(player: Player, helpId: string)
 		HelpService.StartHelp(player, helpId)
@@ -147,6 +153,7 @@ function DevService.Init(services)
 	PurchaseService = services.PurchaseService
 	ClubService = services.ClubService
 	SeasonService = services.SeasonService
+	SantaService = services.SantaService
 end
 
 function DevService.Start()

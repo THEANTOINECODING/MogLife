@@ -67,6 +67,7 @@ local NAMES = {
 	"WeeklyClaim", -- client -> serveur : (what: "Challenge" | "Bonus" | "Chest", index: number?) réclamer
 	"ColosseumTravel", -- serveur -> clients : ({ player, from: Vector3 }) un joueur monte dans un pilier de lumière
 	"PumpGodUpdate", -- serveur -> clients : combat du Dieu du Pump ({ state: "Start" | "Attack" | "Hit" | "BossHit" | ..., player, ... })
+	"SantaUpdate", -- serveur -> clients : combat de Swole Santa à la patinoire ({ state: "Start" | "Attack" | "Hit" | "Bell" | ..., player, ... })
 	"PumpGodRoll", -- client -> serveur : roulade pendant le combat du Dieu du Pump
 	"PumpGodFlex", -- client -> serveur : bouton FLEX appuyé (true) ou relâché (false) pendant ce combat
 	"PumpGodCheer", -- client -> serveur : un spectateur encourage le combattant (bouton des gradins)
@@ -180,6 +181,7 @@ return remotes :: {
 	WeeklyClaim: RemoteEvent,
 	ColosseumTravel: RemoteEvent,
 	PumpGodUpdate: RemoteEvent,
+	SantaUpdate: RemoteEvent,
 	PumpGodRoll: RemoteEvent,
 	PumpGodFlex: RemoteEvent,
 	PumpGodCheer: RemoteEvent,

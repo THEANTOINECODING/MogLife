@@ -87,6 +87,17 @@ Finale « **Soulever le traîneau** » : geste à **deux pouces en équilibre** 
 chaque bout du traîneau chargé de Santa ; la barre doit rester droite pendant qu'elle monte. Penché trop longtemps :
 le traîneau retombe, on recommence plus vite.
 
+**Réalisation (novembre 2026).** `SantaService` (serveur) tire et date les attaques, juge les coups d'après la
+position du joueur, pose les cloches et tient les vies ; `SantaController` dessine tout pour le combattant et les
+spectateurs (Santa animé par son squelette, zones au sol, cadeaux, boule de neige, traîneau, sucre d'orge, lanternes
+de la tempête, cloches) ; objets dans `src/client/SantaProps.luau`. Cloche touchée = 25 dégâts ; charge du traîneau
+→ Santa étourdi et une cloche tombe. Sortir de la piste : remis sur la glace (petite pénalité). Une seule patinoire,
+donc un seul combat à la fois. Finale : run `SleighLift` (6 paliers à réussir, 3 de marge, un raté = le traîneau
+plonge et blesse) ; le joueur soulève le traîneau avec Santa debout dedans (`BossFights/SleighLift.luau`). Défaite et
+victoire : `BossService.EndSeasonArena` (Cash et 15 % du Mog comme un boss de stade, D131 compris ; première victoire
+→ récompense). Studio : `DevCommands` « Santa » (Start, Round, Win, Lose, State, Heal) sans enjeu. Pas encore fait :
+glace glissante, sons propres au combat. Réglages ❓ dans `Config/Santa.luau` et `Balance.Minigames.SleighLift`.
+
 ## 5. Les récompenses
 
 - **Maison de Noël** (`Unlocks.XmasHouse`) : neige sur le toit, guirlandes lumineuses qui clignotent sur le toit et
