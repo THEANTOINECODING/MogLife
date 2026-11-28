@@ -36,7 +36,7 @@ local Christmas: Season = {
 		{
 			id = "ElfChief",
 			after = "Brayan",
-			mogRequired = 2_500,
+			mogRequired = 4_000, -- un peu au-dessus de Coach Turbo (3 800) : la maison de Noël se mérite
 			minigame = "Snowball",
 			interval = 2.1, -- un lancer par répétition (viser, tirer, lâcher)
 			skill = { perfect = 0.22, good = 0.5 },
@@ -46,7 +46,7 @@ local Christmas: Season = {
 		{
 			id = "Reindeer",
 			after = "NoLegs",
-			mogRequired = 25_000,
+			mogRequired = 40_000, -- un peu au-dessus de Block King (36 000)
 			minigame = "Antlers",
 			interval = 2.4, -- un angle à caler par répétition
 			skill = { perfect = 0.34, good = 0.48 },
@@ -56,7 +56,7 @@ local Christmas: Season = {
 		{
 			id = "Santa",
 			after = "PumpGod",
-			mogRequired = 100_000,
+			mogRequired = 120_000, -- au-delà du Dieu du Pump (85 000) : la tenue la plus chère du jeu
 			firstWinCash = 1_500,
 			styleReward = "SantaSuitTop", -- la tenue complète (haut + bas) est donnée par SeasonService
 			arena = true,

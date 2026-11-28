@@ -19,7 +19,10 @@ fois par la carte.
 """
 
 LAYOUT = {
-    "gate_y": -176.0,
+    "gate_y": -147.7,  # entre les deux bouts du Mur des Colosses (tools/seasons/christmas.py le vérifie)
+    "gate_half": 26.1,  # centre des tours du portail = bouts du mur
+    "gate_tower_r": 8.5,
+    "gate_spring": 34.0,  # naissance de l'arche du portail
     "lane_end": -46.0,
     "lane_width": 12.0,
     "plaza": (0.0, -14.0),
@@ -462,66 +465,171 @@ def ice_statue(K):
 
 
 # ------------------------------------------------------------------ grands éléments posés à leur place
+def arch_ring(K, center, r_in, r_out, depth, a0, a1, steps, spec, suffix=""):
+    """Arc épais (vu de face, dans le plan XZ) : anneau de r_in à r_out, de l'angle a0 à a1 (radians)."""
+    cx, cy, cz = center
+    bm = bmesh.new()
+    rows = []
+    for i in range(steps + 1):
+        a = a0 + (a1 - a0) * i / steps
+        c, sn = math.cos(a), math.sin(a)
+        rows.append([bm.verts.new((cx + c * r, cy + d, cz + sn * r))
+                     for r, d in ((r_in, -depth / 2), (r_out, -depth / 2), (r_out, depth / 2), (r_in, depth / 2))])
+    for i in range(steps):
+        for j in range(4):
+            jj = (j + 1) % 4
+            bm.faces.new((rows[i][j], rows[i][jj], rows[i + 1][jj], rows[i + 1][j]))
+    bm.faces.new(rows[0])
+    bm.faces.new(list(reversed(rows[-1])))
+    return K.add(_finish(bm), spec, suffix)
+
+
 def build_gate(P):
+    """Portail monumental de Swole Pole (D140 v2), entre les deux bouts du Mur des Colosses : deux tours sucre
+    d'orge coiffées d'un sapin décoré, arche de glace cerclée d'or, linteau en pain d'épices surmonté d'un haltère
+    doré géant et de l'étoile, couronne et cloche au milieu, sucres d'orge géants et deux bonshommes de neige gardiens."""
     K = Kit()
     y = LY["gate_y"]
-    half = 10.5
+    half = LY["gate_half"]  # centre des tours = bouts du mur
+    R = LY["gate_tower_r"]
+    spring = LY["gate_spring"]  # naissance de l'arche
+    inner = half - R  # demi-ouverture entre les tours
     for s in (-1, 1):
-        # Socle de pierre enneigé
-        K.add(box((s * half, y, 1.2), (4.2, 4.2, 2.4), bevel=0.2), "stonegrey")
-        K.add(box((s * half, y, 2.55), (4.4, 4.4, 0.5), bevel=0.2), "snow", "_Snow")
-        # Pilier sucre d'orge torsadé
-        pts = [(s * half, y, 2.6 + k * 0.4) for k in range(37)]
-        striped_tube(K, pts, 1.35, sides=16, stripes=3, twist=1.0)
-        K.add(sphere((s * half, y, 17.6), 1.6, 10, 6), "candywhite")
-        K.add(ico((s * half, y, 18.9), 1.3, 1, 0.1, 3 + s, squash=0.6), "snow", "_Snow")
-        K.add(sphere((s * half, y, 19.9), 0.7, 8, 6), "white", "_Gold")
-    # Arche : planche de pain d'épices bombée, glaçage, branches de sapin et guirlande
-    pts = []
-    for i in range(13):
-        t = i / 12
-        x = -half + 2 * half * t
-        z = 16.0 + math.sin(t * math.pi) * 4.0
-        pts.append((x, y, z))
-    for i in range(12):
-        a, b = Vector(pts[i]), Vector(pts[i + 1])
-        mid = (a + b) / 2
-        ang = math.degrees(math.atan2(b.z - a.z, b.x - a.x))
-        bm = box((0, 0, 0), ((b - a).length + 0.1, 1.6, 2.4))
-        rotate(bm, -ang, "Y")
-        K.add(move(bm, mid), "ginger")
-        ic = box((0, 0, 0), ((b - a).length + 0.1, 1.7, 0.4), bevel=0.1)
-        rotate(ic, -ang, "Y")
-        K.add(move(ic, mid + Vector((0, 0, 1.3))), "icing")
-        sn = box((0, 0, 0), ((b - a).length + 0.2, 1.9, 0.5), bevel=0.2)
-        rotate(sn, -ang, "Y")
-        K.add(move(sn, mid + Vector((0, 0, 1.65))), "snow", "_Snow")
-        for j in range(3):
-            K.add(ico(tuple(mid + Vector(((j - 1) * 0.7, -1.0, -1.3))), 0.55, 1, 0.2, i * 3 + j), "pine")
-        # gouttes de glaçage
-        for j in range(2):
-            K.add(sphere(tuple(mid + Vector(((j - 0.5) * 0.8, -0.82, 0.95))), (0.2, 0.12, 0.35), 5, 3), "icing")
-    garland(K, [tuple(Vector(p) + Vector((0, -1.25, -1.6))) for p in pts[::3]], 1.2, 0.5, 0, wire=False, r=0.34)
-    # Médaillon central : couronne + nœud + étoile
-    cz = 20.0
-    for j in range(16):
-        a = j / 16 * 2 * math.pi
-        K.add(ico((math.cos(a) * 2.4, y - 1.2, cz + math.sin(a) * 2.4), 0.75, 1, 0.2, 40 + j),
-              ("pinedark", "pine")[j % 2])
-    for j in range(8):
-        a = j / 8 * 2 * math.pi + 0.2
-        K.add(sphere((math.cos(a) * 2.4, y - 1.8, cz + math.sin(a) * 2.4), 0.32, 6, 4), "white", "_Gold")
+        cx = s * half
+        # Socle octogonal enneigé
+        K.add(cylinder((cx, y, 0), R + 2.5, 5, 8), "stonedark")
+        K.add(cylinder((cx, y, 5), R + 3.0, 1.2, 8, radius_top=R + 2.6), "snow", "_Snow")
+        # Fût sucre d'orge géant
+        striped_tube(K, [(cx, y, 6 + k * 2) for k in range(31)], R, sides=24, stripes=4, twist=0.6)
+        for z in (6.6, 36.0, 65.4):
+            K.add(torus((cx, y, z), R + 0.15, 0.6, 24, 5), "white", "_Gold")
+        # Fenêtres en ogive allumées, devant (ville) et derrière (village)
+        for z in (18.0, 46.0):
+            for d in (-1, 1):
+                wy = y + d * (R - 0.1)
+                K.add(box((cx, wy, z), (3.0, 0.8, 5.0), bevel=0.1), "white", "_Glow")
+                K.add(sphere((cx, wy, z + 2.5), (1.5, 0.4, 1.4), 10, 4), "white", "_Glow")
+                K.add(box((cx, wy + d * 0.25, z - 2.8), (4.2, 1.2, 0.6), bevel=0.1), "white", "_Gold")
+                K.add(box((cx, wy + d * 0.3, z - 2.4), (4.0, 1.4, 0.5), bevel=0.15), "snow", "_Snow")
+        # Balcon crénelé en pain d'épices
+        K.add(cylinder((cx, y, 66), R + 2.0, 2.4, 8), "gingerdark")
+        K.add(cylinder((cx, y, 68.4), R + 2.2, 0.5, 8), "icing")
+        for j in range(12):
+            a = 2 * math.pi * j / 12
+            mx, my = cx + math.cos(a) * (R + 1.3), y + math.sin(a) * (R + 1.3)
+            K.add(box((mx, my, 70.0), (2.2, 2.2, 2.8), bevel=0.15), ("candywhite", "candyred")[j % 2])
+            K.add(ico((mx, my, 71.6), 1.25, 1, 0.15, 90 + j, squash=0.5), "snow", "_Snow")
+        for j in range(8):
+            a0, a1 = 2 * math.pi * j / 8, 2 * math.pi * (j + 1) / 8
+            rr = R + 2.0
+            icicles(K, (cx + math.cos(a0) * rr, y + math.sin(a0) * rr, 66.0),
+                    (cx + math.cos(a1) * rr, y + math.sin(a1) * rr, 66.0), 4, length=2.6, seed=j + (s > 0) * 9)
+        # Sapin décoré sur la tour, avec son étoile
+        pine_tree(K, (cx, y, 67.0), 27.0, seed=11 + (s > 0), bulbs=True, ornaments=True, star=True)
+
+    # Le portail est en deux décors (Roblox : 20 000 triangles au plus par pièce) : les tours, puis l'arche
+    T, K = K, Kit()
+    # Arche de glace, cerclée d'or, neige dessus, glaçons et guirlande dessous
+    center = (0, y, spring)
+    arch_ring(K, center, inner, inner + 3.6, 7.0, 0, math.pi, 24, "white", "_Ice")
+    for d in (-1, 1):
+        arch_ring(K, (0, y + d * 3.6, spring), inner + 2.6, inner + 3.9, 0.6, 0, math.pi, 24, "white", "_Gold")
+        arch_ring(K, (0, y + d * 3.6, spring), inner - 0.3, inner + 0.5, 0.5, 0, math.pi, 24, "white", "_Gold")
+    arch_ring(K, center, inner + 3.5, inner + 4.4, 7.8, math.radians(28), math.radians(152), 16, "snow", "_Snow")
+    ring_pts = []
+    for i in range(17):
+        a = math.pi * i / 16
+        ring_pts.append((math.cos(a) * (inner - 0.6), y - 3.9, spring + math.sin(a) * (inner - 0.6)))
+    garland(K, ring_pts, 1.6, 0.35, 0, wire=False, r=0.45)
+    for i in range(16):
+        a0, a1 = math.pi * i / 16, math.pi * (i + 1) / 16
+        if 0.15 < a0 < math.pi - 0.3:
+            for d in (-2.4, 0.0, 2.4):
+                p0 = (math.cos(a0) * inner, y + d, spring + math.sin(a0) * inner - 0.1)
+                p1 = (math.cos(a1) * inner, y + d, spring + math.sin(a1) * inner - 0.1)
+                icicles(K, p0, p1, 1, length=2.2, seed=i * 5 + int(d))
+
+    # Linteau en pain d'épices entre les tours, glaçage festonné, neige
+    top = spring + inner + 3.2
+    K.add(box((0, y, top + 4.0), (2 * inner + 2, 7.2, 8.0), bevel=0.3), "ginger")
+    K.add(box((0, y, top + 8.3), (2 * inner + 3, 8.0, 0.8), bevel=0.3), "icing")
+    K.add(box((0, y, top + 9.0), (2 * inner + 3.4, 8.4, 0.9), bevel=0.4), "snow", "_Snow")
+    for i in range(14):
+        x = -inner + (i + 0.5) * (2 * inner) / 14
+        for d in (-1, 1):
+            K.add(sphere((x, y + d * 3.65, top + 7.6), (1.2, 0.3, 0.8), 8, 4), "icing")
+            K.add(sphere((x, y + d * 3.7, top + 1.0), 0.45, 6, 4), ("gumred", "gumgreen", "gumyellow", "gumblue")[i % 4])
+    for d in (-1, 1):
+        K.add(box((0, y + d * 3.7, top + 4.0), (2 * inner - 6, 0.4, 4.2), bevel=0.1), "gingerdark")
+        K.add(box((0, y + d * 3.85, top + 4.0), (2 * inner - 7, 0.3, 3.2), bevel=0.1), "candyred")
+
+    # Haltère doré géant posé sur le linteau, avec un gros nœud rouge, et l'étoile au-dessus
+    hz = top + 13.5
+    K.add(segment((-9.5, y, hz), (9.5, y, hz), 0.9, 12), "white", "_Gold")
+    for sx in (-1, 1):
+        for k, (rad, w) in enumerate(((4.2, 1.4), (3.4, 1.2))):
+            x = sx * (7.0 - k * 1.5)
+            K.add(cylinder((x - w / 2, y, hz), rad, w, 20, axis="X"), "coal")
+            K.add(cylinder((x - w / 2 - 0.05, y, hz), rad * 0.45, w + 0.1, 12, axis="X"), "white", "_Gold")
+        K.add(cylinder((sx * 9.4 - 0.4, y, hz), 1.3, 0.8, 12, axis="X"), "white", "_Gold")
+    for sx in (-1, 1):
+        bow = torus((0, 0, 0), 1.8, 0.65, 10, 5, axis="Y")
+        K.add(move(scale(bow, (1.3, 1, 0.8)), (sx * 2.0, y - 1.2, hz)), "candyred")
+        K.add(segment((sx * 0.6, y - 1.3, hz - 0.4), (sx * 2.4, y - 1.3, hz - 4.4), 0.5, 4, 0.3), "candyred")
+    K.add(sphere((0, y - 1.3, hz), 1.0, 8, 6), "candyred")
+    K.add(box((0, y, top + 10.6), (3.0, 3.0, 2.4), bevel=0.2), "gingerdark")
+    star_mesh(K, (0, y, hz + 10.0), 4.6)
+
+    # Couronne suspendue au milieu de l'arche, cloche dorée
+    cz = spring + inner - 8.5
+    K.add(segment((0, y - 3.0, spring + inner), (0, y - 3.0, cz + 4.2), 0.18, 4), "candyred")
+    for j in range(22):
+        a = j / 22 * 2 * math.pi
+        K.add(ico((math.cos(a) * 3.8, y - 3.0, cz + math.sin(a) * 3.8), 1.1, 1, 0.2, 140 + j),
+              ("pinedark", "pine", "pinelight")[j % 3])
+    for j in range(11):
+        a = j / 11 * 2 * math.pi + 0.15
+        K.bulb((math.cos(a) * 3.8, y - 3.9, cz + math.sin(a) * 3.8), j, 0.42)
+    K.add(cone((0, y - 3.0, cz - 2.2), 1.9, 3.2, 14), "white", "_Gold")
+    K.add(sphere((0, y - 3.0, cz + 1.0), 0.8, 8, 6), "white", "_Gold")
+    K.add(sphere((0, y - 3.0, cz - 2.5), 0.55, 8, 6), "white", "_Gold")
+    for sx in (-1, 1):
+        bow = torus((0, 0, 0), 1.2, 0.45, 8, 4, axis="Y")
+        K.add(move(scale(bow, (1.2, 1, 0.75)), (sx * 1.3, y - 3.9, cz - 3.9)), "candyred")
+
+    # Sucres d'orge géants qui encadrent l'ouverture, crosses vers le centre
     for s in (-1, 1):
-        bow = torus((0, 0, 0), 0.8, 0.3, 8, 4, axis="Y")
-        K.add(move(scale(bow, (1.2, 1, 0.7)), (s * 0.9, y - 1.9, cz - 2.4)), "candyred")
-        K.add(segment((s * 0.3, y - 1.9, cz - 2.6), (s * 0.9, y - 1.9, cz - 4.0), 0.22, 4, 0.12), "candyred")
-    K.add(sphere((0, y - 1.95, cz - 2.4), 0.45, 6, 4), "candyred")
-    star_mesh(K, (0, y - 0.4, cz + 4.6), 2.2)
-    # Sucres d'orge plantés et congères au pied
-    for s in (-1, 1):
-        candy_cane(K, (s * 14.5, y - 1.5, 0), 6.0, 0.4, yaw=180 if s < 0 else 0)
-        K.add(ico((s * 13.0, y + 1.0, 0), 2.4, 1, 0.2, 60 + s, squash=0.45), "snow", "_Snow")
+        pts = cane_points(34.0, 5.0, (s * (inner - 1.6), y - 5.6, 0), yaw=0 if s < 0 else 180)
+        pts = pts[:-14:3] + pts[-14:]  # tige : un point par mètre suffit
+        striped_tube(K, pts, 2.0, sides=12, stripes=2, twist=1.0)
+
     K.emit(P, "Season_Gate")
+    K = T
+    # Bonshommes de neige gardiens qui font les biceps devant chaque tour
+    for s in (-1, 1):
+        tmp = Kit()
+        snowman_mesh(tmp)
+        gx, gy = s * (half + 2.0), y - R - 9.0
+        for suffix, parts in tmp.parts.items():
+            for bm, spec in parts:
+                scale(bm, (2.4, 2.4, 2.4))
+                K.add(move(bm, (gx, gy, 6.2)), spec, suffix)
+        K.add(cylinder((gx, gy, 0), 5.5, 6.2, 10), "stonegrey")
+        K.add(cylinder((gx, gy, 6.0), 5.9, 0.6, 10), "snow", "_Snow")
+
+    # Cadeaux géants et congères au pied
+    r = random.Random(5)
+    for s in (-1, 1):
+        for k, (dx, dy, sz) in enumerate(((-1.0, -14.0, 4.2), (3.0, -13.0, 3.0), (1.0, -16.5, 2.4), (5.0, 12.5, 4.6),
+                                          (1.5, 14.0, 3.2))):
+            w = sz * r.uniform(0.9, 1.2)
+            gift_box(K, (s * (inner + 3.0 + dx), y + dy, 0), (w, w * r.uniform(0.85, 1.1), sz),
+                     ("giftred", "giftgreen", "giftblue", "giftpurple")[(k + (s > 0)) % 4], yaw=r.uniform(-25, 25))
+        for k in range(5):
+            a = 2 * math.pi * k / 5 + 0.3
+            K.add(ico((s * half + math.cos(a) * (R + 3.5), y + math.sin(a) * (R + 3.5), 0), r.uniform(2.4, 3.4), 1,
+                      0.2, 200 + k + (s > 0) * 7, squash=0.4), "snow", "_Snow")
+    K.emit(P, "Season_GateTowers")
 
 
 def build_lane(P):

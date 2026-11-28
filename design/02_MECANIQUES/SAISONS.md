@@ -18,6 +18,11 @@ Choix d'Antoine (22/11) :
 
 - **Place** : coin nord-est, à l'opposé du Colisée (sud-ouest). Une porte dans la haie de la ville, au coin, mène au
   village par une allée. Le Mur des Colosses fait le tour de la zone (un second cercle, comme autour du Colisée).
+  **Portail monumental** (novembre 2026, demande d'Antoine) entre les deux bouts du mur, là où le mur droit de la ville
+  rejoint le cercle du village : deux tours sucre d'orge de ~70 studs coiffées d'un sapin décoré, arche de glace
+  cerclée d'or, linteau en pain d'épices avec un haltère doré géant et une grande étoile, couronne et cloche au
+  milieu, sucres d'orge géants, deux bonshommes de neige gardiens qui font les biceps. Le mur de neige hors saison
+  ferme l'arche. `tools/seasons/christmas.py` vérifie que les tours tombent sur les bouts du mur.
 - **Ce qui reste d'une saison à l'autre** : l'emplacement, le mur, la porte, l'allée, l'arrêt de bus ; le moteur des
   boss de saison (`SeasonService`, `BossService`) ; la règle « fermée hors saison ».
 - **Ce qui change** : le contenu du dossier `world/Map/Season/` (généré par `tools/build_map.py`) et la saison
@@ -47,9 +52,9 @@ clignotent. Les effets s'éteignent loin de la caméra (téléphones).
 
 | Boss | Débloqué après | Mog demandé ❓ | Combat | Récompense de première victoire |
 |---|---|---:|---|---|
-| **Jingles, chef des lutins** | Brayan le Bronzé | 2 500 | Mog-off, mini-jeu `Snowball` | Maison de Noël + 150 Cash |
-| **Blitz, le renne bodybuildé** ❓ nom | Monsieur Pas-Les-Jambes | 25 000 | Mog-off, mini-jeu `Antlers` | Bois de renne et nez rouge (accessoire) + 400 Cash |
-| **Swole Santa** | Le Dieu du Pump | 100 000 | Combat à la patinoire + finale `SleighLift` | Tenue de Père Noël (qualité Robux) + 1 500 Cash |
+| **Jingles, chef des lutins** | Brayan le Bronzé | 4 000 | Mog-off, mini-jeu `Snowball` | Maison de Noël + 150 Cash |
+| **Blitz, le renne bodybuildé** ❓ nom | Monsieur Pas-Les-Jambes | 40 000 | Mog-off, mini-jeu `Antlers` | Bois de renne et nez rouge (accessoire) + 400 Cash |
+| **Swole Santa** | Le Dieu du Pump | 120 000 | Combat à la patinoire + finale `SleighLift` | Tenue de Père Noël (qualité Robux) + 1 500 Cash |
 
 - Nom du renne : « Rudolph the Red-Nosed Reindeer » est un personnage protégé ; on garde l'idée du nez rouge sous un
   nom original (Blitz, d'après Blitzen, renne d'un poème de 1823 libre de droits). ❓ Antoine peut en choisir un autre.

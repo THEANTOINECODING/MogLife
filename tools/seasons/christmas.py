@@ -279,14 +279,43 @@ def face_to(x, z, tx, tz):
     return math.degrees(math.atan2(-(tx - x), -(tz - z)))
 
 
+def gate_posts():
+    """Les deux bouts du Mur des Colosses autour du village (où le mur droit de la ville rejoint l'arc) : les
+    tours du portail sont posées dessus. Renvoie les points (x, z) du monde ; vérifie que le portail de Blender
+    (LAYOUT gate_y, gate_half) tombe bien dessus."""
+    t, (cx, cz), R = TOWN_WALL, SEASON_CENTER, SEASON_WALL
+    j = cz - math.sqrt(R * R - (t - cx) ** 2)
+    posts = [(j, t), (t, j)]
+    mid = ((posts[0][0] + posts[1][0]) / 2, (posts[0][1] + posts[1][1]) / 2)
+    dist = math.dist(mid, SEASON_CENTER)
+    half = math.dist(posts[0], posts[1]) / 2
+    assert abs(dist + SL["gate_y"]) < 0.5 and abs(half - SL["gate_half"]) < 0.5, (
+        f"portail mal placé : gate_y doit valoir {-dist:.1f} et gate_half {half:.1f} (props_season.py)")
+    return posts
+
+
 def season_gate(V):
-    """La porte (pièce Blender) et ce qui la fait vivre : mur de neige fermé hors saison, panneau, piliers solides."""
+    """Le portail monumental (deux pièces Blender, posé entre les deux bouts du Mur des Colosses) et ce qui le fait
+    vivre : mur de neige qui ferme l'arche hors saison, panneau sur le linteau, étoiles, collisions."""
+    gate_posts()
     y = SL["gate_y"]
-    c = season_pieces(V, "Season_Gate")
+    half, tower = SL["gate_half"], SL["gate_tower_r"]
+    inner = half - tower
+    spring = SL["gate_spring"]
+    lintel = spring + inner + 3.2
+    c = season_pieces(V, "Season_Gate") + season_pieces(V, "Season_GateTowers")
     for sx in (-1, 1):
-        c.append(collider(V, f"GatePier{sx}", (sx * 10.5, 10, y), (4.4, 20, 4.4)))
-    c.append(P(V, "SeasonGateWall", (0, 4.5, y), (17, 9, 3), SNOW, "Snow", tags=["SeasonGate"]))
-    c.append(fx_point(V, "SeasonSign", (0, 11.5, y - 1.5), "SeasonSign"))
+        c.append(round_collider(V, f"GateTower{sx}", (sx * half, 50, y), (tower + 2.5) * 2, 100))
+        c.append(round_collider(V, f"GateCane{sx}", (sx * (inner - 1.6), 17, y - 5.6), 4.2, 34))
+        c.append(round_collider(V, f"GateGuard{sx}", (sx * (half + 2.0), 12, y - tower - 9.0), 11.5, 24))
+        # étoile du sapin de chaque tour
+        c.append(fx_point(V, f"GateTowerStar{sx}", (sx * half, 97.4, y), "SeasonStar", {"Size": 2.3}))
+    # linteau : on ne passe pas par-dessus l'arche
+    c.append(collider(V, "GateLintel", (0, (spring + lintel + 10) / 2, y), (inner * 2 + 2, lintel + 10 - spring, 8)))
+    c.append(P(V, "SeasonGateWall", (0, spring / 2 + 3, y), (inner * 2 + 1, spring + 6, 4), SNOW, "Snow",
+               tags=["SeasonGate"]))
+    c.append(fx_point(V, "SeasonSign", (0, lintel + 4.0, y - 4.4), "SeasonSign"))
+    c.append(fx_point(V, "GateStar", (0, lintel + 23.5, y), "SeasonStar", {"Size": 4.6}))
     return c
 
 
@@ -364,7 +393,6 @@ def season_zone():
     c.append(fx_point(V, "GiantTreeFx", (px, 1.5, pz), "SeasonTreeFx", {"Height": 36.0, "Radius": 12.0}))
     c.append(fx_point(V, "GiantTreeStar", (px, 40.6, pz), "SeasonStar", {"Size": 3.0}))
     c.append(fx_point(V, "RinkTreeStar", (rx, 23.4, rz), "SeasonStar", {"Size": 1.8}))
-    c.append(fx_point(V, "GateStar", (0, 24.6, SL["gate_y"] - 0.4), "SeasonStar", {"Size": 2.0}))
     c.append(landmark(V, "SeasonIcon", (px, 52, pz), "Season"))
     # Allée : lanternes, barrières, sucres d'orge, bonshommes, sapins, statues de glace musclées à l'arrivée
     y0, y1 = SL["gate_y"] + 8, SL["lane_end"]

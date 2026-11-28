@@ -2081,6 +2081,8 @@ def wall_piece(F, name, prop, collide=False):
 def statue_wall():
     c = []
     M = WALL["module"]
+    # Bouts du mur où la saison pose son portail (tools/seasons/<saison>.py) : pas de pilier à brasero dedans
+    posts = globals()["gate_posts"]() if "gate_posts" in globals() else []
     for i, (p0, p1, inside) in enumerate(wall_outline()):
         mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]
         length = math.dist(p0, p1)
@@ -2120,6 +2122,8 @@ def statue_wall():
                            tags=["ColossusGlow"], attributes={"Kind": "Scepter"}, extra=INVISIBLE))
         # pilier sur la jonction de départ (le contour est fermé : chaque jonction est le départ d'un module)
         for j, (px, pz) in enumerate((p0,)):
+            if any(math.dist((px, pz), q) < 3 for q in posts):
+                continue
             G = Frame((px, GROUND, pz), yaw)
             c.append(decor(G, f"Wall{i}Pier{j}", (0, 0, -3.2), "StatueWall_Pier"))
             c.append(P(G, f"Wall{i}PierBlock{j}", (0, 80, -3.2), (WALL["pier"]["size"] + 2.6, 160,
