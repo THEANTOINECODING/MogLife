@@ -33,14 +33,15 @@ def build_bro(name, cfg):
     leg_x = hip_w * 0.28
     thigh_r = 0.17 + leg * 0.38
     calf_r = 0.12 + leg * 0.22
+    legc = cfg.get("leg_cell", "skin")  # boss de Noël : collants rayés, pantalon de Père Noël
     for s in sx:
         x = leg_x * s
         b.make(block((x, -0.18, foot_h / 2), (0.3 + leg * 0.25, 0.6 + leg * 0.3, foot_h), taper_top=0.85), "shoe")
         b.make(limb((x, 0, foot_h), (x, 0, knee_z), calf_r * 0.55, calf_r, calf_r * 0.72, mid_t=0.6,
-                    bulge_dir=(0, 1, 0), bulge=calf_r * 0.25), "skin")                               # mollet
-        b.make(lowsphere((x, -0.03, knee_z), (calf_r * 0.75, calf_r * 0.75, calf_r * 0.7), 6, 4), "skin")  # genou
+                    bulge_dir=(0, 1, 0), bulge=calf_r * 0.25), legc)                                 # mollet
+        b.make(lowsphere((x, -0.03, knee_z), (calf_r * 0.75, calf_r * 0.75, calf_r * 0.7), 6, 4), legc)  # genou
         b.make(limb((x, 0, knee_z), (x * 1.05, 0, hip_z), calf_r * 0.78, thigh_r, thigh_r * 0.9,
-                    bulge_dir=(0, -1, 0), bulge=thigh_r * 0.15), "skin")                             # cuisse
+                    bulge_dir=(0, -1, 0), bulge=thigh_r * 0.15), legc)                               # cuisse
         b.make(limb((x * 1.05, 0, hip_z + 0.05), (x, 0, hip_z - leg_len * 0.2), thigh_r * 1.05, thigh_r * 1.12,
                     thigh_r * 1.1), "shorts")                                                        # jambe de short
     b.make(lowsphere((0, 0.02, hip_z + 0.15), (hip_w * 0.5 + thigh_r * 0.4, cfg["torso_d"] * 0.48, 0.38)), "shorts")
@@ -70,31 +71,33 @@ def build_bro(name, cfg):
     head_r = cfg["head_r"]
     hy = -0.05 - cfg.get("head_fwd", 0.05 + trap * 0.35)
     head_z = top + 0.3 + head_r * 0.9 - trap * 0.12
+    human = cfg.get("head", "human") == "human"
+    mk = b.make if human else (lambda *a, **k: None)  # sans tête humaine : mesures seulement
     b.make(limb((0, 0.02, top - 0.1), (0, hy + 0.05, head_z - head_r * 0.7), neck_r, neck_r * 1.05, neck_r * 0.9), "skin")
-    b.make(lowsphere((0, hy, head_z), (head_r * 0.82, head_r * 0.95, head_r), 10, 8), "skin", front_cell="face")
+    mk(lowsphere((0, hy, head_z), (head_r * 0.82, head_r * 0.95, head_r), 10, 8), "skin", front_cell="face")
     jaw_w, jaw_h, jaw_fwd = cfg["jaw_w"], cfg["jaw_h"], cfg["jaw_fwd"]
     jaw_depth = head_r * 1.15 + jaw_fwd
     jaw_y = hy - head_r * 0.15 - jaw_fwd * 0.5
     jaw_z = head_z - head_r * 0.6 - jaw_h * 0.25
     jaw_front = jaw_y - jaw_depth / 2
     jaw_top = jaw_z + jaw_h / 2
-    b.make(block((0, jaw_y, jaw_z), (jaw_w, jaw_depth, jaw_h), taper_top=0.85), "skin", front_cell="face")   # mâchoire carrée
-    b.make(block((0, hy - head_r * 0.86, head_z + head_r * 0.3), (head_r * 1.35, 0.14, 0.12)), "brow")      # arcade + sourcils
+    mk(block((0, jaw_y, jaw_z), (jaw_w, jaw_depth, jaw_h), taper_top=0.85), "skin", front_cell="face")   # mâchoire carrée
+    mk(block((0, hy - head_r * 0.86, head_z + head_r * 0.3), (head_r * 1.35, 0.14, 0.12)), "brow")      # arcade + sourcils
     nose_y = min(hy - head_r * 0.88, jaw_front)
-    b.make(pyramid((0, nose_y, head_z - head_r * 0.05), (0, nose_y - head_r * 0.32, head_z - head_r * 0.22),
+    mk(pyramid((0, nose_y, head_z - head_r * 0.05), (0, nose_y - head_r * 0.32, head_z - head_r * 0.22),
                    head_r * 0.16, head_r * 0.22), "skin")                                                  # nez
     for s in sx:
-        b.make(block((head_r * 0.82 * s, hy + 0.02, head_z), (0.09, head_r * 0.35, head_r * 0.45)), "skin")   # oreilles
+        mk(block((head_r * 0.82 * s, hy + 0.02, head_z), (0.09, head_r * 0.35, head_r * 0.45)), "skin")   # oreilles
 
     # Bouche : lèvres + dents selon l'expression
     mouth = cfg.get("mouth", "grin")
     lips_h = jaw_h * (0.32 if mouth == "shout" else 0.2)
-    b.make(block((0, jaw_front - 0.03, jaw_z + jaw_h * 0.1), (jaw_w * 0.5, 0.07, lips_h)), "lips")
+    mk(block((0, jaw_front - 0.03, jaw_z + jaw_h * 0.1), (jaw_w * 0.5, 0.07, lips_h)), "lips")
     if mouth in ("grin", "shout"):
-        b.make(block((0, jaw_front - 0.07, jaw_z + jaw_h * (0.18 if mouth == "shout" else 0.1)),
+        mk(block((0, jaw_front - 0.07, jaw_z + jaw_h * (0.18 if mouth == "shout" else 0.1)),
                      (jaw_w * 0.42, 0.04, jaw_h * 0.1)), "teeth")
     elif mouth == "smug":
-        b.make(block((jaw_w * 0.1, jaw_front - 0.07, jaw_z + jaw_h * 0.12), (jaw_w * 0.22, 0.04, jaw_h * 0.06)), "teeth")
+        mk(block((jaw_w * 0.1, jaw_front - 0.07, jaw_z + jaw_h * 0.12), (jaw_w * 0.22, 0.04, jaw_h * 0.06)), "teeth")
 
     # Yeux : gros et exorbités, mais humains (iris coloré, paupières lourdes)
     eyes = cfg.get("eyes", [cfg.get("eye_r", 0.16)] * 2)
@@ -102,10 +105,10 @@ def build_bro(name, cfg):
     for s, r in zip(sx, eyes):
         ey = Vector((head_r * 0.36 * s, min(hy - head_r * 0.78, jaw_front + r * 0.8), max(head_z + head_r * 0.12, jaw_top + r * 0.7)))
         eye_pos[s] = ey
-        b.make(lowsphere(tuple(ey), (r, r * 0.85, r)), "white")
-        b.make(lowsphere((ey.x, ey.y - r * 0.78, ey.z - r * 0.05), (r * 0.5, r * 0.14, r * 0.5), 8, 4), "iris")
-        b.make(lowsphere((ey.x, ey.y - r * 0.88, ey.z - r * 0.05), (r * 0.22, r * 0.08, r * 0.22), 6, 4), "black")
-        b.make(half_sphere((ey.x, ey.y, ey.z + r * 0.18), (r * 1.06, r * 0.95, r * 0.95)), "skin")     # paupière lourde
+        mk(lowsphere(tuple(ey), (r, r * 0.85, r)), "white")
+        mk(lowsphere((ey.x, ey.y - r * 0.78, ey.z - r * 0.05), (r * 0.5, r * 0.14, r * 0.5), 8, 4), "iris")
+        mk(lowsphere((ey.x, ey.y - r * 0.88, ey.z - r * 0.05), (r * 0.22, r * 0.08, r * 0.22), 6, 4), "black")
+        mk(half_sphere((ey.x, ey.y, ey.z + r * 0.18), (r * 1.06, r * 0.95, r * 0.95)), "skin")     # paupière lourde
 
     # --- bras : en A, ou double biceps (« flex »)
     flex = cfg.get("pose") == "flex"

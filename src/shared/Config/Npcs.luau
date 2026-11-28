@@ -64,7 +64,8 @@ local Npcs: { [string]: Look } = {
 		head = 1,
 	},
 
-	-- Boss de saison (D140) : provisoires, en attendant leurs modèles (tools/blender/build_bosses.py)
+	-- Boss de saison (D140) : modèles à os dans ServerStorage.NpcModels (tools/blender/build_xmas_bosses.py) ; ces
+	-- couleurs ne servent que si le modèle manque
 	ElfChief = {
 		skin = rgb(255, 210, 180),
 		torso = rgb(40, 150, 70), -- veste de lutin verte

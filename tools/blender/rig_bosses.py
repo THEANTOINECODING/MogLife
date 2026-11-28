@@ -120,7 +120,8 @@ def rig_and_export(name, joints, zones, overrides=None):
         merged.from_mesh(m)
         bpy.data.meshes.remove(m)
         merged.verts.ensure_lookup_table()
-        bone = (overrides or {}).get(o.name.split(".")[0]) or bone_for(o, joints, zones)
+        # Pièce marquée dans son script (barbe, bonnet, bois des boss de Noël : propriété « bone »)
+        bone = (overrides or {}).get(o.name.split(".")[0]) or o.get("bone") or bone_for(o, joints, zones)
         counts[bone] = counts.get(bone, 0) + 1
         groups.setdefault(bone, []).extend(range(start, len(merged.verts)))
         if material is None and o.data.materials:
@@ -190,17 +191,20 @@ def rig_and_export(name, joints, zones, overrides=None):
 
 ONLY = globals().get("ONLY") or ["Kevin", "Brayan", "CoachTurbo", "NoLegs", "BlockKing", "PumpGod"]
 lib = run(os.path.join(ROOT, "build_bosses.py"), {"BOSSES_LIBRARY": True})
+# Boss de Noël (D140) : même corps, cases de texture et accessoires à part
+xmas = run(os.path.join(ROOT, "build_xmas_bosses.py"), {"XMAS_LIBRARY": True})
 offset = 0.0
 for name in ONLY:
     if name == "Kevin":
         run(os.path.join(ROOT, "build_kevin.py"))
         joints, zones, overrides = kevin_joints()
     else:
-        cfg = lib["BOSSES"][name]
+        src = xmas if name in xmas["XMAS_BOSSES"] else lib
+        cfg = src["XMAS_BOSSES"][name] if src is xmas else lib["BOSSES"][name]
         if name == "PumpGod":
             # Squelette au repos bras en A (le combat du Colisée l'anime ; il pose en double biceps quand il veut)
             cfg = dict(cfg, pose="a")
-        b = lib["build_bro"](name, cfg)
+        b = src["build_bro"](name, cfg)
         joints, zones = bro_joints(b.geo, cfg.get("scale", 1.0))
         overrides = None
     obj, arm = rig_and_export(name, joints, zones, overrides)
