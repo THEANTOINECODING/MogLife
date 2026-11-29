@@ -345,6 +345,59 @@ local StyleItems: { [string]: Item } = {
 			},
 		},
 	},
+
+	-- Saison de Noël (D140) : récompenses des boss de Swole Pole, jamais vendues. Blocs de secours seulement : les
+	-- vrais modèles par corps de stade restent à faire (tools/blender/build_style.py, puis import dans Studio).
+	ReindeerAntlers = {
+		category = "Accessory",
+		bossId = "Reindeer",
+		order = 10,
+		pieces = {
+			{ attach = "Head", size = V(0.12, 0.7, 0.12), offset = V(-0.32, 0.75, 0), color = rgb(150, 95, 55) },
+			{ attach = "Head", size = V(0.12, 0.7, 0.12), offset = V(0.32, 0.75, 0), color = rgb(150, 95, 55) },
+			{ attach = "Head", size = V(0.35, 0.1, 0.1), offset = V(-0.45, 0.95, 0), color = rgb(150, 95, 55) },
+			{ attach = "Head", size = V(0.35, 0.1, 0.1), offset = V(0.45, 0.95, 0), color = rgb(150, 95, 55) },
+			{
+				attach = "Head",
+				size = V(0.22, 0.22, 0.22),
+				offset = V(0, 0, -0.55),
+				color = rgb(235, 30, 40),
+				material = Enum.Material.Neon,
+				shape = Enum.PartType.Ball,
+			},
+		},
+	},
+	SantaSuitTop = {
+		category = "Top",
+		bossId = "Santa",
+		order = 99,
+		swatch = rgb(205, 35, 45),
+		pieces = {
+			torsoShell(rgb(205, 35, 45), 1),
+			{ attach = "UpperTorso", size = V(1.08, 0.14, 1.12), offset = V(0, -0.4, 0), color = rgb(25, 22, 20) },
+			{
+				attach = "UpperTorso",
+				size = V(0.22, 0.16, 0.08),
+				offset = V(0, -0.4, -0.56),
+				color = rgb(255, 205, 70),
+				material = Enum.Material.Metal,
+			},
+			{ attach = "Head", size = V(1.05, 0.3, 1.05), offset = V(0, 0.45, 0), color = rgb(250, 250, 255) },
+			{ attach = "Head", size = V(0.9, 0.6, 0.9), offset = V(0, 0.75, 0.1), color = rgb(205, 35, 45) },
+		},
+	},
+	SantaSuitBottom = {
+		category = "Bottom",
+		bossId = "Santa",
+		order = 99,
+		swatch = rgb(205, 35, 45),
+		pieces = {
+			{ attach = "LeftUpperLeg", size = V(1.1, 1, 1.1), offset = V(0, 0, 0), color = rgb(205, 35, 45) },
+			{ attach = "RightUpperLeg", size = V(1.1, 1, 1.1), offset = V(0, 0, 0), color = rgb(205, 35, 45) },
+			{ attach = "LeftFoot", size = V(1.2, 1.3, 1.2), offset = V(0, 0.3, 0), color = rgb(25, 22, 20) },
+			{ attach = "RightFoot", size = V(1.2, 1.3, 1.2), offset = V(0, 0.3, 0), color = rgb(25, 22, 20) },
+		},
+	},
 }
 
 -- Les nouvelles pièces restent indisponibles jusqu'à l'import et l'activation des 20 ensembles.

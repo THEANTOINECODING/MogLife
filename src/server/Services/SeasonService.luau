@@ -127,6 +127,9 @@ function SeasonService.Reward(player: Player, boss: Seasons.SeasonBoss)
 	if boss.styleReward then
 		data.StyleOwned[boss.styleReward] = true
 	end
+	for _, itemId in boss.styleBonus or {} do
+		data.StyleOwned[itemId] = true
+	end
 	StatsService.Refresh(player)
 	StyleService.Refresh(player)
 	if boss.unlockReward == "XmasHouse" then

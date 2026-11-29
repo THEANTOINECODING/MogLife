@@ -17,6 +17,7 @@ export type SeasonBoss = {
 	styleReward: string?, -- objet de style donné à la première victoire (Config/StyleItems.luau)
 	unlockReward: string?, -- déblocage donné à la première victoire (data.Unlocks[clé])
 	arena: boolean?, -- combat d'arène en direct (Swole Santa, SantaService) au lieu d'un Mog-off
+	styleBonus: { string }?, -- objets de style donnés en plus de styleReward (ex. le bas d'une tenue)
 }
 
 export type Season = {
@@ -58,7 +59,8 @@ local Christmas: Season = {
 			after = "PumpGod",
 			mogRequired = 120_000, -- au-delà du Dieu du Pump (85 000) : la tenue la plus chère du jeu
 			firstWinCash = 1_500,
-			styleReward = "SantaSuitTop", -- la tenue complète (haut + bas) est donnée par SeasonService
+			styleReward = "SantaSuitTop",
+			styleBonus = { "SantaSuitBottom" }, -- la tenue complète : le bas avec le haut
 			arena = true,
 		},
 	},
