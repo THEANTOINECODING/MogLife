@@ -451,6 +451,11 @@ local function onBossPrompt(info)
 		showPanel(name, line, rematch, Texts.Get("Boss.Fight"), Texts.Get("Boss.Later"))
 	elseif info.beaten then
 		showPanel(name, line, Texts.Get("Boss.Rematch"), Texts.Get("Boss.Fight"), Texts.Get("Boss.Later"))
+	elseif info.practice then
+		showPanel(name, line, Texts.Get("Boss.Practice"), Texts.Get("Boss.Fight"), Texts.Get("Boss.Later"))
+	elseif info.ready and info.arena and info.season then
+		local ready = Texts.Get("Boss.ReadyRink", { mog = mogLoss, cash = info.cashLoss })
+		showPanel(name, line, `{required}\n{ready}`, Texts.Get("Boss.Fight"), Texts.Get("Boss.Later"))
 	elseif info.ready and info.arena then
 		local ready = Texts.Get("Boss.ReadyArena", { mog = mogLoss })
 		showPanel(name, line, `{required}\n{ready}`, Texts.Get("Boss.Fight"), Texts.Get("Boss.Later"))

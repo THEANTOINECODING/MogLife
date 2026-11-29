@@ -12,6 +12,10 @@
 -- - Repliable (demande d'Antoine, 21/11) : une languette à flèche collée à droite de la colonne la fait glisser hors
 --   de l'écran (◀) puis revenir (▶). Repliée, la languette reste au bord gauche et garde une pastille rouge si une
 --   case en a une. Le choix vaut pour la session.
+-- - Téléphone (29/11/2026, comparaison avec Pet Simulator 99, Grow a Garden, Blox Fruits : 5 à 6 boutons sur 2
+--   colonnes au plus) : seules les cases principales restent (Boutique, Style, Flex, Récompenses, Club) avec une case
+--   « Plus » (⋯) qui déplie les autres (Maison, Maîtrise, Nouveautés, Inviter, Maisons, ⚙) ; elle porte la pastille
+--   rouge d'une case cachée. Toucher une case ou « Moins » replie. Ordinateur et tablette : toutes les cases.
 
 local CollectionService = game:GetService("CollectionService")
 local ContextActionService = game:GetService("ContextActionService")
@@ -52,6 +56,7 @@ type Entry = {
 	action: (tile: TextButton) -> (),
 	shown: (() -> boolean)?,
 	badge: (() -> boolean)?,
+	secondary: boolean?, -- téléphone : rangée derrière la case « Plus »
 }
 
 local gui: ScreenGui
@@ -69,6 +74,12 @@ local builtSize = 0
 local focused = false
 local tutorialActive = false
 local canInvite = false -- le compte peut inviter des amis (D126)
+local moreOpen = false -- téléphone : les cases secondaires sont dépliées
+
+-- Téléphone : cases secondaires derrière la case « Plus »
+local function compactMenu(): boolean
+	return Ui.isSmallScreen()
+end
 
 -- Une fenêtre est-elle déjà ouverte (ou une série, une scène) ? Les cases ne font alors rien
 local function busy(): boolean
@@ -127,6 +138,11 @@ local function build(size: number)
 			setFocus(false)
 			if not busy() then
 				entry.action(tile)
+				-- Téléphone : une case secondaire choisie replie la rangée « Plus »
+				if moreOpen and entry.id ~= "More" then
+					moreOpen = false
+					MenuController.Refresh()
+				end
 			end
 		end)
 		tiles[entry.id] = tile
@@ -182,9 +198,27 @@ local function layout()
 		return
 	end
 	local visible: { TextButton } = {}
+	local compact = compactMenu()
+	local more = tiles.More
+	if more then
+		local face = more:FindFirstChild("Face")
+		local icon = face and face:FindFirstChild("Icon")
+		local caption = more:FindFirstChild("Caption")
+		if icon and icon:IsA("TextLabel") then
+			icon.Text = Texts.Get(if moreOpen then "Menu.IconLess" else "Menu.IconMore")
+		end
+		if caption and caption:IsA("TextLabel") then
+			caption.Text = Texts.Get(if moreOpen then "Menu.Less" else "Menu.More")
+		end
+	end
 	for _, entry in entries do
 		local tile = tiles[entry.id]
 		local on = entry.shown == nil or entry.shown()
+		if compact and entry.secondary and not moreOpen then
+			on = false
+		elseif entry.id == "More" then
+			on = compact
+		end
 		tile.Visible = on
 		if on then
 			table.insert(visible, tile)
@@ -199,12 +233,15 @@ local function layout()
 		then area.Y * (if Ui.isPhonePortrait() then 0.62 else 0.66)
 		else area.Y - 16
 	local count = #visible
+	-- Le ⚙ : caché sur téléphone tant que « Plus » est replié
+	local gearShown = not compact or moreOpen
+	gear.Visible = gearShown
 	-- Hauteur avec `columns` colonnes : le ⚙ prend la place libre de la dernière rangée s'il y en a une, sinon une
 	-- petite rangée à lui
 	local function heightFor(columns: number): (number, boolean)
 		local rows = math.max(math.ceil(count / columns), 1)
 		local gearInRow = count % columns ~= 0
-		return rows * (size + rowGap) + (if gearInRow then 0 else gearSize), gearInRow
+		return rows * (size + rowGap) + (if gearInRow or not gearShown then 0 else gearSize), gearInRow
 	end
 	local columns, height, gearInRow = 1, 0, false
 	for tryColumns = 1, 3 do
@@ -378,6 +415,7 @@ local function buildGui()
 		},
 		{
 			id = "Home",
+			secondary = true,
 			icon = Texts.Get("Menu.IconHome"),
 			caption = Texts.Get("Menu.Home"),
 			color = Color3.fromRGB(245, 120, 35),
@@ -409,6 +447,7 @@ local function buildGui()
 		{
 			-- Maîtrise des machines (D139) : pastille après une montée de niveau pas encore vue
 			id = "Mastery",
+			secondary = true,
 			icon = Texts.Get("Menu.IconMastery"),
 			caption = Texts.Get("Menu.Mastery"),
 			color = Color3.fromRGB(255, 160, 25),
@@ -435,6 +474,7 @@ local function buildGui()
 		{
 			-- Nouveautés, pack de départ, groupe et codes (D131) : pastille tant que la version n'est pas vue
 			id = "News",
+			secondary = true,
 			icon = Texts.Get("Menu.IconNews"),
 			caption = Texts.Get("Menu.News"),
 			color = Color3.fromRGB(30, 170, 210),
@@ -448,6 +488,7 @@ local function buildGui()
 		{
 			-- Inviter des amis (D126) : ouvre l'invitation Roblox ; caché si le compte ne peut pas inviter
 			id = "Invite",
+			secondary = true,
 			icon = Texts.Get("Menu.IconInvite"),
 			caption = Texts.Get("Menu.Invite"),
 			color = Color3.fromRGB(40, 185, 110),
@@ -462,11 +503,34 @@ local function buildGui()
 		},
 		{
 			id = "Houses",
+			secondary = true,
 			icon = Texts.Get("Menu.IconHouses"),
 			caption = Texts.Get("Menu.Houses"),
 			color = Color3.fromRGB(135, 85, 235),
 			action = function()
 				HouseController.Open()
+			end,
+		},
+		{
+			-- Téléphone : déplie / replie les cases secondaires ; pastille si l'une d'elles en a une
+			id = "More",
+			icon = Texts.Get("Menu.IconMore"),
+			caption = Texts.Get("Menu.More"),
+			color = Color3.fromRGB(95, 85, 120),
+			action = function()
+				moreOpen = not moreOpen
+				layout()
+			end,
+			badge = function()
+				if moreOpen then
+					return false
+				end
+				for _, other in entries do
+					if other.secondary and other.badge and (other.shown == nil or other.shown()) and other.badge() then
+						return true
+					end
+				end
+				return false
 			end,
 		},
 	}

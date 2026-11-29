@@ -2,6 +2,14 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-11-29 — Demande d'Antoine : sur téléphone, les boosts de Mog et les icônes d'événement prennent trop de place
+
+- **D141 — HUD tactile allégé, sur le modèle des jeux observés dans `RECHERCHE_MENUS_2026-11-09.md`** (Pet Simulator 99 : grille de 2 × 3 icônes ; Steal a Brainrot, Blox Fruits : une courte colonne ; boosts en petites icônes à minuteur, détail au toucher).
+  - **Badges d'état** (`BoostController`, `Balance.StatusChips`) : sur écran tactile, les cinq bandeaux empilés (boost, repos, boost Robux, amis, Golden Pump Hour ; jusqu'à 5 × 250 × 32 pixels, presque la moitié de la hauteur d'un iPhone en paysage) deviennent une **rangée de pastilles de 46 pixels** sous les compteurs : icône, étiquette (x1.5, +10 %), minuteur, jauge. Toucher : le sac, la boutique, ou une bulle avec le texte complet. Ordinateur : inchangé.
+  - **Événement de ville** (`EventController`) : sur écran tactile, le bandeau de 340 pixels se range seul en pastille (icône et minuteur) 3 s après la consigne ; la toucher le rouvre.
+  - **Menu** (`MenuController`) : sur téléphone, 5 cases principales (Boutique, Style, Flex, Récompenses, Club) et une case « Plus » (⋯) qui déplie les autres (Maison, Maîtrise, Nouveautés, Inviter, Maisons, ⚙) ; elle porte leur pastille rouge. On passe de 10 cases (jusqu'à 3 colonnes × 4 rangées) à 6 cases (2 × 3). Les actions principales restent à une touche (règle 1 de la recherche). Tablette et ordinateur : inchangés. ❓ Le choix des 5 cases principales est à confirmer par Antoine.
+  - **Non vérifié à l'image** : Studio en arrière-plan ne rend rien (fenêtre 1 × 1, capture qui expire). Vérifié : aucune erreur, bonnes cases visibles en mode compact, bandeaux d'ordinateur inchangés. À regarder sur un vrai iPhone.
+
 ## 2026-11-22 — Demande d'Antoine : village de Noël à l'opposé du Colisée, trois boss, trois mini-jeux
 
 - **D140 — Zone de saison « Swole Pole » (Noël), conçue dans `02_MECANIQUES/SAISONS.md`.** Au coin nord-est, à l'opposé du Colisée ; remplaçable à chaque saison (Pâques, été…). Trois boss de saison qui ne font pas monter de stade : Jingles, chef des lutins (après Brayan, Mog-off `Snowball`), Blitz, le renne bodybuildé (après Monsieur Pas-Les-Jambes, Mog-off `Antlers`), Swole Santa (après le Dieu du Pump, combat à la patinoire et finale `SleighLift`). Récompenses : maison de Noël, bois de renne et nez rouge, tenue de Père Noël de qualité Robux. Choix d'Antoine : Mog-off + combat d'arène pour Santa ; ouverte du 1er décembre au 6 janvier (UTC) seulement ; décoration complète de la maison, activable ; défaites comme les boss de stade.

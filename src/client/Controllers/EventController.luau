@@ -1,6 +1,6 @@
 -- Événements de ville (EventService) côté client : petit bandeau en haut de l'écran (D106 : une ligne, icône, titre,
 -- ce qu'il reste à trouver, temps restant et sa jauge ; la consigne seulement les premières secondes) avec une croix ;
--- fermé, il laisse une pastille ronde qui le rouvre. Repères au-dessus des objets de l'événement pour les retrouver. Le spectacle dans le monde est joué par EventFxController (D100).
+-- fermé, il laisse une pastille ronde qui le rouvre. Sur écran tactile, il se range seul en pastille après l'annonce. Repères au-dessus des objets de l'événement pour les retrouver. Le spectacle dans le monde est joué par EventFxController (D100).
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -297,6 +297,16 @@ function EventController.Start()
 				pillTimer.Text = timerLabel.Text
 				if descLabel.Visible ~= (os.clock() < detailUntil) then
 					layoutBanner()
+				end
+				-- Écran tactile (29/11/2026) : après l'annonce, le bandeau se range tout seul en pastille (icône et
+				-- minuteur), comme les événements des gros jeux Roblox ; la toucher le rouvre quelques secondes
+				if
+					UserInputService.TouchEnabled
+					and not dismissed
+					and os.clock() >= detailUntil + BANNER.TouchCollapseAfter
+				then
+					dismissed = true
+					refreshBanner()
 				end
 				local total = math.max(current.endsAt - current.startedAt, 1)
 				timeBar.Size = UDim2.fromScale(math.clamp((current.endsAt - now) / total, 0, 1), 1)

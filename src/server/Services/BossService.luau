@@ -507,6 +507,15 @@ local function nearestSpot(player: Player, bossId: string): BasePart?
 	return nil
 end
 
+-- Studio : attribut DevPractice de ServerStorage = combat de Swole Santa d'entraînement (ni prérequis, ni enjeu,
+-- ni récompenses), pour essayer le combat avec n'importe quelle sauvegarde
+local function isPractice(state): boolean
+	return state.boss.arena == true
+		and state.season
+		and RunService:IsStudio()
+		and ServerStorage:GetAttribute("DevPractice") == true
+end
+
 local function onChallenge(player: Player, bossId: unknown)
 	if typeof(bossId) ~= "string" or fights[player] or MinigameService.IsBusy(player) then
 		return
@@ -525,9 +534,7 @@ local function onChallenge(player: Player, bossId: unknown)
 		return
 	end
 
-	-- Studio : attribut DevPractice de ServerStorage = combat de Swole Santa d'entraînement (ni prérequis, ni enjeu,
-	-- ni récompense), pour essayer le combat avec n'importe quelle sauvegarde
-	if state.boss.arena and state.season and RunService:IsStudio() and ServerStorage:GetAttribute("DevPractice") then
+	if isPractice(state) then
 		local started = SantaService.Dev(player, "Start")
 		Remotes.BossUpdate:FireClient(
 			player,
@@ -716,6 +723,11 @@ function BossService.ShowChallenge(player: Player, bossId: string)
 	if not state then
 		return
 	end
+	-- Studio (DevPractice) : combat de Swole Santa d'entraînement, annoncé comme prêt et sans enjeu
+	local practice = isPractice(state)
+	if practice then
+		state.ready, state.fightLoss, state.mogLoss, state.blockingBossId = true, 0, 0, nil
+	end
 	Remotes.BossPrompt:FireClient(player, {
 		bossId = bossId,
 		mogRequired = state.boss.mogRequired,
@@ -729,6 +741,7 @@ function BossService.ShowChallenge(player: Player, bossId: string)
 		drip = state.drip,
 		ascension = state.ascension,
 		season = state.season,
+		practice = practice or nil,
 	})
 end
 

@@ -125,10 +125,24 @@ return {
 	-- Interface vivante (D84) : compteurs qui défilent, icônes qui s'envolent vers le HUD
 	-- Bandeau des événements de ville (D106) : une ligne de Height pixels (+ DetailHeight pour la consigne, montrée
 	-- DetailSeconds secondes), Width de large hors téléphone en portrait ; position du haut en portrait / ordinateur
+	-- Pastilles d'état sur écran tactile (boost, repos, boost Robux, amis, Golden Pump Hour) : refonte du 29/11/2026
+	StatusChips = {
+		Size = 46, -- côté d'une pastille (pixels)
+		Gap = 10, -- écart entre deux pastilles (l'étiquette dépasse à droite)
+		TagWidth = 30,
+		TagHeight = 15,
+		LandscapeTop = 50, -- sous les compteurs, dans la rangée du haut (paysage)
+		PortraitTop = 106, -- sous la pastille d'objectif (portrait)
+		TooltipWidth = 260,
+		TooltipHeight = 28,
+		TooltipSeconds = 3,
+	},
+
 	EventBanner = {
 		Height = 48,
 		DetailHeight = 34,
 		DetailSeconds = 6,
+		TouchCollapseAfter = 3, -- écran tactile : secondes après la consigne avant que le bandeau se range en pastille
 		Width = 340,
 		PortraitTop = 106,
 		DesktopTop = 120,

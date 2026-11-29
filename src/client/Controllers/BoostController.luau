@@ -30,9 +30,6 @@ local StoreController
 
 local panel: Frame
 local list: ScrollingFrame
-local badge: TextButton
-local badgeLabel: TextLabel
-local badgeBar: Frame
 local bag: Frame
 local bagList: ScrollingFrame
 local bagHint: TextLabel
@@ -40,22 +37,10 @@ local cash = 0
 local stage = 1
 local active: { id: string?, endsAt: number } = { id = nil, endsAt = 0 }
 local stock: { [string]: number } = {}
--- Bien reposé (D111, meubles de la maison) : un second badge sous celui du boost
+-- Bien reposé (D111, meubles de la maison), boost de Mog acheté en Robux (D128), bonus d'équipe et Golden Pump Hour
+-- (D131) : affichés par les badges d'état (plus bas)
 local rest = { bonus = 0, endsAt = 0, home = false }
-local restBadge: Frame
-local restLabel: TextLabel
-local restBar: Frame
--- Boost de Mog acheté en Robux (D128) : un badge doré de plus ; le toucher ouvre l'onglet Boosts de la boutique
 local paid = { multiplier = 1, endsAt = 0, total = 1 } -- endsAt sur l'horloge locale (os.clock)
-local paidBadge: TextButton
-local paidLabel: TextLabel
-local paidBar: Frame
--- D131 : bonus d'équipe (amis présents) et Golden Pump Hour, rangés sous les autres badges
-local friendBadge: Frame
-local friendLabel: TextLabel
-local goldenBadge: Frame
-local goldenLabel: TextLabel
-local goldenBar: Frame
 
 local BoostController = {}
 
@@ -280,190 +265,286 @@ local function clock(seconds: number): string
 	return string.format("%d:%02d", math.floor(seconds / 60), math.floor(seconds % 60))
 end
 
+-- Badges d'état (boost, repos, boost Robux, amis, Golden Pump Hour). Deux formes :
+-- - ordinateur : des bandeaux empilés sous le HUD, avec le texte complet ;
+-- - écran tactile (refonte du 29/11/2026, comme les gros jeux Roblox) : une rangée de PASTILLES carrées sous les
+--   compteurs, icône + petite étiquette (x1.5, +10 %) + minuteur, et une jauge fine. Le toucher d'une pastille montre
+--   le texte complet dans une bulle (ou ouvre le sac / la boutique, comme avant). Cinq bandeaux de 250 × 32 prenaient
+--   près de la moitié de la hauteur d'un iPhone en paysage ; la rangée tient sur une ligne de 46 pixels.
+type Chip = {
+	frame: TextButton,
+	label: TextLabel,
+	bar: Frame,
+	icon: TextLabel,
+	tag: TextLabel,
+	time: TextLabel,
+	text: string,
+}
+type ChipState = { text: string, icon: string, tag: string, time: string, ratio: number }
+local CHIP = Balance.StatusChips
+local CHIP_ORDER = { "Boost", "Rest", "Paid", "Friend", "Golden" }
+local chips: { [string]: Chip } = {}
+local compact = false
+local barSize = UDim2.fromOffset(300, 32)
+local barPosition = UDim2.new(0.5, 0, 0, 118)
+local tooltip: TextLabel
+local tooltipUntil = 0
+
+local function showTooltip(chip: Chip)
+	tooltip.Text = chip.text
+	tooltip.Visible = true
+	tooltip.Position = chip.frame.Position + UDim2.fromOffset(0, chip.frame.Size.Y.Offset + 8)
+	tooltipUntil = os.clock() + CHIP.TooltipSeconds
+end
+
+local function placeChips(states: { [string]: ChipState? })
+	local visible: { Chip } = {}
+	for _, id in CHIP_ORDER do
+		local chip = chips[id]
+		local state = states[id]
+		chip.frame.Visible = state ~= nil
+		if state then
+			chip.text = state.text
+			chip.label.Text = state.text
+			chip.icon.Text = state.icon
+			chip.tag.Text = state.tag
+			chip.tag.Visible = compact and state.tag ~= ""
+			chip.time.Text = state.time
+			chip.bar.Size = UDim2.fromScale(math.clamp(state.ratio, 0, 1), 1)
+			table.insert(visible, chip)
+		end
+	end
+	if compact then
+		-- Rangée centrée sous les compteurs
+		local width = #visible * CHIP.Size + math.max(#visible - 1, 0) * CHIP.Gap
+		for index, chip in visible do
+			local x = -width / 2 + (index - 1) * (CHIP.Size + CHIP.Gap) + CHIP.Size / 2
+			chip.frame.Size = UDim2.fromOffset(CHIP.Size, CHIP.Size)
+			chip.frame.Position = barPosition + UDim2.fromOffset(x, 0)
+		end
+	else
+		for index, chip in visible do
+			chip.frame.Size = barSize
+			chip.frame.Position = barPosition + UDim2.fromOffset(0, (index - 1) * (barSize.Y.Offset + 4))
+		end
+	end
+	for _, chip in chips do
+		chip.label.Visible = not compact
+		chip.icon.Visible = compact
+		chip.time.Visible = compact
+	end
+	if os.clock() > tooltipUntil then
+		tooltip.Visible = false
+	end
+end
+
 local function updateBadge()
-	local remaining = active.endsAt - workspace:GetServerTimeNow()
+	local states: { [string]: ChipState? } = {}
+	local now = workspace:GetServerTimeNow()
+	local remaining = active.endsAt - now
 	local boost = active.id and Boosts[active.id]
 	local running = boost ~= nil and remaining > 0
 	local total = stockTotal()
 	-- Le sac seul (sans boost) se cache pendant les activités et les fenêtres
 	local locked = MinigameController.IsGameplayLocked() and not bag.Visible
-	badge.Visible = running or (total > 0 and not locked)
-	badge.Active = not locked
-	if running then
-		badgeLabel.Text = Texts.Get(if total > 0 then "Boost.ActiveBag" else "Boost.ActiveTimer", {
-			boost = Texts.Get(`Boost.{active.id}`),
-			multiplier = boost.mogMultiplier,
+	chips.Boost.frame.Active = not locked
+	if running and boost then
+		states.Boost = {
+			text = Texts.Get(if total > 0 then "Boost.ActiveBag" else "Boost.ActiveTimer", {
+				boost = Texts.Get(`Boost.{active.id}`),
+				multiplier = boost.mogMultiplier,
+				time = clock(remaining),
+				count = total,
+			}),
+			icon = Texts.Get("Boost.ChipActive"),
+			tag = Texts.Get("Boost.ChipMultiplier", { multiplier = boost.mogMultiplier }),
 			time = clock(remaining),
-			count = total,
-		})
-		badgeBar.Size = UDim2.fromScale(math.clamp(remaining / boost.duration, 0, 1), 1)
-		badgeBar.BackgroundColor3 = boost.color
-	else
-		badgeLabel.Text = Texts.Get("Boost.Snacks", { count = total })
-		badgeBar.Size = UDim2.fromScale(0, 1)
+			ratio = remaining / boost.duration,
+		}
+		chips.Boost.bar.BackgroundColor3 = boost.color
+	elseif total > 0 and not locked then
+		states.Boost = {
+			text = Texts.Get("Boost.Snacks", { count = total }),
+			icon = Texts.Get("Boost.ChipSnacks"),
+			tag = Texts.Get("Boost.ChipCount", { count = total }),
+			time = "",
+			ratio = 0,
+		}
 	end
 
-	local restLeft = rest.endsAt - workspace:GetServerTimeNow()
-	restBadge.Visible = rest.bonus > 0 and (rest.home or restLeft > 0)
-	if restBadge.Visible then
+	local restLeft = rest.endsAt - now
+	if rest.bonus > 0 and (rest.home or restLeft > 0) then
 		local percent = Format.Gain(rest.bonus * 100)
-		restLabel.Text = if rest.home
-			then Texts.Get("Rest.BadgeHome", { percent = percent })
-			else Texts.Get("Rest.Badge", { percent = percent, time = clock(restLeft) })
-		restBar.Size = UDim2.fromScale(if rest.home then 1 else math.clamp(restLeft / Balance.Rest.Duration, 0, 1), 1)
-		local below = if badge.Visible then badge.Size.Y.Offset + 4 else 0
-		restBadge.Position = badge.Position + UDim2.fromOffset(0, below)
-		restBadge.Size = badge.Size
+		states.Rest = {
+			text = if rest.home
+				then Texts.Get("Rest.BadgeHome", { percent = percent })
+				else Texts.Get("Rest.Badge", { percent = percent, time = clock(restLeft) }),
+			icon = Texts.Get(if rest.home then "Rest.ChipHome" else "Rest.ChipIcon"),
+			tag = Texts.Get("Boost.ChipPercent", { percent = percent }),
+			time = if rest.home then "" else clock(restLeft),
+			ratio = if rest.home then 1 else restLeft / Balance.Rest.Duration,
+		}
 	end
 
 	local paidLeft = paid.endsAt - os.clock()
-	paidBadge.Visible = paidLeft > 0
-	if paidBadge.Visible then
-		paidLabel.Text = Texts.Get("Store.BoostBadge", { multiplier = paid.multiplier, time = clock(paidLeft) })
-		paidBar.Size = UDim2.fromScale(math.clamp(paidLeft / paid.total, 0, 1), 1)
-		local below = (if badge.Visible then badge.Size.Y.Offset + 4 else 0)
-			+ (if restBadge.Visible then badge.Size.Y.Offset + 4 else 0)
-		paidBadge.Position = badge.Position + UDim2.fromOffset(0, below)
-		paidBadge.Size = badge.Size
+	if paidLeft > 0 then
+		states.Paid = {
+			text = Texts.Get("Store.BoostBadge", { multiplier = paid.multiplier, time = clock(paidLeft) }),
+			icon = Texts.Get("Store.BoostChipIcon"),
+			tag = Texts.Get("Boost.ChipMultiplier", { multiplier = paid.multiplier }),
+			time = clock(paidLeft),
+			ratio = paidLeft / paid.total,
+		}
 	end
 
-	-- Badges suivants : empilés sous ceux qui sont visibles
-	local step = badge.Size.Y.Offset + 4
-	local below = 0
-	for _, shown in { badge, restBadge, paidBadge } do
-		if shown.Visible then
-			below += step
-		end
-	end
 	local friendBonus = tonumber(player:GetAttribute("FriendBonus")) or 0
-	friendBadge.Visible = friendBonus > 0
-	if friendBadge.Visible then
-		friendLabel.Text = Texts.Get("Rewards.FriendBadge", { percent = friendBonus })
-		friendBadge.Position = badge.Position + UDim2.fromOffset(0, below)
-		friendBadge.Size = badge.Size
-		below += step
+	if friendBonus > 0 then
+		states.Friend = {
+			text = Texts.Get("Rewards.FriendBadge", { percent = friendBonus }),
+			icon = Texts.Get("Rewards.FriendChipIcon"),
+			tag = Texts.Get("Boost.ChipPercent", { percent = friendBonus }),
+			time = "",
+			ratio = 1,
+		}
 	end
-	local now = workspace:GetServerTimeNow()
+
 	local starts = tonumber(workspace:GetAttribute("GoldenHourStart")) or math.huge
 	local ends = tonumber(workspace:GetAttribute("GoldenHourEnd")) or math.huge
 	local golden = Rewards.GoldenHour
 	local goldenRunning = now >= starts and now < ends
-	goldenBadge.Visible = goldenRunning or (starts > now and starts - now <= golden.AnnounceBefore)
-	if goldenBadge.Visible then
-		goldenLabel.Text = if goldenRunning
-			then Texts.Get("Rewards.GoldenActive", { multiplier = golden.Multiplier, time = clock(ends - now) })
-			else Texts.Get("Rewards.GoldenSoon", { time = clock(starts - now) })
-		goldenBar.Size =
-			UDim2.fromScale(if goldenRunning then math.clamp((ends - now) / golden.Duration, 0, 1) else 0, 1)
-		goldenBadge.Position = badge.Position + UDim2.fromOffset(0, below)
-		goldenBadge.Size = badge.Size
+	if goldenRunning or (starts > now and starts - now <= golden.AnnounceBefore) then
+		states.Golden = {
+			text = if goldenRunning
+				then Texts.Get("Rewards.GoldenActive", { multiplier = golden.Multiplier, time = clock(ends - now) })
+				else Texts.Get("Rewards.GoldenSoon", { time = clock(starts - now) }),
+			icon = Texts.Get("Rewards.GoldenChipIcon"),
+			tag = if goldenRunning then Texts.Get("Boost.ChipMultiplier", { multiplier = golden.Multiplier }) else "",
+			time = clock(if goldenRunning then ends - now else starts - now),
+			ratio = if goldenRunning then (ends - now) / golden.Duration else 0,
+		}
 	end
 
 	-- D131 : une fenêtre d'un autre écran est ouverte (semaine, nouveautés, boutique…) : les badges ne la couvrent pas
 	if UIController.IsWindowOpen() and not panel.Visible and not bag.Visible then
-		for _, shown in { badge, restBadge, paidBadge, friendBadge, goldenBadge } do
-			shown.Visible = false
-		end
+		table.clear(states)
+		tooltipUntil = 0
 	end
+	placeChips(states)
 end
 
--- Contenu commun aux deux badges : jauge en bas et texte
-local function badgeContent(parent: GuiObject): (TextLabel, Frame)
+-- Un badge : bandeau (texte complet, jauge en bas) ou pastille (icône, étiquette, minuteur, jauge)
+local function makeChip(id: string, fill: Color3, accent: Color3, textColor: Color3?): Chip
+	local frame = Ui.create("TextButton", {
+		Name = `Status{id}`,
+		Text = "",
+		AutoButtonColor = true,
+		AnchorPoint = Vector2.new(0.5, 0),
+		BackgroundColor3 = fill,
+		BackgroundTransparency = 0.12,
+		Visible = false,
+	}, { Ui.corner(UDim.new(0, 10)), Ui.stroke(accent, 1.5, 0.2) })
 	local track = Ui.create("Frame", {
 		Name = "Track",
-		Position = UDim2.new(0, 4, 1, -6),
-		Size = UDim2.new(1, -8, 0, 3),
+		Position = UDim2.new(0, 5, 1, -6),
+		Size = UDim2.new(1, -10, 0, 3),
 		BackgroundColor3 = Color3.fromRGB(60, 60, 70),
-		Parent = parent,
+		BorderSizePixel = 0,
+		Parent = frame,
 	})
-	local bar = Ui.create("Frame", { Size = UDim2.fromScale(1, 1), Parent = track })
+	local bar = Ui.create("Frame", {
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = accent,
+		BorderSizePixel = 0,
+		Parent = track,
+	})
 	local label = Ui.label({
 		Position = UDim2.fromOffset(8, 2),
 		Size = UDim2.new(1, -16, 1, -8),
-		Parent = parent,
+		TextColor3 = textColor or Color3.new(1, 1, 1),
+		Parent = frame,
 	})
-	return label, bar
+	local icon = Ui.label({
+		Position = UDim2.fromScale(0.16, 0.05),
+		Size = UDim2.fromScale(0.68, 0.55),
+		Parent = frame,
+	})
+	local time = Ui.label({
+		Position = UDim2.new(0, 2, 0.58, 0),
+		Size = UDim2.new(1, -4, 0.3, 0),
+		TextColor3 = textColor or Color3.new(1, 1, 1),
+		Parent = frame,
+	})
+	Ui.outline(time, 1.5)
+	local tag = Ui.label({
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, 8, 0, -7),
+		Size = UDim2.fromOffset(CHIP.TagWidth, CHIP.TagHeight),
+		BackgroundTransparency = 0,
+		BackgroundColor3 = accent,
+		TextColor3 = Color3.fromRGB(30, 20, 10),
+		TextStrokeTransparency = 1,
+		ZIndex = 3,
+		Parent = frame,
+	})
+	Ui.corner(UDim.new(1, 0)).Parent = tag
+	local chip: Chip = { frame = frame, label = label, bar = bar, icon = icon, tag = tag, time = time, text = "" }
+	chips[id] = chip
+	return chip
 end
 
 local function buildGui()
 	local gui = Ui.create("ScreenGui", { Name = "Boosts", ResetOnSpawn = false, DisplayOrder = 4 })
 
-	-- Badge du boost en cours (ou du sac), juste sous le HUD central : un bouton qui ouvre le sac
-	badge = Ui.create("TextButton", {
-		Name = "ActiveBoost",
-		Text = "",
-		AutoButtonColor = true,
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 118),
-		Size = UDim2.fromOffset(300, 30),
-		BackgroundColor3 = Color3.fromRGB(25, 20, 40),
-		BackgroundTransparency = 0.15,
-		Visible = false,
-		Parent = gui,
-	}, { Ui.corner(UDim.new(0, 8)) })
-	badgeLabel, badgeBar = badgeContent(badge)
-	badge.Activated:Connect(function()
+	-- Boost en cours (ou sac) : ouvre le sac
+	local boostChip = makeChip("Boost", Color3.fromRGB(25, 20, 40), Color3.fromRGB(255, 200, 60))
+	boostChip.frame.Activated:Connect(function()
 		if bag.Visible then
 			BoostController.CloseBag()
 		else
 			BoostController.OpenBag()
 		end
 	end)
-
-	restBadge = Ui.create("Frame", {
-		Name = "Rested",
-		AnchorPoint = Vector2.new(0.5, 0),
-		BackgroundColor3 = Color3.fromRGB(25, 20, 40),
-		BackgroundTransparency = 0.15,
-		Visible = false,
-		Parent = gui,
-	}, { Ui.corner(UDim.new(0, 8)) })
-	restLabel, restBar = badgeContent(restBadge)
-	restBar.BackgroundColor3 = Color3.fromRGB(120, 200, 255)
-
-	paidBadge = Ui.create("TextButton", {
-		Name = "PaidBoost",
-		Text = "",
-		AutoButtonColor = true,
-		AnchorPoint = Vector2.new(0.5, 0),
-		BackgroundColor3 = Color3.fromRGB(70, 48, 12),
-		BackgroundTransparency = 0.1,
-		Visible = false,
-		Parent = gui,
-	}, { Ui.corner(UDim.new(0, 8)), Ui.stroke(Color3.fromRGB(255, 210, 60), 1.5, 0.2) })
-	paidLabel, paidBar = badgeContent(paidBadge)
-	paidLabel.TextColor3 = Color3.fromRGB(255, 225, 120)
-	paidBar.BackgroundColor3 = Color3.fromRGB(255, 210, 60)
-	paidBadge.Activated:Connect(function()
+	makeChip("Rest", Color3.fromRGB(25, 20, 40), Color3.fromRGB(120, 200, 255))
+	-- Boost Robux : ouvre l'onglet Boosts de la boutique
+	local paidChip =
+		makeChip("Paid", Color3.fromRGB(70, 48, 12), Color3.fromRGB(255, 210, 60), Color3.fromRGB(255, 225, 120))
+	paidChip.frame.Activated:Connect(function()
 		if StoreController and not MinigameController.IsGameplayLocked() then
 			StoreController.Open("Boosts")
 		end
 	end)
-
-	friendBadge = Ui.create("Frame", {
-		Name = "FriendBonus",
+	makeChip("Friend", Color3.fromRGB(16, 60, 40), Color3.fromRGB(90, 230, 140), Color3.fromRGB(170, 255, 200))
+	makeChip("Golden", Color3.fromRGB(90, 60, 0), Color3.fromRGB(255, 220, 80), Color3.fromRGB(255, 235, 140))
+	-- Bien reposé, amis, Golden Pump Hour : le toucher montre le texte complet (pastilles seulement)
+	for _, id in { "Rest", "Friend", "Golden" } do
+		local chip = chips[id]
+		chip.frame.Activated:Connect(function()
+			if compact then
+				showTooltip(chip)
+			end
+		end)
+	end
+	for _, id in CHIP_ORDER do
+		chips[id].frame.Parent = gui
+	end
+	tooltip = Ui.label({
+		Name = "StatusTooltip",
 		AnchorPoint = Vector2.new(0.5, 0),
-		BackgroundColor3 = Color3.fromRGB(16, 60, 40),
+		Size = UDim2.fromOffset(CHIP.TooltipWidth, CHIP.TooltipHeight),
 		BackgroundTransparency = 0.1,
+		BackgroundColor3 = Color3.fromRGB(20, 18, 30),
 		Visible = false,
+		ZIndex = 5,
 		Parent = gui,
-	}, { Ui.corner(UDim.new(0, 8)), Ui.stroke(Color3.fromRGB(90, 230, 140), 1.5, 0.2) })
-	local friendBar
-	friendLabel, friendBar = badgeContent(friendBadge)
-	friendLabel.TextColor3 = Color3.fromRGB(170, 255, 200)
-	friendBar.BackgroundColor3 = Color3.fromRGB(90, 230, 140)
-
-	goldenBadge = Ui.create("Frame", {
-		Name = "GoldenHour",
-		AnchorPoint = Vector2.new(0.5, 0),
-		BackgroundColor3 = Color3.fromRGB(90, 60, 0),
-		BackgroundTransparency = 0.05,
-		Visible = false,
-		Parent = gui,
-	}, { Ui.corner(UDim.new(0, 8)), Ui.stroke(Color3.fromRGB(255, 220, 80), 2, 0) })
-	goldenLabel, goldenBar = badgeContent(goldenBadge)
-	goldenLabel.TextColor3 = Color3.fromRGB(255, 235, 140)
-	goldenBar.BackgroundColor3 = Color3.fromRGB(255, 200, 40)
+	})
+	Ui.corner(UDim.new(0, 8)).Parent = tooltip
+	Ui.create("UIPadding", {
+		PaddingLeft = UDim.new(0, 8),
+		PaddingRight = UDim.new(0, 8),
+		PaddingTop = UDim.new(0, 4),
+		PaddingBottom = UDim.new(0, 4),
+		Parent = tooltip,
+	})
 
 	panel = Ui.panel({
 		Name = "Panel",
@@ -542,14 +623,18 @@ local function buildGui()
 	Ui.onBack(bagClose, BoostController.CloseBag)
 	gui.Parent = player:WaitForChild("PlayerGui")
 
-	-- Téléphone et tablette en paysage : le badge monte dans la rangée du haut, juste sous le HUD (D82). Placé sous
-	-- la barre de Roblox, il tombait au milieu d'un écran de téléphone.
+	-- Écran tactile : rangée de pastilles juste sous les compteurs (paysage : dans la rangée du haut, D82 ; portrait :
+	-- sous la pastille d'objectif). Ordinateur : bandeaux empilés sous le HUD.
 	Ui.watchViewport(function()
-		local touchLandscape = UserInputService.TouchEnabled and not Ui.isPhonePortrait()
+		local touch = UserInputService.TouchEnabled
+		local touchLandscape = touch and not Ui.isPhonePortrait()
 		gui.IgnoreGuiInset = touchLandscape
-		badge.Position = if touchLandscape then UDim2.new(0.5, 0, 0, 50) else UDim2.new(0.5, 0, 0, 118)
-		-- Au doigt, le badge est un bouton : assez haut pour être touché facilement
-		badge.Size = if touchLandscape then UDim2.fromOffset(250, 32) else UDim2.fromOffset(300, 32)
+		compact = touch
+		barPosition = if touchLandscape
+			then UDim2.new(0.5, 0, 0, CHIP.LandscapeTop)
+			elseif touch then UDim2.new(0.5, 0, 0, CHIP.PortraitTop)
+			else UDim2.new(0.5, 0, 0, 118)
+		updateBadge()
 	end)
 end
 
