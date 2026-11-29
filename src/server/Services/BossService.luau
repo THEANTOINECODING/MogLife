@@ -8,6 +8,8 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local PumpGod = require(ReplicatedStorage.Shared.Config.PumpGod)
@@ -520,6 +522,17 @@ local function onChallenge(player: Player, bossId: unknown)
 	end
 	local state = assess(player, bossId)
 	if not state then
+		return
+	end
+
+	-- Studio : attribut DevPractice de ServerStorage = combat de Swole Santa d'entraînement (ni prérequis, ni enjeu,
+	-- ni récompense), pour essayer le combat avec n'importe quelle sauvegarde
+	if state.boss.arena and state.season and RunService:IsStudio() and ServerStorage:GetAttribute("DevPractice") then
+		local started = SantaService.Dev(player, "Start")
+		Remotes.BossUpdate:FireClient(
+			player,
+			{ state = if started then "Arena" else "ArenaBusy", bossId = bossId, season = true }
+		)
 		return
 	end
 

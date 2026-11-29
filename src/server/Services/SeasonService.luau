@@ -13,6 +13,7 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local Seasons = require(ReplicatedStorage.Shared.Config.Seasons)
@@ -150,6 +151,11 @@ function SeasonService.Init(services)
 end
 
 function SeasonService.Start()
+	-- Studio : attribut DevSeason de ServerStorage ("Open" / "Close") = ouverture forcée dès le lancement
+	local devSeason = ServerStorage:GetAttribute("DevSeason")
+	if RunService:IsStudio() and (devSeason == "Open" or devSeason == "Close") then
+		forced = devSeason == "Open"
+	end
 	for _, plot in CollectionService:GetTagged(PLOT_TAG) do
 		stashDeco(plot)
 	end
