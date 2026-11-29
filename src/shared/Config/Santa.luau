@@ -15,6 +15,10 @@ return {
 	HitInvuln = 0.9, -- secondes sans dégâts après un coup reçu
 	StartDistance = 14, -- studs : le joueur est posé sur la glace à cette distance du centre, côté trône
 	BossInner = 8, -- studs : Santa reste loin du sapin du centre
+	HearRange = 150, -- studs : un spectateur plus près que ça entend les sons du combat
+	-- Glace glissante (SantaController, chez le combattant) : vitesse de réaction (par seconde) quand on pousse
+	-- (Grip) et quand on lâche (Glide) ; sous Stop (part de la vitesse de marche) on est arrêté
+	Ice = { Grip = 3, Glide = 1.1, Stop = 0.06, EdgeMargin = 6 },
 	Hop = { Chance = 0.55, Time = 1.1, Height = 7 }, -- Santa saute ailleurs sur la piste entre deux attaques
 
 	-- Une manche : vie de Santa, rythme des attaques (secondes entre deux), poids de tirage de chaque attaque

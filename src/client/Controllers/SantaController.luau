@@ -3,6 +3,9 @@
 -- et s'étourdit (son squelette, BossRig) ; les zones d'attaque au sol (PumpGod/Zones : jamais d'attaque sans zone) ;
 -- cadeaux, boule de neige, sucre d'orge, tempête ; cloches dorées à toucher ; barres de vie du combattant.
 -- Pendant la finale, c'est l'activité BossFights/SleighLift qui tient Santa (debout dans le traîneau soulevé).
+-- Sons (Config/Sounds.luau, Santa*) pour le combattant et les spectateurs proches, musique de boss pendant le combat
+-- (SoundController.SetArena). Glace glissante (Santa.Ice) : le combattant prend de l'élan et glisse avant de
+-- s'arrêter ; seulement chez lui (le serveur ne compte que sa position pour les coups, ça ne l'avantage pas).
 
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
@@ -20,6 +23,7 @@ local BossRig = require(script.Parent.Parent.BossFights.BossRig)
 local SantaProps = require(script.Parent.Parent.SantaProps)
 
 local localPlayer = Players.LocalPlayer
+local SoundController
 
 local GOLD = Color3.fromRGB(255, 205, 70)
 local RED = Color3.fromRGB(235, 60, 60)
@@ -71,6 +75,27 @@ local function rootOf(player: Player): BasePart?
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	return if root and root:IsA("BasePart") then root else nil
+end
+
+-- Le joueur voit-il la patinoire de près (spectateur) ?
+local function near(position: Vector3): boolean
+	local camera = workspace.CurrentCamera
+	return camera ~= nil and (camera.CFrame.Position - position).Magnitude < Santa.HearRange
+end
+
+-- Effet sonore du combat, pour le combattant et les spectateurs proches
+local function sfx(f: Fight?, name: string, pitch: number?)
+	if SoundController and f and (mine(f) or near(f.center)) then
+		SoundController.Play(name, pitch)
+	end
+end
+
+local function sfxAt(f: Fight, time: number, name: string, pitch: number?)
+	task.delay(math.max(time - serverNow(), 0), function()
+		if fight == f then
+			sfx(f, name, pitch)
+		end
+	end)
 end
 
 local function keep(f: Fight, thing: any)
@@ -286,6 +311,7 @@ local function onAttack(f: Fight, message)
 	local kind = message.kind
 	local start, impact = message.start, message.impact
 	f.pose = { kind = kind, start = start, impact = impact or start + 1 }
+	sfx(f, "SantaWarn")
 	if kind == "Gifts" then
 		local radius = message.radius
 		for _, drop in message.drops do
@@ -306,6 +332,7 @@ local function onAttack(f: Fight, message)
 				)
 				if t >= drop.impact then
 					connection:Disconnect()
+					sfx(f, "SantaGift")
 					Fx.GroundBurst(drop.at, radius, radius * 2.4, SNOW, 0.6)
 					Fx.Impact(drop.at + Vector3.new(0, 1, 0), 1)
 					task.delay(0.6, function()
@@ -317,6 +344,7 @@ local function onAttack(f: Fight, message)
 	elseif kind == "Snowball" then
 		local a, b = message.a, message.b
 		keep(f, Zones.Band(a, b, message.radius * 2, start, impact))
+		sfxAt(f, impact, "SantaRoll")
 		local ball = keep(f, SantaProps.Snowball(message.radius))
 		local unit = (b - a).Unit
 		local length = (b - a).Magnitude
@@ -342,6 +370,7 @@ local function onAttack(f: Fight, message)
 	elseif kind == "Cane" then
 		local from, to = message.from, message.to
 		keep(f, Zones.Band(from, to, message.width * 2, start, impact))
+		sfxAt(f, impact, "SantaWhoosh", 1.3)
 		local length = 5
 		local cane = keep(f, SantaProps.Cane(length))
 		local out = message.outTime
@@ -364,6 +393,7 @@ local function onAttack(f: Fight, message)
 		end)
 	elseif kind == "Blizzard" then
 		keep(f, Zones.Storm(message.at, message.radius, message.safes, message.safeRadius, start, impact))
+		sfxAt(f, impact, "SantaStorm")
 		local lanterns = {}
 		for _, safe in message.safes do
 			local lantern = keep(f, SantaProps.Lantern())
@@ -421,6 +451,7 @@ local function removeBell(f: Fight, id: number, taken: boolean)
 	f.bells[id] = nil
 	bell.zone:Destroy()
 	if taken then
+		sfx(f, "SantaBell")
 		Fx.Impact(bell.at + Vector3.new(0, 3, 0), 1.6)
 		Fx.GroundBurst(bell.at, 2, 12, GOLD, 0.5)
 		Fx.Float(bell.at + Vector3.new(0, 6, 0), Texts.Get("Santa.Ding"), GOLD, 150)
@@ -460,6 +491,9 @@ local function clear(f: Fight)
 		hud.Visible = false
 		banner.Visible = false
 	end
+	if SoundController then
+		SoundController.SetArena(false)
+	end
 end
 
 local handlers = {}
@@ -494,6 +528,9 @@ function handlers.Start(message)
 		sleigh = nil,
 	}
 	fight = f
+	if SoundController and (mine(f) or near(f.center)) then
+		SoundController.SetArena(true)
+	end
 	if mine(f) then
 		hud.Visible = true
 		setBar(hpFill, message.hp, message.maxHp)
@@ -515,6 +552,7 @@ function handlers.Move(message)
 			arrive = message.arrive,
 			style = message.style,
 		}
+		sfxAt(f, message.start, if message.style == "Charge" then "SantaCharge" else "SantaWhoosh", 0.8)
 		-- La charge : il tire son traîneau sous lui
 		if message.style == "Charge" then
 			local sleigh = keep(f, SantaProps.Sleigh(1.2))
@@ -570,6 +608,7 @@ function handlers.Dizzy(message)
 		end, message.ends)
 	)
 	Fx.Impact(f.body.Position, 1.5)
+	sfx(f, "SantaDizzy")
 	if mine(f) then
 		showBanner(Texts.Get("Santa.Dizzy"), 2)
 	end
@@ -593,6 +632,7 @@ function handlers.Hit(message)
 		return
 	end
 	local root = rootOf(f.player)
+	sfx(f, "SantaHurt")
 	if root then
 		Fx.Float(root.Position + Vector3.new(0, 4, 0), Texts.Get("Santa.Damage", { damage = message.damage }), RED)
 		Fx.GroundBurst(root.Position - Vector3.new(0, 2.5, 0), 2, 7, SNOW, 0.4)
@@ -608,6 +648,7 @@ function handlers.BossHit(message)
 		return
 	end
 	f.hitAt = os.clock()
+	sfx(f, "SantaPunch")
 	Fx.Float(
 		f.body.Position + Vector3.new(0, f.body.Size.Y / 2 + 2, 0),
 		Texts.Get("Santa.Damage", { damage = message.damage }),
@@ -629,6 +670,9 @@ function handlers.Finale(message)
 	f.pose = nil
 	for id in f.bells do
 		removeBell(f, id, false)
+	end
+	if (message.attempt or 0) == 0 then
+		sfx(f, "SantaCrowd", 1.1)
 	end
 	if mine(f) then
 		roundLabel.Text = Texts.Get("Santa.FinaleTitle")
@@ -657,6 +701,7 @@ function handlers.End(message)
 		showBanner(Texts.Get(if f.won then "Santa.Win" else "Santa.Lose"), message.delay, if f.won then GOLD else RED)
 	end
 	if f.won then
+		sfx(f, "SantaCrowd")
 		-- Pluie de confettis dorés et de neige
 		for k = 1, 8 do
 			task.delay(k * 0.15, function()
@@ -673,13 +718,49 @@ function handlers.End(message)
 	end)
 end
 
+-- ------------------------------------------------------------------ glace glissante
+-- Juste après les commandes de Roblox (qui donnent la direction voulue), on remplace le pas du joueur par une
+-- vitesse qui suit cette direction avec retard : on prend de l'élan, on glisse dans les virages et avant de s'arrêter.
+local slide = Vector3.zero
+
+local function iceStep(dt: number)
+	local f = fight
+	local character = localPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = rootOf(localPlayer)
+	local onIce = f ~= nil
+		and mine(f)
+		and not f.ended
+		and not f.finale
+		and humanoid ~= nil
+		and humanoid.WalkSpeed > 0
+		and root ~= nil
+		and ((root.Position - f.center) * Vector3.new(1, 0, 1)).Magnitude <= f.edge + Santa.Ice.EdgeMargin
+	if not onIce or not humanoid then
+		slide = Vector3.zero
+		return
+	end
+	local wanted = humanoid.MoveDirection * Vector3.new(1, 0, 1)
+	local rate = if wanted.Magnitude > 0.05 then Santa.Ice.Grip else Santa.Ice.Glide
+	slide = slide:Lerp(wanted, 1 - math.exp(-rate * dt))
+	if slide.Magnitude > 1 then
+		slide = slide.Unit
+	end
+	humanoid:Move(if slide.Magnitude < Santa.Ice.Stop then Vector3.zero else slide, false)
+end
+
 -- Le combat en cours (l'activité de la finale y trouve le modèle de Santa)
 function SantaController.Current(): Model?
 	return if fight then fight.model else nil
 end
 
+function SantaController.Init(controllers)
+	SoundController = controllers.SoundController
+end
+
 function SantaController.Start()
 	buildGui()
+	RunService:BindToRenderStep("SantaIce", Enum.RenderPriority.Input.Value + 1, iceStep)
 	Remotes.SantaUpdate.OnClientEvent:Connect(function(message)
 		if typeof(message) ~= "table" then
 			return

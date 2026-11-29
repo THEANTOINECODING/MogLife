@@ -55,6 +55,12 @@ local function check(player: Player)
 			give(player, badgeId)
 		end
 	end
+	local seasonBeaten = if typeof(data.SeasonBosses) == "table" then data.SeasonBosses else {}
+	for bossId, badgeId in Badges.SeasonBosses do
+		if seasonBeaten[bossId] == true then
+			give(player, badgeId)
+		end
+	end
 	for level, badgeId in Badges.Ascension do
 		if (data.Ascension or 0) >= level then
 			give(player, badgeId)

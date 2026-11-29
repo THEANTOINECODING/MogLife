@@ -27,6 +27,13 @@ return {
 		PumpGod = 0,
 	},
 
+	-- Boss de Noël battu au moins une fois (D140, data.SeasonBosses) : badges qui restent sur le profil toute l'année
+	SeasonBosses = {
+		ElfChief = 0,
+		Reindeer = 0,
+		Santa = 0,
+	},
+
 	-- Ascension (D139) : cran franchi (index = cran -> numéro du badge), 10 badges à créer
 	Ascension = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 

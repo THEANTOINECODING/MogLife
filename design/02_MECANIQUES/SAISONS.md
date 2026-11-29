@@ -101,8 +101,10 @@ de la tempête, cloches) ; objets dans `src/client/SantaProps.luau`. Cloche touc
 donc un seul combat à la fois. Finale : run `SleighLift` (6 paliers à réussir, 3 de marge, un raté = le traîneau
 plonge et blesse) ; le joueur soulève le traîneau avec Santa debout dedans (`BossFights/SleighLift.luau`). Défaite et
 victoire : `BossService.EndSeasonArena` (Cash et 15 % du Mog comme un boss de stade, D131 compris ; première victoire
-→ récompense). Studio : `DevCommands` « Santa » (Start, Round, Win, Lose, State, Heal) sans enjeu. Pas encore fait :
-glace glissante, sons propres au combat. Réglages ❓ dans `Config/Santa.luau` et `Balance.Minigames.SleighLift`.
+→ récompense). Studio : `DevCommands` « Santa » (Start, Round, Win, Lose, State, Heal) sans enjeu. Glace glissante
+(`Santa.Ice`, chez le combattant : élan et glissade avant l'arrêt) et sons du combat (`Sounds.Sfx.Santa*`, sons déjà
+vérifiés réutilisés, musique de boss) ajoutés le 29/11 ; vérifié que les sons se déclenchent, pas encore écouté ni
+glissé à l'écran. Badges des 3 boss : emplacements dans `Config/Badges.luau` (`SeasonBosses`), à créer par Antoine. Réglages ❓ dans `Config/Santa.luau` et `Balance.Minigames.SleighLift`.
 
 ## 5. Les récompenses
 

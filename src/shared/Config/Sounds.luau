@@ -61,6 +61,19 @@ return {
 		PumpGodPunch = { id = "rbxassetid://9113573976", volume = 0.4 }, -- coup porté au dieu (Pro Sound Effects)
 		PumpGodHurt = { id = "rbxassetid://9113573976", volume = 0.35, pitch = 0.7 }, -- le combattant est touché
 		PumpGodCrowd = { id = "rbxassetid://7755719721", volume = 0.25 }, -- la foule acclame
+		-- Combat de Swole Santa à la patinoire (D140, SantaController) : sons déjà vérifiés ci-dessus, réutilisés.
+		-- ❓ volumes et hauteurs de départ, pas encore écoutés.
+		SantaWarn = { id = "rbxassetid://9117060349", volume = 0.1, pitch = 1.2 }, -- une attaque s'annonce (bip)
+		SantaGift = { id = "rbxassetid://9118628772", volume = 0.3, pitch = 1.3 }, -- un cadeau s'écrase
+		SantaRoll = { id = "rbxassetid://9126283592", volume = 0.3, pitch = 0.75 }, -- la boule de neige géante roule
+		SantaWhoosh = { id = "rbxassetid://9120718279", volume = 0.28 }, -- sucre d'orge, saut de Santa
+		SantaCharge = { id = "rbxassetid://9120718279", volume = 0.35, pitch = 0.7 }, -- charge du traîneau
+		SantaStorm = { id = "rbxassetid://9126099928", volume = 0.25, pitch = 1.2 }, -- tempête de neige
+		SantaBell = { id = "rbxassetid://18448089848", volume = 0.45, pitch = 1.25 }, -- cloche dorée touchée (« ding »)
+		SantaHurt = { id = "rbxassetid://9113573976", volume = 0.35, pitch = 0.7 }, -- le joueur est touché
+		SantaPunch = { id = "rbxassetid://9113573976", volume = 0.4 }, -- Santa a mal
+		SantaDizzy = { id = "rbxassetid://9116394545", volume = 0.25, pitch = 0.8 }, -- Santa étourdi (scintillement)
+		SantaCrowd = { id = "rbxassetid://7755719721", volume = 0.25 }, -- les lutins acclament (victoire, finale)
 		-- Événements de ville (D100) : sons déjà vérifiés ci-dessus, réutilisés ❓ volumes à régler à l'oreille
 		EventStart = { id = "rbxassetid://9042409054", volume = 0.14, pitch = 1.15 }, -- fanfare courte
 		EventPickup = { id = "rbxassetid://134810204798705", volume = 0.3 }, -- haltère doré ramassé (cha-ching)
