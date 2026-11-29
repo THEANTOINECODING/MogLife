@@ -79,6 +79,12 @@ gauche/droite ; manette : stick (l'angle du stick).
 - Manche 2 : Blitz **force** : son angle glisse pendant qu'on le suit.
 - Manche 3 : **double prise** : deux angles à caler d'affilée, moins de temps.
 
+**Réalisation (29 novembre 2026).** `src/client/Minigames/Antlers.luau`, réglages dans `Balance.Minigames.Antlers` :
+le doigt tourne autour du cadran (n'importe où, sauf tout près du centre), nos bois suivent ; calés à 9° près
+pendant 0,35 s = CLAC. Perfect en moins de 1,1 s, Good ensuite, raté après 2,6 s. Un angle qui glisse ne se cale pas
+tout seul : il faut avoir tourné depuis son apparition. Vérifié en pilotant le module (inactif : raté ; lent : Good ;
+précis : Perfect, aux trois manches). Pas encore joué au doigt ni vu à l'écran. Réglages ❓.
+
 ### Swole Santa : combat à la patinoire, puis `SleighLift`
 Trois manches d'attaques à esquiver sur la glace (on glisse un peu) : cadeaux qui tombent (ombre au sol), boules de
 neige géantes qui roulent, charge du traîneau, sucres d'orge boomerang, tempête de neige où seuls les cercles de

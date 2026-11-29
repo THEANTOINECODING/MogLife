@@ -444,6 +444,26 @@ return {
 			SlideSpeed = 1.6,
 			SlideRange = 0.06,
 		},
+		-- Blitz (boss de saison, D140) : tourner pour caler nos bois sur les siens, puis tenir
+		Antlers = {
+			FirstDelay = 0.6, -- secondes avant le premier angle
+			Range = 70, -- degrés : angles de Blitz entre -Range et +Range (0 = droit)
+			MaxAngle = 90, -- nos bois ne tournent pas plus loin
+			MinMove = 35, -- degrés : un nouvel angle est au moins à cette distance du nôtre
+			Tolerance = 9, -- degrés d'écart acceptés pour la prise
+			HoldTime = 0.35, -- secondes à tenir calé
+			PerfectTime = 1.1, -- secondes (× timingScale) pour un Perfect, depuis l'apparition de l'angle
+			TimeLimit = 2.6, -- secondes (× 0,5 + 0,5 × timingScale) avant le raté
+			Gap = 0.4, -- secondes entre deux prises
+			Gain = 1, -- degrés de bois par degré de doigt autour du centre
+			MinRadius = 24, -- pixels : plus près du centre, le doigt ne fait pas tourner
+			KeySpeed = 170, -- degrés par seconde au clavier et au stick
+			ForceLevel = 1, -- manche 2 : Blitz force (son angle glisse)
+			ForceSpeed = 28, -- degrés par seconde
+			ForceChange = 0.9, -- secondes entre deux changements de sens
+			DoubleLevel = 2, -- manche 3 : double prise
+			DoubleTime = 1.5, -- temps donné pour les deux angles (× la limite d'un seul)
+		},
 		-- Coach Turbo : deux pistes, toucher le côté de la note quand elle touche la ligne
 		Beats = {
 			PanelHeight = 0.5, -- part de la hauteur de l'écran (panneau large, en bas)

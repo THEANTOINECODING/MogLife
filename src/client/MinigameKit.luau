@@ -794,7 +794,8 @@ end
 -- ------------------------------------------------------------------ main fantôme (première répétition guidée)
 
 -- Montre le geste avec une main au-dessus de `target` : "Tap" (appuyer), "Hold" (maintenir), "SwipeUp",
--- "SwipeDown", "SwipeLeft", "SwipeRight", "Drag" (glisser de gauche à droite), "Sides" (un pouce de chaque côté).
+-- "SwipeDown", "SwipeLeft", "SwipeRight", "Drag" (glisser de gauche à droite), "Sides" (un pouce de chaque côté),
+-- "Circle" (tourner autour du centre).
 -- Pour les jeux de timing, le jeu appelle GuideCue() au bon moment : la main appuie à cet instant.
 -- Visible les premières fois de la session pour chaque mini-jeu, jusqu'à la première réussite.
 function Kit:Guide(target: GuiObject, gesture: string)
@@ -837,6 +838,9 @@ function Kit:Guide(target: GuiObject, gesture: string)
 			local phase = (t * 1.1) % 1
 			position += direction * (0.34 * math.min(phase * 2, 1) - 0.12)
 			transparency = if phase > 0.7 then (phase - 0.7) / 0.3 else 0
+		elseif gesture == "Circle" then
+			-- Tourner : la main fait le tour du centre (molette)
+			position += Vector2.new(math.sin(t * 2.4), -math.cos(t * 2.4)) * 0.28
 		elseif gesture == "Hold" then
 			scale = 0.86 + 0.05 * math.sin(t * 6)
 		elseif gesture == "Sides" then
