@@ -42,9 +42,11 @@ LOOKS = (
     ("MarbleStatue", "marble statue", (0.94, 0.93, 0.90), (0.60, 0.60, 0.63), (0.95, 0.75, 0.25), "cape", "straight", "marble"),
     # D125 : tenue Robux « Démon des Enfers » (les huit tenues Robux sont construites par premium_looks.py)
     ("InfernalDemon", "infernal demon", (0.07, 0.045, 0.05), (0.52, 0.035, 0.045), (1.0, 0.22, 0.04), "armor", "straight", "panels"),
+    # D140 : tenue de Swole Santa (récompense du boss de Noël, construite par premium_looks.py comme les tenues Robux)
+    ("SantaSuit", "swole santa", (0.74, 0.05, 0.07), (0.97, 0.96, 0.93), (1.0, 0.78, 0.26), "puffer", "straight", "panels"),
 )
 PREMIUM_LOOKS = ("CosmicEmperor", "GoldenTitan", "NeonPhantom", "GymDragon", "EternalSun", "MechaMogger", "MarbleStatue",
-                 "InfernalDemon")  # D125 : refaites dans premium_looks.py
+                 "InfernalDemon", "SantaSuit")  # D125 : refaites dans premium_looks.py ; D140 : tenue de Santa
 SIGNATURE_LOOKS = ("GymDragon", "EternalSun", "MechaMogger", "MarbleStatue")  # D122
 FIRST_SIGNATURE = 23  # index de GymDragon dans LOOKS
 

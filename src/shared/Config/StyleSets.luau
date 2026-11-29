@@ -113,6 +113,8 @@ return {
 		MechaMogger = { Color3.fromRGB(35, 225, 255), Color3.fromRGB(215, 255, 255) },
 		MarbleStatue = { Color3.fromRGB(255, 200, 75), Color3.fromRGB(255, 245, 205) },
 		InfernalDemon = { Color3.fromRGB(255, 55, 15), Color3.fromRGB(255, 150, 30) },
+		-- D140 : tenue de Swole Santa (récompense du boss, StyleItems fxSet) : neige dorée et blanc glacé
+		SantaSuit = { Color3.fromRGB(255, 205, 90), Color3.fromRGB(220, 242, 255) },
 	},
 	-- D127 : couleur de peau prise par le corps quand on porte une pièce de la tenue (le voile de muscles reste
 	-- visible). Le haut colore le torse et les bras, le bas le bassin et les jambes ; la tête, le cou (dans la tête)
@@ -126,6 +128,7 @@ return {
 		MechaMogger = Color3.fromRGB(150, 162, 178),
 		MarbleStatue = Color3.fromRGB(236, 233, 224),
 		InfernalDemon = Color3.fromRGB(180, 45, 38),
+		SantaSuit = Color3.fromRGB(190, 30, 38), -- D140
 	},
 	SkinParts = {
 		Top = { "UpperTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm" },

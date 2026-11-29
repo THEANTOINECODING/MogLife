@@ -912,11 +912,12 @@ bpy.ops.export_scene.fbx(
     mesh_smooth_type="FACE", path_mode="RELATIVE", embed_textures=False,
 )
 print(f"{len(premium_objs)} pièces de tenues Robux exportées dans {premium_fbx}")
-# D126 : fichier de mise à jour = tenues Robux + coupes + barbes (un seul import dans Studio)
+# D126 : fichier de mise à jour = tenues Robux + coupes + barbes (un seul import dans Studio) ; D140 : + Noël
 HAIR_ITEMS = {"Banana", "Mullet", "Mohawk", "ShinyBald", "Pompadour", "Curly", "LongHair", "Bun", "Bob",
               "LumberBeard", "Goatee", "Handlebar", "ChinStrap"}
 CAPE_ITEMS = {"RoyalRumbleTop", "PaperCrownTop"}  # D128 : capes en Cash refaites
-update_objs = [o for o in style_objs if o.name.split("__")[1] in premium_items | HAIR_ITEMS | CAPE_ITEMS]
+XMAS_ITEMS = {"ReindeerAntlers"}  # D140 : récompense de Blitz (la tenue de Santa est dans premium_items)
+update_objs = [o for o in style_objs if o.name.split("__")[1] in premium_items | HAIR_ITEMS | CAPE_ITEMS | XMAS_ITEMS]
 for o in premium_objs:
     o.select_set(False)
 for o in update_objs:

@@ -47,6 +47,12 @@ def paint_accessory_cells(a):
     a.cell("acc_strap", 14, 1, lambda x, y: lit((0.28, 0.28, 0.32) if y % 8 else (0.4, 0.4, 0.45), y, 0.15))
     a.cell("acc_purple", 15, 1, lambda x, y: lit(noise((0.5, 0.18, 0.75), 0.02), y, 0.35))
     a.cell("acc_gem", 8, 2, lambda x, y: (1.0, 0.7, 0.75) if x + y < 14 else lit((0.85, 0.08, 0.2), y, 0.4))
+    # D140 : bois de renne (bois, pointes ivoire), nez rouge brillant, grelots d'or (rangée 14, après la tenue de Santa)
+    a.cell("acc_antler", 5, 14, lambda x, y: lit(noise((0.47, 0.29, 0.15) if (x + y // 3) % 5 else (0.38, 0.22, 0.11), 0.03),
+                                                  y, 0.25))
+    a.cell("acc_antler_tip", 6, 14, plain((0.93, 0.86, 0.7), 0.02, 0.25))
+    a.cell("acc_nose", 7, 14, lambda x, y: (1.0, 0.75, 0.75) if 6 <= x <= 10 and 20 <= y <= 25
+           else lit(noise((0.92, 0.06, 0.08), 0.015), y, 0.4))
     a.cell("acc_sock", 9, 2, lambda x, y: lit(noise((0.98, 0.98, 0.96), 0.012), y, 0.1))
 
 
@@ -416,3 +422,33 @@ def build_accessories(w, g):
                                      0.05 * k, 0.04 * k), "acc_gold")
     w.make("UpperTorso", lowsphere(tuple(crown + Vector((0, -0.05 * k, 0.05 * k))), (0.05 * k, 0.04, 0.05 * k), 6, 4),
            "acc_gem")
+
+    # -------- D140 : bois de renne de Blitz (récompense du boss de Noël) : deux grands bois ramifiés plantés sur le
+    # crâne, pointes ivoire, grelots d'or à la base, et le nez rouge brillant
+    w.start("ReindeerAntlers")
+    for sx in (-1, 1):
+        root = Vector((sx * r * 0.5, hy + r * 0.08, z + r * 0.78))
+        w.make("Head", lowsphere(tuple(root), (r * 0.22, r * 0.22, r * 0.15), 8, 5), "acc_antler")
+        out = Vector((sx * 0.55, 0.25, 1.0)).normalized()
+        length = r * 1.9 * k ** 0.5
+        thick = r * 0.17 * k ** 0.3
+        curl = (sx * 0.5, 0.45, -0.15)
+        w.make("Head", _horn(root, tuple(out), length, thick, curl, 7, 7), "acc_antler")
+        # Même trajet que la corne (premium_looks._horn) : les pointes partent de la vraie courbe
+        beam, d, q = [], out.copy(), root.copy()
+        for step in range(8):
+            beam.append(q.copy())
+            d = (d + Vector(curl) / 7).normalized()
+            q = q + d * (length / 7)
+        # Pointes : trois andouillers vers l'avant et le haut, le dernier ivoire ; la pointe du bois ivoire aussi
+        for n, (i, up) in enumerate(((2, 0.55), (4, 0.7), (6, 0.45))):
+            tine = (Vector((sx * 0.15, -0.55, 1.0)) * up + out * 0.35).normalized()
+            w.make("Head", _horn(beam[i], tuple(tine), length * (0.36 - 0.05 * n), thick * 0.62, (0, -0.25, 0.2), 5, 5),
+                   "acc_antler_tip" if n == 2 else "acc_antler")
+        w.make("Head", lowsphere(tuple(beam[-1]), (thick * 0.35, thick * 0.35, thick * 0.35), 6, 4), "acc_antler_tip")
+        w.make("Head", lowsphere(tuple(root + Vector((sx * r * 0.14, -r * 0.12, -r * 0.05))), (r * 0.15, r * 0.15, r * 0.15),
+                                 8, 5), "acc_gold")
+    centers, er = eyes(g)
+    nose_y = min(c.y for c in centers) - er * 1.1
+    nose_z = centers[0].z - max(er * 1.6, r * 0.24)
+    w.make("Head", lowsphere((0, nose_y, nose_z), (r * 0.17, r * 0.15, r * 0.15), 10, 7), "acc_nose")

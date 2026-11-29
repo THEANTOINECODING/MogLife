@@ -44,9 +44,14 @@ PREMIUM = {
     "InfernalDemon": dict(
         colors=((0.07, 0.045, 0.05), (0.52, 0.035, 0.045), (0.14, 0.11, 0.12), (0.025, 0.015, 0.02), (0.88, 0.82, 0.70)),
         silhouette="armor", lower="straight", glow=((1.0, 0.22, 0.04), (1.0, 0.60, 0.10))),
+    # D140 : tenue de Swole Santa, donnée par la victoire sur le boss (pas vendue) : velours rouge, fourrure blanche,
+    # or et vert sapin, neige dorée lumineuse
+    "SantaSuit": dict(
+        colors=((0.74, 0.05, 0.07), (0.97, 0.96, 0.93), (1.0, 0.78, 0.26), (0.05, 0.045, 0.045), (0.05, 0.33, 0.15)),
+        silhouette="puffer", lower="straight", glow=((1.0, 0.80, 0.35), (0.86, 0.95, 1.0))),
 }
 PREMIUM_ORDER = ("CosmicEmperor", "GoldenTitan", "NeonPhantom", "GymDragon",
-                 "EternalSun", "MechaMogger", "MarbleStatue", "InfernalDemon")
+                 "EternalSun", "MechaMogger", "MarbleStatue", "InfernalDemon", "SantaSuit")
 CHANNELS = ("base", "plate", "trim", "dark", "extra")
 GLOW_COLORS = {name: spec["glow"][0] for name, spec in PREMIUM.items()}
 GLOW_COLORS_B = {name: spec["glow"][1] for name, spec in PREMIUM.items()}
@@ -121,12 +126,23 @@ def paint_premium_cells(atlas):
                 elif name == "InfernalDemon" and channel == "extra":
                     # Corne : ivoire en haut, presque noire en bas de case (pointe)
                     c = _mix((0.12, 0.08, 0.07), rgb, v / 31)
+                elif name == "SantaSuit" and channel == "plate":
+                    # Fourrure : touffes douces, quelques mèches plus sombres
+                    tuft = _hash(u // 2, v // 2, 5)
+                    c = tuple(x * (0.9 + 0.1 * tuft) for x in c)
+                    if _hash(u, v, 9) > 0.93:
+                        c = tuple(x * 0.86 for x in c)
+                elif name == "SantaSuit" and channel == "base":
+                    # Velours : reflets doux en vagues
+                    c = _mix(c, (1, 0.6, 0.6), 0.08 * max(0.0, math.sin(u * 0.3 + v * 0.22)))
                 elif name == "EternalSun" and channel == "base":
                     # Soie : larges reflets doux
                     c = _mix(c, (1, 1, 1), 0.12 * max(0.0, math.sin(u * 0.4 + v * 0.1)))
                 return _clamp(c)
 
-            atlas.cell(f"prem_{name}_{channel}", 8 + index, 8 + row, painted)
+            # Les huit tenues Robux : colonnes 8 à 15, rangées 8 à 12 ; ensuite rangée 14, cinq cases par tenue
+            cx, cy = (8 + index, 8 + row) if index < 8 else ((index - 8) * 5 + row, 14)
+            atlas.cell(f"prem_{name}_{channel}", cx, cy, painted)
 
 
 # ------------------------------------------------------------------ formes
@@ -1105,6 +1121,98 @@ def _demon_bottom(K):
     K.make("LowerTorso_GlowTailDeco", sweep(pts[:5], [0.04 * k] * 5, 5), "trim")
 
 
+# ------------------------------------------------------------------ D140 : tenue de Swole Santa (récompense du boss)
+def _flake_bar(bm, a, b, width, depth):
+    """Barre plate de a à b (plan XZ, face vers l'avant -Y)."""
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    n = Vector((-d.z, 0, d.x)).normalized() * (width / 2)
+    y0, y1 = Vector((0, -depth / 2, 0)), Vector((0, depth / 2, 0))
+    quad = (a - n, b - n, b + n, a + n)
+    front = [bm.verts.new(q + y0) for q in quad]
+    back = [bm.verts.new(q + y1) for q in quad]
+    bm.faces.new(front[::-1])
+    bm.faces.new(back)
+    for k in range(4):
+        q = (k + 1) % 4
+        bm.faces.new((front[k], front[q], back[q], back[k]))
+
+
+def _snowflake(center, size, depth=0.03):
+    """Flocon à six branches face à l'avant (-Y), avec deux petites pointes sur chaque branche, low poly."""
+    c = Vector(center)
+    bm = bmesh.new()
+    width = 0.03 + size * 0.14
+    for n in range(6):
+        a = math.pi / 2 + n * math.pi / 3
+        d = Vector((math.cos(a), 0, math.sin(a)))
+        _flake_bar(bm, c, c + d * size, width, depth)
+        base = c + d * size * 0.58
+        for side in (-1, 1):
+            b2 = a + side * 0.8
+            _flake_bar(bm, base, base + Vector((math.cos(b2), 0, math.sin(b2))) * size * 0.32, width * 0.75, depth)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _santa(K, top):
+    T = K.torso("puffer")
+    chest, k = K.chest, K.k
+    J = K.J
+    neck = J["Neck"]
+    # Manteau de velours rouge : bande de fourrure blanche devant et à l'ourlet, boutons d'or lumineux
+    K.make("UpperTorso", T.patch(16.9, 19.1, 0.2, 12.6, 0.0, 0.085, 0.06), "plate")
+    K.make("UpperTorso", T.patch(0, 24, 0.0, 1.3, 0.0, 0.09, 0.06), "plate")
+    for i in (3.4, 6.4, 9.4):
+        K.make("UpperTorso", lowsphere(tuple(T.point(i, 18, 0.12)), (0.06 * k, 0.04, 0.06 * k), 8, 5), "trim", "Glow")
+    # Large ceinture noire à boucle d'or sur le manteau
+    K.make("UpperTorso", T.patch(0, 24, 1.6, 3.0, 0.0, 0.07, 0.04), "dark")
+    p = T.point(2.3, 18, 0.1)
+    K.make("UpperTorso", _rbox(p, (0.3 + chest * 0.08, 0.06, 0.24 + chest * 0.03), 0.4), "trim")
+    K.make("UpperTorso", _rbox(p + Vector((0, -0.035, 0)), (0.16 + chest * 0.05, 0.03, 0.11 + chest * 0.02), 0.4), "dark")
+    # Neige dorée : grand flocon lumineux sur le cœur, liserés d'or le long de la fourrure
+    K.make("UpperTorso", _snowflake(T.point(9.0, 20.4, 0.1), chest * 0.1), "trim", "Glow")
+    for j in (16.8, 19.2):
+        K.make("UpperTorso", T.line([(12.4, j), (3.2, j)], 0.09, 0.035, 0.02), "trim", "GlowB")
+    K.collar("plate", 0.2, 0.07)
+    # Épaules : coussins de fourrure et épaulettes d'or (on reste un Santa bodybuildé)
+    for side, sx in sides():
+        c, r = K.pauldron(side, sx, "base", layers=2, scale=1.05, glow="Glow")
+        K.make(side + "UpperArm", ring((c.x, c.y, c.z - r * 0.55), r * 1.18, 0.07, 0.09, 16), "plate")
+    K.bracers("plate", glow="GlowB")
+    K.gloves("dark", "trim")
+    # Courte cape rouge doublée de vert sapin, ourlet de fourrure, flocons d'or qui brillent
+    cape_y = max(row[6] for row in T.rows)
+    cape = Cape(chest, cape_y, neck.z - 0.04, K.cape_hem(0.15), 1.05, 1.7, pleats=4, scallop=0.04, hem_band=0.12)
+    K.cape(cape, "base", "extra", "plate", "trim", roll=0.08 * k)
+    for n, (s_, t_) in enumerate(((0.0, 0.3), (-0.55, 0.45), (0.55, 0.45), (0.0, 0.62), (-0.7, 0.72), (0.7, 0.72))):
+        p = cape.point(s_, t_, Cape.THICK / 2 + 0.03)
+        K.make(f"UpperTorso_GlowCape{cape.segment_of(t_)}Deco", _snowflake(p, (0.08 + 0.025 * (n % 2)) * k, 0.025), "trim")
+    # Bonnet de Père Noël : bandeau de fourrure, cône rouge qui retombe en arrière, pompon de neige lumineux
+    s = K.skull_c
+    band_z = K.eye_z + (K.head_hi.z - K.eye_z) * 0.62
+    rx = K.skull_r.x * 1.1
+    K.make("Head_Deco", ring((0, s.y, band_z), rx, 0.11, 0.16 + 0.03 * k, 18), "plate")
+    base = Vector((0, s.y, band_z + 0.06))
+    tip = Vector((rx * 0.35, s.y + K.skull_r.y * 1.25, band_z + K.skull_r.z * 0.55))
+    pts = [base, base + Vector((0, 0.05, K.skull_r.z * 0.55)), base + Vector((rx * 0.1, K.skull_r.y * 0.5, K.skull_r.z * 0.9)),
+           base.lerp(tip, 0.8) + Vector((0, 0, K.skull_r.z * 0.35)), tip]
+    K.make("Head_Deco", sweep([tuple(q) for q in pts], [rx * 0.98, rx * 0.8, rx * 0.5, rx * 0.25, rx * 0.1], 12), "base")
+    K.make("Head_GlowBDeco", lowsphere(tuple(tip + Vector((0, 0.03, -0.04))), (0.15 * k, 0.15 * k, 0.15 * k), 8, 6), "plate")
+
+
+def _santa_bottom(K):
+    ease = _bottom(K.w, K.body, K.g, K.c["base"], "straight", K.name)
+    H = K.hips(0.075)
+    K.belt(H, "dark", "trim", "Glow")
+    for side, sx in sides():
+        L = K.leg(side, ease, lower=True)
+        j = 0 if sx > 0 else 12
+        K.make(side + "LowerLeg", L.line([(1.0, j), (7.2, j)], 0.0, 0.06, 0.03), "trim", "Glow")
+    # Grandes bottes noires à revers de fourrure, boucle lumineuse
+    K.boots("dark", "plate", "GlowB", cuff=1.2)
+
+
 BUILDERS = {
     "CosmicEmperor": (_cosmic, _cosmic_bottom),
     "GoldenTitan": (_titan, _titan_bottom),
@@ -1114,6 +1222,7 @@ BUILDERS = {
     "MechaMogger": (_mecha, _mecha_bottom),
     "MarbleStatue": (_marble, _marble_bottom),
     "InfernalDemon": (_demon, _demon_bottom),
+    "SantaSuit": (_santa, _santa_bottom),
 }
 
 

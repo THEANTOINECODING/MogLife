@@ -219,7 +219,8 @@ function Look.GlowColor(itemId: string, tint: string?): Color3?
 		return nil
 	end
 	local item = StyleItems[itemId]
-	local colors = item and item.setId and StyleSets.Glow[item.setId]
+	local fxSet = item and (item.setId or item.fxSet)
+	local colors = fxSet and StyleSets.Glow[fxSet]
 	if not colors then
 		return nil
 	end
@@ -283,7 +284,8 @@ function Look.Pieces(bodyKey: string, look: LookData, items: { string }, options
 			elseif item.category == "Bottom" then
 				hasBottom = true
 			end
-			local skin = item.setId and StyleSets.Skin[item.setId]
+			local fxSet = item.setId or item.fxSet
+			local skin = fxSet and StyleSets.Skin[fxSet]
 			local parts = skin and StyleSets.SkinParts[item.category]
 			for _, part in parts or {} do
 				setSkin[part] = skin

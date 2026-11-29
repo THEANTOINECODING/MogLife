@@ -26,6 +26,9 @@ export type Item = {
 	pieces: { Piece },
 	swatch: Color3?, -- couleur d'aperçu si l'objet n'a pas de blocs de secours
 	setId: string?, -- ensemble auquel appartient la pièce
+	-- D140 : néons et peau d'une tenue (StyleSets.Glow / Skin) pour une pièce qui n'est pas dans un ensemble vendu
+	-- (la tenue de Swole Santa, donnée par le boss)
+	fxSet: string?,
 	reward: string?, -- exclusif sans prix ni boss (D139) : clé de texte qui dit comment l'obtenir
 }
 
@@ -372,6 +375,7 @@ local StyleItems: { [string]: Item } = {
 		bossId = "Santa",
 		order = 99,
 		swatch = rgb(205, 35, 45),
+		fxSet = "SantaSuit",
 		pieces = {
 			torsoShell(rgb(205, 35, 45), 1),
 			{ attach = "UpperTorso", size = V(1.08, 0.14, 1.12), offset = V(0, -0.4, 0), color = rgb(25, 22, 20) },
@@ -391,6 +395,7 @@ local StyleItems: { [string]: Item } = {
 		bossId = "Santa",
 		order = 99,
 		swatch = rgb(205, 35, 45),
+		fxSet = "SantaSuit",
 		pieces = {
 			{ attach = "LeftUpperLeg", size = V(1.1, 1, 1.1), offset = V(0, 0, 0), color = rgb(205, 35, 45) },
 			{ attach = "RightUpperLeg", size = V(1.1, 1, 1.1), offset = V(0, 0, 0), color = rgb(205, 35, 45) },

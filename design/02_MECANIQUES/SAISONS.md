@@ -114,3 +114,15 @@ glissé à l'écran. Badges des 3 boss : emplacements dans `Config/Badges.luau` 
 - **Bois de renne et nez rouge** (accessoire, catégorie Accessory) : se porte comme les autres objets de style.
 - **Tenue de Père Noël** : ensemble complet (haut, bas) au niveau des tenues Robux (silhouette, détails, effet
   « neige dorée » visible par tous), jamais vendu. Bonnet compris.
+
+**Réalisation des modèles (29/11/2026).** Construits sur les 14 corps de stade par `tools/blender/build_style.py`
+(lancé sans écran : `blender -b assets/blender/wardrobe.blend --python tools/blender/build_style.py`) :
+- bois de renne : `accessories.py` (deux bois ramifiés, pointes ivoire, grelots d'or, nez rouge brillant) ;
+- tenue de Swole Santa : `premium_looks.py`, `SantaSuit` (manteau de velours à fourrure, ceinture à boucle d'or,
+  flocon et boutons lumineux, courte cape doublée de vert avec flocons d'or lumineux, bonnet à pompon lumineux ;
+  pantalon, ceinture, bottes à revers de fourrure). Néons et peau : `StyleSets.Glow/Skin.SantaSuit`, reliés par
+  `StyleItems.fxSet` (la tenue n'est pas un ensemble vendu).
+Pour les voir dans le jeu : importer `assets/export/characters/MogLife_Update.fbx` dans Studio, puis lancer
+`tools/install_characters.luau` (qui active `StylePieces.pending.luau`). Avant l'import, seuls les blocs de secours
+existent (sur un avatar Roblox sans corps de stade). Pas d'effet de particules « neige dorée » en plus des néons :
+❓ à ajouter si Antoine le veut (Auras / Footsteps comme les tenues Robux).
