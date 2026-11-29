@@ -1728,58 +1728,6 @@
    }
   },
   {
-   "name": "SeasonGateWall",
-   "className": "Part",
-   "properties": {
-    "Anchored": true,
-    "Size": [
-     36.2,
-     40.0,
-     4
-    ],
-    "CFrame": {
-     "CFrame": {
-      "position": [
-       225.56,
-       20.1,
-       225.56
-      ],
-      "orientation": [
-       [
-        0.707107,
-        0.0,
-        0.707107
-       ],
-       [
-        0.0,
-        1.0,
-        0
-       ],
-       [
-        -0.707107,
-        0.0,
-        0.707107
-       ]
-      ]
-     }
-    },
-    "Color": {
-     "Color3uint8": [
-      244,
-      248,
-      255
-     ]
-    },
-    "Material": "Snow",
-    "CanCollide": true,
-    "Tags": {
-     "Tags": [
-      "SeasonGate"
-     ]
-    }
-   }
-  },
-  {
    "name": "SeasonSign",
    "className": "Part",
    "properties": {

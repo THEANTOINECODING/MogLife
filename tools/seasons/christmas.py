@@ -312,8 +312,7 @@ def season_gate(V):
         c.append(fx_point(V, f"GateTowerStar{sx}", (sx * half, 97.4, y), "SeasonStar", {"Size": 2.3}))
     # linteau : on ne passe pas par-dessus l'arche
     c.append(collider(V, "GateLintel", (0, (spring + lintel + 10) / 2, y), (inner * 2 + 2, lintel + 10 - spring, 8)))
-    c.append(P(V, "SeasonGateWall", (0, spring / 2 + 3, y), (inner * 2 + 1, spring + 6, 4), SNOW, "Snow",
-               tags=["SeasonGate"]))
+    # pas de mur de neige dans l'arche (demande d'Antoine, novembre 2026) : le village reste ouvert toute l'année
     c.append(fx_point(V, "SeasonSign", (0, lintel + 4.0, y - 4.4), "SeasonSign"))
     c.append(fx_point(V, "GateStar", (0, lintel + 23.5, y), "SeasonStar", {"Size": 4.6}))
     return c

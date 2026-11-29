@@ -21,14 +21,14 @@ Choix d'Antoine (22/11) :
   **Portail monumental** (novembre 2026, demande d'Antoine) entre les deux bouts du mur, là où le mur droit de la ville
   rejoint le cercle du village : deux tours sucre d'orge de ~70 studs coiffées d'un sapin décoré, arche de glace
   cerclée d'or, linteau en pain d'épices avec un haltère doré géant et une grande étoile, couronne et cloche au
-  milieu, sucres d'orge géants, deux bonshommes de neige gardiens qui font les biceps. Le mur de neige hors saison
-  ferme l'arche. `tools/seasons/christmas.py` vérifie que les tours tombent sur les bouts du mur.
+  milieu, sucres d'orge géants, deux bonshommes de neige gardiens qui font les biceps. L'arche reste toujours ouverte
+  (plus de mur de neige, demande d'Antoine du 29 novembre 2026). `tools/seasons/christmas.py` vérifie que les tours tombent sur les bouts du mur.
 - **Ce qui reste d'une saison à l'autre** : l'emplacement, le mur, la porte, l'allée, l'arrêt de bus ; le moteur des
   boss de saison (`SeasonService`, `BossService`) ; la règle « fermée hors saison ».
 - **Ce qui change** : le contenu du dossier `world/Map/Season/` (généré par `tools/build_map.py`) et la saison
   décrite dans `Config/Seasons.luau` (dates, boss, récompenses, couleurs, textes).
-- **Hors saison** : un mur de neige ferme la porte, un panneau dit quand la zone ouvre ; les boss ne peuvent pas être
-  défiés (le serveur vérifie la date) ; les récompenses déjà gagnées restent portées et utilisables.
+- **Hors saison** : on peut se promener dans le village (plus de mur de neige depuis le 29 novembre 2026), un panneau
+  dit quand la saison ouvre ; les boss ne peuvent pas être défiés (le serveur vérifie la date) ; les récompenses déjà gagnées restent portées et utilisables.
 - **Dans Studio** : `DevCommands` « Season » force l'ouverture ou la fermeture pour tester.
 
 ## 2. Le village
