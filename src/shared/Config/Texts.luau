@@ -229,7 +229,6 @@ local STRINGS: { [string]: string } = {
 	["Mastery.UpSubtitle"] = "{exercise}: +{bonus}% Mog on this machine",
 	["Mastery.UpNewTitle"] = 'New title unlocked: "{title}"',
 	["Mastery.UpAll"] = 'Every machine is LEGEND! New title: "{title}"',
-	["Mastery.UpToast"] = "{exercise} mastery: {rank}!",
 	["Series.NoGrade"] = "No grade for this set",
 	["Series.Continue"] = "Keep going",
 	["Series.Done"] = "Done",
@@ -287,7 +286,6 @@ local STRINGS: { [string]: string } = {
 	-- Boutons du menu et réglages
 	["Menu.Home"] = "Home",
 	["Menu.Style"] = "Style",
-	["Menu.Settings"] = "Settings",
 	["Menu.Store"] = "Shop",
 	["Menu.Rewards"] = "Rewards",
 	["Menu.IconStore"] = "🛒",
@@ -743,7 +741,6 @@ local STRINGS: { [string]: string } = {
 	["PumpGod.Heal"] = "+{hp}",
 	["PumpGod.Cheer"] = "CHEER!",
 	["PumpGod.CheerLeft"] = "{left} left",
-	["PumpGod.CheerTip"] = "Tap CHEER to help {name}!",
 	["PumpGod.Crowd.Amphora"] = "The crowd throws a shake!",
 	["PumpGod.Crowd.Petals"] = "The crowd throws petals! The god is distracted!",
 	["PumpGod.Crowd.Chant"] = "The crowd chants! Next parry is easier!",
@@ -969,7 +966,6 @@ local STRINGS: { [string]: string } = {
 	["Season.Reward.ElfChief"] = "Christmas house unlocked! Snow, lights and a tree on your home.",
 	["Season.Reward.Reindeer"] = "Reindeer antlers and red nose unlocked!",
 	["Season.Reward.Santa"] = "Santa suit unlocked!",
-	["Season.HouseHint"] = "Turn your Christmas house on or off in Settings.",
 	-- Combat de Swole Santa à la patinoire (D140, SantaController)
 	["Santa.You"] = "You",
 	["Santa.Intro"] = "Swole Santa jumps on the ice! Dodge his attacks!",
@@ -1304,7 +1300,6 @@ local STRINGS: { [string]: string } = {
 	["Creator.TitleNeeds.Calendar60"] = "🔒 {title} (play 60 days)",
 	["Creator.TitleNeeds.Calendar100"] = "🔒 {title} (play 100 days)",
 
-	["Weekly.Title"] = "This week",
 	["Weekly.Headline"] = "🔥 THIS WEEK 🔥",
 	["Weekly.UpTo"] = "UP TO 💵 {cash} CASH!!",
 	["Weekly.Go"] = "LET'S GO! ➜",
@@ -1374,7 +1369,6 @@ local STRINGS: { [string]: string } = {
 	["Weekly.Short.Spots"] = "Spotter",
 	-- Ascension (D139, Config/Ascension.luau)
 	["Ascension.StageName"] = "{stage} ✦{level}",
-	["Ascension.Name"] = "ASCENSION {level}",
 	["Ascension.PanelTitle"] = "✦ ASCENSION {level} ✦",
 	["Ascension.Icon"] = "✦",
 	["Ascension.Announce"] = "✨ {name} reached ASCENSION {level}!",
