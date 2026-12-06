@@ -2,6 +2,32 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-12-06/07 — Demande d'Antoine : finaliser le jeu sans son intervention (qualité, combats de la zone de Noël, animations, écran de chargement)
+
+- **D142 — Passe de finition.**
+  - **Écran de chargement** (`src/first/LoadingScreen.client.luau`, `ReplicatedFirst`, réglages `Balance.Loading`, textes `Loading.*`). Il remplace l'écran de Roblox dès la première image. On y voit un fond violet → orange avec des rayons qui tournent, le titre qui pulse et un 💪 qui fléchit. La barre de progression est réelle : fichiers restants, jeu chargé, puis client prêt (attribut `ClientReady`, posé par `init.client.luau`). Des astuces drôles défilent, et un bouton « Skip » apparaît après 12 s. Il ne s'affiche jamais moins de 2,2 s ni plus de 30 s.
+  - **Pièces de style** (`tools/install_characters.luau`) : collision en boîte, sans contact ni requête. Elles sont soudées au corps et ne servent jamais aux collisions ; chaque joueur reçoit donc moins de données.
+  - **Scènes des Mog-offs de Noël** (`BossFights/ElfChief.luau`, `BossFights/Reindeer.luau`, réglages `BossFights.ElfChief` et `BossFights.Reindeer`). Avant, ces deux boss utilisaient la scène générique.
+    - Jingles se bat aux boules de neige : les boules volent en cloche, il lance une salve de 3 à la dernière manche, et une boule géante ensevelit le perdant.
+    - Blitz se bat aux bois, sur la glace : le duel glisse vers celui qui perd, la glace vole sous ses sabots, son nez rouge pulse à la dernière manche, et il est renversé en cas de victoire.
+  - **Entraînement dans Studio** (`DevPractice`) : il marche maintenant pour tous les boss de saison, sans enjeu ni récompense, et ne compte pas dans la série de défaites.
+  - **Ressenti de l'arène de Swole Santa** (`Santa.Feel`) :
+    - secousses de caméra pour les impacts proches : atterrissages, cadeaux, boule, traîneau, tempête ;
+    - rage au début des manches 2 et 3 : double biceps tremblant et image rougie ;
+    - quand on prend un coup : voile rouge et vibration ; quand on frappe ou touche une cloche : flash doré ;
+    - le bord de l'écran bat en rouge quand la vie est basse.
+    - Nouvelles fonctions réutilisables : `ImpactFx.Shake`, `Flash`, `Vignette` et `Hurt`. `Shake` agit sur la caméra libre, par décalage du Humanoid.
+  - **PNJ** (`NpcAnims.Greet`, `GreetAgain`, `Gestures`) : ils saluent le joueur qui arrive près d'eux. Quand le joueur est près, les boss à squelette font des gestes : double biceps, doigt pointé vers le joueur, signe de la main.
+  - **Événements** (`Events.Feel`) : secousses et flashs à l'atterrissage d'un shake, au ramassage d'un haltère (plus fort pour le MÉGA) et aux plaquages du piano.
+  - **Vérifié dans Studio** (son coupé, sans image : Studio en arrière-plan ne rend rien) :
+    - Mog-offs de Jingles et de Blitz joués jusqu'au bout ;
+    - scènes pilotées directement : dernière manche, victoire et défaite ;
+    - arène de Santa en entraînement : 3 manches, coups reçus, victoire ;
+    - salut et gestes vus sur la maman et Jingles ;
+    - piano plaqué 3 fois ;
+    - aucune erreur, objets nettoyés, sauvegarde rendue à l'identique.
+  - **Non vérifié à l'image** : la force des secousses et des flashs (❓ valeurs de départ, à régler en jouant sur iPhone) et l'écran de chargement à l'œil.
+
 ## 2026-11-29 — Demande d'Antoine : sur téléphone, les boosts de Mog et les icônes d'événement prennent trop de place
 
 - **D141 — HUD tactile allégé, sur le modèle des jeux observés dans `RECHERCHE_MENUS_2026-11-09.md`** (Pet Simulator 99 : grille de 2 × 3 icônes ; Steal a Brainrot, Blox Fruits : une courte colonne ; boosts en petites icônes à minuteur, détail au toucher).

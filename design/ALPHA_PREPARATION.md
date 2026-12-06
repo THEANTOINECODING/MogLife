@@ -26,6 +26,21 @@ Ce document prépare l'étape 8 de `07_ROADMAP.md`. Les cibles de temps sont des
    - Se réinitialiser pendant un Mog-off à enjeu : défaite annoncée (perte de Cash et de Mog) au lieu d'un abandon gratuit.
    - Régler « Max Players » à 20 dans le Creator Hub (20 maisons).
 
+7. **Ajouts du 06 et 07/12 (D140, D142), vérifiés en logique dans Studio mais jamais à l'image** :
+   - **Écran de chargement** sur iPhone (connexion lente) :
+     - la barre avance sans jamais reculer ;
+     - le titre et les astuces ne sont pas coupés ;
+     - le bouton « Skip » est atteignable avec le pouce.
+   - **Mog-offs de Jingles et de Blitz** :
+     - les boules en cloche touchent bien la tête ;
+     - les mains du joueur tiennent les bois de Blitz, sans traverser son modèle ;
+     - la boule géante recouvre le perdant.
+   - **Arène de Swole Santa** :
+     - force des secousses et des flashs (pas trop gênante sur téléphone, coupée par le réglage « Screen effects ») ;
+     - rage visible en manche 2 et 3 ;
+     - bord rouge qui bat sous 30 % de vie.
+   - **PNJ** : le salut et les gestes des boss (double biceps, doigt pointé, signe de la main) ne déforment pas les bras de modèles en bras en A.
+
 ## Fiche à remplir pour chaque testeur
 
 Conserver un identifiant de testeur sans son nom réel. Noter appareil, type de commandes, langue du compte et date. Pour chaque étape, relever l'heure depuis l'entrée en jeu : premier Mog, première aide, premier Cash, premier look essayé et acheté, premier boss tenté et battu, chaque nouveau stade. Noter aussi les mini-jeux joués en auto, les échecs de boss, les achats, les bugs, les coupures de texte et les FPS observés.
