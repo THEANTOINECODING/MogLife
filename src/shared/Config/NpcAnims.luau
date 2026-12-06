@@ -39,7 +39,12 @@ return {
 		HitSmall = { duration = 0.35, tilt = 7, push = 0.4 }, -- boss qui encaisse un Good
 		Taunt = { duration = 0.6, height = 0.6, wiggle = 10 }, -- boss qui se moque d'un raté
 		Worried = { duration = 0.6, shake = 3 }, -- l'habitant s'inquiète au début de l'aide
+		Greet = { duration = 0.7, height = 0.6, wiggle = 7 }, -- 07/12/2026 : le joueur arrive près de lui, il le salue
 	},
+	GreetAgain = 25, -- secondes loin du joueur avant qu'il le salue de nouveau
+	-- 07/12/2026 : gestes des PNJ à squelette quand le joueur est près (boss) : double biceps, doigt pointé vers le
+	-- joueur ; « Wave » (main qui salue) accompagne Greet. Every : secondes entre deux gestes (au hasard dans l'écart).
+	Gestures = { Every = { 6, 11 }, Time = 1.8, In = 0.25, Out = 0.35, Kinds = { "Flex", "Point" }, WaveSpeed = 9 },
 	ConfettiCount = 45,
 	BreathAngle = 14, -- degrés de tangage par stud de « bob » (respiration du corps entier)
 	-- Squelette des boss : buste, tête et bras

@@ -22,6 +22,7 @@ local BossRig = require(script.Parent.Parent.BossFights.BossRig)
 local player = Players.LocalPlayer
 local REACTIONS = NpcAnims.Reactions
 local BONES = NpcAnims.Bones
+local GESTURES = NpcAnims.Gestures
 local CONFETTI = ColorSequence.new({
 	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 90, 90)),
 	ColorSequenceKeypoint.new(0.25, Color3.fromRGB(255, 210, 60)),
@@ -45,6 +46,10 @@ type Entry = {
 	footX: number, -- demi-largeur et demi-profondeur de l'appui des pieds
 	footZ: number,
 	rig: any?, -- squelette (BossRig) des boss modélisés
+	wasNear: boolean, -- le joueur était près de lui à l'image précédente
+	leftAt: number, -- dernier instant où le joueur était près de lui (pour le resaluer après GreetAgain)
+	gesture: { kind: string, start: number }?, -- geste des bras en cours (squelette)
+	nextGesture: number,
 }
 
 local HelpController
@@ -195,6 +200,10 @@ local function track(model: Instance)
 		footX = footX,
 		footZ = footZ,
 		rig = rig,
+		wasNear = false,
+		leftAt = -math.huge,
+		gesture = nil,
+		nextGesture = os.clock() + GESTURES.Every[1] + math.random() * (GESTURES.Every[2] - GESTURES.Every[1]),
 	}
 	entries[model] = entry
 	addParticles(entry)
@@ -253,12 +262,56 @@ local function impulseOffset(entry: Entry, now: number): (number, number, number
 		elseif impulse.kind == "Hit" or impulse.kind == "HitSmall" then
 			pitch -= settings.tilt * bump
 			z += settings.push * bump
+		elseif impulse.kind == "Greet" then
+			y += settings.height * math.abs(math.sin(2 * math.pi * u)) * (1 - u)
+			roll += settings.wiggle * math.sin(3 * math.pi * u) * (1 - u)
 		elseif impulse.kind == "Taunt" then
 			y += settings.height * math.abs(math.sin(2 * math.pi * u))
 			roll += settings.wiggle * math.sin(4 * math.pi * u) * (1 - u)
 		end
 	end
 	return y, z, yaw, pitch, roll
+end
+
+-- Geste des bras (squelette) : les mains partent de leur place de repos, vont au geste, puis reviennent
+local function gesture(entry: Entry, rig: any, now: number, target: Vector3?)
+	local g = entry.gesture :: { kind: string, start: number }
+	local u = now - g.start
+	local e = math.min(u / GESTURES.In, 1, (GESTURES.Time - u) / GESTURES.Out)
+	e = math.clamp(e, 0, 1)
+	e = e * e * (3 - 2 * e)
+	local right = rig:Side()
+	local up = Vector3.yAxis
+	local forward = up:Cross(right)
+	for _, side in { "Left", "Right" } do
+		local out = if side == "Left" then -right else right
+		local shoulder = rig:Joint(side .. "UpperArm")
+		local length = rig:ArmLength(side)
+		local rest = rig:Palm(side)
+		local hand, bend = nil, nil
+		if g.kind == "Flex" then
+			-- Double biceps : coudes à hauteur d'épaules, poings en haut, qui serrent en rythme
+			local squeeze = 0.08 * math.sin(u * 14)
+			hand = shoulder + (out * 0.75 + up * (0.6 + squeeze) + forward * 0.15).Unit * length * 0.62
+			bend = out - up + forward * 0.2
+		elseif g.kind == "Point" and side == "Right" then
+			-- Doigt pointé vers le joueur (« toi ! »)
+			local aim = if target then (target - shoulder).Unit else forward
+			hand = shoulder + (aim + up * 0.15).Unit * length * 0.95
+		elseif g.kind == "Point" then
+			-- Main sur la hanche
+			hand = shoulder + out * length * 0.45 - up * length * 0.6 + forward * 0.1
+			bend = out
+		elseif g.kind == "Wave" and side == "Right" then
+			-- Il salue : main levée qui se balance
+			local sway = math.sin(u * GESTURES.WaveSpeed) * 0.35
+			hand = shoulder + (out * (0.55 + sway) + up * 0.9 + forward * 0.2).Unit * length * 0.85
+			bend = out - up
+		end
+		if hand then
+			rig:Reach(side, rest:Lerp(hand, e), bend)
+		end
+	end
 end
 
 local function step(dt: number)
@@ -318,6 +371,32 @@ local function step(dt: number)
 		elseif myRoot and (myRoot.Position - base.Position).Magnitude < NpcAnims.LookDistance then
 			target = myRoot.Position
 		end
+		-- Le joueur arrive près de lui (après être resté loin un moment) : il le salue ; près de lui, un boss à squelette
+		-- fait un geste de temps en temps
+		local close = myRoot ~= nil and (myRoot.Position - base.Position).Magnitude < NpcAnims.LookDistance
+		if close and not entry.wasNear and now - entry.leftAt > NpcAnims.GreetAgain and not entry.focus then
+			table.insert(entry.impulses, { kind = "Greet", start = now })
+			if entry.rig then
+				entry.gesture = { kind = "Wave", start = now }
+			end
+		end
+		if close then
+			entry.leftAt = now
+		end
+		entry.wasNear = close
+		if entry.gesture and now - entry.gesture.start > GESTURES.Time then
+			entry.gesture = nil
+		end
+		if entry.rig and close and not entry.focus and not entry.gesture and now >= entry.nextGesture then
+			entry.gesture = { kind = GESTURES.Kinds[math.random(1, #GESTURES.Kinds)], start = now }
+		end
+		if entry.gesture then
+			entry.nextGesture = now
+				+ GESTURES.Time
+				+ GESTURES.Every[1]
+				+ math.random() * (GESTURES.Every[2] - GESTURES.Every[1])
+		end
+
 		local wanted = 0
 		if target then
 			local localTarget = base:PointToObjectSpace(target)
@@ -369,6 +448,8 @@ local function step(dt: number)
 					local hand = rig:Joint(side .. "UpperArm") + dir * rig:ArmLength(side) * 0.62
 					rig:Reach(side, hand, out - Vector3.yAxis + forward * 0.2)
 				end
+			elseif entry.gesture then
+				gesture(entry, rig, now, target)
 			else
 				rig:Turn("LeftUpperArm", CFrame.Angles(swing, 0, -chest))
 				rig:Turn("RightUpperArm", CFrame.Angles(-swing, 0, chest))
