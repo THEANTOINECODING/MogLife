@@ -1497,6 +1497,22 @@ local STRINGS: { [string]: string } = {
 	["Creator.TitleNeeds.Ascension8"] = "🔒 {title} (reach ASCENSION 8)",
 	["Creator.TitleNeeds.Ascension9"] = "🔒 {title} (reach ASCENSION 9)",
 	["Creator.TitleNeeds.Ascension10"] = "🔒 {title} (reach ASCENSION 10)",
+	-- Écran de chargement (ReplicatedFirst, src/first/LoadingScreen.client.luau)
+	["Loading.Title"] = "MOG LIFE",
+	["Loading.Subtitle"] = "become a GOD MOGGER 💪🗿",
+	["Loading.Progress"] = "Pumping up... {percent}%",
+	["Loading.Ready"] = "LET'S GET SWOLE!",
+	["Loading.Skip"] = "Skip",
+	["Loading.Tip.1"] = "Tip: every exercise has its own mini-game. Find your favorite!",
+	["Loading.Tip.2"] = "Tip: PERFECT reps give way more Mog than good ones.",
+	["Loading.Tip.3"] = "Tip: help the townsfolk to earn Cash for your drip.",
+	["Loading.Tip.4"] = "Tip: a boss needs enough Mog before you can out-mog him.",
+	["Loading.Tip.5"] = "Tip: rest at home to come back with a gains bonus.",
+	["Loading.Tip.6"] = "Fun fact: Kevin has never skipped leg day. He has never done leg day either.",
+	["Loading.Tip.7"] = "Fun fact: the statue in the park is 100% protein.",
+	["Loading.Tip.8"] = "Tip: challenge anyone to an arm wrestle, the odds are always fair.",
+	["Loading.Tip.9"] = "Tip: join a gym club to open the weekly club chest together.",
+	["Loading.Tip.10"] = "Fun fact: Swole Santa bench-presses his own sleigh.",
 }
 
 local Texts = {}

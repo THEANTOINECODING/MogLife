@@ -168,6 +168,13 @@ for _, part in imported:GetDescendants() do
 		part.Size *= scale
 		part.Anchored = true
 		part.CanCollide = false
+		-- 06/12/2026 : pièces de style jamais touchées ni visées (soudées au corps) : collision en boîte, moins de
+		-- données envoyées à chaque joueur
+		if target == "Style" then
+			part.CollisionFidelity = Enum.CollisionFidelity.Box
+			part.CanTouch = false
+			part.CanQuery = false
+		end
 		part.Parent = destination
 		counts[target] += 1
 		if (counts.Bodies + counts.Style) % 100 == 0 then

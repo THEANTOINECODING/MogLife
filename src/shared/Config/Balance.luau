@@ -114,6 +114,18 @@ return {
 	GamepadDeadzone = 0.2,
 	-- Distance max (studs) entre le joueur et la station pendant une série
 	MaxStationDistance = 12,
+	-- Écran de chargement (src/first/LoadingScreen.client.luau) : il reste au moins MinTime secondes, part dès que le
+	-- jeu est chargé et le client prêt, et jamais plus de MaxTime (sécurité). Le bouton « Skip » apparaît après SkipAfter.
+	Loading = {
+		MinTime = 2.2,
+		MaxTime = 30,
+		SkipAfter = 12,
+		TipEvery = 3.4, -- secondes par astuce
+		Tips = 10, -- nombre d'astuces (Texts Loading.Tip.1…N)
+		FadeTime = 0.7,
+		Rays = 14, -- rayons du fond qui tournent
+		RaySpeed = 6, -- degrés par seconde
+	},
 	Movement = {
 		WalkSpeed = 16,
 		SprintSpeed = 24,

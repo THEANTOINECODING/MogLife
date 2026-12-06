@@ -79,6 +79,8 @@ for _, name in ORDER do
 		end)
 	end
 end
+-- L'écran de chargement (ReplicatedFirst) attend ce signal pour s'effacer
+game:GetService("Players").LocalPlayer:SetAttribute("ClientReady", true)
 if game:GetService("RunService"):IsStudio() then
 	task.delay(10, function()
 		for name in waiting do
