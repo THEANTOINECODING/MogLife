@@ -24,6 +24,7 @@ local PREMIUM_SETS = {
 	"MechaMogger",
 	"MarbleStatue",
 	"InfernalDemon",
+	"SantaSuit", -- D140 : tenue de Swole Santa (récompense du boss), livrée avec les tenues Robux
 }
 -- D126 : MogLife_Update.fbx = tenues Robux + coupes + barbes (refaites en mèches, pièces _HairShade)
 local HAIR_ITEMS = {
@@ -43,8 +44,11 @@ local HAIR_ITEMS = {
 }
 -- D128 : hauts à cape en Cash refaits (cape en bandes), livrés aussi dans MogLife_Update.fbx
 local CAPE_ITEMS = { "RoyalRumbleTop", "PaperCrownTop" }
-local EXPECTED = { MogLife_Characters = 7588, MogLife_Wardrobe = 7588, MogLife_Premium = 3892, MogLife_Update = 4634 }
-local TOTAL_STYLE = 7588
+-- D140 : bois de renne de Blitz, livrés aussi dans MogLife_Update.fbx
+local XMAS_ITEMS = { "ReindeerAntlers" }
+-- Nombre de pièces de style de chaque export (build_style.py du 29/11/2026, D140 : + tenue de Santa et bois de renne)
+local EXPECTED = { MogLife_Characters = 8148, MogLife_Wardrobe = 8148, MogLife_Premium = 4438, MogLife_Update = 5194 }
+local TOTAL_STYLE = 8148
 
 local imported = workspace:FindFirstChild("MogLife_Update")
 	or workspace:FindFirstChild("MogLife_Premium")
@@ -62,7 +66,7 @@ local expected = EXPECTED[imported.Name]
 
 local function isPremium(name: string): boolean
 	local item = string.split(name, "__")[2]
-	if withHair and (table.find(HAIR_ITEMS, item) or table.find(CAPE_ITEMS, item)) then
+	if withHair and (table.find(HAIR_ITEMS, item) or table.find(CAPE_ITEMS, item) or table.find(XMAS_ITEMS, item)) then
 		return true
 	end
 	for _, set in PREMIUM_SETS do
@@ -222,7 +226,9 @@ print(
 	`[install_characters] {counts.Bodies} pièces de corps et {counts.Style} pièces de style rangées, {removed} anciennes pièces de tenues Robux retirées`
 )
 if styleFolder then
-	print(`[install_characters] ReplicatedStorage.Style : {#styleFolder:GetChildren()} pièces (attendu : {TOTAL_STYLE})`)
+	print(
+		`[install_characters] ReplicatedStorage.Style : {#styleFolder:GetChildren()} pièces (attendu : {TOTAL_STYLE})`
+	)
 end
 if premiumOnly then
 	print("[install_characters] Tenues Robux seulement : les autres pièces de style n'ont pas été touchées.")
