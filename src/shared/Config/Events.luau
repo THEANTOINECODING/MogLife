@@ -88,4 +88,12 @@ return {
 		CashByStage = { 15, 30, 60, 110, 180, 280, 400 },
 		HelperShare = 0.35, -- part du gain pour chaque autre plaqueur
 	},
+
+	-- 07/12/2026 : ressenti des événements (EventFxController, ImpactFx) : secousses de caméra (studs), flashs
+	Feel = {
+		ShakeLand = { Distance = 14, Strength = 0.25, Time = 0.25 }, -- un shake atterrit près du joueur
+		Pickup = { Flash = 0.12, MegaFlash = 0.3, MegaShake = 0.5, Time = 0.3 }, -- haltère doré ramassé (le sien)
+		Tackle = { Shake = 0.6, Flash = 0.15, Time = 0.3 }, -- son propre plaquage du piano
+		Stopped = { Distance = 60, Shake = 0.45, Time = 0.5 }, -- piano arrêté, pour tous ceux qui sont près
+	},
 }

@@ -20,6 +20,7 @@ local Events = require(ReplicatedStorage.Shared.Config.Events)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Ui = require(script.Parent.Parent.Ui)
+local ImpactFx = require(script.Parent.Parent.ImpactFx)
 
 local SMOKE = "rbxasset://textures/particles/smoke_main.dds"
 local SPARKLE = "rbxasset://textures/particles/sparkles_main.dds"
@@ -27,6 +28,7 @@ local GOLD = Color3.fromRGB(255, 205, 60)
 local MEGA_RED = Color3.fromRGB(255, 90, 60)
 local SHAKE_PINK = Color3.fromRGB(240, 170, 215)
 local FX_DISTANCE = 260 -- au-delà, on n'anime pas (téléphone)
+local FEEL = Events.Feel
 
 local player = Players.LocalPlayer
 
@@ -350,6 +352,9 @@ local function land(entry: Shake, late: boolean)
 	Debris:AddItem(puff, 1.2)
 	if near(entry.ground, 40) and not EventController.IsBusy() then
 		SoundController.Play("EventLand")
+		if near(entry.ground, FEEL.ShakeLand.Distance) then
+			ImpactFx.Shake(FEEL.ShakeLand.Strength, FEEL.ShakeLand.Time)
+		end
 	end
 end
 
@@ -731,6 +736,11 @@ local function onEvent(message)
 		burst(message.position, if message.mega then MEGA_RED else GOLD, if message.mega then 1.6 else 1)
 		if mine then
 			SoundController.Play(if message.mega then "EventMega" else "EventPickup")
+			local pickup = FEEL.Pickup
+			ImpactFx.Flash(if message.mega then pickup.MegaFlash else pickup.Flash, pickup.Time, GOLD)
+			if message.mega then
+				ImpactFx.Shake(pickup.MegaShake, pickup.Time)
+			end
 		end
 		if message.mega and typeof(message.name) == "string" then
 			UIController.Toast(Texts.Get("Event.GoldenDumbbells.MegaTaken", { name = message.name }))
@@ -758,6 +768,13 @@ local function onEvent(message)
 			if near(position, 80) then
 				SoundController.Play(if state == "Stopped" then "EventCheer" else "EventTackle")
 			end
+			if state == "Stopped" and near(position, FEEL.Stopped.Distance) then
+				ImpactFx.Shake(FEEL.Stopped.Shake, FEEL.Stopped.Time)
+			end
+		end
+		if state == "Tackled" and mine then
+			ImpactFx.Shake(FEEL.Tackle.Shake, FEEL.Tackle.Time)
+			ImpactFx.Flash(FEEL.Tackle.Flash, FEEL.Tackle.Time)
 		end
 		if state == "Tackled" and typeof(message.name) == "string" then
 			UIController.Toast(Texts.Get("Event.RunawayPiano.Tackled", { name = message.name, count = message.left }))
