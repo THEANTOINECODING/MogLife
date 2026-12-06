@@ -57,6 +57,36 @@ return {
 		Wobble = 9, -- il vacille sur ses jambes minuscules
 	},
 
+	-- Jingles, le chef des lutins (D140, saison de Noël) : bataille de boules de neige. Les boules volent en cloche ;
+	-- dernière manche, il lance des salves. Fin : le perdant disparaît sous une boule de neige géante.
+	ElfChief = {
+		Distance = 3.4,
+		BossShift = 2.4,
+		Ball = 0.75, -- diamètre d'une boule de neige
+		FlightTime = 0.42, -- secondes de vol
+		Arc = 2.2, -- hauteur de la cloche (studs)
+		Splash = 16, -- flocons à chaque boule qui touche
+		Volley = 3, -- boules d'une salve (dernière manche)
+		VolleySpread = 1.1, -- écart entre les boules d'une salve (studs)
+		VolleyGap = 0.09, -- secondes entre deux boules d'une salve
+		GiantBall = 7, -- diamètre de la boule géante de la fin
+	},
+
+	-- Blitz, le renne bodybuildé (D140) : duel de force, le joueur tient Blitz par les bois et le fait plier.
+	-- Dernière manche, son nez rouge s'allume. Fin : il bascule sur le côté (ou repousse le joueur à genoux).
+	Reindeer = {
+		Distance = 2.1,
+		BossShift = 1.4,
+		Push = 1.1, -- studs : le duel avance vers celui qui perd
+		Twist = 28, -- degrés : sa tête plie à chaque prise réussie
+		AntlerUp = 1.25, -- prises sur les bois : au-dessus de la tête, écartées
+		AntlerSide = 0.75,
+		Dust = 10, -- éclats de glace sous les sabots
+		NoseSize = 0.55,
+		NosePulse = 0.7, -- secondes par pulsation du nez (dernière manche)
+		FallTime = 0.55,
+	},
+
 	-- Le Roi du Quartier : battle de poses royale
 	BlockKing = {
 		Distance = 3.4,

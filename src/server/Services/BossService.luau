@@ -40,6 +40,7 @@ type Fight = {
 	stakes: number, -- Cash perdu en cas de défaite (annoncé avant le combat)
 	mogStakes: number, -- part de Mog perdue en cas de défaite (0 en revanche, D110)
 	drip: number, -- bonus de Drip de la tenue portée au début du combat (D111)
+	practice: boolean?, -- Studio (DevPractice) : entraînement contre un boss de saison, sans enjeu ni récompense
 }
 
 local DataService
@@ -251,6 +252,15 @@ local function finishFight(player: Player, fight: Fight)
 		id = fight.bossId,
 		won = won,
 	})
+	if fight.practice then
+		Remotes.BossUpdate:FireClient(
+			player,
+			if won
+				then { state = "Victory", bossId = fight.bossId, firstWin = false }
+				else { state = "Defeat", bossId = fight.bossId, cash = 0, mog = 0 }
+		)
+		return
+	end
 
 	Analytics.Event(player, if won then "BossWon" else "BossLost", fight.wins, fight.bossId)
 	BossService.RecordFightResult(player, fight.bossId, won)
@@ -507,13 +517,10 @@ local function nearestSpot(player: Player, bossId: string): BasePart?
 	return nil
 end
 
--- Studio : attribut DevPractice de ServerStorage = combat de Swole Santa d'entraînement (ni prérequis, ni enjeu,
--- ni récompenses), pour essayer le combat avec n'importe quelle sauvegarde
+-- Studio : attribut DevPractice de ServerStorage = combat d'entraînement contre un boss de saison (Mog-off de Jingles
+-- et Blitz, arène de Swole Santa) : ni prérequis, ni enjeu, ni récompenses, avec n'importe quelle sauvegarde
 local function isPractice(state): boolean
-	return state.boss.arena == true
-		and state.season
-		and RunService:IsStudio()
-		and ServerStorage:GetAttribute("DevPractice") == true
+	return state.season == true and RunService:IsStudio() and ServerStorage:GetAttribute("DevPractice") == true
 end
 
 local function onChallenge(player: Player, bossId: unknown)
@@ -534,7 +541,10 @@ local function onChallenge(player: Player, bossId: unknown)
 		return
 	end
 
-	if isPractice(state) then
+	local practice = isPractice(state)
+	if practice and not state.boss.arena then
+		state.ready, state.fightLoss, state.mogLoss = true, 0, 0
+	elseif practice then
 		local started = SantaService.Dev(player, "Start")
 		Remotes.BossUpdate:FireClient(
 			player,
@@ -593,6 +603,7 @@ local function onChallenge(player: Player, bossId: unknown)
 		token = 0,
 		stakes = state.fightLoss,
 		mogStakes = if state.beaten or state.mogLoss == 0 then 0 else BOSS.DefeatMogShare,
+		practice = practice or nil,
 	}
 	fights[player] = fight
 	player:SetAttribute("InFight", true) -- tout le combat, manches et entractes compris (le client range les événements)
