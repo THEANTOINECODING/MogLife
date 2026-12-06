@@ -21,6 +21,28 @@ return {
 	Ice = { Grip = 3, Glide = 1.1, Stop = 0.06, EdgeMargin = 6 },
 	Hop = { Chance = 0.55, Time = 1.1, Height = 7 }, -- Santa saute ailleurs sur la piste entre deux attaques
 
+	-- Ressenti (SantaController, ImpactFx) : secousses de caméra (studs de décalage), flashs, voile rouge. Une secousse
+	-- « près » se sent à moins de Distance studs du joueur, plus forte au plus près. ScreenFx désactivé : rien.
+	Feel = {
+		ShakeTime = 0.3, -- secondes d'une secousse
+		Hit = 0.9, -- coup reçu (× dégâts / 20, jusqu'à × 1.5)
+		HurtVignette = 0.4, -- voile rouge d'un coup reçu (transparence la plus forte)
+		BossHit = 0.5, -- coup porté à Santa
+		Land = { Distance = 26, Strength = 0.45 }, -- Santa retombe d'un saut
+		Intro = { Distance = 60, Strength = 1.1, Flash = 0.25 }, -- son atterrissage sur la glace au début
+		Gift = { Distance = 14, Strength = 0.5 },
+		Snowball = { Distance = 12, Strength = 0.35 }, -- grondement pendant qu'elle roule
+		Sleigh = { Distance = 16, Strength = 0.45 }, -- grondement du traîneau qui passe
+		Blizzard = { Strength = 0.8, Time = 0.9, Flash = 0.3 },
+		Enrage = { Time = 1.1, Strength = 0.9, Flash = 0.12, Tint = Color3.fromRGB(255, 150, 140), TintTime = 0.9 },
+		Flash = { BossHit = 0.2, Bell = 0.16, Win = 0.4, Time = 0.2 },
+		WinTint = Color3.fromRGB(255, 230, 170),
+		LoseTint = Color3.fromRGB(150, 160, 190),
+		LowHealth = 0.3, -- part de vie sous laquelle le bord de l'écran bat en rouge
+		Heartbeat = 0.85, -- secondes entre deux battements
+		HeartbeatVignette = 0.6,
+	},
+
 	-- Une manche : vie de Santa, rythme des attaques (secondes entre deux), poids de tirage de chaque attaque
 	Rounds = {
 		{ BossHealth = 100, Pace = { 2.8, 3.6 }, Attacks = { Gifts = 3, Snowball = 2 } },

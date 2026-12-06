@@ -21,6 +21,7 @@ local Zones = require(script.Parent.Parent.PumpGod.Zones)
 local Fx = require(script.Parent.Parent.PumpGod.Fx)
 local BossRig = require(script.Parent.Parent.BossFights.BossRig)
 local SantaProps = require(script.Parent.Parent.SantaProps)
+local ImpactFx = require(script.Parent.Parent.ImpactFx)
 
 local localPlayer = Players.LocalPlayer
 local SoundController
@@ -29,6 +30,7 @@ local GOLD = Color3.fromRGB(255, 205, 70)
 local RED = Color3.fromRGB(235, 60, 60)
 local GREEN = Color3.fromRGB(90, 220, 110)
 local SNOW = Color3.fromRGB(235, 245, 255)
+local FEEL = Santa.Feel
 
 type Move = { from: Vector3, to: Vector3, start: number, arrive: number, style: string }
 
@@ -43,6 +45,9 @@ type Fight = {
 	move: Move,
 	dizzyUntil: number,
 	hitAt: number,
+	roarAt: number, -- il enrage (début des manches 2 et 3)
+	hp: number, -- vie du combattant (battement rouge quand elle est basse)
+	beatAt: number,
 	pose: { kind: string, start: number, impact: number }?,
 	finale: boolean,
 	ended: boolean,
@@ -106,6 +111,18 @@ end
 local function smooth(x: number): number
 	x = math.clamp(x, 0, 1)
 	return x * x * (3 - 2 * x)
+end
+
+-- Secousse de caméra si le joueur (combattant ou spectateur) est près de l'impact ; plus forte au plus près
+local function shakeNear(at: Vector3, cfg: { Distance: number, Strength: number }, duration: number?)
+	local root = rootOf(localPlayer)
+	if not root then
+		return
+	end
+	local d = (root.Position - at).Magnitude
+	if d < cfg.Distance then
+		ImpactFx.Shake(cfg.Strength * (1 - 0.6 * d / cfg.Distance), duration or FEEL.ShakeTime)
+	end
 end
 
 -- ------------------------------------------------------------------ interface (combattant seulement)
@@ -233,6 +250,10 @@ local function renderBoss(f: Fight, now: number)
 	local lean = if charging then CFrame.Angles(-math.rad(18), 0, 0) else CFrame.identity
 	local recoil = math.max(1 - (now - f.hitAt) / 0.35, 0)
 	local knock = CFrame.Angles(math.rad(14) * recoil, 0, 0)
+	local roar = math.max(1 - (now - f.roarAt) / FEEL.Enrage.Time, 0)
+	if roar > 0 then
+		knock *= CFrame.Angles(-0.2 * math.sin(math.pi * roar), math.sin(now * 40) * 0.04 * roar, 0)
+	end
 	local fall = CFrame.identity
 	if f.ended and f.won then
 		fall = CFrame.Angles(math.rad(80) * smooth((now - f.endedAt) / 0.9), 0, 0)
@@ -265,6 +286,15 @@ local function renderBoss(f: Fight, now: number)
 			local shoulder = if s == "Right" then shoulderR else shoulderL
 			rig:Reach(s, shoulder + side * sx * 2.4 + up * 2.2, -up)
 		end
+	elseif roar > 0 then
+		-- Il enrage : double biceps tremblant, tête en arrière
+		for _, s in { "Left", "Right" } do
+			local sx = if s == "Right" then 1 else -1
+			local shoulder = if s == "Right" then shoulderR else shoulderL
+			local tremble = up * math.sin(now * 35 + sx) * 0.15
+			rig:Reach(s, shoulder + side * sx * 2.2 + up * 2 + tremble, -up)
+		end
+		rig:Turn("Head", CFrame.Angles(-0.35 * math.sin(math.pi * roar), 0, 0))
 	elseif charging then
 		-- Les rênes : les deux mains devant lui
 		for _, s in { "Left", "Right" } do
@@ -333,6 +363,7 @@ local function onAttack(f: Fight, message)
 				if t >= drop.impact then
 					connection:Disconnect()
 					sfx(f, "SantaGift")
+					shakeNear(drop.at, FEEL.Gift)
 					Fx.GroundBurst(drop.at, radius, radius * 2.4, SNOW, 0.6)
 					Fx.Impact(drop.at + Vector3.new(0, 1, 0), 1)
 					task.delay(0.6, function()
@@ -359,6 +390,9 @@ local function onAttack(f: Fight, message)
 			local roll = CFrame.fromAxisAngle(unit:Cross(Vector3.yAxis), -s / message.radius)
 			-- Elle attend au bord de la piste pendant l'avertissement, puis elle roule
 			ball:PivotTo(CFrame.new(a + unit * s) * roll)
+			if s > 0 then
+				shakeNear(a + unit * s, FEEL.Snowball, 0.15)
+			end
 			if s >= length then
 				connection:Disconnect()
 				Fx.GroundBurst(b, message.radius * 2, message.radius * 4, SNOW, 0.6)
@@ -405,6 +439,10 @@ local function onAttack(f: Fight, message)
 				return
 			end
 			-- Le souffle glacé : un grand mur de neige qui balaie la piste, sauf autour des lanternes
+			if mine(f) or near(f.center) then
+				ImpactFx.Shake(FEEL.Blizzard.Strength, FEEL.Blizzard.Time)
+				ImpactFx.Flash(FEEL.Blizzard.Flash, FEEL.Blizzard.Time, SNOW)
+			end
 			local wave = Fx.GroundBurst(message.at, 4, message.radius * 2.2, SNOW, 0.9)
 			wave.Material = Enum.Material.Snow
 			for _ = 1, 10 do
@@ -452,6 +490,9 @@ local function removeBell(f: Fight, id: number, taken: boolean)
 	bell.zone:Destroy()
 	if taken then
 		sfx(f, "SantaBell")
+		if mine(f) then
+			ImpactFx.Flash(FEEL.Flash.Bell, FEEL.Flash.Time, GOLD)
+		end
 		Fx.Impact(bell.at + Vector3.new(0, 3, 0), 1.6)
 		Fx.GroundBurst(bell.at, 2, 12, GOLD, 0.5)
 		Fx.Float(bell.at + Vector3.new(0, 6, 0), Texts.Get("Santa.Ding"), GOLD, 150)
@@ -498,6 +539,23 @@ end
 
 local handlers = {}
 
+-- Santa retombe d'un saut (ou freine au bout de sa charge) : gerbe de neige, secousse pour qui est près
+local function onLanding(f: Fight, move: Move, cfg: { Distance: number, Strength: number, Flash: number? })
+	if move.arrive < serverNow() - 0.2 then
+		return -- déjà retombé (spectateur qui arrive en plein combat)
+	end
+	task.delay(math.max(move.arrive - serverNow(), 0), function()
+		if fight ~= f or f.move ~= move or f.finale or f.ended then
+			return
+		end
+		Fx.GroundBurst(move.to, 2, if move.style == "Charge" then 8 else 11, SNOW, 0.5)
+		shakeNear(move.to, cfg)
+		if cfg.Flash and mine(f) then
+			ImpactFx.Flash(cfg.Flash, FEEL.Flash.Time, SNOW)
+		end
+	end)
+end
+
 function handlers.Start(message)
 	local model = message.boss
 	if typeof(model) ~= "Instance" or not model:IsA("Model") or not model.PrimaryPart then
@@ -518,6 +576,9 @@ function handlers.Start(message)
 		move = { from = message.from, to = message.to, start = message.start, arrive = message.arrive, style = "Hop" },
 		dizzyUntil = 0,
 		hitAt = -math.huge,
+		roarAt = -math.huge,
+		hp = message.hp or Santa.Health,
+		beatAt = 0,
 		pose = nil,
 		finale = false,
 		ended = false,
@@ -528,6 +589,8 @@ function handlers.Start(message)
 		sleigh = nil,
 	}
 	fight = f
+	-- Son entrée : il saute sur la glace, qui tremble à l'arrivée
+	onLanding(f, f.move, if message.join then FEEL.Land else FEEL.Intro)
 	if SoundController and (mine(f) or near(f.center)) then
 		SoundController.SetArena(true)
 	end
@@ -545,13 +608,15 @@ end
 function handlers.Move(message)
 	local f = fight
 	if f then
-		f.move = {
+		local move = {
 			from = message.from,
 			to = message.to,
 			start = message.start,
 			arrive = message.arrive,
 			style = message.style,
 		}
+		f.move = move
+		onLanding(f, move, FEEL.Land)
 		sfxAt(f, message.start, if message.style == "Charge" then "SantaCharge" else "SantaWhoosh", 0.8)
 		-- La charge : il tire son traîneau sous lui
 		if message.style == "Charge" then
@@ -567,6 +632,9 @@ function handlers.Move(message)
 				local feet = bossFeet(f, t)
 				local dir = (message.to - message.from) * Vector3.new(1, 0, 1)
 				sleigh:PivotTo(CFrame.lookAt(feet, feet + dir) * CFrame.new(0, 0, 2.5))
+				if t > message.start then
+					shakeNear(feet, FEEL.Sleigh, 0.15)
+				end
 				if math.random() < 0.5 then
 					Fx.GroundBurst(feet, 1, 5, SNOW, 0.4)
 				end
@@ -577,6 +645,19 @@ end
 
 function handlers.Round(message)
 	local f = fight
+	if not f then
+		return
+	end
+	-- Manches 2 et 3 : il enrage (double biceps tremblant, la glace tremble, l'image rougit)
+	if message.round > 1 then
+		f.roarAt = os.clock()
+		sfx(f, "SantaCharge", 0.6)
+		Fx.GroundBurst(bossFeet(f, serverNow()), 3, 16, RED, 0.6)
+		if mine(f) or near(f.center) then
+			ImpactFx.Shake(FEEL.Enrage.Strength, FEEL.Enrage.Time)
+			ImpactFx.Flash(FEEL.Enrage.Flash, FEEL.Enrage.TintTime, FEEL.Enrage.Tint)
+		end
+	end
 	if not mine(f) then
 		return
 	end
@@ -638,7 +719,10 @@ function handlers.Hit(message)
 		Fx.GroundBurst(root.Position - Vector3.new(0, 2.5, 0), 2, 7, SNOW, 0.4)
 	end
 	if mine(f) then
+		f.hp = message.hp
 		setBar(hpFill, message.hp, Santa.Health)
+		ImpactFx.Hurt(FEEL.HurtVignette)
+		ImpactFx.Shake(FEEL.Hit * math.min((message.damage or 20) / 20, 1.5), FEEL.ShakeTime)
 	end
 end
 
@@ -656,8 +740,11 @@ function handlers.BossHit(message)
 		150
 	)
 	Fx.Impact(f.body.Position + Vector3.new(0, 2, 0), 1.3)
+	Fx.GroundBurst(bossFeet(f, serverNow()), 2, 9, GOLD, 0.45)
 	if mine(f) then
 		setBar(bossFill, message.hp, message.maxHp)
+		ImpactFx.Flash(FEEL.Flash.BossHit, FEEL.Flash.Time, GOLD)
+		ImpactFx.Shake(FEEL.BossHit, FEEL.ShakeTime)
 	end
 end
 
@@ -682,8 +769,11 @@ end
 
 function handlers.FinaleFall(message)
 	local f = fight
-	if mine(f) then
+	if mine(f) and f then
+		f.hp = message.hp
 		setBar(hpFill, message.hp, Santa.Health)
+		ImpactFx.Hurt(FEEL.HurtVignette)
+		ImpactFx.Shake(FEEL.Hit, FEEL.ShakeTime)
 		showBanner(Texts.Get("Santa.FinaleFall"), 2, RED)
 	end
 end
@@ -699,6 +789,8 @@ function handlers.End(message)
 	f.finale = false
 	if mine(f) then
 		showBanner(Texts.Get(if f.won then "Santa.Win" else "Santa.Lose"), message.delay, if f.won then GOLD else RED)
+		ImpactFx.Flash(FEEL.Flash.Win, FEEL.Enrage.TintTime, if f.won then FEEL.WinTint else FEEL.LoseTint)
+		ImpactFx.Shake(if f.won then FEEL.Intro.Strength else FEEL.Hit, FEEL.Enrage.Time)
 	end
 	if f.won then
 		sfx(f, "SantaCrowd")
@@ -773,7 +865,18 @@ function SantaController.Start()
 	RunService.RenderStepped:Connect(function()
 		local f = fight
 		if f then
-			renderBoss(f, os.clock())
+			local now = os.clock()
+			renderBoss(f, now)
+			-- Vie basse : le bord de l'écran bat en rouge
+			if
+				mine(f)
+				and not f.ended
+				and f.hp / Santa.Health <= FEEL.LowHealth
+				and now - f.beatAt >= FEEL.Heartbeat
+			then
+				f.beatAt = now
+				ImpactFx.Vignette(FEEL.HeartbeatVignette)
+			end
 		end
 	end)
 	-- Le joueur qui reçoit un message alors que son combat est déjà fini (rare) : rien ne reste affiché

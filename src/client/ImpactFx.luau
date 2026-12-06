@@ -8,6 +8,7 @@
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Feel = require(ReplicatedStorage.Shared.Config.Feel)
@@ -42,7 +43,10 @@ local function layers(list: { string }?, pitch: number?)
 	end
 end
 
-local function flashImage(amount: number, duration: number)
+local WHITE = Color3.new(1, 1, 1)
+
+-- Flash de l'image : luminosité ajoutée un instant, et teinte facultative (rouge de rage, or de victoire)
+local function flashImage(amount: number, duration: number, tint: Color3?)
 	if not Kit.Setting("ScreenFx") then
 		return
 	end
@@ -54,8 +58,10 @@ local function flashImage(amount: number, duration: number)
 	end
 	local effect = flash :: ColorCorrectionEffect
 	effect.Brightness = amount
+	effect.TintColor = tint or WHITE
 	TweenService:Create(effect, TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		Brightness = 0,
+		TintColor = WHITE,
 	}):Play()
 end
 
@@ -108,6 +114,62 @@ local function showVignette(strongest: number)
 			BackgroundTransparency = 1,
 		}):Play()
 	end
+end
+
+-- ------------------------------------------------------------------ effets libres (arènes, événements)
+-- Secousse de la caméra libre du joueur (hors caméra de combat, qui a la sienne : CameraFraming.Jolt). Décalage du
+-- Humanoid, qui revient toujours à zéro ; une secousse plus faible que celle en cours est ignorée.
+local shakeAmp, shakeStart, shakeTime = 0, 0, 1
+local shakeConnection: RBXScriptConnection? = nil
+
+function ImpactFx.Shake(strength: number, duration: number)
+	if not Kit.Setting("ScreenFx") or strength <= 0 then
+		return
+	end
+	local now = os.clock()
+	if shakeConnection then
+		local left = 1 - (now - shakeStart) / shakeTime
+		if strength < shakeAmp * left * left then
+			return
+		end
+	end
+	shakeAmp, shakeStart, shakeTime = strength, now, math.max(duration, 0.05)
+	if shakeConnection then
+		return
+	end
+	shakeConnection = RunService.RenderStepped:Connect(function()
+		local character = Players.LocalPlayer.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local k = (os.clock() - shakeStart) / shakeTime
+		if k >= 1 or not humanoid then
+			if humanoid then
+				humanoid.CameraOffset = Vector3.zero
+			end
+			if shakeConnection then
+				shakeConnection:Disconnect()
+				shakeConnection = nil
+			end
+			return
+		end
+		local a = shakeAmp * (1 - k) * (1 - k)
+		humanoid.CameraOffset = Vector3.new((math.random() - 0.5) * 2 * a, (math.random() - 0.5) * 2 * a, 0)
+	end)
+end
+
+-- Flash de l'image (teinte facultative)
+function ImpactFx.Flash(amount: number, duration: number, tint: Color3?)
+	flashImage(amount, duration, tint)
+end
+
+-- Voile rouge sur les bords (strongest : transparence la plus forte, 1 = invisible)
+function ImpactFx.Vignette(strongest: number)
+	showVignette(strongest)
+end
+
+-- Le joueur prend un coup hors Mog-off (arène) : voile rouge et vibration
+function ImpactFx.Hurt(strongest: number)
+	showVignette(strongest)
+	Kit.Haptic("Strong")
 end
 
 -- Geste noté du joueur. inBoss : combat de boss (couches d'impact, hit-stop, flash)
