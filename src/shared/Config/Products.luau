@@ -1,6 +1,6 @@
 -- Produits Robux à achat répétable (Developer Products, D122, choix d'Antoine) : packs de Cash, packs de Mog,
 -- boosts de Mog (D128) et victoire contre un boss qu'on n'arrive pas à battre. Identifiants créés le 19/11/2026 via Open Cloud (D129,
--- icônes provisoires de tools/make_store_icons.py). Tant qu'un identifiant vaut 0, le produit reste caché dans le jeu. Le prix réel est celui du Creator Hub ; `robux` n'est qu'un prix conseillé.
+-- icônes 3D : tools/make_store_icons_v2.py, assets/export/store_icons/). Tant qu'un identifiant vaut 0, le produit reste caché dans le jeu. Le prix réel est celui du Creator Hub ; `robux` n'est qu'un prix conseillé.
 -- Seule la confirmation officielle de Roblox (ProcessReceipt, PurchaseService) accorde un produit.
 -- ❓ Montants et prix de départ, à ajuster.
 
