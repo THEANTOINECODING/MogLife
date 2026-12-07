@@ -20,6 +20,8 @@ Ce dossier est la source de vérité du jeu. Un fichier = un sujet.
 | [07_ROADMAP.md](07_ROADMAP.md) | Étapes de construction | Avant de commencer un lot de travail |
 | [08_TESTS_ET_MESURES.md](08_TESTS_ET_MESURES.md) | Tests joueurs, analytics, vérifications | Avant une alpha ou une mise à jour |
 | [ALPHA_PREPARATION.md](ALPHA_PREPARATION.md) | État vérifié, essais à faire et fiche testeur | Pour préparer l'étape 8 |
+| [BILAN_2026-12-07.md](BILAN_2026-12-07.md) | Bilan complet : fait, vérifié, défauts par priorité, liste d'Antoine | Avant de publier |
+| [PAGE_DU_JEU.md](PAGE_DU_JEU.md) | Description EN/FR de la page Roblox, prête à relire | Au moment de publier |
 | [PROPOSITION_CORPS_V2.md](PROPOSITION_CORPS_V2.md) | Nouveau corps du joueur proposé (prototype, ❓ à choisir) | Avant de toucher aux corps |
 | [ANALYSE_VIRALE_2026-11-03.md](ANALYSE_VIRALE_2026-11-03.md) | Bons et mauvais points pour un jeu viral, solutions proposées | Avant de choisir les prochaines étapes |
 | [ANALYSE_JEU_2026-11-19.md](ANALYSE_JEU_2026-11-19.md) | Comparaison avec les meilleurs jeux Roblox (algorithme sur 28 jours, rétention), problèmes et 14 améliorations classées | Avant de choisir les prochaines étapes |
