@@ -150,8 +150,11 @@ local function buildGui()
 		Parent = rowList,
 	})
 	for index, key in Settings.List do
-		local row = Ui.create("Frame", {
+		-- Toute la ligne se touche (56 px : l'interrupteur seul fait 34 px de haut, trop petit pour un pouce)
+		local row = Ui.create("TextButton", {
 			Name = key,
+			Text = "",
+			AutoButtonColor = false,
 			LayoutOrder = index,
 			Size = UDim2.new(1, -8, 0, 56),
 			BackgroundColor3 = Color3.fromRGB(40, 35, 55),
@@ -175,13 +178,11 @@ local function buildGui()
 			Parent = row,
 		})
 		-- Interrupteur : piste colorée et bouton qui glisse
-		local track = Ui.create("TextButton", {
+		local track = Ui.create("Frame", {
 			Name = "Switch",
 			AnchorPoint = Vector2.new(1, 0.5),
 			Position = UDim2.new(1, -12, 0.5, 0),
 			Size = UDim2.fromOffset(64, 34),
-			Text = "",
-			AutoButtonColor = false,
 			BackgroundColor3 = ON,
 			Parent = row,
 		}, { Ui.corner(UDim.new(1, 0)) })
@@ -209,7 +210,7 @@ local function buildGui()
 			player:GetAttributeChangedSignal(required):Connect(refresh)
 			refresh()
 		end
-		track.Activated:Connect(function()
+		row.Activated:Connect(function()
 			toggle(key)
 		end)
 		renderSwitch(key)
