@@ -1,0 +1,1167 @@
+# Traductions françaises des textes du jeu (clé de Texts.luau, tabulation, texte). Relues par Claude le 08/12/2026.
+# Générer la table Roblox : py -3 tools/build_fr_localization.py
+Hud.NextBoss	Prochain boss : {boss}
+Hud.BossProgress	{current} / {required} Mog
+Hud.BossReady	Prêt à affronter {boss} !
+Hud.MaxStage	Tu es un GOD MOGGER
+Hud.ComingSoon	Prochain boss : {boss} (bientôt !)
+Station.Train	S'entraîner
+Station.Steal	Prendre la place ({price} R$)
+Station.Stolen	{name} a payé pour prendre ta place ! Tu gardes tout ton Mog.
+Station.Protected	Ce bro est protégé encore {seconds} secondes !
+Exercise.Curl	Curl à la pastèque
+Exercise.PushUp	Pompes
+Exercise.BenchPress	Développé couché
+Exercise.Squat	Squat
+Exercise.PullUp	Tractions
+Exercise.JumpRope	Corde à sauter
+Minigame.Perfect	PARFAIT !
+Minigame.Good	BIEN
+Minigame.Miss	RATÉ
+Minigame.Gain	+{value} Mog
+Minigame.GainCash	+{value} Cash
+Minigame.Streak	{streak} d'affilée
+Minigame.OnFire	EN FEU !
+Minigame.Hint.Alternate	Touche le côté de la main lumineuse, en rythme !
+Minigame.Hint.Beats	Touche le côté de la note quand elle atteint la ligne !
+Minigame.Hint.Catch	Glisse ton pouce pour attraper les courses !
+Minigame.Hint.Combo	Balaie les flèches dans l'ordre, vite !
+Minigame.Hint.Gauge	Touche quand l'aiguille est dans le vert. Or = pleine puissance !
+Minigame.Hint.Hammer	Touche quand le marteau est juste au-dessus du clou !
+Minigame.Hint.HoldRelease	Maintiens pour pousser, lâche dans la zone verte !
+Minigame.Hint.Lanes	Balaie à gauche ou à droite pour rejoindre la voie libre !
+Minigame.Hint.Pressure	Touche quand la pédale est en haut pour l'écraser !
+Minigame.Hint.Reaction	Balaie dans la direction que Kevin montre, le plus vite possible !
+Minigame.Hint.Ring	Touche quand l'anneau touche le cercle !
+Minigame.Hint.Rope	Touche pour sauter quand la corde arrive à tes pieds !
+Minigame.Hint.Sequence	Regarde le chemin du touriste, puis trace-le !
+Minigame.Hint.Spotlight	Fais glisser ta crème solaire au soleil !
+Minigame.Hint.Stack	Touche pour lâcher la chaise pile sur la pile !
+Minigame.Hint.Steer	Glisse à gauche et à droite pour rester sur la route !
+Minigame.Hint.Swipe	Balaie vers le haut quand la pastèque arrive dans tes mains !
+Minigame.Hint.Tilt	Glisse jusqu'à la ligne verte, puis lâche pour te relever !
+Minigame.Hint.Twist	Touche le couvercle pour faire sortir l'air, puis balaie pour le dévisser !
+Minigame.Hint.Snowball	Tire en arrière, puis lâche pour toucher le lutin !
+Minigame.Hint.Antlers	Fais tourner ton doigt pour bloquer tes bois contre les siens !
+Minigame.Hint.Wobble	Balaie vers le poing quand il te frappe !
+Minigame.Hint.Trace	Pars du point vert et trace la pose avant la fin du temps !
+Minigame.Twist.Swipe.Slow	Lancer tortue : il vole plus haut, attends-le !
+Minigame.Twist.Ring.Double	Double anneau : touche deux fois !
+Minigame.Twist.Ring.Red	Anneau rouge : ne touche pas !
+Minigame.Twist.HoldRelease.Drift	La zone verte bouge maintenant !
+Minigame.Twist.Tilt.Pause	Squat avec pause : reste dans le vert jusqu'à ce que le cercle se remplisse !
+Minigame.Twist.Alternate.Both	Deux mains : touche les deux côtés en même temps !
+Minigame.Twist.Alternate.Swing	Le rythme change, reste concentré !
+Minigame.Twist.Rope.Fast	Corde rouge : elle est rapide !
+Minigame.Twist.Rope.Fake	Attention, la corde ralentit à la fin !
+Minigame.Twist.Hold	MAINTIENS
+Minigame.Twist.Twist.TapFirst	Touche d'abord le couvercle pour faire sortir l'air !
+Minigame.Twist.Twist.Tight	Couvercle têtu : touche-le encore !
+Minigame.Twist.Tok	TOC !
+Minigame.Twist.Pssht	PSCHHT !
+Minigame.Twist.TapCue	TOUCHE !
+Minigame.Twist.TwistCue	BALAIE !
+Minigame.Twist.Pressure.Leak	Pneu qui fuit : un raté fait sortir de l'air !
+Minigame.Twist.Pressure.Big	Vélo cargo : gros pneu, plus de coups de pied !
+Minigame.Twist.Pressure.Puff	FWOUCH !
+Minigame.Twist.Pressure.Weak	pfff...
+Minigame.Twist.Hammer.Bent	Clou tordu : tape-le deux fois !
+Minigame.Twist.Hammer.Thumb	Ne tape pas sur le pouce du gamin !
+Minigame.Twist.Lanes.Double	Deux vagues d'affilée !
+Minigame.Twist.Catch.Hazard	N'attrape ni les chaussures ni les cailloux !
+Minigame.Twist.Catch.Bounce	Fruit rebondissant, suis-le !
+Minigame.Twist.Reaction.Four	Maintenant il montre aussi en haut et en bas !
+Minigame.Twist.Reaction.Feint	Flèche grise : c'est un piège, attends !
+Minigame.Twist.Spotlight.Cloud	Les nuages cachent le soleil, évite-les !
+Minigame.Twist.Snowball.Gift	Ne touche pas le lutin qui porte un cadeau !
+Minigame.Twist.Snowball.Wind	Du vent ! Vise contre lui !
+Minigame.Twist.Antlers.Push	Il repousse ! Suis ses bois !
+Minigame.Twist.Antlers.Double	Double blocage : deux angles d'affilée !
+Minigame.Twist.Beats.Long	Note longue : maintiens jusqu'au bout !
+Minigame.Twist.Wobble.Up	Les coups arrivent aussi d'en haut !
+Minigame.Twist.Wobble.Double	Double coup de poing !
+Minigame.Twist.Trace.Hard	Poses plus dures : éclair, double biceps, étoile !
+Minigame.Twist.Trace.Mirror	Poses en miroir et penchées, reste concentré !
+Minigame.Twist.Combo.Long	Cinq flèches maintenant !
+Minigame.Combo	COMBO x{multiplier}
+Minigame.ComboBroken	Combo cassé !
+Boost.Prompt	Acheter un boost
+Boost.Shop	Shake Shack
+Boost.Checkout	Caisse
+Boost.Title	Carburant à gains
+Boost.Subtitle	Les en-cas vont dans ton sac. Manges-en un quand tu veux : plus de Mog pendant un moment.
+Boost.Effect	x{multiplier} Mog pendant {minutes} min
+Boost.Buy	Acheter : {price}
+Boost.Locked	Débloqué au stade {stage}.
+Boost.Bought	{boost} : boost actif pendant {minutes} min !
+Boost.Count	x{count}
+Boost.BagFull	Sac plein
+Boost.Stored	{boost} ajouté à ton sac ({count}) ! Touche En-cas pour le manger.
+Boost.StockFull	Ton sac ne peut plus contenir de {boost}. Manges-en un d'abord !
+Boost.BagTitle	Sac d'en-cas
+Boost.BagHint	Un boost à la fois. Choisis ton carburant !
+Boost.BagEmpty	Ton sac est vide. Achète des en-cas au Shake Shack.
+Boost.OneAtATime	{boost} fait encore effet. Un boost à la fois !
+Boost.EatBusy	Termine ce que tu fais d'abord, puis mange !
+Boost.Eat	Manger
+Boost.Snacks	🍱 En-cas x{count}
+Data.LoadFailed	Impossible de charger ta sauvegarde. Reviens dans le jeu !
+Data.SessionEnded	Ta sauvegarde a été ouverte sur un autre serveur. Reviens dans le jeu !
+Boost.ProteinShake	Shake protéiné
+Boost.TurboJuice	Jus de chou kale turbo
+Boost.GiantSteak	Steak ridiculement énorme
+Boost.GoldenEggs	Petit-déj aux œufs d'or
+Mentor.Tip.Shop.Boosts	Un boost ne s'entraîne pas à ta place. Mais chaque répétition compte plus.
+Minigame.Stop	Stop
+Minigame.ComboStep	Étape {step} sur {total}
+Minigame.Control.Choose.Touch	Touche la case correspondante
+Minigame.Control.Choose.Keyboard	Choisis avec Gauche / Haut / Droite
+Minigame.Control.Choose.Gamepad	Choisis avec la croix
+Minigame.Control.Flick.Touch	Touche court ou double quand la corde touche le sol
+Minigame.Control.Flick.Keyboard	Gauche = court  •  Droite = double
+Minigame.Control.Flick.Gamepad	Croix gauche = court  •  droite = double
+Minigame.Control.Aim.Touch	Fais glisser pour viser, puis lâche
+Minigame.Control.Aim.Keyboard	Dirige avec ZQSD, appuie sur Espace pour tirer
+Minigame.Control.Aim.Gamepad	Vise avec le stick gauche, appuie sur A pour tirer
+Minigame.Control.Hold.Touch	Maintiens, puis lâche sur le repère doré
+Minigame.Control.Hold.Keyboard	Maintiens Espace, lâche sur le repère doré
+Minigame.Control.Hold.Gamepad	Maintiens A, lâche sur le repère doré
+Minigame.Control.FindPull.Touch	Maintiens l'endroit marqué pour tirer
+Minigame.Control.FindPull.Keyboard	Maintiens la bonne direction pour tirer
+Minigame.Control.FindPull.Gamepad	Maintiens la bonne direction de la croix
+Minigame.Control.FindHold.Touch	Maintiens l'endroit qui fuit, lâche sur l'or
+Minigame.Control.FindHold.Keyboard	Maintiens la bonne direction, lâche sur l'or
+Minigame.Control.FindHold.Gamepad	Maintiens la bonne direction de la croix, lâche sur l'or
+Minigame.Control.Grip.Touch	Maintiens la bonne case, lâche sur l'or
+Minigame.Control.Grip.Keyboard	Maintiens Gauche / Haut / Droite, lâche sur l'or
+Series.Complete	Série terminée ! +{mog} Mog
+Series.Accuracy	Précision {score} %
+Objective.Short.Boss	Défie {boss} !
+Objective.Short.TryExercise	Essaie : {exercise}
+Objective.Short.Train	{exercise} jusqu'à {mog} Mog
+Objective.Short.Top	Revanche contre le Dieu du Pump
+Cutscene.Skip	Passer
+Cutscene.Intro1	Bienvenue à MUSCLE CITY
+Cutscene.Intro2	Une ville où tout le monde est ridiculement musclé...
+Cutscene.Intro3	...sauf toi.
+Cutscene.Intro4	Il est temps de quitter le garage de ta mère et de devenir un GOD MOGGER.
+Cutscene.BossTitle	UN BOSS SAUVAGE APPARAÎT
+Cutscene.BossStage	Gardien du stade {stage}
+Objective.Boss	Tu es prêt ! Défie {boss}.
+Objective.TryExercise	Nouvel exercice débloqué : essaie {exercise} !
+Objective.Train	Entraîne-toi ({exercise} rapporte le plus) pour atteindre {mog} Mog et affronter {boss}.
+Objective.Top	Tu es un GOD MOGGER ! Défie à nouveau le Dieu du Pump au Colisée pour la gloire.
+Series.Record	Record : {record} %
+Series.NewRecord	NOUVEAU RECORD !
+Mastery.Rank.None	Non classé
+Mastery.Rank.Bronze	Bronze
+Mastery.Rank.Silver	Argent
+Mastery.Rank.Gold	Or
+Mastery.Rank.Platinum	Platine
+Mastery.Rank.Emerald	Émeraude
+Mastery.Rank.Ruby	Rubis
+Mastery.Rank.Diamond	Diamant
+Mastery.Rank.Obsidian	Obsidienne
+Mastery.Rank.Cosmic	Cosmique
+Mastery.Rank.Legend	LÉGENDE
+Mastery.Window.Title	MAÎTRISE
+Mastery.Window.Subtitle	Joue bien sur une machine pour la maîtriser. Chaque niveau donne plus de Mog sur cette machine !
+Mastery.Window.Footer	Maîtrise totale : {levels} / {max} niveaux
+Mastery.Window.Tip	Les répétitions parfaites et les notes S donnent le plus d'XP de maîtrise.
+Mastery.LevelRank	Niv. {level} · {rank}
+Mastery.Bonus	+{bonus} % de Mog
+Mastery.NoBonus	Pas encore de bonus
+Mastery.Xp	{xp} / {next} XP
+Mastery.XpMax	NIVEAU MAX
+Mastery.Next	Suivant : {rank} (+{bonus} % de Mog)
+Mastery.Maxed	Maîtrise complète. Respect.
+Mastery.Locked	Bats {boss} pour débloquer cette machine
+Mastery.EndBar	Maîtrise {exercise} : {rank}
+Mastery.EndGain	+{xp} XP
+Mastery.UpTitle	MAÎTRISE {rank} !
+Mastery.UpSubtitle	{exercise} : +{bonus} % de Mog sur cette machine
+Series.NoGrade	Pas de note pour cette série
+Series.Continue	Continue
+Series.Done	Terminé
+Series.TooFar	Tu t'es éloigné de la machine.
+Series.Locked	Se débloque après avoir battu {boss}.
+Boss.Challenge	Défier
+Boss.Required	Requis : {required} Mog (tu en as {mog})
+Boss.Drip	Ton Drip : +{percent} % de score
+Boss.Ready	Tu es prêt. Si tu perds le Mog-off, tu perds {mog} Mog et {cash} Cash.
+Boss.NotReady	Il a l'air BEAUCOUP trop fort pour toi. Si tu perds, tu perds {mog} Mog et {cash} Cash.
+Boss.NotReadyFuture	Bats d'abord {boss} ! Si tu combats maintenant, tu perds {mog} Mog et {cash} Cash.
+Boss.Rematch	Revanche pour le plaisir. Pas de récompense, pas de risque.
+Boss.ReadyArena	Le combat a lieu au Colisée. Si tu perds, tu perds {mog} Mog.
+Boss.RematchArena	Revanche au Colisée pour la gloire. Si tu perds, tu perds {mog} Mog.
+Boss.ArenaBusy	Quelqu'un affronte déjà le Dieu du Pump. Va regarder et encourager !
+Boss.Fight	Combattre !
+Boss.FightAnyway	Combattre quand même
+Boss.Later	Plus tard
+Boss.RoundTitle	Manche {round} / {rounds} : mogge {boss} !
+Boss.RoundWon	Manche {round} : {score} contre {opponent}. Tu la gagnes !
+Boss.RoundLost	Manche {round} : {score} contre {opponent}. Il la remporte !
+Boss.Scoreboard	Toi {score}  contre  {opponent} {boss}
+Boss.Mogged	MOGGÉ d'un seul regard ! Tu as perdu {mog} Mog et {cash} Cash.
+Boss.Victory	VICTOIRE ! {boss} s'est fait mogger jusqu'en orbite !
+Boss.NewStage	Tu es maintenant un {stage} !
+Boss.RewardCash	+{cash} Cash
+Boss.RewardItem	Nouvel article de style : {item}
+Boss.RematchWon	Tu as encore moggé {boss}. Légende.
+Boss.Defeat	{boss} gagne cette fois. Tu as perdu {mog} Mog et {cash} Cash. Entraîne-toi et reviens !
+Boss.DefeatRematch	{boss} gagne cette fois. Entraîne-toi et reviens !
+Boss.Aborted	Tu as quitté le combat.
+Boss.Ok	C'est parti !
+BossLine.Kevin	Je commence lundi. Quel lundi ? Un lundi.
+BossLine.Brayan	Je ne bronze pas. Je brille.
+BossLine.CoachTurbo	TU ES INCROYABLE, TURBO ! ...Ah, t'es là aussi.
+BossLine.NoLegs	Les jambes sont un mythe. L'équilibre est un mode de vie.
+BossLine.BlockKing	À genoux devant le ventilo. Le ventilo est la couronne.
+BossLine.PumpGod	Viens dans mon Colisée, petit biceps. La foule veut du spectacle.
+BossLine.ElfChief	J'emballe mille cadeaux par jour. Avec mes biceps.
+BossLine.Reindeer	Mon nez brille. Mes bois soulèvent. Ton traîneau est à moi.
+BossLine.Santa	Ho ho HO LÀ. Tu te crois sur la liste des costauds ?
+Boss.Vs	VS
+Boss.You	TOI
+Boss.Go	MOG !
+Boss.RoundBanner	MANCHE {round}
+Boss.RoundFaster	Plus vite. Plus serré. Plus méchant.
+Boss.FinalRound	DERNIÈRE MANCHE
+Boss.RoundWonShort	MANCHE GAGNÉE !
+Boss.RoundLostShort	MANCHE PERDUE
+Boss.MoggedStamp	MOGGÉ !
+Menu.Home	Maison
+Menu.Style	Style
+Menu.Store	Boutique
+Menu.Rewards	Récompenses
+Menu.Houses	Maisons
+Menu.Mastery	Maîtrise
+Menu.Club	Club
+Menu.Invite	Inviter
+Menu.News	Nouveautés
+Menu.More	Plus
+Menu.Less	Moins
+MogRush.Title	MOG RUSH
+MogRush.Subtitle	🌍 MONDE ENTIER · TOUS LES SERVEURS · MOG DES ENTRAÎNEMENTS
+MogRush.ResetsIn	⏱️ Remise à zéro dans {time}
+MogRush.Empty	Personne ne s'est encore entraîné. Sois le premier ! 💪
+MogRush.LastChampions	CHAMPIONS DU DERNIER RUSH
+MogRush.Hint	Tout le monde repart de 0 toutes les 30 minutes
+MogRush.NewRoundFlash	NOUVEAU RUSH !
+MogRush.NewRound	⏱️ Un nouveau Mog Rush commence ! Tout le monde repart de 0.
+MogRush.Champion	🏆 {name} a gagné le dernier Mog Rush avec {mog} Mog !
+MogRush.ToastFirst	🏆 Tu es n°1 du Mog Rush mondial !
+MogRush.ToastTop	🌍 Tu es n°{rank} du Mog Rush mondial !
+MogRush.Rank	n°{rank}
+MogWorld.Title	TOP MONDIAL
+MogWorld.Subtitle	🌍 TOUS LES SERVEURS · MOG TOTAL · DEPUIS TOUJOURS
+MogWorld.Tagline	👑 Les Moggers les plus puissants de Roblox
+MogWorld.Empty	Pas encore de légende. Sois le premier ! 💪
+MogWorld.StatusFirst	Tu es le Mogger n°1 au monde ! 🗿
+MogWorld.StatusRanked	Tu es n°{rank} au monde. Continue de grimper !
+MogWorld.StatusOutside	Pas encore dans le top {count} mondial. Continue de t'entraîner !
+MogWorld.Never	👑 JAMAIS REMIS À ZÉRO 👑
+MogWorld.Hint	Mog total de chaque joueur, sur chaque serveur
+News.Title	Nouveautés et récompenses
+News.Heading	Quoi de neuf
+News.Line.Codes	🎟️ Les codes sont là ! Essaie MOGLAUNCH pour du Cash gratuit.
+News.Line.Badges	🏅 Des badges pour chaque stade et chaque boss moggé !
+News.Line.Friends	👥 Entraîne-toi entre amis : +10 % de Mog par ami sur ton serveur (jusqu'à +30 %).
+News.Line.GoldenHour	🔥 Golden Pump Hour chaque samedi à 18 h UTC : x1,5 Mog pour tout le monde !
+News.Line.Away	🥤 Ton shaker de protéines fait du Cash pendant ton absence (jusqu'à 8 heures).
+Starter.Heading	Pack de départ (une seule fois)
+Starter.Ribbon	UNE SEULE FOIS
+Starter.Content	{cash} Cash, x2 Mog pendant {minutes} minutes et le titre exclusif Day One.
+Starter.Offer	Pack de départ, une seule fois : {cash} Cash, x2 Mog pendant {minutes} minutes et le titre Day One !
+Group.Heading	Rejoins le groupe MOG LIFE
+Group.Content	Rejoins notre groupe Roblox, puis récupère {amount} Cash et le titre exclusif Gym Family.
+Group.Join	Rejoindre le groupe
+Group.Claim	Récupérer
+Codes.Heading	Codes
+Codes.Placeholder	Entre un code
+Codes.Redeem	Valider
+Rewards.CodeInvalid	Ce code n'existe pas ou a expiré.
+Rewards.CodeUsed	Tu as déjà utilisé ce code.
+Rewards.CodeCash	Code validé : +{amount} Cash !
+Rewards.CodeBoost	Code validé : x{multiplier} Mog pendant {minutes} minutes !
+Rewards.TryLater	Roblox ne répond pas. Réessaie dans un instant.
+Rewards.GroupJoinFirst	Rejoins d'abord le groupe, puis récupère ta récompense.
+Rewards.GroupThanks	Bienvenue dans la Gym Family ! +{amount} Cash
+Rewards.ReferralThanks	{name} a fait sa première série grâce à toi : +{amount} Cash !
+Rewards.FriendBadge	👥 Amis : +{percent} % de Mog
+Rewards.GoldenSoon	🔥 Golden Pump Hour dans {time}
+Rewards.GoldenActive	🔥 Golden Pump Hour : x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 La Golden Pump Hour a commencé : x{multiplier} Mog pour tout le monde !
+Away.Text	Ton shaker de protéines a travaillé pendant ton absence ({hours} h) : +{amount} Cash !
+Away.TextCapped	Ton shaker de protéines a travaillé pendant ton absence (8 h max) : +{amount} Cash !
+Away.Ok	Cool !
+Nick.Title.DayOne	Day One
+Nick.Title.GymFamily	Gym Family
+Nick.Title.Recruiter	Recruteur
+Creator.TitleNeeds.DayOne	🔒 {title} (Pack de départ)
+Creator.TitleNeeds.GymFamily	🔒 {title} (rejoins le groupe)
+Creator.TitleNeeds.Recruiter	🔒 {title} (invite un ami)
+House.Visiting	Maison de {name}  ❤ {likes}
+House.Like	❤ J'aime
+House.Liked	❤ Aimé !
+House.LookAround	Fais le tour…
+House.VisitFirst	Fais un peu le tour de la maison avant de l'aimer !
+House.LikedYours	{name} a aimé ta maison ! +{cash} Cash
+House.YouLiked	Tu as aimé la maison de {name} !
+House.Title	Meilleures maisons
+House.TabServer	Ce serveur
+House.TabGlobal	Top mondial
+House.Hint	Visite des maisons et aime les meilleures. Les « j'aime » rapportent du Cash à leur propriétaire !
+House.RowServer	❤ {likes}  ·  Confort {comfort}
+House.Visit	Visiter
+House.VisitLiked	Visiter ❤
+House.EmptyServer	Personne d'autre n'a encore de maison ici.
+House.EmptyGlobal	Le classement mondial se charge… Reviens bientôt !
+Movement.Run	COURIR
+Settings.Title	Réglages
+Settings.On	Oui
+Settings.Off	Non
+Settings.Music	Musique
+Settings.Music.Hint	Musique de fond
+Settings.Sounds	Effets sonores
+Settings.Sounds.Hint	Répétitions, récompenses, jingles
+Settings.ScreenFx	Effets d'écran
+Settings.ScreenFx.Hint	Secousses, flashs et attaques spéciales des boss
+Settings.OutfitFx	Effets des tenues
+Settings.OutfitFx.Hint	Particules des tenues, et traînées et auras de tout le monde
+Settings.Vibration	Vibration
+Settings.Vibration.Hint	Ton téléphone ou ta manette vibre à chaque répétition
+Settings.CloseUp	Caméra rapprochée
+Settings.CloseUp.Hint	Zoom sur ton personnage pendant l'entraînement
+Settings.Names	Noms des joueurs
+Settings.Names.Hint	Noms au-dessus des autres joueurs
+Settings.Players	Afficher les autres joueurs
+Settings.Players.Hint	Les cacher pour un écran plus léger
+Event.GoldenDumbbells.Title	HALTÈRES DORÉS !
+Event.GoldenDumbbells.Desc	Des haltères dorés tournent dans toute la ville. Suis les rayons de lumière ! L'un d'eux est MÉGA.
+Event.GoldenDumbbells.Got	Haltère doré ! +{cash} Cash
+Event.GoldenDumbbells.GotMega	MÉGA HALTÈRE DORÉ ! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name} a attrapé le MÉGA haltère doré !
+Event.GoldenDumbbells.Left	Haltères restants : {count}
+Event.FreeShakes.Title	PLUIE DE SHAKES !
+Event.FreeShakes.Desc	Des shakes protéinés tombent en parachute sur la place. Prends-en un, c'est gratuit !
+Event.FreeShakes.Got	{boost} gratuit ! Tes gains deviennent plus juteux.
+Event.FreeShakes.Already	Un shake par bro. Laisse-en pour les autres !
+Event.FreeShakes.Stronger	Tu as déjà un boost plus fort en cours !
+Event.FreeShakes.Left	Shakes restants : {count}
+Event.KevinInvasion.Title	INVASION DE KEVIN !
+Event.KevinInvasion.Desc	Des Kevin ont envahi la place ! Appuie sur MOG quand un Kevin prend la pose pour l'envoyer valser.
+Event.KevinInvasion.Left	Kevin moggés : {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 Roi Kevin : encore {count} mogs
+Event.KevinInvasion.Now	MAINTENANT !
+Event.KevinInvasion.Early	TROP TÔT !
+Event.KevinInvasion.Far	Approche-toi d'un Kevin !
+Event.KevinInvasion.Hint	Attends la pose...
+Event.KevinInvasion.King	👑 LE ROI KEVIN EST LÀ ! Moggez-le ensemble !
+Event.KevinInvasion.KingHit	ROI KEVIN : ENCORE {count} !
+Event.KevinInvasion.KingDown	{name} a moggé le ROI KEVIN !
+Event.KevinInvasion.Victory	Le Roi Kevin est vaincu ! +{cash} Cash
+Event.KevinInvasion.Best	Tu as moggé le plus de Kevin ({count}) ! Un vrai Kevin Buster.
+Event.KevinInvasion.Escaped	Le Roi Kevin s'est échappé... La prochaine fois, les bros !
+Nick.Title.KevinBuster	Kevin Buster
+Creator.TitleNeeds.KevinBuster	🔒 {title} (mogge le plus de Kevin pendant une Invasion de Kevin)
+Event.RunawayPiano.Title	PIANO EN FUITE !
+Event.RunawayPiano.Desc	Un piano s'est fait pousser des jambes et s'est enfui ! Plaque-le {count} fois pour l'arrêter.
+Event.RunawayPiano.Prompt	Plaquer !
+Event.RunawayPiano.Tackled	{name} a plaqué le piano ! Encore {count} !
+Event.RunawayPiano.Left	Plaquages restants : {count}
+Event.RunawayPiano.Got	Tu as arrêté le piano en fuite ! +{cash} Cash
+Event.RunawayPiano.Helped	Travail d'équipe ! Tu as aidé à arrêter le piano. +{cash} Cash
+Event.RunawayPiano.Stopped	{name} a arrêté le piano en fuite !
+Event.RunawayPiano.Tired	Le piano est à bout de souffle. PLAQUE-LE MAINTENANT !
+Event.Ended	Événement terminé !
+Event.TimeLeft	{seconds} s restantes
+Spot.Prompt	Assister
+Spot.Lifter	{name} t'assiste ! +{bonus} % de Mog
+Spot.Spotter	Tu assistes {name}. Motive-le !
+Spot.Ended	Assistance terminée : +{mog} Mog pour avoir aidé {name}
+Emote.Button	Flex
+Emote.Pose1	Double biceps
+Emote.Pose2	Most Muscular
+Emote.Pose3	Lat Spread
+Emote.Pose4	Side Chest
+Emote.Pose5	Victoire
+BossSpecial.Kevin	L'HEURE DE LA SIESTE !
+BossSpecial.Kevin.Hint	La flemme de Kevin est contagieuse... reste éveillé !
+BossSpecial.Brayan	ÉCLAT DE BRONZAGE !
+BossSpecial.Brayan.Hint	Ne regarde pas le bronzage en face !
+BossSpecial.CoachTurbo	EXERCICE AU SIFFLET !
+BossSpecial.CoachTurbo.Hint	Coach n'arrête pas de siffler.
+BossSpecial.NoLegs	ÇA TANGUE !
+BossSpecial.NoLegs.Hint	Pas de jambes, pas d'équilibre, pas de pitié !
+BossSpecial.BlockKing	VENT ROYAL !
+BossSpecial.BlockKing.Hint	Le ventilo royal souffle tout !
+BossSpecial.PumpGod	MÉGA PUMP !
+BossSpecial.PumpGod.Hint	Même l'écran est en train de pomper !
+BossSpecial.Whistle	TUIIIT !
+BossTaunt.Kevin.Ahead	Tu vois ? L'entraînement, c'est surfait. Sieste.
+BossTaunt.Kevin.Behind	Attends attends attends, j'étais pas prêt. Encore !
+BossTaunt.Brayan.Ahead	Tu es ébloui par mon éclat. Ça arrive.
+BossTaunt.Brayan.Behind	Hé ! Tu me caches le soleil !
+BossTaunt.CoachTurbo.Ahead	ÇA C'EST UNE VICTOIRE TURBO ! Pour moi.
+BossTaunt.CoachTurbo.Behind	ENCORE UNE RÉPÉTITION ! Attends, non, pas pour TOI !
+BossTaunt.NoLegs.Ahead	Reste au-dessus. Comme le haut de mon corps.
+BossTaunt.NoLegs.Behind	Je... perds l'équilibre. Littéralement.
+BossTaunt.BlockKing.Ahead	Le ventilo approuve. De justesse.
+BossTaunt.BlockKing.Behind	Ventilo ! Monte le ventilo ! PLUS VITE !
+BossSpecial.ElfChief	TEMPÊTE DE NEIGE !
+BossSpecial.ElfChief.Hint	Les lutins lancent tout ce qu'ils trouvent !
+BossTaunt.ElfChief.Ahead	Trop lent ! L'atelier ne dort jamais !
+BossTaunt.ElfChief.Behind	De la neige dans mes oreilles ! Pas juste !
+BossSpecial.Reindeer	RAYON DU NEZ ROUGE !
+BossSpecial.Reindeer.Hint	Son nez illumine tout le ciel !
+BossTaunt.Reindeer.Ahead	Je tire un traîneau autour du monde. Toi, tu es léger.
+BossTaunt.Reindeer.Behind	Mes bois... ils plient !
+BossSpecial.Santa	HO HO HOP !
+BossSpecial.Santa.Hint	Le joyeux géant fait le flex !
+BossTaunt.Santa.Ahead	Du charbon pour toi, petit biceps !
+BossTaunt.Santa.Behind	Ma barbe ! Tu vas me payer ça en biscuits !
+Npc.Mom	Maman
+Npc.Courier	Livreur stressé
+Npc.Kid	Petit voisin
+Npc.Neighbor	Le voisin
+Npc.MrsDoRe	Mme Do-Ré
+Npc.Lifeguard	Maître-nageur débordé
+Npc.Grocer	Épicier maladroit
+Npc.Tourist	Touriste perdu
+Npc.VendorClothes	Coco la styliste
+Npc.VendorBarber	Big Fade Freddy
+Npc.VendorFurniture	Dave le décorateur
+Npc.VendorGrocery	Barry Code-Barre
+Npc.Mentor	Le Coach mystérieux
+Mentor.Prompt	Écouter
+Mentor.TutorialPrompt	Montre-moi
+Tutorial.Progress	Étape {step}/{total}
+Tutorial.Marker	ICI
+Tutorial.Train.Goal	Fais une série de curls dans ton garage
+Tutorial.Train.Say	Un Normie dans le garage de sa mère... Parfait. Prends ces pastèques et fais des curls, jeune homme.
+Tutorial.HelpMom.Goal	Aide Maman à ouvrir son bocal de cornichons
+Tutorial.HelpMom.Say	Les muscles ne sont rien sans but. Ta mère a un bocal. Vas-y.
+Tutorial.TryLook.Goal	Essaie un nouveau look chez le coiffeur
+Tutorial.TryLook.Say	Le Cash, c'est pour le style. Le coiffeur te laisse essayer n'importe quel look gratuitement. Va voir.
+Tutorial.MogKevin.Goal	Atteins 50 Mog, puis défie Kevin
+Tutorial.MogKevin.Say	Kevin commence demain depuis six ans. Entraîne-toi, puis mogge-le.
+Tutorial.Done	Tu as moggé Kevin. La voie du GOD MOGGER est ouverte. Je te surveillerai... de quelque part.
+Mentor.StageUp	Tu es maintenant un {stage}. Tes épaules ont leur propre météo.
+Mentor.UnlockExercise	Nouvel exercice débloqué : {exercise} !
+Mentor.UnlockHelp	{npc} a besoin de tes muscles. Aide-le pour du Cash.
+Mentor.NextBoss	Prochain défi : {boss}. Reviens avec {mog} Mog.
+Mentor.Tip.Shop.Clothes	L'habit ne fait pas le mogger. Mais ça aide. Touche un article pour l'essayer.
+Mentor.Tip.Shop.Barber	Une super coupe ajoute zéro force et une confiance infinie. Essaie avant d'acheter.
+Mentor.Tip.Shop.Furniture	Un champion mérite une salle de sport digne de lui. Achète ici, puis décore ta maison.
+Mentor.Tip.Shop.Mirror	Le miroir ne ment jamais. Il exagère, c'est tout.
+Mentor.Proverb1	Un sage a un jour fait un curl avec une pastèque. Puis il l'a mangée. L'équilibre, jeune homme.
+Mentor.Proverb2	Les muscles grandissent pendant le repos. Alors repose-toi. Puis soulève. Puis repose-toi plus fort.
+Mentor.Proverb4	Saute le jour des jambes, et le jour des jambes te sautera.
+Mentor.Proverb5	Chaque God Mogger a d'abord été un Normie avec un rêve et un bocal de cornichons.
+Mentor.Proverb6	Bois de l'eau. Soulève lourd. Aide ta mère.
+Mentor.Proverb7	Les protéines sont temporaires. Les gains sont éternels.
+Mentor.Proverb8	Pour mogger le boss, tu dois d'abord te mogger toi-même.
+Mentor.Proverb9	Quand la barre paraît lourde, la barre a raison. Écoute la barre.
+Mentor.Proverb10	La sueur, c'est juste tes muscles qui pleurent de joie.
+Help.BeachChairs	Empile les transats du maître-nageur
+Help.Groceries	Attrape les courses de l'épicier
+Help.Directions	Montre le chemin au touriste
+HelpLine.BeachChairs	Enfin une tour digne de mon sifflet.
+HelpLine.Groceries	Pas un seul œuf cassé ! Un miracle !
+HelpLine.Directions	Gauche, gauche, haut... Je vais juste suivre ton ombre.
+Help.Action	Aider
+Help.OpenJar	Ouvre le bocal de cornichons de Maman
+Help.PumpTire	Gonfle le pneu du vélo du livreur
+Help.Nails	Plante les clous de la cabane
+Help.PushCar	Pousse la voiture du voisin
+Help.Piano	Porte le piano de Mme Do-Ré
+HelpLine.OpenJar	Ce bocal se moque de moi depuis trois ans.
+HelpLine.PumpTire	Mes livraisons sont sauvées ! Presque toutes.
+HelpLine.Nails	La. Meilleure. Cabane. Du monde.
+HelpLine.PushCar	D'habitude, elle démarre. D'habitude.
+HelpLine.Piano	Attention, il est accordé !
+Help.Thanks	{npc} : Merci, champion ! +{cash} Cash
+Help.DressCodeBonus	{npc} adore ta tenue : bonus de dress code +{cash} Cash !
+Help.DripTip	Pourboire pour ton drip : +{cash} Cash !
+Compliment.T0.1	Joli pyjama, bro. Choix audacieux.
+Compliment.T0.2	Tu t'es habillé dans le noir ?
+Compliment.T0.3	Les muscles d'abord, la mode après, hein ?
+Compliment.T1.1	Ooh, quelqu'un a fait du shopping !
+Compliment.T1.2	Tu as l'air frais aujourd'hui !
+Compliment.T1.3	Cette tenue commence à envoyer !
+Compliment.T2.1	Waouh, ce drip est sérieux !
+Compliment.T2.2	Ça, c'est un LOOK !
+Compliment.T2.3	Je peux faire une photo avec toi ?
+Compliment.T3.1	C'est... une légende de la mode ?!
+Compliment.T3.2	Ton drip m'éblouit !
+Compliment.T3.3	Je paierais juste pour être à côté de cette tenue !
+DressCode.Ask	{line} Dress code : {code} = +{percent} % de Cash !
+DressCode.Met	{line} J'adore : {code} ! +{percent} % de Cash pour toi !
+DressCode.FullSet	ensemble complet assorti
+DressCode.Hair	coupe stylée
+DressCode.Beard	barbe
+DressCode.Face	style de visage
+DressCode.Accessory	accessoire
+Help.Complete	Mission accomplie ! +{cash} Cash
+Help.CompleteFlawless	SANS FAUTE ! +{cash} Cash
+Help.CompleteNothing	Tu as tout raté... 0 Cash
+Help.Cooldown	{npc} a besoin de souffler. Reviens dans {seconds} s.
+Help.CooldownBadge	⏳ {seconds} s
+Shop.Mirror	Miroir
+Shop.Title	Miroir de style
+Shop.Category.Hair	Cheveux
+Shop.Category.Top	Hauts
+Shop.Category.Sets	Tenues
+Shop.Category.Beard	Barbes
+Shop.Category.Bottom	Bas
+Shop.Category.Face	Visage
+Shop.Category.Accessory	Extras
+Shop.Category.Trail	Traînées
+Shop.Category.Aura	Auras
+Shop.Category.Entrance	Entrées
+Luxury.Desc.Trail	{item} : une traînée lumineuse te suit partout !
+Luxury.Desc.Aura	{item} : une aura que tout le monde voit autour de toi !
+Luxury.Desc.Entrance	{item} : une grande entrée au début d'un duel ou d'un combat de boss !
+Style.SweatStreak	Traînée de sueur
+Style.ProteinRibbon	Ruban protéiné
+Style.GoldenGains	Gains dorés
+Style.RainbowFlex	Flex arc-en-ciel
+Style.SteamyPump	Pump fumant
+Style.MuscleSparks	Étincelles musclées
+Style.FlexFlames	Flammes de flex
+Style.CosmicMog	Mog cosmique
+Style.ConfettiCannon	Canon à confettis
+Style.SmokeBomb	Bombe fumigène
+Style.ThunderStomp	Pas du tonnerre
+Style.GodRays	Rayons divins
+Shop.Confirm	Confirmer {price} ?
+Shop.PendingPrice	Bientôt
+Shop.BuyRobux	Acheter : {price} R$
+Shop.BuyRobuxNoPrice	Acheter avec des Robux
+Shop.PremiumTag	DRIP MAX
+Shop.Equip	Porter
+Shop.Equipped	Porté ✔
+Shop.BossReward	Bats {boss}
+Shop.HairColor	Couleur des cheveux et de la barbe
+Shop.HairColorOriginal	Naturel
+Shop.TryingOn	Essayage : {item}
+Shop.YourLook	Ton look
+Shop.NotEnough	Pas assez de Cash ! Aide les gens en ville.
+Shop.Bought	Nouveau look : {item} !
+Shop.Store.Clothes	Magasin de vêtements
+Shop.Store.Barber	Coiffeur
+Shop.Title.Clothes	Swole Threads
+Shop.Title.Barber	Fade & Flex Barbershop
+Shop.Title.Wardrobe	Ta garde-robe
+Shop.WardrobeEmpty	Rien ici pour l'instant. Visite les boutiques de la ville pour trouver du style !
+Bus.Prompt	Prendre le bus
+Bus.Title	On va où, champion ?
+Bus.Stop.Plaza	Place de la ville
+Bus.Stop.Shops	Boutiques
+Bus.Stop.Gym	Salle de sport
+Bus.Stop.Park	Parc
+Bus.Stop.Arena	Arène des boss
+Bus.Stop.Colosseum	Colisée
+Bus.Stop.Season	Swole Pole
+Colosseum.PortalTo	Monter au Colisée
+Colosseum.PortalBack	Retour en ville
+Colosseum.PortalName	Portail doré
+PumpGod.Name	LE DIEU DU PUMP
+PumpGod.Roll	ROULADE
+PumpGod.Intro	Évite les zones rouges ! Saute par-dessus les vagues !
+PumpGod.Defeat	Le Dieu du Pump était trop fort... Entraîne-toi et reviens !
+PumpGod.Stopped	Le combat est terminé.
+PumpGod.Watching	{name} affronte le Dieu du Pump !
+PumpGod.Flex	FLEX
+PumpGod.PunchNow	COUP DE POING !
+PumpGod.ParryNow	PARADE !
+PumpGod.GrabNow	ATTRAPER
+PumpGod.ThrowNow	LANCER !
+PumpGod.HoldNow	MAINTIENS !
+PumpGod.PowerPunch	COUP DE POING MOG !
+PumpGod.Tip.Winded	Il est essoufflé ! Cours vers lui et fais FLEX pour frapper !
+PumpGod.Tip.Beat	Troisième coup quand le bouton brille : COUP DE POING MOG !
+PumpGod.Tip.Javelin	Javelot d'éclair ! Fais FLEX quand il t'atteint pour le renvoyer !
+PumpGod.Tip.Disc	Un disque doré est tombé ! FLEX pour l'attraper, FLEX encore pour le lancer !
+PumpGod.Tip.Sacred	Cercle sacré ! Tiens-toi dedans et maintiens FLEX !
+PumpGod.Victory	VICTOIRE ! Le Dieu du Pump s'envole dans le ciel !
+PumpGod.VictoryWatch	{name} a vaincu le Dieu du Pump !
+PumpGod.DefeatMog	Le Dieu du Pump était trop fort... Tu perds {mog} Mog. Entraîne-toi et reviens !
+PumpGod.Round1	MANCHE 1 : L'ÉCHAUFFEMENT DIVIN
+PumpGod.Round2	MANCHE 2 : LES DOUZE TRAVAUX
+PumpGod.Round3	MANCHE 3 : L'OLYMPE EST EN COLÈRE
+PumpGod.Finale	FINALE : LE SUPLEX OLYMPIQUE !
+PumpGod.RewardTitle	👑 TU AS MOGGÉ UN DIEU ! 👑
+PumpGod.RewardName	Nouveau titre : GOD MOGGER
+PumpGod.RewardLaurel	Couronne de laurier en or !
+PumpGod.RewardStatue	Ta statue en or se dresse au Colisée !
+PumpGod.Tip.Leap	Il te saute dessus ! Continue de bouger et roule hors du cercle !
+PumpGod.Tip.Tiles	Sors des dalles lumineuses !
+PumpGod.Tip.Gaze	Regard brûlant ! Cache-toi derrière un pilier !
+PumpGod.Tip.Storm	Entre dans un cercle de sécurité !
+PumpGod.Tip.Finale	Touche FLEX quand les anneaux se rejoignent : attrape-le, soulève-le 3 fois, puis balaie vers le HAUT au sommet !
+PumpGod.SuplexThrow	LANCER ⬆
+PumpGod.SuplexGrab	ATTRAPE !
+PumpGod.SuplexHeave	SOULÈVE !
+PumpGod.SuplexWait	TIENS BON...
+PumpGod.SuplexGrip	Il est à genoux ! ATTRAPE-LE !
+PumpGod.SuplexLocked	BLOQUÉ !
+PumpGod.SuplexStep	SOULÈVE {step}/{steps} !
+PumpGod.SuplexMissed	RATÉ !
+PumpGod.SuplexEarlyShove	Trop tôt ! Il t'a repoussé !
+PumpGod.SuplexLateShove	Trop tard ! Il t'a repoussé !
+PumpGod.SuplexEarlySlip	Trop tôt ! Il glisse !
+PumpGod.SuplexLateSlip	Trop tard ! Il glisse !
+PumpGod.SuplexAim	BALAIE VERS LE HAUT AU SOMMET !
+PumpGod.SuplexMiss	Il t'est retombé dessus ! Soulève-le encore, plus vite !
+PumpGod.SuplexThrown	SUPLEX OLYMPIQUE !
+PumpGod.Cheer	ENCOURAGER !
+PumpGod.CheerLeft	encore {left}
+PumpGod.Crowd.Amphora	La foule lance un shake !
+PumpGod.Crowd.Petals	La foule lance des pétales ! Le dieu est distrait !
+PumpGod.Crowd.Chant	La foule scande ! La prochaine parade est plus facile !
+Statue.Label	{name} : 🗿 {mog}
+Statue.Empty	Ta statue ici ?
+Statue.Champion	👑 {name} : GOD MOGGER
+Guard.Kicked	Trop de demandes depuis ton appareil. Reviens dans le jeu !
+Plot.Free	Maison libre
+Plot.Owner	Maison de {name}
+Furniture.Store	Magasin de meubles
+Furniture.Title	Meubles Méga Confort
+Furniture.Hint	Achète ici, puis décore ta maison.
+Furniture.HomeTitle	Décorer : {slot}
+Furniture.HomeHint	Choisis ce qui va ici. Touche-le encore pour le retirer.
+Furniture.Decorate	Décorer
+Furniture.Place	Poser
+Furniture.Placed	Posé ✔
+Furniture.Owned	Acheté ✔
+Furniture.AtStore	Au magasin
+Furniture.Bought	Nouveau meuble : {item} ! Va décorer ta maison.
+Furniture.Comfort	Confort : {comfort}. Détends-toi chez toi pour +{percent} % de Mog pendant {minutes} min.
+Rest.Rested	Bien reposé ! +{percent} % de Mog pendant {minutes} min après avoir quitté ta maison.
+Rest.Badge	Bien reposé +{percent} % de Mog {time}
+Rest.BadgeHome	Repos à la maison : +{percent} % de Mog
+Style.Drip	Ton Drip : +{percent} % contre les boss
+Slot.Sofa	Canapé
+Slot.Tv	Télé
+Slot.Bed	Lit
+Slot.Rug	Tapis
+Slot.Poster	Mur
+Slot.Plant	Plante
+Slot.Lamp	Lampe
+Slot.Trophy	Étagère à trophées
+Furniture.SaggyCouch	Canapé affaissé
+Furniture.BenchSofa	Canapé développé couché
+Furniture.LeopardSofa	Canapé léopard
+Furniture.ThroneSofa	Trône doré
+Furniture.TubeTv	Vieille télé cathodique
+Furniture.GiantScreen	Écran géant
+Furniture.Mattress	Matelas par terre
+Furniture.RaceCarBed	Lit voiture de course
+Furniture.PizzaRug	Tapis pizza
+Furniture.ZebraRug	Tapis zèbre
+Furniture.GoldRug	Tapis royal
+Furniture.FlexPoster	Poster de flex
+Furniture.SunsetPoster	Poster coucher de soleil
+Furniture.NeonDumbbell	Enseigne néon haltère
+Furniture.Cactus	Mini cactus
+Furniture.ShakerPlant	Plante shaker de protéines
+Furniture.LavaLamp	Lampe à lave
+Furniture.DumbbellLamp	Lampe haltère
+Furniture.BronzeCup	Coupe de participation
+Furniture.GoldenDumbbell	Haltère doré
+Furniture.BicepStatue	Buste de Mogger en marbre
+Style.Banana	Banane géante
+Style.Mullet	Mulet business
+Style.Mohawk	Crête rose
+Style.ShinyBald	Crâne brillant
+Style.Pompadour	Banane d'un mètre
+Style.Curly	Tignasse bouclée
+Style.LongHair	Cheveux longs
+Style.Bun	Chignon
+Style.Bob	Carré
+Style.LumberBeard	Barbe de bûcheron
+Style.Goatee	Bouc maléfique
+Style.Handlebar	Moustache en guidon
+Style.ChinStrap	Collier de barbe du destin
+Style.FluoShorts	Short de sport néon
+Style.VelvetJoggers	Jogging en velours
+Style.LeatherPants	Pantalon en cuir qui grince
+Style.FrownBrows	Sourcils d'intimidation
+Style.SparkleSmile	Sourire éblouissant
+Style.MegaJaw	Méga mâchoire
+Style.TightTank	Débardeur beaucoup trop serré
+Style.MogTank	Débardeur Mog noir
+Style.Hawaiian	Chemise hawaïenne
+Style.TrackJacket	Veste de survêt rétro
+Style.BoxerRobe	Peignoir de boxeur
+Style.Headband	Bandeau anti-sueur
+Style.Sweatbands	Poignets anti-sueur
+Style.DumbbellShades	Lunettes haltères
+Style.ShakerBackpack	Sac à dos shaker
+Style.GoldChain	Chaîne en or géante
+Style.PajamaTop	Pyjama porte-bonheur de Kevin
+Style.BronzeMedal	Médaille de bronze du bronzage
+Style.CoachWhistle	Sifflet Turbo
+Style.ReindeerAntlers	Bois de renne et nez rouge
+Style.SantaSuitTop	Veste de Swole Santa
+Style.SantaSuitBottom	Pantalon de Swole Santa
+Style.TinySocks	Chaussettes géantes de Monsieur Pas-Les-Jambes
+Style.RoyalFan	Le Ventilo royal
+StyleSet.CosmicEmperor	Empereur cosmique
+StyleSet.GoldenTitan	Titan doré
+StyleSet.NeonPhantom	Fantôme néon
+StyleSet.GymDragon	Dragon de la salle
+StyleSet.EternalSun	Soleil éternel
+StyleSet.MechaMogger	Mecha-Mogger
+StyleSet.MarbleStatue	Statue de marbre
+StyleSet.InfernalDemon	Démon infernal
+StyleSet.PaperCrown	Couronne en papier
+Style.CosmicEmperorTop	Empereur cosmique (haut)
+Style.CosmicEmperorBottom	Empereur cosmique (bas)
+Style.GoldenTitanTop	Titan doré (haut)
+Style.GoldenTitanBottom	Titan doré (bas)
+Style.NeonPhantomTop	Fantôme néon (haut)
+Style.NeonPhantomBottom	Fantôme néon (bas)
+Style.GymDragonTop	Dragon de la salle (haut)
+Style.GymDragonBottom	Dragon de la salle (bas)
+Style.EternalSunTop	Soleil éternel (haut)
+Style.EternalSunBottom	Soleil éternel (bas)
+Style.MechaMoggerTop	Mecha-Mogger (haut)
+Style.MechaMoggerBottom	Mecha-Mogger (bas)
+Style.MarbleStatueTop	Statue de marbre (haut)
+Style.MarbleStatueBottom	Statue de marbre (bas)
+Style.InfernalDemonTop	Démon infernal (haut)
+Style.InfernalDemonBottom	Démon infernal (bas)
+Style.PaperCrownTop	Couronne en papier (haut)
+Style.PaperCrownBottom	Couronne en papier (bas)
+Boss.Brayan	Brayan le Bronzé
+Boss.CoachTurbo	Coach Turbo
+Boss.NoLegs	Monsieur Pas-Les-Jambes
+Boss.BlockKing	Le Roi du Quartier
+Boss.PumpGod	Le Dieu du Pump
+Boss.ElfChief	Jingles, chef des lutins
+Boss.Reindeer	Rudolph, le renne bodybuildé
+Boss.Santa	Swole Santa
+Season.Name.Christmas	SWOLE POLE
+Season.Welcome.Christmas	Bienvenue à SWOLE POLE ! Trois boss de fête t'attendent.
+Season.Closed.Christmas	SWOLE POLE est sous la neige. Ouverture dans {time} !
+Season.Reward.ElfChief	Maison de Noël débloquée ! De la neige, des lumières et un sapin sur ta maison.
+Season.Reward.Reindeer	Bois de renne et nez rouge débloqués !
+Season.Reward.Santa	Tenue de Santa débloquée !
+Santa.You	Toi
+Santa.Intro	Swole Santa saute sur la glace ! Esquive ses attaques !
+Santa.BellHint	Touche les cloches dorées pour blesser Santa !
+Santa.Round	Manche {round}/{rounds}
+Santa.Enraged	Santa s'énerve ! Attaques plus rapides !
+Santa.Dizzy	Santa a le tournis : attrape la cloche !
+Santa.Ding	DING !
+Santa.FinaleTitle	Soulève le traîneau !
+Santa.FinaleCall	Santa est essoufflé ! SOULÈVE SON TRAÎNEAU !
+Santa.FinaleRetry	Encore ! Plus haut !
+Santa.FinaleFall	Le traîneau est tombé ! Réessaie, plus vite !
+Santa.Win	SANTA SOULEVÉ ! Tu es sur la liste des costauds !
+Santa.Lose	Santa gagne celle-là ! Ho ho ho !
+Boss.ReadyRink	Le combat a lieu sur la patinoire. Si tu perds, tu perds {cash} Cash et {mog} Mog.
+Boss.Practice	Combat d'entraînement (Studio) : rien à perdre, rien à gagner.
+Boss.RinkBusy	Quelqu'un affronte déjà Swole Santa à la patinoire. Va regarder !
+Minigame.Hint.SleighLift	Maintiens les deux côtés pour soulever ! Lâche le côté trop haut pour garder le traîneau droit !
+Minigame.Twist.SleighLift.Kick	Santa donne des coups de pied ! Rééquilibre vite !
+Creator.Title	Crée ton personnage
+Creator.EditTitle	Change ton look
+Creator.MirrorHint	Tu pourras tout changer plus tard, gratuitement, au miroir de ta maison.
+Creator.Tab.Body	Corps
+Creator.Tab.Skin	Peau
+Creator.Tab.Eyes	Yeux
+Creator.Tab.Outfit	Tenue
+Creator.Tab.Name	Nom
+Creator.Gender.M	Masculin
+Creator.Gender.F	Féminin
+Creator.BodyHint	Tout le monde commence en nouille. La salle fait le reste.
+Creator.SkinTone	Teint
+Creator.FunColors	Couleurs fun
+Creator.HairStyle	Coupe
+Creator.HairColor	Couleur des cheveux
+Creator.BaseHair	Classique
+Creator.MoreHair	Plus de coupes chez le coiffeur !
+Creator.EyeColor	Couleur des yeux
+Creator.Expression	Expression
+Creator.Expression.Confident	Confiant
+Creator.Expression.Nervous	Nerveux
+Creator.Expression.Determined	Déterminé
+Creator.TopColor	Couleur du haut
+Creator.ShortsColor	Couleur du short
+Creator.NickTitle	Surnom
+Creator.NamePreview	Tout le monde t'appellera :
+Creator.Random	Au hasard
+Creator.Future	Voir le futur moi
+Creator.Now	Retour au présent
+Creator.FutureCaption	Toi, en GOD MOGGER... un jour.
+Creator.Save	Enregistrer
+Creator.Cancel	Annuler
+Creator.Saved	Ça te va bien !
+Mirror.Prompt	Changer de look
+Mirror.NotYours	C'est pas ton miroir, bro.
+Nick.Title.TheWall	Le Mur
+Nick.Title.NoDaysOff	Jamais de repos
+Nick.Title.Spaghetti	Spaghetti
+Nick.Title.LegDay	Jour des jambes
+Nick.Title.MirrorSelfie	Selfie miroir
+Nick.Title.PreWorkout	Pré-entraînement
+Nick.Title.BeastMode	Mode bête
+Nick.Title.SixPack	Tablette de chocolat
+Nick.Title.ThePump	Le Pump
+Nick.Title.TankTop	Débardeur
+Nick.Title.TheFlex	Le Flex
+Nick.Title.RepCounter	Compteur de reps
+Nick.Title.IronLung	Poumon d'acier
+Nick.Title.Gains	Gains
+Nick.Title.Noodle	Nouille
+Nick.Title.WeeklyWarrior	Guerrier de la semaine
+Nick.Title.NeverSkips	Ne saute jamais une séance
+Nick.Title.CalendarCrusher	Écraseur de calendrier
+Nick.Title.WristWrecker	Briseur de poignets
+Nick.Title.IronGrip	Poigne de fer
+Nick.Title.Unmoggable	Inmoggable
+Creator.RewardTitles	Titres exclusifs
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 x{count} trophées de la semaine)
+Creator.TitleNeedsWins	🔒 {title} ({count} duels gagnés)
+Creator.TitleNeedsGod	🔒 {title} (bats le Dieu du Pump)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise} : maîtrise {rank})
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (chaque machine en LÉGENDE)
+Nick.Title.MasteryCurl5	Connaisseur du curl
+Nick.Title.MasteryCurl10	Seigneur des pastèques
+Nick.Title.MasteryPushUp5	Cogneur de sol
+Nick.Title.MasteryPushUp10	Pousseur de planète
+Nick.Title.MasteryBenchPress5	Baron du banc
+Nick.Title.MasteryBenchPress10	Empereur du banc
+Nick.Title.MasterySquat5	Érudit du squat
+Nick.Title.MasterySquat10	Titan des quadris
+Nick.Title.MasteryPullUp5	Accroché à la barre
+Nick.Title.MasteryPullUp10	Tyran de la gravité
+Nick.Title.MasteryJumpRope5	Sorcier de la corde
+Nick.Title.MasteryJumpRope10	Seigneur du saut
+Nick.Title.MasteryMachine	Machine à maîtrise
+Title.Unlocked	Nouveau titre débloqué : {title} ! Choisis-le au miroir de ta maison.
+Nick.Title.GhostLifter	Soulèveur fantôme
+Nick.Title.StatueBeliever	Croyant de la statue
+Nick.Title.SewerGains	Gains des égouts
+Nick.Title.NeverForget	N'oublie jamais
+Secret.Found	SECRET TROUVÉ
+Secret.FoundTitle	Titre secret débloqué : {title}
+Secret.Progress	Secrets trouvés : {found}/{total}
+Secret.GhostLifter.Action	Soulever
+Secret.GhostLifter.Line	bouuuh... jolie technique
+Secret.SewerGains.Action	Frapper
+Secret.SewerGains.Line	Ne saute jamais le jour du rat !
+Secret.NeverForget.Line	N'oublie jamais d'où tu viens, bro !
+Store.Title	Boutique Robux
+Store.MogTitle	Packs de Mog : rapproche-toi de ton prochain boss
+Store.CashTitle	Coffres de Cash : habille-toi pour impressionner
+Store.BoostTitle	Boosts de Mog : chaque répétition compte double
+Store.TabBoosts	Boosts
+Store.TabCash	Cash
+Store.CashPack1	Petit coffre
+Store.CashPack2	Grand coffre
+Store.CashPack3	Coffre doré
+Store.MogPack1	Pump express
+Store.MogPack2	Gros pump
+Store.MogPack3	Pump taille boss
+Store.BoostName	x{multiplier} Mog
+Store.BoostTime	pendant {minutes} minutes de jeu
+Store.BoostNote	Le minuteur ne tourne que pendant que tu joues. Racheter ajoute du temps.
+Store.BoostActive	x{multiplier} Mog actif : encore {time}
+Store.BoostGot	x{multiplier} Mog pendant {minutes} minutes de plus ! Merci pour ton soutien !
+Store.BoostBadge	x{multiplier} Mog  {time}
+Store.OutfitPerks	Aura et effets uniques visibles par tous. Drip max et +{bonus} % contre les boss.
+Store.Owned	Acheté
+Store.Wearing	Porté
+Store.NotOnSale	Pas encore en vente
+Display.View	Voir
+Display.Price	{price} R$
+Store.MogAmount	+{amount} Mog
+Store.CashAmount	+{amount} Cash
+Store.MogGot	+{amount} Mog ! Merci pour ton soutien !
+Store.CashGot	+{amount} Cash ! Merci pour ton soutien !
+Store.BossWin	{boss} est trop fort ? Gagne maintenant et passe au stade suivant !
+Store.NoThanks	Non merci
+Store.BestValue	MEILLEURE OFFRE
+Store.Celebrate.Cash	+{amount} CASH !
+Store.Celebrate.Mog	+{amount} MOG !
+Store.Celebrate.Boost	x{multiplier} MOG !
+Store.Celebrate.BoostTime	Chaque répétition compte double pendant {minutes} minutes de jeu !
+Store.Celebrate.Thanks	Merci pour ton soutien, légende !
+Boss.VictoryBought	Tu as passé {boss} !
+Tour.Clothes.Title	Bienvenue au magasin de vêtements !
+Tour.Clothes.Line	Nouvelles tenues, nouveaux gains. Fais-moi confiance, bro.
+Tour.Clothes.Mirror	Essaie des tenues aux miroirs
+Tour.Barber.Title	Bienvenue chez le coiffeur !
+Tour.Barber.Line	Assieds-toi, bro. Tes cheveux ont sauté le jour des jambes.
+Tour.Barber.Mirror	Coupes, barbes et visages : choisis un miroir
+Tour.Furniture.Title	Bienvenue au magasin de meubles !
+Tour.Furniture.Line	Une maison confortable fait un bro reposé. Les bros reposés grandissent !
+Tour.Furniture.FurnitureShop	Achète des meubles au comptoir, puis décore ta maison
+Tour.Grocery.Title	Bienvenue à l'épicerie !
+Tour.Grocery.Line	Mes en-cas sont si forts que tes muscles vont te dire merci.
+Tour.Grocery.BoostShop	Les en-cas boostent ton Mog pendant quelques minutes
+Duel.Prompt	Bras de fer
+Duel.InviteFrom	{name} te défie au bras de fer ! Le perdant perd {percent} % de son Mog.
+Duel.Accept	Vas-y !
+Duel.Decline	Pas maintenant
+Duel.InviteSent	Défi de bras de fer envoyé à {name} ! Le perdant perd {percent} % de son Mog.
+Duel.NoAnswer	{name} n'a pas répondu. La prochaine fois !
+Duel.Declined	{name} ne veut pas faire de bras de fer pour l'instant.
+Duel.Blocked	{name} a refusé récemment. Laisse-lui un peu de répit !
+Duel.Busy	{name} est occupé pour l'instant.
+Duel.NotReady	{name} s'échauffe encore. Il doit d'abord finir le tutoriel !
+Duel.InvitesOff	{name} a désactivé les défis de duel.
+Duel.TooFar	Approche-toi de {name} pour le défier !
+Duel.Cooldown	Reprends ton souffle avant d'envoyer un autre défi !
+Duel.NoRoom	Pas de place pour la table de bras de fer ici. Trouve un endroit plat et dégagé !
+Duel.BotName	Mannequin de salle
+Duel.Tagline	Même jauge. Même timing. Que du talent !
+Duel.Go	POUSSE !
+Duel.RoundTitle	Manche {round} / {rounds} : plaque le bras de {name} !
+Duel.FinalRound	DERNIÈRE MANCHE !
+Duel.RoundFaster	Aiguille plus rapide, zone plus petite !
+Duel.RoundLost	MANCHE PERDUE !
+Duel.RoundDraw	ÉGALITÉ !
+Duel.Knockout	Bras plaqué sur la table !
+Duel.Result.Won	Tu as plaqué {name} !
+Duel.Result.Lost	{name} t'a plaqué !
+Duel.Result.Draw	Égalité avec {name} !
+Duel.Forfeit	Tu as quitté le duel
+Duel.Cancelled	Duel annulé
+Duel.Score	Manches : {wins} - {theirWins}
+Duel.RewardMog	+{mog} Mog pour la victoire !
+Duel.LostMog	-{mog} Mog. Entraîne-toi et prends ta revanche !
+Duel.Capped	Juste pour la gloire : plus de récompense après {count} duels par jour contre le même joueur.
+Duel.NotValid	Pas de récompense : il faut au moins {hits} bonnes poussées pour compter.
+Duel.TotalWins	Duels gagnés : {wins}
+Settings.Duels	Défis de duel
+Settings.Duels.Hint	Laisser les autres joueurs te défier au bras de fer
+Settings.XmasHouse	Maison de Noël
+Settings.XmasHouse.Hint	Neige, lumières, sapin et bonhomme de neige sur ta maison
+Daily.Tab.Today	AUJOURD'HUI
+Daily.Tab.Week	CETTE SEMAINE
+Daily.Headline	☀️ AUJOURD'HUI ☀️
+Daily.UpTo	JUSQU'À 💵 {cash} CASH AUJOURD'HUI !
+Daily.ResetsIn	Nouvelles quêtes dans {time}
+Daily.Quest.Series	Termine {target} séries d'entraînement
+Daily.Quest.PerfectReps	Réussis {target} répétitions PARFAITES
+Daily.Quest.SeriesAt	Termine {target} séries de {exercise}
+Daily.Quest.MogEarned	Gagne {target} Mog en t'entraînant
+Daily.Quest.Helps	Aide {target} habitants
+Daily.Quest.FlawlessHelp	Aide un habitant sans un seul raté
+Daily.Quest.CityEvent	Participe à un événement en ville
+Daily.Quest.GradeA	Obtiens la note A ou S sur {target} séries
+Daily.Quest.OnFire	Sois EN FEU (combo max) pendant une série
+Daily.Quest.MasteryXp	Gagne {target} XP de maîtrise
+Daily.Short.Series	Séries d'entraînement
+Daily.Short.PerfectReps	Répétitions parfaites
+Daily.Short.SeriesAt	Séries sur machine
+Daily.Short.MogEarned	Mog gagné
+Daily.Short.Helps	Aider les habitants
+Daily.Short.FlawlessHelp	Aide sans faute
+Daily.Short.CityEvent	Événement en ville
+Daily.Short.GradeA	Meilleures notes
+Daily.Short.OnFire	EN FEU
+Daily.Short.MasteryXp	XP de maîtrise
+Daily.QuestDone	Quête du jour terminée : {quest} ! Récupère-la dans Récompenses.
+Daily.Bonus	Termine les 3 : {boost} x{count} gratuit
+Daily.BonusClaim	Récupérer
+Daily.Carried	Les récompenses de quêtes non récupérées hier ont été ajoutées : +{cash} Cash !
+Daily.CarriedBoost	L'en-cas non récupéré hier a été ajouté à ta réserve !
+Calendar.Title	📅 CALENDRIER DE LA SALLE
+Calendar.Header	{filled}/{total} cases · Tour {cycle}
+Calendar.Hint	Joue {minutes} min n'importe quel jour pour remplir la case suivante. Sauter des jours ne remet jamais rien à zéro !
+Calendar.Today	La case du jour est remplie ! Reviens un autre jour pour la suivante.
+Calendar.Claim	RÉCUPÉRER {count}
+Calendar.ClaimOne	RÉCUPÉRER !
+Calendar.Wait	Joue {minutes} min
+Calendar.Done	À bientôt ✔
+Calendar.DayReady	📅 La case {day} du calendrier est prête ! Récupère-la dans Récompenses.
+Calendar.Played	Jours joués : {days}
+Reward.Cash	+{cash} CASH !
+Reward.Boost	+{count} {boost} !
+Reward.Style	NOUVEAU : {item} !
+Reward.FromQuest	Quête du jour terminée !
+Reward.FromBonus	Toutes les quêtes du jour sont faites ! C'est dans ta réserve d'en-cas.
+Reward.FromCalendar	Case {day} du calendrier
+Reward.FromCalendarMany	{count} cases du calendrier !
+Reward.StyleTip	Équipe-le dans Style !
+Style.LoyalStreak	Traînée fidèle
+Style.DevotionGlow	Lueur de dévotion
+Style.CalendarConfetti	Confettis du calendrier
+Style.LoyalCrown	Couronne de fidélité
+Shop.Reward.Calendar7	Case 7 du calendrier
+Shop.Reward.Calendar14	Case 14 du calendrier
+Shop.Reward.Calendar21	Case 21 du calendrier
+Shop.Reward.Calendar30	Case 30 du calendrier
+Nick.Title.Calendar30	Soulèveur fidèle
+Nick.Title.Calendar60	Habitué de fer
+Nick.Title.Calendar100	Meuble de salle
+Creator.TitleNeeds.Calendar30	🔒 {title} (joue 30 jours)
+Creator.TitleNeeds.Calendar60	🔒 {title} (joue 60 jours)
+Creator.TitleNeeds.Calendar100	🔒 {title} (joue 100 jours)
+Weekly.Headline	🔥 CETTE SEMAINE 🔥
+Weekly.UpTo	JUSQU'À 💵 {cash} CASH !!
+Weekly.Go	C'EST PARTI ! ➜
+Weekly.ResetsIn	Nouveaux défis dans {time}
+Weekly.TimeDays	{days} j {hours} h
+Weekly.TimeHours	{hours} h {minutes} min
+Weekly.Claim	RÉCUPÉRER +{cash}
+Weekly.Claimed	Récupéré ✔
+Weekly.ClaimedCash	Récompense du défi de la semaine : +{cash} Cash !
+Weekly.Bonus	Termine les 3 : 🏆 trophée de la semaine + {cash} Cash
+Weekly.BonusClaim	Prendre le trophée
+Weekly.Trophy	🏆 Trophée de la semaine gagné ! +{cash} Cash. Trophées : {count}
+Weekly.TrophyLate	🏆 Le trophée de la semaine dernière est à toi ! Trophées : {count}
+Weekly.ChallengeDone	Défi de la semaine réussi : {challenge} ! Récupère-le à ta prochaine connexion.
+Weekly.Carried	Récompenses non récupérées la semaine dernière : +{cash} Cash !
+Weekly.DayStamped	Coffre de la semaine : jour coché ! ({count}/7)
+Weekly.ChestHint	Joue {minutes} min par jour pour cocher une case. Jours cochés : {days}/7
+Weekly.ChestToday	Aujourd'hui est coché ! Jours cochés : {days}/7
+Weekly.ChestOpen	Ouvrir +{cash}
+Weekly.ChestSunday	S'ouvre dimanche
+Weekly.ChestOpened	Ouvert ✔
+Weekly.ChestBurst	+{cash} Cash !
+Weekly.ChestReward	Coffre de la semaine : +{cash} Cash pour {days} jours de gains !
+Weekly.Footer	🏆 {trophies}   Duels : {wins} V {losses} D {draws} N
+Weekly.Challenge.GradeS	Obtiens la note S sur {target} séries
+Weekly.Challenge.FlawlessHelps	Aide {target} habitants sans raté
+Weekly.Challenge.CityEvents	Participe à {target} événements en ville
+Weekly.Challenge.Duels	Joue {target} duels de bras de fer
+Weekly.Challenge.DuelWins	Gagne {target} duels de bras de fer
+Weekly.Challenge.MogOffs	Gagne {target} Mog-offs contre des boss
+Weekly.Challenge.Spots	Assiste d'autres joueurs pendant {target} répétitions
+Weekly.Short.GradeS	Notes S
+Weekly.Short.Helps	Coup de main
+Weekly.Short.FlawlessHelps	Aide sans faute
+Weekly.Short.CityEvents	Événements en ville
+Weekly.Short.Duels	Bras de fer
+Weekly.Short.DuelWins	Victoires au bras de fer
+Weekly.Short.MogOffs	Mog-offs contre des boss
+Weekly.Short.Spots	Assistant
+Ascension.Rule.1	Les colonnes tombent maintenant pendant l'échauffement !
+Ascension.Rule.2	Cinq éclairs au lieu de trois !
+Ascension.Rule.3	Les anneaux de puissance arrivent dès la manche 2 !
+Ascension.Rule.4	Il enchaîne parfois deux attaques sans respirer !
+Ascension.Rule.5	Les dalles de mosaïque explosent dès la manche 3 !
+Ascension.Rule.6	Plus que 2 cercles de sécurité dans la tempête !
+Ascension.Rule.7	Le char à shakes débarque pendant l'échauffement !
+Ascension.Rule.8	Le cercle sacré apparaît beaucoup moins souvent !
+Ascension.Rule.9	Javelots plus rapides et encore plus de combos !
+Ascension.Rule.10	Le suplex final est plus rapide !
+Ascension.Harder	Le Dieu du Pump a +{hp} % de vie et frappe {damage} % plus fort.
+Ascension.Open	✦ ASCENSION {level} est ouverte ! Nouvelle règle : {rule}
+Ascension.NoLoss	Si tu perds, tu gardes tout ton Mog.
+Ascension.Loss	Si tu perds, tu perds {mog} Mog.
+Ascension.Locked	✦ Suivante : ASCENSION {level} à {required} Mog (tu en as {mog}).
+Ascension.Max	✦ Tu as atteint la dernière ASCENSION. Tu es au-delà des dieux !
+Ascension.Fight	Ascension !
+Ascension.FightIntro	ASCENSION {level} ! {rule}
+Ascension.Watching	{name} tente l'ASCENSION {level} !
+Ascension.VictoryWatch	{name} a atteint l'ASCENSION {level} !
+Ascension.Victory	ASCENSION {level} !
+Ascension.VictoryTitle	Nouveau titre : {title}
+Ascension.RewardAura	Ton aura d'Ascension devient plus forte !
+Ascension.RewardBody	Ton corps grandit : +{percent} % de taille !
+Ascension.RewardNext	Suivante : ASCENSION {level} à {mog} Mog.
+Ascension.RewardMax	ASCENSION finale atteinte. Légendaire !
+Club.Title	CLUB DE GYM
+Club.Subtitle	Fais équipe avec tes bros et pompez ensemble, sur tous les serveurs !
+Club.SubtitleIn	Chaque répétition de chaque membre remplit le coffre du club !
+Club.CreateHeader	Crée ton club
+Club.NamePlaceholder	Nom du club
+Club.IconLabel	Emblème
+Club.ColorLabel	Couleur
+Club.CreateButton	Créer ({cost} Cash)
+Club.CreateLocked	Atteins le stade {stage} pour créer un club. Tu peux quand même en rejoindre un !
+Club.JoinHeader	Rejoindre un club
+Club.CodePlaceholder	CODE
+Club.JoinButton	Rejoindre
+Club.JoinHint	Demande le code du club à un membre.
+Club.Members	{count}/{max} membres
+Club.Code	Code : {code}
+Club.CodeHint	Donne ce code à un ami pour qu'il rejoigne depuis n'importe quel serveur.
+Club.WeekHeader	Coffre du club de la semaine
+Club.WeekMog	{mog} Mog cette semaine
+Club.Tier	Coffre niveau {tier}
+Club.TierNeed	Le club atteint {mog} Mog
+Club.Claim	Récupérer {cash} Cash
+Club.Claimed	Récupéré ✓
+Club.ResetsIn	Nouveau coffre dans {time}
+Club.MembersHeader	Membres
+Club.Leader	👑 Chef
+Club.Online	● Ici
+Club.Offline	Absent
+Club.InviteHeader	Inviter des joueurs de ce serveur
+Club.InviteNone	Tous les joueurs ici sont déjà dans un club.
+Club.FullHint	Ton club est plein !
+Club.InviteSentShort	Envoyé !
+Club.RankHeader	Meilleurs clubs de la semaine
+Club.RankEmpty	Aucun club n'a encore pompé cette semaine. Sois le premier !
+Club.Bonus	Les membres du club sur ton serveur comptent comme des amis pour le bonus d'équipe.
+Club.Leave	Quitter le club
+Club.LeaveConfirm	Touche encore pour quitter
+Club.InviteTitle	{from} t'invite !
+Club.InviteBody	Rejoindre le club {name} ({members}/{max} membres) ?
+Club.Accept	Rejoindre !
+Club.Error	Le service des clubs est occupé. Réessaie dans un instant !
+Club.AlreadyIn	Tu es déjà dans un club.
+Club.StageLocked	Il te faut un stade plus élevé pour créer un club.
+Club.NotEnoughCash	Il te faut {cost} Cash pour créer un club !
+Club.NameLength	Le nom du club doit faire de {min} à {max} caractères.
+Club.Wait	Doucement, bro ! Attends quelques secondes.
+Club.NameRejected	Ce nom n'est pas autorisé. Choisis-en un autre !
+Club.Created	Club {name} créé ! Code : {code}
+Club.CodeUnknown	Aucun club n'a ce code.
+Club.Full	Ce club est plein ({max} membres).
+Club.Joined	Bienvenue dans {name} !
+Club.MemberJoined	{name} a rejoint le club !
+Club.Left	Tu as quitté {name}.
+Club.MemberLeft	{name} a quitté le club.
+Club.NewOwner	Tu es maintenant le chef du club !
+Club.Removed	Tu ne fais plus partie de ton club.
+Club.InviteSent	Invitation envoyée à {name} !
+Club.InviteDeclined	{name} a refusé l'invitation.
+Objective.Short.Ascend	Ascension : affronte le Dieu du Pump
+Objective.Ascend	Tu as assez de Mog pour l'ASCENSION {level} ! Défie à nouveau le Dieu du Pump au Colisée.
+Objective.Short.AscendTrain	Atteins {mog} Mog : Ascension {level}
+Objective.AscendTrain	Entraîne-toi jusqu'à {mog} Mog pour débloquer l'ASCENSION {level}, puis bats encore le Dieu du Pump.
+Objective.Short.AscendMax	Au-delà des dieux ✦10
+Objective.AscendMax	Tu as atteint la dernière ASCENSION ! Défie le Dieu du Pump pour la gloire, ou aide un ami à grimper.
+Nick.Title.Ascension1	Ascensionné
+Nick.Title.Ascension2	Soulèveur des nuages
+Nick.Title.Ascension3	Pompeur du ciel
+Nick.Title.Ascension4	Flexeur des tempêtes
+Nick.Title.Ascension5	Développé des étoiles
+Nick.Title.Ascension6	Curleur de comètes
+Nick.Title.Ascension7	Bro des nébuleuses
+Nick.Title.Ascension8	Gaineur galactique
+Nick.Title.Ascension9	Mogger cosmique
+Nick.Title.Ascension10	Au-delà des dieux
+Creator.TitleNeeds.Ascension1	🔒 {title} (atteins l'ASCENSION 1)
+Creator.TitleNeeds.Ascension2	🔒 {title} (atteins l'ASCENSION 2)
+Creator.TitleNeeds.Ascension3	🔒 {title} (atteins l'ASCENSION 3)
+Creator.TitleNeeds.Ascension4	🔒 {title} (atteins l'ASCENSION 4)
+Creator.TitleNeeds.Ascension5	🔒 {title} (atteins l'ASCENSION 5)
+Creator.TitleNeeds.Ascension6	🔒 {title} (atteins l'ASCENSION 6)
+Creator.TitleNeeds.Ascension7	🔒 {title} (atteins l'ASCENSION 7)
+Creator.TitleNeeds.Ascension8	🔒 {title} (atteins l'ASCENSION 8)
+Creator.TitleNeeds.Ascension9	🔒 {title} (atteins l'ASCENSION 9)
+Creator.TitleNeeds.Ascension10	🔒 {title} (atteins l'ASCENSION 10)
+Loading.Progress	Ça pompe... {percent} %
+Loading.Ready	ON VA GONFLER !
+Loading.Tip.1	Astuce : chaque exercice a son propre mini-jeu. Trouve ton préféré !
+Loading.Tip.2	Astuce : les répétitions PARFAITES rapportent bien plus de Mog que les bonnes.
+Loading.Tip.3	Astuce : aide les habitants pour gagner du Cash pour ton drip.
+Loading.Tip.4	Astuce : il faut assez de Mog avant de pouvoir mogger un boss.
+Loading.Tip.5	Astuce : repose-toi à la maison pour revenir avec un bonus de gains.
+Loading.Tip.6	Le savais-tu : Kevin n'a jamais sauté le jour des jambes. Il ne l'a jamais fait non plus.
+Loading.Tip.7	Le savais-tu : la statue du parc est 100 % protéine.
+Loading.Tip.8	Astuce : défie n'importe qui au bras de fer, les chances sont toujours équitables.
+Loading.Tip.9	Astuce : rejoins un club de gym pour ouvrir ensemble le coffre du club de la semaine.
+Loading.Tip.10	Le savais-tu : Swole Santa fait du développé couché avec son propre traîneau.
