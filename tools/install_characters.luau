@@ -44,7 +44,7 @@ local HAIR_ITEMS = {
 }
 -- D128 : hauts à cape en Cash refaits (cape en bandes), livrés aussi dans MogLife_Update.fbx
 local CAPE_ITEMS = { "RoyalRumbleTop", "PaperCrownTop" }
--- D140 : bois de renne de Blitz, livrés aussi dans MogLife_Update.fbx
+-- D140 : bois de renne de Rudolph, livrés aussi dans MogLife_Update.fbx
 local XMAS_ITEMS = { "ReindeerAntlers" }
 -- Nombre de pièces de style de chaque export (build_style.py du 29/11/2026, D140 : + tenue de Santa et bois de renne)
 local EXPECTED = { MogLife_Characters = 8148, MogLife_Wardrobe = 8148, MogLife_Premium = 4438, MogLife_Update = 5194 }

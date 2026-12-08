@@ -916,7 +916,7 @@ print(f"{len(premium_objs)} pièces de tenues Robux exportées dans {premium_fbx
 HAIR_ITEMS = {"Banana", "Mullet", "Mohawk", "ShinyBald", "Pompadour", "Curly", "LongHair", "Bun", "Bob",
               "LumberBeard", "Goatee", "Handlebar", "ChinStrap"}
 CAPE_ITEMS = {"RoyalRumbleTop", "PaperCrownTop"}  # D128 : capes en Cash refaites
-XMAS_ITEMS = {"ReindeerAntlers"}  # D140 : récompense de Blitz (la tenue de Santa est dans premium_items)
+XMAS_ITEMS = {"ReindeerAntlers"}  # D140 : récompense de Rudolph (la tenue de Santa est dans premium_items)
 update_objs = [o for o in style_objs if o.name.split("__")[1] in premium_items | HAIR_ITEMS | CAPE_ITEMS | XMAS_ITEMS]
 for o in premium_objs:
     o.select_set(False)

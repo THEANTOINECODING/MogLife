@@ -53,11 +53,12 @@ clignotent. Les effets s'éteignent loin de la caméra (téléphones).
 | Boss | Débloqué après | Mog demandé ❓ | Combat | Récompense de première victoire |
 |---|---|---:|---|---|
 | **Jingles, chef des lutins** | Brayan le Bronzé | 4 000 | Mog-off, mini-jeu `Snowball` | Maison de Noël + 150 Cash |
-| **Blitz, le renne bodybuildé** ❓ nom | Monsieur Pas-Les-Jambes | 40 000 | Mog-off, mini-jeu `Antlers` | Bois de renne et nez rouge (accessoire) + 400 Cash |
+| **Rudolph, le renne bodybuildé** | Monsieur Pas-Les-Jambes | 40 000 | Mog-off, mini-jeu `Antlers` | Bois de renne et nez rouge (accessoire) + 400 Cash |
 | **Swole Santa** | Le Dieu du Pump | 120 000 | Combat à la patinoire + finale `SleighLift` | Tenue de Père Noël (qualité Robux) + 1 500 Cash |
 
-- Nom du renne : « Rudolph the Red-Nosed Reindeer » est un personnage protégé ; on garde l'idée du nez rouge sous un
-  nom original (Blitz, d'après Blitzen, renne d'un poème de 1823 libre de droits). ❓ Antoine peut en choisir un autre.
+- Nom du renne : **Rudolph**, choix d'Antoine du 08/12/2026 (D143). Claude avait signalé que « Rudolph the Red-Nosed
+  Reindeer » est un personnage protégé ; Antoine assume ce risque. Le personnage reste notre propre design (bodybuildé,
+  bois de lutteur, aucun texte ni chanson repris).
 - Les boss de saison **ne font pas monter de stade** : ce sont des défis à côté de la progression.
 - Victoires, revanches et défaites suivent les règles des boss de stade (`BOSS.md`), dont le D131 (plus de perte de Mog
   après plusieurs défaites d'affilée).
@@ -72,11 +73,11 @@ raté. Souris : même geste ; manette : stick pour viser, A pour lancer.
 - Manche 2 : des lutins **porteurs de cadeaux** surgissent aussi, à ne pas toucher.
 - Manche 3 : **vent** (la flèche en haut montre sa force) qui dévie la boule ; lutins qui se déplacent.
 
-### Blitz : `Antlers` (corne contre corne)
+### Rudolph : `Antlers` (corne contre corne)
 Geste : **tourner**. Le doigt fait le tour du centre (comme un volant ou une molette) pour faire pivoter nos bois ;
-il faut les **caler sur l'angle des bois de Blitz** et tenir un court instant. Vite et pile = Perfect. Clavier :
+il faut les **caler sur l'angle des bois de Rudolph** et tenir un court instant. Vite et pile = Perfect. Clavier :
 gauche/droite ; manette : stick (l'angle du stick).
-- Manche 2 : Blitz **force** : son angle glisse pendant qu'on le suit.
+- Manche 2 : Rudolph **force** : son angle glisse pendant qu'on le suit.
 - Manche 3 : **double prise** : deux angles à caler d'affilée, moins de temps.
 
 **Réalisation (29 novembre 2026).** `src/client/Minigames/Antlers.luau`, réglages dans `Balance.Minigames.Antlers` :

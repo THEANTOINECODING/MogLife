@@ -329,7 +329,7 @@ def buildings(V):
         c.append(collider(V, f"WorkshopFront{sz}", (wx + 10, 7.5, wy + sz * 8.25), (1.2, 13, 9.5)))
     c.append(lamp_light(V, "WorkshopLight", (wx, 10, wy), 34, 1.4))
     c.append(fx_point(V, "WorkshopChimney", (wx + 3.5, 25, wy - 6.5), "SeasonChimney"))
-    # Écurie de Blitz (façade vers -X, porte de 10)
+    # Écurie de Rudolph (façade vers -X, porte de 10)
     sx_, sy_ = SL["stable"]
     c += season_pieces(V, "Season_Stable")
     c.append(collider(V, "StableBack", (sx_ + 11, 8, sy_), (1.2, 14, 28)))
@@ -368,7 +368,7 @@ def boss_stages(V):
 
 def season_zone():
     """Le village SWOLE POLE : porte en sucres d'orge, allée de pavés givrés, place au sapin géant et marché de
-    Noël, atelier de Jingles, écurie de Blitz, patinoire et trône de Swole Santa, forêt de sapins enneigés."""
+    Noël, atelier de Jingles, écurie de Rudolph, patinoire et trône de Swole Santa, forêt de sapins enneigés."""
     c = []
     V = Frame((SEASON_CENTER[0], GROUND, SEASON_CENTER[1]), SEASON_YAW)
     rnd = random.Random(140)

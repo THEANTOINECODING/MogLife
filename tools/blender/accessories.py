@@ -423,7 +423,7 @@ def build_accessories(w, g):
     w.make("UpperTorso", lowsphere(tuple(crown + Vector((0, -0.05 * k, 0.05 * k))), (0.05 * k, 0.04, 0.05 * k), 6, 4),
            "acc_gem")
 
-    # -------- D140 : bois de renne de Blitz (récompense du boss de Noël) : deux grands bois ramifiés plantés sur le
+    # -------- D140 : bois de renne de Rudolph (récompense du boss de Noël) : deux grands bois ramifiés plantés sur le
     # crâne, pointes ivoire, grelots d'or à la base, et le nez rouge brillant
     w.start("ReindeerAntlers")
     for sx in (-1, 1):

@@ -957,7 +957,7 @@ local STRINGS: { [string]: string } = {
 	["Boss.BlockKing"] = "King of the Block",
 	["Boss.PumpGod"] = "The Pump God",
 	["Boss.ElfChief"] = "Jingles, Head Elf",
-	["Boss.Reindeer"] = "Blitz, the Ripped Reindeer",
+	["Boss.Reindeer"] = "Rudolph, the Ripped Reindeer",
 	["Boss.Santa"] = "Swole Santa",
 	-- Zone de saison (D140, SeasonService, SeasonController)
 	["Season.Name.Christmas"] = "SWOLE POLE",

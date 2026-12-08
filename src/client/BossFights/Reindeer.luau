@@ -1,8 +1,8 @@
--- Blitz, le renne bodybuildé (D140) : duel de force. Le joueur attrape Blitz par les bois, à deux mains ; Blitz baisse
+-- Rudolph, le renne bodybuildé (D140) : duel de force. Le joueur attrape Rudolph par les bois, à deux mains ; Rudolph baisse
 -- la tête et pousse. Le duel avance vers celui qui perd (les deux glissent sur la glace). À chaque prise réussie, le
--- joueur fait plier la tête de Blitz sur le côté et la glace vole sous ses sabots ; quand Blitz réussit, il repousse le
+-- joueur fait plier la tête de Rudolph sur le côté et la glace vole sous ses sabots ; quand Rudolph réussit, il repousse le
 -- joueur, qui recule en patinant. Dernière manche : son nez rouge s'allume et pulse. Fin : le joueur fait basculer
--- Blitz sur le côté (victoire), ou Blitz relève la tête et repousse le joueur à genoux (défaite).
+-- Rudolph sur le côté (victoire), ou Rudolph relève la tête et repousse le joueur à genoux (défaite).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -34,13 +34,13 @@ function def.Setup(scene)
 	scene.data.twist = 0
 end
 
--- Le joueur : penché en avant, jambes en fente, deux mains sur les bois ; il recule quand Blitz pousse
+-- Le joueur : penché en avant, jambes en fente, deux mains sur les bois ; il recule quand Rudolph pousse
 function def.PlayerPose(scene, rig, m, p, shake, now)
 	local data = scene.data
 	local win = if scene.playerQuality ~= "Miss" then p else 0
 	local shoved = math.max(scene:Recoil(scene:SinceBossImpact(now)), 0)
 		* (if scene.bossQuality == "Miss" then 0 else 1)
-	-- Le duel avance vers celui qui perd : le joueur recule quand Blitz mène
+	-- Le duel avance vers celui qui perd : le joueur recule quand Rudolph mène
 	local ground = -scene.lead * SETTINGS.Push * 0.5
 	Poses.Pelvis(
 		rig,
@@ -75,7 +75,7 @@ function def.Boss(scene, dt, now)
 	-- La tête plie un peu plus à chaque prise réussie, et revient doucement
 	data.twist += (math.max(scene.lead, 0) * 0.6 - data.twist) * math.min(dt * 2, 1)
 	local twist = math.rad(SETTINGS.Twist) * (data.twist + bent * 0.6)
-	-- Le duel avance vers celui qui perd ; Blitz charge quand il pousse
+	-- Le duel avance vers celui qui perd ; Rudolph charge quand il pousse
 	local slide = scene.lead * SETTINGS.Push * 0.5
 	scene:MoveBoss(CFrame.new(0, 0, slide + bent * 0.35 - push * 0.4) * CFrame.Angles(0.25 * push, 0, twist * 0.4))
 	local toward = scene.toPlayer
@@ -137,7 +137,7 @@ function def.Finish(scene, won, t, rig, m)
 	local data = scene.data
 	local fall = Poses.Ease(t / SETTINGS.FallTime)
 	if won then
-		-- Le joueur fait basculer Blitz sur le côté : il tombe sur la glace dans une gerbe de neige
+		-- Le joueur fait basculer Rudolph sur le côté : il tombe sur la glace dans une gerbe de neige
 		scene:MoveBoss(CFrame.new(0, -fall * 1.2, fall * 1.2) * CFrame.Angles(0, 0, math.rad(85) * fall))
 		if fall >= 0.98 and not data.landed then
 			data.landed = true
@@ -149,7 +149,7 @@ function def.Finish(scene, won, t, rig, m)
 			Poses.Victory(rig, m, t)
 		end
 	else
-		-- Blitz relève la tête, le nez rouge brille, et il fait le double biceps
+		-- Rudolph relève la tête, le nez rouge brille, et il fait le double biceps
 		scene:MoveBoss(CFrame.new(0, math.abs(math.sin(t * math.pi * 3)) * 0.4, 0))
 		data.nose.Transparency = 0
 		data.noseLight.Brightness = 5

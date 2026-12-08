@@ -1,8 +1,8 @@
--- Mini-jeu « Antlers » (boss de saison : Blitz, le renne bodybuildé, D140) : corne contre corne. Geste : TOURNER.
+-- Mini-jeu « Antlers » (boss de saison : Rudolph, le renne bodybuildé, D140) : corne contre corne. Geste : TOURNER.
 -- Le doigt fait le tour du cadran (comme une molette, n'importe où dans le panneau) : nos bois pivotent. Il faut les
--- caler sur l'angle des bois de Blitz (fantôme doré) et TENIR un court instant (l'anneau se remplit) : CLAC. Un angle
--- calé = une répétition : vite = Perfect, plus lentement = Good, trop lent = raté (Blitz pousse, on recule).
--- Surprises : niveau ForceLevel, Blitz force (son angle glisse pendant qu'on le suit) ; niveau DoubleLevel, double
+-- caler sur l'angle des bois de Rudolph (fantôme doré) et TENIR un court instant (l'anneau se remplit) : CLAC. Un angle
+-- calé = une répétition : vite = Perfect, plus lentement = Good, trop lent = raté (Rudolph pousse, on recule).
+-- Surprises : niveau ForceLevel, Rudolph force (son angle glisse pendant qu'on le suit) ; niveau DoubleLevel, double
 -- prise (deux angles à caler d'affilée, moins de temps).
 -- Clavier : gauche / droite (maintenir) ; manette : stick ou croix ; souris : même geste qu'au doigt.
 
@@ -55,7 +55,7 @@ function Antlers.new(parent: GuiObject, interval: number, onRep: (string) -> (),
 		})
 	end
 
-	-- Blitz en face (en haut), qui souffle par les naseaux quand il pousse
+	-- Rudolph en face (en haut), qui souffle par les naseaux quand il pousse
 	local blitz = self:Emoji(area, "🦌", 58, 3)
 	blitz.Position = UDim2.fromScale(0.5, 0.12)
 	local nose = Ui.create("Frame", {
@@ -67,7 +67,7 @@ function Antlers.new(parent: GuiObject, interval: number, onRep: (string) -> (),
 		Parent = area,
 	}, { Ui.corner(UDim.new(1, 0)) })
 
-	-- Le cadran : anneau, repère des bois de Blitz (fantôme doré), nos bois (barre marron), anneau de prise
+	-- Le cadran : anneau, repère des bois de Rudolph (fantôme doré), nos bois (barre marron), anneau de prise
 	local dial = Ui.create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.6),
@@ -209,7 +209,7 @@ function Antlers.new(parent: GuiObject, interval: number, onRep: (string) -> (),
 			blitz.Text = "😵"
 			self:Shake(3)
 		else
-			-- Blitz l'emporte : il pousse, on recule
+			-- Rudolph l'emporte : il pousse, on recule
 			blitz.Text = "😤"
 		end
 		task.delay(SETTINGS.Gap, function()
@@ -280,7 +280,7 @@ function Antlers.new(parent: GuiObject, interval: number, onRep: (string) -> (),
 			newTargets()
 		end
 		if active then
-			-- Blitz force : son angle glisse, d'un côté puis de l'autre
+			-- Rudolph force : son angle glisse, d'un côté puis de l'autre
 			if self.level >= SETTINGS.ForceLevel then
 				if now >= forceUntil then
 					force = (if rng:NextNumber() < 0.5 then -1 else 1)
@@ -328,7 +328,7 @@ function Antlers.new(parent: GuiObject, interval: number, onRep: (string) -> (),
 			lockRing.Transparency = 1
 		end
 		mine.Rotation = angle
-		-- Blitz souffle (nez qui bat) quand il force
+		-- Rudolph souffle (nez qui bat) quand il force
 		nose.Size = UDim2.fromOffset(12 + math.abs(math.sin(now * 8)) * (if force ~= 0 then 6 else 2), 12)
 	end)
 

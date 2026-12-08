@@ -31,9 +31,9 @@ Ce document prépare l'étape 8 de `07_ROADMAP.md`. Les cibles de temps sont des
      - la barre avance sans jamais reculer ;
      - le titre et les astuces ne sont pas coupés ;
      - le bouton « Skip » est atteignable avec le pouce.
-   - **Mog-offs de Jingles et de Blitz** :
+   - **Mog-offs de Jingles et de Rudolph** :
      - les boules en cloche touchent bien la tête ;
-     - les mains du joueur tiennent les bois de Blitz, sans traverser son modèle ;
+     - les mains du joueur tiennent les bois de Rudolph, sans traverser son modèle ;
      - la boule géante recouvre le perdant.
    - **Arène de Swole Santa** :
      - force des secousses et des flashs (pas trop gênante sur téléphone, coupée par le réglage « Screen effects ») ;

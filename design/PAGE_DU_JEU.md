@@ -23,7 +23,7 @@ Kevin "I'll Start Tomorrow", Brayan the Bronzed, Coach Turbo, Mr. No-Legs, the K
 Open stuck jars, carry groceries, tackle a runaway piano... every job is a new minigame. Spend your Cash on haircuts, outfits and wild style.
 
 🎄 SWOLE POLE IS OPEN!
-Snowball fight with Jingles, wrestle Blitz the Ripped Reindeer on the ice, then survive Swole Santa's arena to win his legendary suit!
+Snowball fight with Jingles, wrestle Rudolph the Ripped Reindeer on the ice, then survive Swole Santa's arena to win his legendary suit!
 
 🏠 Your own house, gym clubs with friends, weekly challenges, mastery ranks, daily quests and Ascension for true gods.
 
@@ -47,7 +47,7 @@ Kevin « Je commence demain », Brayan le Bronzé, Coach Turbo, Monsieur Pas-Les
 Ouvre des bocaux coincés, porte les courses, plaque un piano fugueur... chaque service est un nouveau mini-jeu. Dépense ton Cash en coupes, tenues et style délirant.
 
 🎄 LE VILLAGE DE NOËL EST OUVERT !
-Bataille de boules de neige contre Jingles, lutte sur la glace contre Blitz le renne bodybuildé, puis survis à l'arène de Swole Santa pour gagner sa tenue légendaire !
+Bataille de boules de neige contre Jingles, lutte sur la glace contre Rudolph le renne bodybuildé, puis survis à l'arène de Swole Santa pour gagner sa tenue légendaire !
 
 🏠 Ta propre maison, des clubs de gym entre amis, des défis de la semaine, des rangs de maîtrise, des quêtes du jour et l'Ascension pour les vrais dieux.
 

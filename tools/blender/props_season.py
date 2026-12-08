@@ -843,7 +843,7 @@ def build_workshop(P):
 
 
 def build_stable(P):
-    """Écurie de Blitz : grange rouge à bardage, portes en X, grenier à foin (façade vers -X, vers la place)."""
+    """Écurie de Rudolph : grange rouge à bardage, portes en X, grenier à foin (façade vers -X, vers la place)."""
     K = Kit()
     w, d, h = 28.0, 22.0, 13.0
     door_w, door_h = 10.0, 10.0
@@ -948,7 +948,7 @@ def build_stable(P):
 
 
 def build_stages(P):
-    """Estrades des boss : Jingles sur un cadeau géant, Blitz sur une souche, Santa sur un trône de cadeaux."""
+    """Estrades des boss : Jingles sur un cadeau géant, Rudolph sur une souche, Santa sur un trône de cadeaux."""
     top = LY["stage_top"]
     # Jingles : paquet géant (le dessus est l'estrade), marches de glaçage
     K = Kit()
@@ -965,7 +965,7 @@ def build_stages(P):
     garland(K, [(x - 4.1, y - 4.5, top + 5.6), (x - 4.1, y, top + 6.2), (x - 4.1, y + 4.5, top + 5.6)], 0.9, 0.4, 2,
             wire=False, r=0.3)
     K.emit(P, "Season_ElfStage")
-    # Blitz : souche géante, foin, lanternes
+    # Rudolph : souche géante, foin, lanternes
     K = Kit()
     x, y = LY["reindeer_stage"]
     K.add(cylinder((x, y, 0), 6.6, top, 18, radius_top=6.2), "trunk")

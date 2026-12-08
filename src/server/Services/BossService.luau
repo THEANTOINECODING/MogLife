@@ -518,7 +518,7 @@ local function nearestSpot(player: Player, bossId: string): BasePart?
 end
 
 -- Studio : attribut DevPractice de ServerStorage = combat d'entraînement contre un boss de saison (Mog-off de Jingles
--- et Blitz, arène de Swole Santa) : ni prérequis, ni enjeu, ni récompenses, avec n'importe quelle sauvegarde
+-- et Rudolph, arène de Swole Santa) : ni prérequis, ni enjeu, ni récompenses, avec n'importe quelle sauvegarde
 local function isPractice(state): boolean
 	return state.season == true and RunService:IsStudio() and ServerStorage:GetAttribute("DevPractice") == true
 end

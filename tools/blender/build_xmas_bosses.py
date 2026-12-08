@@ -3,7 +3,7 @@ Les boss de Noël de MOG LIFE (D140, design/02_MECANIQUES/SAISONS.md), même sty
 (build_bosses.py : low poly PS1, atlas peint, anatomie de « bro ») avec leurs propres cases de texture :
 - ElfChief (Jingles, chef des lutins) : petit mais énorme, tête et oreilles pointues, bonnet à grelot qui retombe,
   collants rayés, chaussures à bout recourbé, haltère à disques de bonbon à la menthe.
-- Reindeer (Blitz, renne bodybuildé) : tête de renne (museau, nez rouge, grands bois ramifiés), fourrure claire sur
+- Reindeer (Rudolph, renne bodybuildé) : tête de renne (museau, nez rouge, grands bois ramifiés), fourrure claire sur
   le poitrail, collier à grelots, sabots, short de boxe.
 - Santa (Swole Santa) : le plus massif, barbe blanche, bonnet à pompon, bretelles, col de fourrure et cape,
   ceinture à boucle d'or, pantalon rouge, bottes à revers de fourrure, gants blancs.
@@ -164,7 +164,7 @@ def elf_extras(b, g):
         hand_piece(b.make(prism(tuple(p - Vector((0.08, 0, 0))), tuple(p + Vector((0.08, 0, 0))), 0.42, 0.42, 12), "pepper"), -1)
 
 
-# ------------------------------------------------------------------ Blitz, le renne bodybuildé
+# ------------------------------------------------------------------ Rudolph, le renne bodybuildé
 def antler(b, s, base):
     """Bois ramifié (vers le haut, l'extérieur et un peu l'arrière), andouillers vers l'avant."""
     p = [Vector(base)]
