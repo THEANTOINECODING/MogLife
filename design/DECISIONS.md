@@ -2,6 +2,23 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-12-08 — Demandes d'Antoine : Rudolph, cadence des exercices, caméra, ailes, icônes, traduction, badges
+
+- **D143 — Passe du 08/12.**
+  - **Renne : Rudolph** (choix d'Antoine). Claude avait signalé que « Rudolph the Red-Nosed Reindeer » est un personnage protégé (règle 6) ; Antoine garde ce nom en connaissance de cause. Le modèle et les textes restent les nôtres.
+  - **Les exercices accélèrent au fil de la série** (`Balance.Minigames.SeriesSpeedup = 0.25`) : la 20e répétition va 25 % plus vite que la première, sans à-coup. Le mini-jeu suit une horloge propre (`Kit:Clock`, `Kit:SetTempo`). Les fenêtres de notation gardent leur taille réelle : seul le resserrement D80 s'applique. Le serveur règle son quota sur la cadence la plus rapide (`tempoRamp`). Seules les séries de musculation accélèrent : ni les aides, ni les boss, ni les duels.
+    - **Effet sur l'économie (estimé, non simulé)** : une série dure environ 11 % de temps en moins, donc environ 9 % de Mog en plus par minute de musculation. Le joueur précis, prêt pour le Dieu du Pump en 1 h 55 d'après la simulation, le serait vers 1 h 47. ❓ Antoine : garder ce rythme, ou baisser le Mog par répétition d'environ 9 % ?
+  - **Caméra sur téléphone et tablette** (`Feel.Camera`) : on peut reculer jusqu'à 48 studs (avant : 12, trop près pour voir son personnage en entier). Le cadrage de départ devant la maison reste à 12.
+  - **Ailes et queues des tenues Robux** (`PremiumMotionController`) : la phase du battement s'accumule. Avant, `sin(temps × vitesse)` sautait d'un coup dès que la vitesse de course variait, d'où des ailes affolées en mouvement. Le battement est aussi amorti par ressort, et la charnière est commune à toute l'aile.
+  - **Icônes des 18 achats Robux** refaites en rendus 3D (`tools/blender/render_store_products.py`, `render_store_outfits.py`, `tools/make_store_icons_v2.py`, `assets/export/store_icons/`).
+  - **Badges des 9 boss** : portraits 3D (`tools/blender/render_boss_portraits.py`, `tools/make_badges_v2.py`).
+  - **Traduction française** relue (`tools/localization/fr.tsv` → `assets/localization/MogLife_fr.csv`, 1 165 textes), à importer dans le Creator Hub (Localization).
+  - **Vérifié dans Studio** (son coupé, sans image) :
+    - finale du traîneau de Santa : essais ratés relancés plus vite, dégâts, victoire ;
+    - 20 répétitions accélérées toutes acceptées par le serveur (série de 18,2 s au lieu de 20) ;
+    - sauvegarde rendue à l'identique.
+  - **Non vérifié à l'image** : les ailes, la caméra, le ressenti de la cadence.
+
 ## 2026-12-06/07 — Demande d'Antoine : finaliser le jeu sans son intervention (qualité, combats de la zone de Noël, animations, écran de chargement)
 
 - **D142 — Passe de finition.**

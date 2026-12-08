@@ -131,6 +131,7 @@ local function startSeries(player: Player, exerciseId: unknown, wanted: BasePart
 		minigame = exercise.minigame,
 		interval = exercise.repInterval,
 		total = Balance.SeriesLength,
+		tempoRamp = Balance.Minigames.SeriesSpeedup, -- la série accélère jusqu'à la dernière répétition (D143)
 		anchor = station,
 		-- Plus le joueur a dépassé le stade de déblocage, plus le mini-jeu a de surprises (D81)
 		level = data.Stage - exercise.requiredStage,

@@ -64,7 +64,7 @@ function Rope.new(parent: GuiObject, interval: number, onRep: (string) -> (), op
 	}, { Ui.corner(UDim.new(1, 0)), Ui.stroke(Color3.new(1, 1, 1), 3, 0) })
 
 	-- Tour en cours : début, durée, moment où la corde passe sous les pieds
-	local turnStart = os.clock() + interval * 0.3
+	local turnStart = self:Clock() + interval * 0.3
 	local period = interval * SETTINGS.PeriodMax
 	local fast, fake = false, false
 	local bottomAt = 0
@@ -99,7 +99,7 @@ function Rope.new(parent: GuiObject, interval: number, onRep: (string) -> (), op
 	newTurn(turnStart)
 
 	self:OnPress(function()
-		local now = os.clock()
+		local now = self:Clock()
 		if now - jumpAt < 0.25 then
 			return
 		end
@@ -126,7 +126,7 @@ function Rope.new(parent: GuiObject, interval: number, onRep: (string) -> (), op
 	local cued = false
 	local missChecked = true
 	self:OnStep(function()
-		local now = os.clock()
+		local now = self:Clock()
 		if now >= turnStart + period then
 			newTurn(turnStart + period)
 			cued = false

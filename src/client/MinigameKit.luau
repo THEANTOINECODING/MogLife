@@ -30,6 +30,7 @@ export type Options = {
 	level: number?,
 	name: string?,
 	total: number?,
+	tempoRamp: number?, -- la cadence peut accélérer jusqu'à (1 + tempoRamp) fois (SetTempo)
 }
 
 -- Couleurs communes des notes
@@ -83,6 +84,11 @@ function Kit.new(parent: GuiObject, interval: number, onRep: (string) -> (), opt
 	self.onRep = onRep
 	self.timingScale = (options and options.timingScale) or 1
 	self.startTime = os.clock()
+	-- Horloge du mini-jeu : elle avance plus vite quand la cadence accélère (SetTempo, exercices D143)
+	self.tempo = 1
+	self.tempoMax = 1 + ((options and options.tempoRamp) or 0)
+	self.clockBase = self.startTime
+	self.clockAt = self.startTime
 	self.connections = {}
 	self.pointer = Vector2.zero
 	self.pointerActive = false
@@ -259,8 +265,22 @@ end
 -- Kit.StepSignal : remplace RenderStepped pour les tests dans Studio réduit (l'affichage est alors en pause)
 function Kit:OnStep(callback: (number, number) -> ())
 	self:Connect(Kit.StepSignal or RunService.RenderStepped, function(dt)
-		callback(dt, os.clock() - self.startTime)
+		callback(dt * self.tempo, self:Clock() - self.startTime)
 	end)
+end
+
+-- Temps du mini-jeu (à utiliser à la place de os.clock() pour tout ce qui suit le rythme) : égal à os.clock() tant
+-- que la cadence ne change pas, puis il avance `tempo` fois plus vite
+function Kit:Clock(): number
+	return self.clockBase + (os.clock() - self.clockAt) * self.tempo
+end
+
+-- Change la vitesse du rythme sans saut : le temps du mini-jeu repart de sa valeur actuelle
+function Kit:SetTempo(tempo: number)
+	local now = os.clock()
+	self.clockBase = self:Clock()
+	self.clockAt = now
+	self.tempo = math.clamp(tempo, 1, self.tempoMax)
 end
 
 local function isPress(input: InputObject): boolean
@@ -725,7 +745,7 @@ end
 -- Instant (os.clock) à partir duquel la prochaine répétition peut partir sans être refusée : même quota que
 -- MinigameService et MinigameController (une répétition par intervalle × tolérance), plus une petite marge
 function Kit:NextRepAt(): number
-	local spacing = self.interval * (Balance.RepIntervalTolerance + 0.05)
+	local spacing = self.interval / self.tempoMax * (Balance.RepIntervalTolerance + 0.05)
 	return math.max(self.startTime + self.reps * spacing + SETTINGS.RepSafetyMargin, self.lastSendAt + 0.22)
 end
 

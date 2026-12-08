@@ -118,7 +118,7 @@ function HoldRelease.new(parent: GuiObject, interval: number, onRep: (string) ->
 	self:Guide(panel, "Hold")
 
 	self:OnStep(function(dt, t)
-		local now = os.clock()
+		local now = self:Clock()
 		local ready = self:RepReady() and now >= dropUntil
 		if holding and ready then
 			level = math.min(level + dt / (interval * SETTINGS.FillFactor), 1)
@@ -170,7 +170,7 @@ function HoldRelease.new(parent: GuiObject, interval: number, onRep: (string) ->
 			fill = level,
 			center = center,
 			half = halfWidth(),
-			ready = self:RepReady() and os.clock() >= dropUntil,
+			ready = self:RepReady() and self:Clock() >= dropUntil,
 			holding = holding,
 		}
 	end

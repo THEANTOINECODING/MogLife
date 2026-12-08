@@ -414,7 +414,13 @@ local function simulate(baseProfile)
 		end
 
 		local id, exercise = bestExercise(stage)
-		local duration = Balance.SeriesLength * exercise.repInterval + ASSUME.SeriesOverhead
+		-- D143 : la série accélère, la 20e répétition va (1 + SeriesSpeedup) fois plus vite que la première
+		local ramp = Balance.Minigames.SeriesSpeedup or 0
+		local seriesTime = 0
+		for rep = 1, Balance.SeriesLength do
+			seriesTime += exercise.repInterval / (1 + ramp * (rep - 1) / math.max(Balance.SeriesLength - 1, 1))
+		end
+		local duration = seriesTime + ASSUME.SeriesOverhead
 		seriesCount += 1
 		local spotted = profile.spotter and seriesCount % 2 == 0
 		local streak = 0

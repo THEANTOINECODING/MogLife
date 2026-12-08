@@ -58,7 +58,7 @@ function Swipe.new(parent: GuiObject, interval: number, onRep: (string) -> (), o
 
 	-- Retombée en cours : elle part des mains (ou du haut au début) et y revient à cycleStart + cycleLength
 	local cycleLength = interval
-	local cycleStart = os.clock() + interval * 0.45 - cycleLength -- la première pastèque tombe du haut
+	local cycleStart = self:Clock() + interval * 0.45 - cycleLength -- la première pastèque tombe du haut
 	local slow = false
 	local first = true
 	local answered = false -- la retombée en cours a reçu son geste
@@ -89,7 +89,7 @@ function Swipe.new(parent: GuiObject, interval: number, onRep: (string) -> (), o
 	end
 
 	local function throw()
-		local now = os.clock()
+		local now = self:Clock()
 		-- Le geste va à la retombée la plus proche qui n'en a pas encore reçu
 		local nextOffset = if answered then math.huge else math.abs(now - hitTime())
 		local prevOffset = if prevAnswered then math.huge else math.abs(now - prevHit)
@@ -124,7 +124,7 @@ function Swipe.new(parent: GuiObject, interval: number, onRep: (string) -> (), o
 
 	local cued = false
 	self:OnStep(function()
-		local now = os.clock()
+		local now = self:Clock()
 		if now >= hitTime() then
 			prevHit = hitTime()
 			prevAnswered = answered

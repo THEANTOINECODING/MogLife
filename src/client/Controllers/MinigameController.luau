@@ -70,6 +70,7 @@ type Current = {
 	id: string,
 	total: number,
 	interval: number,
+	tempoRamp: number?,
 	minigame: any,
 	root: Frame,
 	counter: TextLabel,
@@ -220,7 +221,8 @@ local function sendRep(quality: string): boolean
 	local now = os.clock()
 	-- Même quota que le serveur, avec une marge pour absorber la latence
 	local tolerance = Balance.RepIntervalTolerance + 0.05
-	local allowed = math.floor((now - current.startedAt) / (current.interval * tolerance)) + 1
+	local fastest = current.interval / (1 + (current.tempoRamp or 0))
+	local allowed = math.floor((now - current.startedAt) / (fastest * tolerance)) + 1
 	if current.sent >= allowed or now - current.lastLocalRep < 0.2 then
 		return false
 	end
@@ -410,11 +412,20 @@ local function openRun(update)
 		end
 		played += 1
 		if minigame then
-			minigame.timingScale = baseScale
-				* (1 - Balance.Minigames.SeriesTightening * math.min(played, total - 1) / math.max(1, total - 1))
+			local progress = math.min(played, total - 1) / math.max(1, total - 1)
+			minigame.timingScale = baseScale * (1 - Balance.Minigames.SeriesTightening * progress)
+			-- Exercices : la cadence accélère doucement, la dernière répétition va (1 + tempoRamp) fois plus vite (D143)
+			-- Les fenêtres de notation se mesurent en temps du mini-jeu : on les élargit d'autant pour qu'en vrai elles
+			-- ne rétrécissent que du resserrement habituel (D80), pas de l'accélération en plus
+			if update.tempoRamp then
+				local tempo = 1 + update.tempoRamp * progress
+				minigame:SetTempo(tempo)
+				minigame.timingScale *= tempo
+			end
 		end
 	end, {
 		timingScale = update.timingScale,
+		tempoRamp = update.tempoRamp,
 		seed = update.seed,
 		level = update.level,
 		name = update.minigame,
@@ -473,6 +484,7 @@ local function openRun(update)
 		id = update.id,
 		total = update.total,
 		interval = update.interval,
+		tempoRamp = update.tempoRamp,
 		minigame = minigame,
 		root = root,
 		counter = counter,

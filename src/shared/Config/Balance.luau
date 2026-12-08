@@ -259,6 +259,9 @@ return {
 		-- Les fenêtres de notation se resserrent pendant la série : à la dernière répétition,
 		-- elles valent (1 - SeriesTightening) × leur taille de départ (D80)
 		SeriesTightening = 0.3,
+		-- Les exercices de musculation accélèrent au fil de la série (D143, demande d'Antoine) : la dernière répétition
+		-- (la 20e) va SeriesSpeedup plus vite que la première (0,25 = 25 % plus rapide), sans à-coup
+		SeriesSpeedup = 0.25,
 		-- Commun (MinigameKit)
 		SwipeMinPixels = 28, -- un glissé compte à partir de ce déplacement du doigt...
 		SwipeScreenFraction = 0.05, -- ...ou de cette part de la hauteur de l'écran si elle est plus grande

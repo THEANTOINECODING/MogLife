@@ -64,7 +64,7 @@ function Alternate.new(parent: GuiObject, interval: number, onRep: (string) -> (
 	}
 
 	-- Temps en cours : moment, main attendue ("Left", "Right" ou "Both"), appuis reçus
-	local beatAt = os.clock() + interval * 1.2
+	local beatAt = self:Clock() + interval * 1.2
 	local expected = if rng:NextNumber() < 0.5 then "Left" else "Right"
 	local lastSide, sameCount = expected, 1
 	self.guideSide = expected
@@ -106,7 +106,7 @@ function Alternate.new(parent: GuiObject, interval: number, onRep: (string) -> (
 	end
 
 	local function press(side: string)
-		local now = os.clock()
+		local now = self:Clock()
 		-- Un appui compte pour le temps en cours ; plus d'un demi-intervalle avant lui : ignoré
 		if resolved or now < beatAt - interval * 0.5 then
 			return
@@ -144,7 +144,7 @@ function Alternate.new(parent: GuiObject, interval: number, onRep: (string) -> (
 
 	local cued = false
 	self:OnStep(function()
-		local now = os.clock()
+		local now = self:Clock()
 		if now > beatAt + interval * 0.5 then
 			if not resolved and started then
 				finish("Miss", face)

@@ -52,7 +52,7 @@ function Ring.new(parent: GuiObject, interval: number, onRep: (string) -> (), op
 	local rings = { { newRing() }, { newRing() } }
 
 	-- Cycle : type ("Normal", "Double", "Red"), moments de contact, appuis reçus
-	local cycleStart = os.clock() + interval * 0.4
+	local cycleStart = self:Clock() + interval * 0.4
 	local kind = "Normal"
 	local hits: { number } = {}
 	local presses: { string } = {}
@@ -86,7 +86,7 @@ function Ring.new(parent: GuiObject, interval: number, onRep: (string) -> (), op
 	end
 
 	self:OnPress(function()
-		local now = os.clock()
+		local now = self:Clock()
 		if resolved or now < cycleStart then
 			return
 		end
@@ -120,7 +120,7 @@ function Ring.new(parent: GuiObject, interval: number, onRep: (string) -> (), op
 
 	local cued = false
 	self:OnStep(function()
-		local now = os.clock()
+		local now = self:Clock()
 		if now >= cycleStart + interval then
 			if not resolved then
 				if kind == "Red" and not pressedRed then
