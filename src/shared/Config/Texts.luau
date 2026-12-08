@@ -1497,6 +1497,7 @@ local STRINGS: { [string]: string } = {
 	["Loading.Progress"] = "Pumping up... {percent}%",
 	["Loading.Ready"] = "LET'S GET SWOLE!",
 	["Loading.Skip"] = "Skip",
+	["Loading.Reps"] = "{count} REPS",
 	["Loading.Tip.1"] = "Tip: every exercise has its own mini-game. Find your favorite!",
 	["Loading.Tip.2"] = "Tip: PERFECT reps give way more Mog than good ones.",
 	["Loading.Tip.3"] = "Tip: help the townsfolk to earn Cash for your drip.",

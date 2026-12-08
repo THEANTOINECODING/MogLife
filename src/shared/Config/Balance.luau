@@ -125,6 +125,13 @@ return {
 		FadeTime = 0.7,
 		Rays = 14, -- rayons du fond qui tournent
 		RaySpeed = 6, -- degrés par seconde
+		-- Le GOD MOGGER de l'écran de chargement (curls alternés avec haltères, puis double biceps)
+		HeroItems = { "Headband", "Sweatbands" }, -- objets de style qu'il porte (StyleItems)
+		CurlTime = 1.8, -- secondes par cycle (un curl de chaque bras) au début du chargement
+		CurlSpeedup = 0.5, -- +50 % de vitesse quand le chargement est fini
+		CurlAngle = 125, -- flexion du coude en haut du curl (degrés)
+		CurlFlare = 25, -- l'avant-bras monte vers l'extérieur (degrés), sinon l'haltère touche le torse
+		FlexHold = 0.9, -- secondes de double biceps avant que l'écran s'efface
 	},
 	Movement = {
 		WalkSpeed = 16,
