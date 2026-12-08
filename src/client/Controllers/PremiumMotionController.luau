@@ -61,6 +61,8 @@ type State = {
 	velocity: Vector3,
 	turn: number,
 	springs: { [string]: Spring },
+	flapPhase: number, -- phase accumulée du battement d'ailes (la vitesse change sans saut d'angle)
+	wagPhase: number, -- phase accumulée de la queue
 	cape: Cape?,
 	capeDirty: boolean,
 	stepDistance: number,
@@ -294,11 +296,6 @@ local function sign(value: number): number
 	return if value < 0 then -1 else 1
 end
 
--- Rotation autour d'un point de la pièce (repère de la pièce)
-local function around(base: CFrame, pivot: Vector3, rotation: CFrame): CFrame
-	return base * CFrame.new(pivot) * rotation * CFrame.new(-pivot)
-end
-
 local function emitterFor(state: State, setId: string, config): BasePart
 	if state.steps and state.stepsSet == setId and state.steps.Parent then
 		return state.steps
@@ -403,21 +400,56 @@ local function step(state: State, dt: number, now: number, near: boolean)
 	local localVelocity = root.CFrame:VectorToObjectSpace(state.velocity)
 	local run = math.clamp(Vector3.new(localVelocity.X, 0, localVelocity.Z).Magnitude / SWAY.RunSpeed, 0, 1)
 	local tail, wing = SWAY.Tail, SWAY.Wing
-	local wagSpeed = tail.WagSpeed * (1 + run)
+	-- Les phases s'accumulent : quand la vitesse de battement change (on accélère), l'angle reste continu
+	-- (avant : sin(temps × vitesse) sautait d'un coup à chaque variation de vitesse, les ailes s'affolaient)
+	state.wagPhase = (state.wagPhase + tail.WagSpeed * (1 + run) * dt) % (2 * math.pi)
 	local tailWag = spring(
 		state,
 		"tailWag",
 		math.clamp(
-			(tail.Wag + tail.RunWag * run) * math.sin(now * wagSpeed) - state.turn * tail.Turn,
+			(tail.Wag + tail.RunWag * run) * math.sin(state.wagPhase) - state.turn * tail.Turn,
 			-tail.Max,
 			tail.Max
 		),
 		dt
 	)
 	local tailLift = spring(state, "tailLift", tail.Lift * run, dt)
-	local flapSpeed = wing.FlapSpeed + (wing.RunFlapSpeed - wing.FlapSpeed) * run
-	local flap = (wing.Flap + (wing.RunFlap - wing.Flap) * run) * math.sin(now * flapSpeed)
+	state.flapPhase = (state.flapPhase + (wing.FlapSpeed + (wing.RunFlapSpeed - wing.FlapSpeed) * run) * dt)
+		% (2 * math.pi)
+	local flap =
+		spring(state, "wingFlap", (wing.Flap + (wing.RunFlap - wing.Flap) * run) * math.sin(state.flapPhase), dt)
 	local fold = spring(state, "wingFold", math.clamp(wing.Fold * run, -wing.Max, wing.Max), dt)
+
+	-- Charnière commune à toutes les pièces d'une même aile (par côté) et d'une même queue : la pièce la plus proche
+	-- du corps donne l'attache, et toutes tournent ensemble autour d'elle (avant : chaque morceau tournait sur son
+	-- propre bord, l'aile se déboîtait en battant)
+	local hinges: { [string]: Vector3 } = {}
+	local nearest: { [string]: number } = {}
+	for _, piece in state.pieces do
+		if piece.kind ~= "Wing" and piece.kind ~= "Tail" then
+			continue
+		end
+		local offset, size = piece.base.Position, piece.part.Size
+		local key, closeness, hinge
+		if piece.kind == "Wing" then
+			local side = sign(offset.X)
+			key = if side > 0 then "WingR" else "WingL"
+			closeness = math.abs(offset.X)
+			hinge = Vector3.new(
+				offset.X - side * size.X / 2,
+				offset.Y + wing.PivotY * size.Y,
+				offset.Z - sign(offset.Z) * size.Z / 2
+			)
+		else
+			key = "Tail"
+			closeness = math.abs(offset.Z)
+			hinge = Vector3.new(offset.X, offset.Y + size.Y / 2, offset.Z - sign(offset.Z) * size.Z / 2)
+		end
+		if nearest[key] == nil or closeness < nearest[key] then
+			nearest[key], hinges[key] = closeness, hinge
+		end
+	end
+
 	for _, piece in state.pieces do
 		local weld = piece.weld
 		if not weld.Parent or not piece.part.Parent then
@@ -437,12 +469,15 @@ local function step(state: State, dt: number, now: number, near: boolean)
 		local offset = base.Position
 		local c0
 		if piece.kind == "Tail" then
-			local pivot = Vector3.new(0, size.Y / 2, -sign(offset.Z) * size.Z / 2)
-			c0 = around(base, pivot, CFrame.Angles(tailLift * sign(offset.Z), tailWag, 0))
+			local hinge = hinges.Tail or offset
+			local rotation = CFrame.Angles(tailLift * sign(offset.Z), tailWag, 0)
+			c0 = CFrame.new(hinge) * rotation * CFrame.new(-hinge) * base
 		elseif piece.kind == "Wing" then
 			local side = sign(offset.X)
-			local pivot = Vector3.new(-side * size.X / 2, wing.PivotY * size.Y, -sign(offset.Z) * size.Z / 2)
-			c0 = around(base, pivot, CFrame.Angles(0, -side * fold, side * flap))
+			local hinge = hinges[if side > 0 then "WingR" else "WingL"] or offset
+			-- Battement autour de l'axe avant-arrière du torse, repli vers l'arrière autour de la verticale
+			local rotation = CFrame.Angles(0, -side * fold, side * flap)
+			c0 = CFrame.new(hinge) * rotation * CFrame.new(-hinge) * base
 		else
 			-- Spin : autour de l'axe le plus fin de la pièce (auréole debout, couronne à plat)
 			local axis = if size.X <= size.Y and size.X <= size.Z
@@ -521,6 +556,8 @@ function PremiumMotionController.Start()
 						velocity = Vector3.zero,
 						turn = 0,
 						springs = {},
+						flapPhase = 0,
+						wagPhase = 0,
 						capeDirty = true,
 						stepDistance = 0,
 						foot = 1,
