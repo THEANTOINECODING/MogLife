@@ -2,7 +2,10 @@
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+
+local CAMERA = require(ReplicatedStorage.Shared.Config.Feel).Camera
 
 local player = Players.LocalPlayer
 
@@ -45,7 +48,8 @@ local function frameStreet(character: Model)
 				continue
 			end
 			local focus = root.Position + Vector3.new(0, 2, 0)
-			local streetView = CFrame.lookAt(focus - spawn.CFrame.LookVector * 12 + Vector3.new(0, 3, 0), focus)
+			local streetView =
+				CFrame.lookAt(focus - spawn.CFrame.LookVector * CAMERA.SpawnView + Vector3.new(0, 3, 0), focus)
 			-- Le module de caméra Roblox conserve son ancien angle si on change seulement CFrame.
 			camera.CameraType = Enum.CameraType.Scriptable
 			camera.CFrame = streetView
@@ -68,8 +72,9 @@ function MobileCameraController.Start()
 	if not UserInputService.TouchEnabled then
 		return
 	end
-	-- Depuis le trottoir, 12 studs laissent voir le décor sans rentrer dans la façade.
-	player.CameraMaxZoomDistance = math.min(player.CameraMaxZoomDistance, 12)
+	-- On peut reculer pour voir son personnage en entier (la caméra s'avance seule devant les murs) ; le cadrage de
+	-- départ devant la maison reste proche (SpawnView)
+	player.CameraMaxZoomDistance = CAMERA.TouchMaxZoom
 	player.CharacterAdded:Connect(function(character)
 		task.spawn(frameStreet, character)
 	end)

@@ -112,4 +112,11 @@ return {
 		Time = 0.32, -- secondes pour s'éteindre
 		Frequency = 28, -- oscillations (radians par seconde de décroissance)
 	},
+
+	-- Recul de la caméra (MobileCameraController). Avant : 12 studs au plus sur téléphone et tablette, trop près pour
+	-- voir son personnage en entier aux grands gabarits. La caméra de Roblox s'avance d'elle-même devant les murs.
+	Camera = {
+		TouchMaxZoom = 48, -- studs, téléphone et tablette (l'ordinateur garde le réglage du jeu, 128)
+		SpawnView = 12, -- studs : cadrage de départ devant la maison
+	},
 }
