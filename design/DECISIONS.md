@@ -9,7 +9,7 @@ Format : date — décision — raison. La plus récente en haut.
   - **Animation** : curls alternés avec deux haltères. La montée est franche, avec contraction en haut et descente contrôlée. Le buste recule un peu et bascule vers le bras qui travaille, et une goutte de sueur jaillit à chaque rep. Un compteur de reps saute à chaque répétition. Les curls accélèrent avec le chargement (+50 % à la fin), comme les séries (D143). Quand tout est prêt : double biceps qui tremble, puis fondu.
   - **Avant que les modèles arrivent** (ReplicatedFirst passe avant ReplicatedStorage) : le fond animé et un 💪 qui pulse. Si les modèles manquent, le 💪 reste.
   - **Vérifié dans Studio (sans image, Studio en arrière-plan)** : montage du modèle, rôles des pièces (bras, avant-bras et haltères), alternance des bras, comptage (7 reps en 5 s en accélérant), double biceps symétrique. Avec un avant-bras qui monte légèrement vers l'extérieur (25°), l'haltère ne touche plus le torse ; tout droit, le disque intérieur le traversait.
-  - **Non vérifié** : le rendu à l'image et le script complet en partie réelle (Rojo n'était pas connecté).
+  - **Vérifié à l'image le 09/12** (partie dans Studio, son coupé) : curls, compteur, sueur, barre et astuces lisibles, double biceps final puis fondu, aucune erreur dans la console. La caméra a été reculée (21 → 24,5 studs), car l'haltère sortait du cadre.
 
 - **D143 — Passe du 08/12.**
   - **Renne : Rudolph** (choix d'Antoine). Claude avait signalé que « Rudolph the Red-Nosed Reindeer » est un personnage protégé (règle 6) ; Antoine garde ce nom en connaissance de cause. Le modèle et les textes restent les nôtres.

@@ -542,7 +542,7 @@ local function animateHero(t: number, dt: number)
 	end
 	-- Caméra en trois quarts qui tourne doucement ; elle recule pour le double biceps (bras écartés)
 	local angle = math.rad(22 + math.sin(t * 0.45) * 10)
-	local distance = 21 + flex * 4
+	local distance = 24.5 + flex * 3.5
 	local focus = Vector3.new(0, 4.1 + flex * 0.6, 0)
 	camera.CFrame =
 		CFrame.lookAt(focus + Vector3.new(math.sin(angle) * distance, 2.2, -math.cos(angle) * distance), focus)
