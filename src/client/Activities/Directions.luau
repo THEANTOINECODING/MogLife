@@ -24,23 +24,37 @@ function Directions.new(ctx)
 	return setmetatable({ ctx = ctx }, Directions)
 end
 
-function Directions:Pose(p: number, shake: number, _u: number, time: number, count: number)
+function Directions:Pose(
+	p: number,
+	_shake: number,
+	_u: number,
+	time: number,
+	count: number,
+	_successes: number,
+	miss: boolean?
+)
 	local rig, m = self.ctx.rig, self.ctx.measures
 	local root = rig.root.CFrame
 	local point = POINTS[(math.max(count, 1) - 1) % #POINTS + 1]
-	if shake > 0.5 then
+	if miss then
 		point = Vector3.new(math.sin(time * 3) * 0.4, 1, -0.2) -- il hésite et montre le ciel
 	end
 	local direction = root:VectorToWorldSpace(point.Unit)
 	-- Le buste se tourne vers la direction, le bras droit se tend dans l'axe, la main gauche sur la hanche
 	local flat = Vector3.new(direction.X, 0, direction.Z)
-	local yaw = if flat.Magnitude > 0.1 then math.atan2(-root.RightVector:Dot(flat), -root.LookVector:Dot(flat)) else 0
+	-- Direction presque verticale (il montre le ciel) : la rotation du buste s'efface en douceur, sans seuil
+	local level = math.clamp(flat.Magnitude / 0.4, 0, 1)
+	local yaw = if flat.Magnitude > 1e-3
+		then math.atan2(-root.RightVector:Dot(flat), -root.LookVector:Dot(flat)) * level * level * (3 - 2 * level)
+		else 0
 	rig:Set("Waist", CFrame.Angles(0, math.clamp(yaw, -0.9, 0.9) * 0.5 * p, 0))
 	rig:Set("Neck", CFrame.Angles(0, math.clamp(yaw, -0.9, 0.9) * 0.4 * p, 0))
 	local shoulder = rig:JointFrame("RightShoulder").Position
 	local rest = shoulder - Vector3.yAxis * m.armLength * 0.95
 	local pointing = shoulder + direction * m.armLength * 0.98
-	rig:Reach("RightArm", rest:Lerp(pointing, p), -Vector3.yAxis + root.RightVector * 0.3)
+	-- Coude : vers l'arrière bras baissé, vers le bas bras tendu (jamais dans l'axe du bras, sinon il se retourne)
+	local elbow = (-root.LookVector):Lerp(-Vector3.yAxis, p) + root.RightVector * 0.3
+	rig:Reach("RightArm", rest:Lerp(pointing, p), elbow)
 	local hip = rig:JointFrame("LeftHip").Position
 	rig:Reach("LeftArm", hip - root.RightVector * 0.5 + Vector3.yAxis * 0.3, -root.RightVector - root.LookVector * 0.3)
 end

@@ -38,7 +38,8 @@ local QUALITY = {
 -- suspendu à une barre, il ne doit pas pousser le personnage
 local BODY_GROUP = "ActivityBody"
 
-type Rep = { start: number, duration: number, amplitude: number, shake: number }
+-- from : effort affiché quand cette répétition en a coupé une autre (fondu court depuis cette position, sans à-coup)
+type Rep = { start: number, duration: number, amplitude: number, shake: number, from: number?, cut: number? }
 
 type Animator = {
 	player: Player,
@@ -55,6 +56,7 @@ type Animator = {
 	borrowed: { [BasePart]: { cframe: CFrame, transparency: number } },
 	anchored: boolean?, -- son propre personnage, tenu en place pendant l'activité
 	startedAt: number,
+	shown: number, -- effort affiché à la dernière image (départ du fondu d'une répétition qui en coupe une autre)
 }
 
 local localPlayer = Players.LocalPlayer
@@ -345,6 +347,7 @@ local function start(update)
 		borrowed = {},
 		anchored = anchored,
 		startedAt = os.clock(),
+		shown = 0,
 	}
 	animator.activity = Activity.new({
 		minigame = update.minigame,
@@ -413,14 +416,23 @@ local function step()
 			table.remove(animator.reps, 1)
 		end
 		local rep = animator.reps[1]
-		local u, p, shake = 0, 0, 0
+		local u, p, shake, miss = 0, 0, 0, false
 		if rep and now >= rep.start then
 			u = (now - rep.start) / rep.duration
 			p = effort(u) * rep.amplitude
-			shake = rep.shake
+			-- Le tremblement d'une répétition ratée monte et retombe en douceur (sinon le corps saute au début et à
+			-- la fin de la répétition) ; `miss` dit aux activités qu'elle est ratée, du début à la fin
+			local edge = math.clamp(math.min(u, 1 - u) / Motion.Reps.ShakeEdge, 0, 1)
+			shake = rep.shake * edge * edge * (3 - 2 * edge)
+			miss = rep.shake >= 1
+			if rep.from and rep.cut then
+				local blend = math.clamp((now - rep.cut) / Motion.Reps.Blend, 0, 1)
+				p = rep.from + (p - rep.from) * blend * blend * (3 - 2 * blend)
+			end
 		end
+		animator.shown = p
 		animator.rig:Clear()
-		animator.activity:Pose(p, shake, u, now, animator.count, animator.successes)
+		animator.activity:Pose(p, shake, u, now, animator.count, animator.successes, miss)
 		-- D134 : il reprend son souffle entre deux répétitions (le buste se soulève), pas pendant l'effort
 		local rest = 1 - math.clamp(p * 3, 0, 1)
 		if rest > 0 then
@@ -484,7 +496,14 @@ function ActivityController.LocalRep(quality: string)
 	end
 	-- Le geste remplace le mouvement en cours : le personnage suit le rythme du joueur
 	animator.reps = {
-		{ start = now - phase * duration, duration = duration, amplitude = look.amplitude, shake = look.shake },
+		{
+			start = now - phase * duration,
+			duration = duration,
+			amplitude = look.amplitude,
+			shake = look.shake,
+			from = animator.shown,
+			cut = now,
+		},
 	}
 end
 

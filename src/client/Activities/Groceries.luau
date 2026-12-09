@@ -26,7 +26,15 @@ function Groceries.new(ctx)
 	return self
 end
 
-function Groceries:Pose(_p: number, shake: number, u: number, time: number, count: number)
+function Groceries:Pose(
+	_p: number,
+	_shake: number,
+	u: number,
+	time: number,
+	count: number,
+	_successes: number,
+	miss: boolean?
+)
 	local rig = self.ctx.rig
 	local root = rig.root.CFrame
 	-- Panier tenu à deux mains devant soi, qui suit un peu le fruit
@@ -67,7 +75,7 @@ function Groceries:Pose(_p: number, shake: number, u: number, time: number, coun
 		local index = done + 1
 		self.falling.Color = FRUITS[(index - 1) % #FRUITS + 1]
 		local start = basket.Position + Vector3.new(0, DROP_HEIGHT, 0)
-		if shake > 0.5 then
+		if miss then
 			self.missed[index] = true
 			local head = rig:PartCFrame("Head").Position + Vector3.new(0, 0.8, 0)
 			if u < 0.5 then

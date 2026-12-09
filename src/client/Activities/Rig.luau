@@ -39,6 +39,9 @@ local JOINT_PARTS = {
 	RightAnkle = "RightFoot",
 }
 
+-- Part de la longueur d'un membre sur laquelle l'extension complète est amortie (IK douce, Rig.Reach)
+local SOFT_REACH = 0.05
+
 -- Membres à deux os : articulation haute, articulation du milieu, articulation du bout, sens de pliage
 -- (bras : l'avant-bras se plie vers l'avant ; jambe : le tibia se plie vers l'arrière)
 local LIMBS = {
@@ -180,7 +183,16 @@ function Rig.Reach(self: Rig, limb: string, target: Vector3, pole: Vector3)
 	local a, b = restUpper.Magnitude, restLower.Magnitude
 	local frame = self:JointFrame(upper)
 	local localTarget = frame:PointToObjectSpace(target)
-	local distance = math.clamp(localTarget.Magnitude, math.abs(a - b) + 0.01, a + b - 0.001)
+	-- IK douce : près de l'extension complète, le membre ralentit au lieu de se bloquer net. Sans elle, un bras (une
+	-- jambe) qui se tend reste raide puis plie d'un coup quand la cible revient à portée (à-coup de 10 à 20° par image
+	-- au début d'un curl ou d'un squat). Le bout s'arrête au plus à 2 % de la longueur du membre de la cible.
+	local reach = a + b
+	local soft = reach * SOFT_REACH
+	local distance = localTarget.Magnitude
+	if distance > reach - soft then
+		distance = reach - soft * math.exp(-(distance - (reach - soft)) / soft)
+	end
+	distance = math.clamp(distance, math.abs(a - b) + 0.01, reach - 0.001)
 	local dir = localTarget.Unit
 
 	local localPole = frame:VectorToObjectSpace(pole)

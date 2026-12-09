@@ -134,6 +134,8 @@ return {
 		Hold = 0.14,
 		Breath = 1.6, -- degrés de respiration du buste entre deux répétitions
 		BreathRate = 0.45, -- respirations par seconde (essoufflé)
+		ShakeEdge = 0.15, -- part de la répétition où le tremblement d'une ratée monte (au début) et retombe (à la fin)
+		Blend = 0.12, -- secondes de fondu quand une répétition du joueur coupe la précédente (pas de saut de pose)
 	},
 
 	-- Pareur : applaudit en rythme en regardant le pratiquant, saute de joie sur ses Perfect
