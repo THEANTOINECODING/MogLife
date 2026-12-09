@@ -94,7 +94,11 @@ local function bossPose(scene, rig, index: number, k: number)
 		else
 			target = rig:Joint("LowerTorso") + side * sx * 1.2 + up * 0.4 - toward * 0.2
 		end
-		rig:Reach(name, rest:Lerp(target, k), if index == 1 then -side * sx else side * sx + up * 0.5)
+		rig:Reach(
+			name,
+			MogOff.Arc(shoulder, rest, target, k),
+			(if index == 1 then -side * sx else side * sx + up * 0.5) - toward * (1 - k)
+		)
 	end
 	rig:Turn("UpperTorso", CFrame.Angles(if index == 2 then -0.25 * k else 0.1 * k, 0, 0))
 end

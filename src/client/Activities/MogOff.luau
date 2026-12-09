@@ -82,6 +82,23 @@ local function pose(index: number, rig, m, root: CFrame)
 	return targets, poles, waist
 end
 
+-- Chemin de la main du repos à la pose : un arc autour de l'épaule (direction et distance interpolées), et non une
+-- ligne droite, qui passerait tout près de l'épaule (double biceps) et replierait le bras d'un coup
+local function arc(shoulder: Vector3, from: Vector3, to: Vector3, k: number): Vector3
+	local a, b = from - shoulder, to - shoulder
+	local la, lb = a.Magnitude, b.Magnitude
+	if la < 1e-3 or lb < 1e-3 then
+		return from:Lerp(to, k)
+	end
+	local axis = a:Cross(b)
+	local angle = math.acos(math.clamp(a.Unit:Dot(b.Unit), -1, 1))
+	if axis.Magnitude < 1e-4 then
+		return from:Lerp(to, k)
+	end
+	local direction = CFrame.fromAxisAngle(axis.Unit, angle * k):VectorToWorldSpace(a.Unit)
+	return shoulder + direction * (la + (lb - la) * k)
+end
+
 -- Prend la pose n° index (1 à 5) avec l'amplitude p (0 = bras détendus, 1 = pose complète). Utilisé aussi par
 -- les émotes (Activities/Emote.luau).
 function MogOff.Strike(rig, m, index: number, p: number, shake: number, time: number)
@@ -94,12 +111,15 @@ function MogOff.Strike(rig, m, index: number, p: number, shake: number, time: nu
 	for _, sx in { -1, 1 } do
 		local shoulder = rig:JointFrame(if sx < 0 then "LeftShoulder" else "RightShoulder").Position
 		local relaxed = shoulder - root.UpVector * m.armLength * 0.95 + root.RightVector * sx * 0.25
-		local target = relaxed:Lerp(targets[sx], p) + root.UpVector * tremble
-		rig:Reach(if sx < 0 then "LeftArm" else "RightArm", target, poles[sx])
+		local target = arc(shoulder, relaxed, targets[sx], p) + root.UpVector * tremble
+		-- Coude vers l'arrière au repos, vers le pôle de la pose à la fin : le pôle n'est jamais dans l'axe du bras
+		-- pendant le trajet (sinon le bras se retourne d'un coup)
+		rig:Reach(if sx < 0 then "LeftArm" else "RightArm", target, poles[sx] - root.LookVector * (1 - p))
 	end
 end
 
 MogOff.PoseCount = 5
+MogOff.Arc = arc
 
 function MogOff:Pose(p: number, shake: number, _u: number, time: number, count: number)
 	local index = (math.max(count, 1) - 1) % MogOff.PoseCount + 1

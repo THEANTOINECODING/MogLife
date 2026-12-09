@@ -2,6 +2,17 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-12-09 — Préparation du lancement : animations, caméra de départ
+
+- **D145 — Animations sans à-coup, mesurées.** Demande d'Antoine : « les animations doivent être vraiment parfaites ». Outil `tools/audit_activities.luau` : il joue 5 répétitions (dont 2 ratées) de chaque activité, hors rendu, et mesure le plus grand saut d'articulation d'une image à l'autre et l'écart entre main et poignée.
+  - **IK douce** (`Rig.Reach`, `BossRig.Reach`, réglage `SOFT_REACH` = 5 % du membre) : un bras ou une jambe qui se tend ralentit au lieu de se bloquer puis de plier d'un coup. Pics de curl, piano, clous et squat : de 14 à 20° par image à moins de 10°.
+  - **Ratées** (`ActivityController`, `Motion.Reps.ShakeEdge` = 0,15) : le tremblement monte et retombe au début et à la fin de la répétition, au lieu de s'arrêter net. Les activités reçoivent un drapeau `miss` pour savoir qu'une répétition est ratée (transats, bocal, chemin, courses), au lieu de lire le tremblement.
+  - **Fondu entre répétitions** (`Motion.Reps.Blend` = 0,12 s) : une répétition qui coupe la précédente part de la pose affichée.
+  - **Transats refaits** : se baisser vers la pile, saisir, soulever au-dessus de la tête, poser, lâcher. Les bras se fondent depuis le repos (plus de vrille de 127° à la saisie). Le bocal ne se revisse plus entre deux quarts de tour. Le bras qui montre le chemin garde le coude vers l'arrière puis vers le bas (38° → 19°).
+  - **Mog-off et Roi-Bloc** (`MogOff.Arc`) : la main passe sur un arc autour de l'épaule, et le coude part de l'arrière vers le pôle de la pose. Avant, en double biceps et en pectoraux, le bras se retournait d'un coup (62 à 103° par image). Maintenant : 13° au plus.
+  - **Limite** : les mesures sont faites hors rendu (Studio en arrière-plan). Les animations n'ont pas encore été revues à l'image après ces corrections.
+- **D146 — Caméra de départ dégagée.** Un feu tricolore (maisons 1 à 4) ou un lampadaire (maisons 6 à 8) se trouvait sur le trottoir, à 14 studs pile dans l'axe entre le personnage et la caméra. Ils ont été décalés de 5 studs le long du trottoir, dans la carte de Studio (sauvegardée, version 567, non publiée). Vérifié par calcul : l'axe est libre pour les 20 maisons.
+
 ## 2026-12-08 — Demandes d'Antoine : écran de chargement, Rudolph, cadence des exercices, caméra, ailes, icônes, traduction, badges
 
 - **D144 — Écran de chargement refait** (`src/first/LoadingScreen.client.luau`, réglages `Balance.Loading` : `HeroItems`, `CurlTime`, `CurlSpeedup`, `CurlAngle`, `CurlFlare`, `FlexHold` ; texte `Loading.Reps`). Demande d'Antoine : voir le GOD MOGGER soulever une haltère pendant le chargement.

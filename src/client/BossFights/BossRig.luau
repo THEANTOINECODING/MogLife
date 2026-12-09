@@ -177,6 +177,9 @@ function BossRig.ArmLength(self: BossRig, side: string): number
 end
 
 -- Os d'un membre : bras ou jambe
+-- Part de la longueur d'un membre sur laquelle l'extension complète est amortie (IK douce)
+local SOFT_REACH = 0.05
+
 local LIMBS = {
 	Arm = { "UpperArm", "LowerArm", "Hand" },
 	Leg = { "UpperLeg", "LowerLeg", "Foot" },
@@ -192,7 +195,14 @@ function BossRig.Reach(self: BossRig, side: string, target: Vector3, bend: Vecto
 	local a = (self.restPos[lower] - self.restPos[upper]).Magnitude
 	local b = (self.restPos[tip] - self.restPos[lower]).Magnitude
 	local toGoal = goal - shoulder
-	local distance = math.clamp(toGoal.Magnitude, math.abs(a - b) + 0.01, a + b - 0.01)
+	-- IK douce (comme Rig.Reach) : près de l'extension complète, le membre ralentit au lieu de se bloquer net
+	local reach = a + b
+	local soft = reach * SOFT_REACH
+	local distance = toGoal.Magnitude
+	if distance > reach - soft then
+		distance = reach - soft * math.exp(-(distance - (reach - soft)) / soft)
+	end
+	distance = math.clamp(distance, math.abs(a - b) + 0.01, reach - 0.01)
 	local dir = toGoal.Unit
 	local pole = if bend then self.part.CFrame:VectorToObjectSpace(bend) else Vector3.new(0, -1, 0.3)
 	local side2 = pole - dir * pole:Dot(dir)
