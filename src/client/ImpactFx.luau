@@ -70,6 +70,7 @@ local function buildVignette(): ScreenGui
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "ImpactVignette"
 	gui.IgnoreGuiInset = true
+	gui.ScreenInsets = Enum.ScreenInsets.None -- effet pur, sans bouton : il couvre aussi l'encoche de l'iPhone
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 40
 	local depth = Feel.BossHit.VignetteDepth

@@ -267,6 +267,50 @@ skipPad.PaddingTop = UDim.new(0.2, 0)
 skipPad.PaddingBottom = UDim.new(0.2, 0)
 skipPad.Parent = skip
 
+-- Mise en page : paysage (héros à gauche, textes à droite) ou portrait (héros en haut, textes dessous). Le jeu se
+-- joue dans les deux sens sur téléphone (StarterGui.ScreenOrientation = Sensor).
+type Slot = { position: UDim2, size: UDim2 }
+local LAYOUTS: { [string]: { ratio: number, rays: UDim2, items: { [GuiObject]: Slot } } } = {
+	Landscape = {
+		ratio = 1.6,
+		rays = UDim2.fromScale(0.3, 0.5),
+		items = {
+			[hero] = { position = UDim2.fromScale(0.28, 0.5), size = UDim2.fromScale(0.56, 1) },
+			[title] = { position = UDim2.fromScale(0.77, 0.2), size = UDim2.fromScale(0.44, 0.2) },
+			[subtitle] = { position = UDim2.fromScale(0.77, 0.35), size = UDim2.fromScale(0.42, 0.08) },
+			[track] = { position = UDim2.fromScale(0.77, 0.54), size = UDim2.fromScale(0.34, 0.05) },
+			[progressText] = { position = UDim2.fromScale(0.77, 0.65), size = UDim2.fromScale(0.36, 0.06) },
+			[tip] = { position = UDim2.fromScale(0.77, 0.84), size = UDim2.fromScale(0.42, 0.17) },
+		},
+	},
+	Portrait = {
+		ratio = 0.56,
+		rays = UDim2.fromScale(0.5, 0.3),
+		items = {
+			[hero] = { position = UDim2.fromScale(0.5, 0.29), size = UDim2.fromScale(1, 0.56) },
+			[title] = { position = UDim2.fromScale(0.5, 0.62), size = UDim2.fromScale(0.92, 0.09) },
+			[subtitle] = { position = UDim2.fromScale(0.5, 0.69), size = UDim2.fromScale(0.86, 0.04) },
+			[track] = { position = UDim2.fromScale(0.5, 0.765), size = UDim2.fromScale(0.68, 0.026) },
+			[progressText] = { position = UDim2.fromScale(0.5, 0.82), size = UDim2.fromScale(0.7, 0.032) },
+			[tip] = { position = UDim2.fromScale(0.5, 0.91), size = UDim2.fromScale(0.92, 0.09) },
+		},
+	},
+}
+local laidOut = Vector2.zero -- taille de l'écran à la dernière mise en page
+local function layout()
+	local area = root.AbsoluteSize
+	laidOut = area
+	local mode = if area.Y > area.X then LAYOUTS.Portrait else LAYOUTS.Landscape
+	ratio.AspectRatio = mode.ratio
+	rays.Position = mode.rays
+	for item, slot in mode.items do
+		item.Position = slot.position
+		item.Size = slot.size
+	end
+end
+layout()
+root:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+
 -- ------------------------------------------------------------------ le GOD MOGGER qui fait ses curls
 type Piece = { part: BasePart, rest: CFrame, role: string }
 type Drop = { part: BasePart, velocity: Vector3, age: number }
@@ -662,6 +706,10 @@ skip.Activated:Connect(finish)
 local maxQueue = 1
 while not done do
 	local dt = task.wait()
+	-- Rotation du téléphone pendant le chargement (au cas où le signal de taille arrive en retard)
+	if root.AbsoluteSize ~= laidOut then
+		layout()
+	end
 	local elapsed = os.clock() - started
 	-- Progression : fichiers chargés (60 %), jeu chargé (25 %), client prêt (15 %)
 	local queue = ContentProvider.RequestQueueSize
