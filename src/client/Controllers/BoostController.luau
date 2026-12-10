@@ -688,7 +688,8 @@ function BoostController.Start()
 	end)
 	-- Touche F (clavier) et croix bas (manette) : ouvrir ou fermer le sac
 	UserInputService.InputBegan:Connect(function(input, processed)
-		if processed then
+		-- En combat, F sert au combat (fléchir, saisir) : le sac reste fermé (FightHudController)
+		if processed or player:GetAttribute("InFight") then
 			return
 		end
 		-- (sac ouvert, la croix sert à choisir un bouton : seul B le ferme à la manette)

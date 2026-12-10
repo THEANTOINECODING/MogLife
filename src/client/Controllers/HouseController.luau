@@ -300,7 +300,7 @@ function HouseController.Start()
 		end
 	end)
 	UserInputService.InputBegan:Connect(function(input, processed)
-		if processed then
+		if processed or player:GetAttribute("InFight") then
 			return
 		end
 		if input.KeyCode == Enum.KeyCode.L or input.KeyCode == Enum.KeyCode.DPadUp then

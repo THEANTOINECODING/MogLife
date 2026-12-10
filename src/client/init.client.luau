@@ -52,6 +52,7 @@ local ORDER = {
 	"ClubController",
 	"SeasonController",
 	"MenuController",
+	"FightHudController",
 }
 
 local controllers = {}

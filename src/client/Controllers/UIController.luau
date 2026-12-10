@@ -400,7 +400,7 @@ end
 -- Une fenêtre (boutique, semaine, nouveautés…) est-elle ouverte ? Sans compter une série ni un combat (D131)
 function UIController.IsWindowOpen(): boolean
 	for reason in hideReasons do
-		if reason ~= "Run" and reason ~= "Fight" then
+		if reason ~= "Run" and reason ~= "Fight" and reason ~= "InFight" then
 			return true
 		end
 	end

@@ -94,7 +94,8 @@ end
 function EmoteController.Start()
 	buildGui()
 	UserInputService.InputBegan:Connect(function(input, processed)
-		if processed then
+		-- En combat, les émotes ne s'ouvrent pas au clavier (FightHudController)
+		if processed or player:GetAttribute("InFight") then
 			return
 		end
 		if input.KeyCode == Enum.KeyCode.G then

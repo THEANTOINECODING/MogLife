@@ -150,6 +150,17 @@ local function unfreeze()
 	humanoid.JumpPower = if saved.jumpPower > 0 then saved.jumpPower else StarterPlayer.CharacterJumpPower
 end
 local savedTouchGuiEnabled: boolean? = nil
+-- Invites de proximité coupées aussi pendant un combat (FightHudController) : leur touche F volait celle du combat
+local promptBlocks: { [string]: boolean } = {}
+local function refreshPrompts()
+	ProximityPromptService.Enabled = next(lockReasons) == nil and next(promptBlocks) == nil
+end
+
+function MinigameController.SetPromptsBlocked(blocked: boolean, reason: string)
+	promptBlocks[reason] = if blocked then true else nil
+	refreshPrompts()
+end
+
 function MinigameController.SetGameplayLocked(locked: boolean, reason: string?)
 	lockReasons[reason or "Series"] = if locked then true else nil
 	local active = next(lockReasons) ~= nil
@@ -169,7 +180,7 @@ function MinigameController.SetGameplayLocked(locked: boolean, reason: string?)
 	if active then
 		SprintController.SetLocked(true)
 	end
-	ProximityPromptService.Enabled = not active
+	refreshPrompts()
 	setWorldTagsHidden(active)
 
 	local character = player.Character

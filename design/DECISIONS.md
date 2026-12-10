@@ -2,6 +2,15 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-12-10 — Menus rangés pendant les combats
+
+- **D147 — Pendant un combat, les menus disparaissent et leurs touches ne répondent plus** (`FightHudController`). Signalé par Antoine sur ordinateur, clavier AZERTY : au Colisée, F (fléchir, saisir) ouvrait aussi le sac de snacks.
+  - Le contrôleur suit l'attribut `InFight`, déjà posé par le serveur pour tous les combats (Mog-off de boss, Dieu du Pump, Swole Santa).
+  - Pendant le combat : le panneau Mog / Cash, l'objectif et la colonne de gauche sont rangés. Les fenêtres sont coupées : snacks, boutique Robux, style, club, récompenses, maisons, maîtrise, réglages, meubles, secrets, événements de ville. Les invites de proximité sont coupées aussi (les invites de duel ou du mentor utilisent F). Les raccourcis F (snacks), G (émotes) et L (j'aime) sont ignorés.
+  - Les écrans des combats eux-mêmes (Boss, Minigame, PumpGod, SantaFight, ColosseumFx) ne sont pas touchés.
+  - Un menu rallumé par un autre script pendant le combat (fin de cinématique) est refermé. À la fin du combat, chaque menu reprend l'état voulu.
+  - Testé dans Studio, son coupé, combat simulé en posant `InFight` côté serveur : menus rangés, écrans de combat intacts, menu rallumé refermé, tout revenu après. Pas encore essayé dans un vrai combat au Colisée avec un clavier AZERTY.
+
 ## 2026-12-09 — Préparation du lancement : animations, caméra de départ
 
 - **D145 — Animations sans à-coup, mesurées.** Demande d'Antoine : « les animations doivent être vraiment parfaites ». Outil `tools/audit_activities.luau` : il joue 5 répétitions (dont 2 ratées) de chaque activité, hors rendu, et mesure le plus grand saut d'articulation d'une image à l'autre et l'écart entre main et poignée.
