@@ -4,6 +4,19 @@ Format : date — décision — raison. La plus récente en haut.
 
 ## 2026-12-10 — Swole Santa plus clair, menus rangés pendant les combats
 
+- **D151 — Icône, vignettes et badges refaits en rendus 3D des vrais modèles du jeu.** Antoine les voulait bien plus beaux et dans la DA.
+  - **Rendus** (`tools/blender/render_page_art.py`, Blender sans interface, `wardrobe.blend` en lecture seule) :
+    - les corps du jeu, posés pièce par pièce autour des articulations de `skeletons.json` (double biceps, poings sur les hanches…) ;
+    - les teintes par défaut du jeu, appliquées comme dans Roblox (atlas exporté avec voile, D119) ;
+    - les boss repris de leurs FBX.
+  - **Composition** (`tools/make_page_art.py`, `tools/make_badges_v3.py`), dans le style BD de l'interface : fonds violets à rayons, trame de points, contour d'encre épais, sueur, étincelles, éclairs. Aucun texte.
+  - **Icône** : le GOD MOGGER en double biceps.
+  - **Vignettes** :
+    1. Normie → GOD MOGGER, sous une flèche dorée ;
+    2. GOD MOGGER contre Swole Santa ;
+    3. GOD MOGGER contre le Dieu du Pump.
+  - **21 badges** : bustes recadrés des 9 boss ; GOD MOGGER pour le stade, les 10 crans d'Ascension (halo, points de cran, anneau de plus en plus précieux) et le premier S (étoile).
+  - Rien n'est envoyé sur Roblox : c'est Antoine qui téléverse (`LANCEMENT.md`, étapes 4 et 6).
 - **D150 — Nouvel écran de chargement, entièrement refait.** Antoine trouvait l'ancien moche, hors DA, trop long et trop vide. Le nouveau est en style BD, comme le reste de l'interface :
   - **Décor** : fond violet à rayons roses et crème qui tournent, trame de points, logo épais incliné avec un reflet qui passe, sous-titre dans une pastille bordée d'or.
   - **Héros** : le GOD MOGGER en 3D fait des développés au-dessus de la tête. Sa barre **est** la progression : un disque de couleur de plus de chaque côté à chaque palier (5), et la barre plie sous le poids. Un compteur de kilos absurde saute à chaque disque (20 → 1 000 KG). Il tremble et transpire de plus en plus.

@@ -41,8 +41,12 @@ Creator Hub → **Creations** → MOG LIFE → **Configure** (ou Configure Exper
 
 Configure → **Places** ou **Basic Info → Icon / Thumbnails** :
 
-- **Icône** (512 × 512) : `assets/export/page/icon_godmogger.png`.
-- **Vignettes** (1920 × 1080, jusqu'à 10) : les fichiers `assets/export/page/thumb_*.png`, dans l'ordre des numéros. Ce sont des captures du jeu, sans texte.
+- **Icône** (512 × 512) : `assets/export/page/icon_godmogger.png` (le GOD MOGGER en double biceps).
+- **Vignettes** (1920 × 1080, jusqu'à 10), dans cet ordre :
+  1. `thumb_progression.png` : de Normie à GOD MOGGER, ce qu'on fait dans le jeu ;
+  2. `thumb_versus_santa.png` : combat contre Swole Santa (à remonter en 1ʳᵉ position jusqu'au 6 janvier si tu veux mettre Noël en avant) ;
+  3. `thumb_versus_pumpgod.png` : combat contre le Dieu du Pump.
+  Ce sont des rendus 3D des vrais modèles du jeu, sans texte (refaits le 10/12/2026, D151).
 
 Roblox modère les images : compter quelques minutes avant qu'elles apparaissent.
 
