@@ -478,6 +478,26 @@ local function grantPremium(player: Player, setId: string, equip: boolean)
 	Remotes.Notify:FireClient(player, { key = "Shop.Bought", args = { item = { key = `StyleSet.{set.id}` } } })
 end
 
+-- Offre une tenue complète (haut et bas) sans la vendre, et la porte tout de suite (récompense du groupe, D149).
+-- Renvoie true si elle vient d'être donnée.
+function StyleService.GrantSet(player: Player, setId: string): boolean
+	local set = StyleSets.ById[setId]
+	local data = DataService.Get(player)
+	if not set or not data or (data.StyleOwned[set.top] and data.StyleOwned[set.bottom]) then
+		return false
+	end
+	data.StyleOwned[set.top] = true
+	data.StyleOwned[set.bottom] = true
+	if setModelsReady(set) then
+		data.StyleEquipped.Top = set.top
+		data.StyleEquipped.Bottom = set.bottom
+	end
+	Analytics.Event(player, "GiftedStyle", 1, set.id)
+	buildVisuals(player)
+	sendState(player)
+	return true
+end
+
 -- À l'arrivée : passes achetés ailleurs (page du jeu) ou pendant une autre partie
 local function checkPasses(player: Player)
 	for setId, passId in GamePasses.StyleSets do

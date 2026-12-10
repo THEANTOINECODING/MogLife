@@ -1175,3 +1175,10 @@ SleighLift.LetGo	LÂCHE !
 Santa.Goal	🔔 Touche les cloches dorées pour blesser Santa !
 Santa.BellNew	Une cloche dorée ! Cours la toucher !
 Santa.BellTag	⬇ TOUCHE ! ⬇
+Group.Welcome	Bienvenue dans la Gym Family ! Tu reçois la tenue {outfit} et {amount} Cash !
+Group.OutfitGift	Cadeau de la Gym Family : la tenue {outfit} est à toi !
+Group.StatueTitle	REJOINS LA GYM FAMILY
+Group.StatueReward	TENUE OFFERTE : {outfit}
+Group.StatueHow	Rejoins le groupe MOG LIFE, puis réclame-la ici !
+Group.StatueClaimed	Merci d'être dans la Gym Family ! 💪
+Group.StatueAction	Tenue gratuite

@@ -286,6 +286,13 @@ Rewards.CodeBoost,,,Code redeemed: x{multiplier} Mog for {minutes} minutes!,Code
 Rewards.TryLater,,,Roblox is not answering. Try again in a moment.,Roblox ne répond pas. Réessaie dans un instant.
 Rewards.GroupJoinFirst,,,"Join the group first, then claim your reward.","Rejoins d'abord le groupe, puis récupère ta récompense."
 Rewards.GroupThanks,,,Welcome to the Gym Family! +{amount} Cash,Bienvenue dans la Gym Family ! +{amount} Cash
+Group.Welcome,,,Welcome to the Gym Family! You got the {outfit} outfit and {amount} Cash!,Bienvenue dans la Gym Family ! Tu reçois la tenue {outfit} et {amount} Cash !
+Group.OutfitGift,,,Gym Family gift: the {outfit} outfit is yours!,Cadeau de la Gym Family : la tenue {outfit} est à toi !
+Group.StatueTitle,,,JOIN THE GYM FAMILY,REJOINS LA GYM FAMILY
+Group.StatueReward,,,FREE OUTFIT: {outfit},TENUE OFFERTE : {outfit}
+Group.StatueHow,,,"Join the MOG LIFE group, then claim it here!","Rejoins le groupe MOG LIFE, puis réclame-la ici !"
+Group.StatueClaimed,,,Thanks for being in the Gym Family! 💪,Merci d'être dans la Gym Family ! 💪
+Group.StatueAction,,,Get free outfit,Tenue gratuite
 Rewards.ReferralThanks,,,{name} did their first set thanks to you: +{amount} Cash!,{name} a fait sa première série grâce à toi : +{amount} Cash !
 Rewards.FriendBadge,,,👥 Friends: +{percent}% Mog,👥 Amis : +{percent} % de Mog
 Rewards.GoldenSoon,,,🔥 Golden Pump Hour in {time},🔥 Golden Pump Hour dans {time}

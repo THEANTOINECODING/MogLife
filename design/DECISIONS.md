@@ -4,6 +4,14 @@ Format : date — décision — raison. La plus récente en haut.
 
 ## 2026-12-10 — Swole Santa plus clair, menus rangés pendant les combats
 
+- **D149 — Statue de la Gym Family au centre de la ville : une tenue offerte aux membres du groupe Roblox.** Antoine voulait offrir Golden Titan contre une note du jeu. Pour deux raisons, c'est remplacé par une adhésion au groupe (choix d'Antoine) :
+  - récompenser un like est contraire aux règles de Roblox, et aucune API ne dit si un joueur a liké ;
+  - Golden Titan est un Game Pass à 599 R$.
+  - **Statue** (`world/Map/Town/GroupStatue`, `GroupStatueController`) : à l'est de la fontaine (22, 0, 2), sur un socle de marbre violet et d'or. Le GOD MOGGER y porte la tenue offerte et tourne lentement. Un panneau affiche « JOIN THE GYM FAMILY / FREE OUTFIT: … ». L'invite (touche E) ouvre la fenêtre Roblox « rejoindre le groupe » si besoin, puis demande la récompense.
+  - **Serveur** (`RewardsService`, `StyleService.GrantSet`) : il vérifie l'appartenance (`IsInGroupAsync`), puis donne 500 Cash, le titre Gym Family et la tenue, portée tout de suite. Ceux qui avaient réclamé avant la reçoivent à leur arrivée.
+  - ❓ **Tenue offerte** : Golden Hour (`Rewards.Group.StyleSet`), en attendant une tenue dédiée. Celle-ci demanderait un import FBX dans Studio par Antoine.
+  - ❓ **Identifiant du groupe** (`Rewards.Group.GroupId`) : tant qu'il vaut 0, la statue s'affiche sans invite.
+  - Testé dans Studio, son coupé : statue construite (mannequin, panneau), don de la tenue (portée, pas de double don), sauvegarde restaurée ensuite. La réclamation avec un vrai groupe n'est pas testée (pas encore de groupe).
 - **D148 — Combat de Swole Santa simplifié et rendu lisible.** Antoine : « on ne sait pas comment le blesser », « trop d'attaques à la fois », « la finale n'est pas claire ».
   - **Blesser Santa** :
     - consigne permanente sous les barres (« 🔔 Touch the golden bells to hurt Santa! ») ;

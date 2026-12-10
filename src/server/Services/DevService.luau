@@ -89,6 +89,10 @@ local commands = {
 	end,
 	-- Combat de Swole Santa (D140) sans enjeu ni récompense : "Start", "Round" (value = manche, 4 = finale), "Win",
 	-- "Lose", "State" (vie, manche, phase)
+	-- Offre une tenue (récompense du groupe, D149) sans passer par le groupe
+	GiveSet = function(player: Player, setId: string)
+		return StyleService.GrantSet(player, setId)
+	end,
 	Santa = function(player: Player, action: string, value: number?)
 		return SantaService.Dev(player, action, value)
 	end,

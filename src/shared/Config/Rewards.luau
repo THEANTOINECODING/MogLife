@@ -9,6 +9,11 @@ return {
 		GroupId = 0,
 		Cash = 500,
 		Title = "GymFamily",
+		-- D149 (Antoine : une statue au centre qui offre un skin) : tenue offerte aux membres du groupe, aussi à ceux
+		-- qui avaient déjà réclamé. ❓ Golden Hour en attendant une tenue dédiée (il faudrait l'importer dans Studio)
+		StyleSet = "GoldenHour",
+		-- Statue de la place (world/Map/Town/GroupStatue, GroupStatueController) : invite, mannequin qui tourne
+		Statue = { PromptDistance = 12, Spin = 0.35, Scale = 1 },
 	},
 
 	-- Codes (en majuscules) : une fois par joueur. Expires = os.time() de fin (0 = jamais).

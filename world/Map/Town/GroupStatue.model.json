@@ -1,0 +1,244 @@
+{
+ "className": "Model",
+ "children": [
+  {
+   "name": "Step",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1.0,
+     12,
+     12
+    ],
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       22.0,
+       0.72,
+       2.0
+      ],
+      "orientation": [
+       [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0,
+        0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "Color": {
+     "Color3uint8": [
+      58,
+      32,
+      92
+     ]
+    },
+    "Material": "Marble",
+    "CanCollide": true,
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "name": "StepTrim",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.3,
+     12.4,
+     12.4
+    ],
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       22.0,
+       1.17,
+       2.0
+      ],
+      "orientation": [
+       [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0,
+        0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "Color": {
+     "Color3uint8": [
+      255,
+      196,
+      64
+     ]
+    },
+    "Material": "Metal",
+    "CanCollide": true,
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "name": "Column",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     3.2,
+     7.5,
+     7.5
+    ],
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       22.0,
+       2.82,
+       2.0
+      ],
+      "orientation": [
+       [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0,
+        0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "Color": {
+     "Color3uint8": [
+      82,
+      44,
+      128
+     ]
+    },
+    "Material": "Marble",
+    "CanCollide": true,
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "name": "Cap",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     0.5,
+     8.6,
+     8.6
+    ],
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       22.0,
+       4.67,
+       2.0
+      ],
+      "orientation": [
+       [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0,
+        0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "Color": {
+     "Color3uint8": [
+      255,
+      196,
+      64
+     ]
+    },
+    "Material": "Metal",
+    "CanCollide": true,
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "name": "StatueAnchor",
+   "className": "Part",
+   "properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     0.2,
+     1
+    ],
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       22.0,
+       5.02,
+       2.0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    },
+    "Transparency": 1,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "Tags": {
+     "Tags": [
+      "GroupStatue"
+     ]
+    }
+   }
+  }
+ ]
+}

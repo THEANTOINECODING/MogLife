@@ -28,6 +28,7 @@ local BoostService
 local LookService
 local MinigameService
 local PurchaseService
+local StyleService
 
 -- Amis Roblox présents sur le serveur : joueur -> { [ami] = true }
 local friends: { [Player]: { [Player]: boolean } } = {}
@@ -106,7 +107,17 @@ end
 local function claimGroup(player: Player)
 	local group = Rewards.Group
 	local data = DataService.Get(player)
-	if group.GroupId == 0 or not data or data.Unlocks[group.Title] then
+	if group.GroupId == 0 or not data then
+		return
+	end
+	-- Déjà réclamé avant la statue (D149) : on donne juste la tenue, s'il ne l'a pas encore
+	if data.Unlocks[group.Title] then
+		if group.StyleSet and StyleService.GrantSet(player, group.StyleSet) then
+			Remotes.Notify:FireClient(player, {
+				key = "Group.OutfitGift",
+				args = { outfit = { key = `StyleSet.{group.StyleSet}` } },
+			})
+		end
 		return
 	end
 	local ok, member = pcall(function()
@@ -122,7 +133,14 @@ local function claimGroup(player: Player)
 	end
 	StatsService.Add(player, "Cash", group.Cash)
 	unlock(player, data, group.Title)
-	Remotes.Notify:FireClient(player, { key = "Rewards.GroupThanks", args = { amount = group.Cash } })
+	if group.StyleSet and StyleService.GrantSet(player, group.StyleSet) then
+		Remotes.Notify:FireClient(player, {
+			key = "Group.Welcome",
+			args = { amount = group.Cash, outfit = { key = `StyleSet.{group.StyleSet}` } },
+		})
+	else
+		Remotes.Notify:FireClient(player, { key = "Rewards.GroupThanks", args = { amount = group.Cash } })
+	end
 	Analytics.Event(player, "GroupReward")
 	sendState(player)
 end
@@ -334,6 +352,18 @@ end
 local function onLoaded(player: Player, data)
 	rememberReferral(player, data)
 	awayReward(player, data)
+	-- Membres du groupe qui avaient réclamé avant la statue (D149) : la tenue leur est donnée à l'arrivée
+	local group = Rewards.Group
+	if group.GroupId ~= 0 and group.StyleSet and data.Unlocks[group.Title] then
+		task.spawn(function()
+			if StyleService.GrantSet(player, group.StyleSet) then
+				Remotes.Notify:FireClient(player, {
+					key = "Group.OutfitGift",
+					args = { outfit = { key = `StyleSet.{group.StyleSet}` } },
+				})
+			end
+		end)
+	end
 	sendState(player)
 	for _, other in Players:GetPlayers() do
 		if other ~= player then
@@ -349,6 +379,7 @@ function RewardsService.Init(services)
 	LookService = services.LookService
 	MinigameService = services.MinigameService
 	PurchaseService = services.PurchaseService
+	StyleService = services.StyleService
 end
 
 function RewardsService.Start()
