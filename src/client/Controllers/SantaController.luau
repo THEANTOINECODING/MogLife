@@ -54,7 +54,7 @@ type Fight = {
 	won: boolean?,
 	endedAt: number,
 	things: { any }, -- tout ce qu'il faut détruire à la fin (zones, objets)
-	bells: { [number]: { model: Model, zone: any, at: Vector3, born: number } },
+	bells: { [number]: { model: Model, zone: any, at: Vector3, born: number, beam: BasePart } },
 	sleigh: Model?,
 }
 
@@ -65,8 +65,11 @@ local hpFill: Frame
 local bossFill: Frame
 local roundLabel: TextLabel
 local banner: TextLabel
+local goalLabel: TextLabel -- consigne permanente : toucher les cloches (D148)
+local bellArrow: TextLabel -- flèche au bord de l'écran vers la cloche la plus proche, hors champ (D148)
 
 local SantaController = {}
+local pointToBell: (Fight, number) -> ()
 
 local function serverNow(): number
 	return workspace:GetServerTimeNow()
@@ -199,6 +202,23 @@ local function buildGui()
 		Text = "",
 		TextColor3 = GOLD,
 		Parent = hud,
+	})
+	goalLabel = Ui.label({
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.2),
+		Size = UDim2.fromScale(0.62, 0.05),
+		Text = Texts.Get("Santa.Goal"),
+		TextColor3 = GOLD,
+		Visible = false,
+		Parent = gui,
+	}, { Ui.create("UISizeConstraint", { MaxSize = Vector2.new(620, 44) }) })
+	bellArrow = Ui.label({
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Size = UDim2.fromOffset(64, 64),
+		Text = "➤",
+		TextColor3 = GOLD,
+		Visible = false,
+		Parent = gui,
 	})
 	banner = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -464,7 +484,35 @@ local function addBell(f: Fight, message)
 	local model = SantaProps.Bell()
 	local zone = Zones.Circle(message.at, Santa.Bell.Radius, serverNow(), message.ends)
 	local born = os.clock()
-	f.bells[message.id] = { model = model, zone = zone, at = message.at, born = born }
+	-- Repérable de partout (D148) : un faisceau doré qui monte vers le ciel, et « TOUCH! » au-dessus de la cloche
+	local beam = Instance.new("Part")
+	beam.Name = "BellBeam"
+	beam.Anchored, beam.CanCollide, beam.CanQuery, beam.CanTouch = true, false, false, false
+	beam.CastShadow = false
+	beam.Material = Enum.Material.Neon
+	beam.Color = GOLD
+	beam.Transparency = 0.55
+	beam.Shape = Enum.PartType.Cylinder
+	beam.Size = Vector3.new(60, 1.6, 1.6)
+	beam.CFrame = CFrame.new(message.at + Vector3.new(0, 30, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+	beam.Parent = model
+	local tag = Instance.new("BillboardGui")
+	tag.Size = UDim2.fromOffset(150, 70)
+	tag.StudsOffsetWorldSpace = Vector3.new(0, 7.5, 0)
+	tag.AlwaysOnTop = true
+	tag.LightInfluence = 0
+	tag.Adornee = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart")
+	tag.Parent = model
+	local tagText = Ui.label({
+		Size = UDim2.fromScale(1, 1),
+		Text = Texts.Get("Santa.BellTag"),
+		TextColor3 = GOLD,
+		Parent = tag,
+	})
+	f.bells[message.id] = { model = model, zone = zone, at = message.at, born = born, beam = beam }
+	if mine(f) and not banner.Visible then
+		showBanner(Texts.Get("Santa.BellNew"), 1.6)
+	end
 	-- Elle tombe du ciel, puis flotte et tourne
 	local connection
 	connection = RunService.RenderStepped:Connect(function()
@@ -478,6 +526,11 @@ local function addBell(f: Fight, message)
 			CFrame.new(message.at + Vector3.new(0, 0.6 + math.sin(t * 3) * 0.4 + drop * drop * 30, 0))
 				* CFrame.Angles(0, t * 1.5, math.sin(t * 5) * 0.2)
 		)
+		-- Le faisceau reste droit (le modèle tourne) et pulse ; l'étiquette rebondit
+		beam.CFrame = CFrame.new(message.at + Vector3.new(0, 30, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+		beam.Transparency = 0.45 + 0.2 * math.sin(t * 6)
+		tag.StudsOffsetWorldSpace = Vector3.new(0, 7.5 + math.abs(math.sin(t * 4)) * 0.8, 0)
+		tagText.TextTransparency = 0
 	end)
 end
 
@@ -496,6 +549,8 @@ local function removeBell(f: Fight, id: number, taken: boolean)
 		Fx.Impact(bell.at + Vector3.new(0, 3, 0), 1.6)
 		Fx.GroundBurst(bell.at, 2, 12, GOLD, 0.5)
 		Fx.Float(bell.at + Vector3.new(0, 6, 0), Texts.Get("Santa.Ding"), GOLD, 150)
+		-- La cloche frappe Santa : un rayon doré de la cloche jusqu'à lui (D148, on voit d'où viennent ses dégâts)
+		Fx.Beam(bell.at + Vector3.new(0, 3, 0), f.body.Position)
 		bell.model:Destroy()
 	else
 		for _, p in bell.model:GetDescendants() do
@@ -505,6 +560,52 @@ local function removeBell(f: Fight, id: number, taken: boolean)
 		end
 		Debris:AddItem(bell.model, 0.5)
 	end
+end
+
+-- Flèche au bord de l'écran vers la cloche la plus proche quand elle est hors champ (D148)
+pointToBell = function(f: Fight, now: number)
+	local camera = workspace.CurrentCamera
+	local root = rootOf(f.player)
+	local best, distance = nil, math.huge
+	if root and not f.finale and not f.ended then
+		for _, bell in f.bells do
+			local d = (bell.at - root.Position).Magnitude
+			if d < distance then
+				best, distance = bell, d
+			end
+		end
+	end
+	if not best or not camera then
+		bellArrow.Visible = false
+		return
+	end
+	local point, onScreen = camera:WorldToViewportPoint(best.at + Vector3.new(0, 3, 0))
+	local size = camera.ViewportSize
+	if onScreen and point.X > 0 and point.X < size.X and point.Y > 0 and point.Y < size.Y then
+		bellArrow.Visible = false
+		return
+	end
+	-- Derrière la caméra, la projection est inversée : on la retourne autour du centre
+	local center = size / 2
+	local direction = Vector2.new(point.X, point.Y) - center
+	if point.Z < 0 then
+		direction = -direction
+	end
+	if direction.Magnitude < 1 then
+		direction = Vector2.new(0, 1)
+	end
+	direction = direction.Unit
+	local margin = 60
+	local scale = math.min(
+		(center.X - margin) / math.max(math.abs(direction.X), 1e-3),
+		(center.Y - margin) / math.max(math.abs(direction.Y), 1e-3)
+	)
+	local at = center + direction * scale
+	bellArrow.Position = UDim2.fromOffset(at.X, at.Y)
+	bellArrow.Rotation = math.deg(math.atan2(direction.Y, direction.X))
+	bellArrow.TextSize = 54 + 8 * math.sin(now * 8)
+	bellArrow.TextScaled = false
+	bellArrow.Visible = true
 end
 
 -- ------------------------------------------------------------------ début et fin
@@ -531,6 +632,8 @@ local function clear(f: Fight)
 	if mine(f) then
 		hud.Visible = false
 		banner.Visible = false
+		goalLabel.Visible = false
+		bellArrow.Visible = false
 	end
 	if SoundController then
 		SoundController.SetArena(false)
@@ -662,6 +765,7 @@ function handlers.Round(message)
 		return
 	end
 	roundLabel.Text = Texts.Get("Santa.Round", { round = message.round, rounds = message.rounds })
+	goalLabel.Visible = true
 	setBar(bossFill, message.bossHp, message.maxHp)
 	if message.round == 1 then
 		showBanner(Texts.Get("Santa.BellHint"), 3.5)
@@ -762,6 +866,8 @@ function handlers.Finale(message)
 		sfx(f, "SantaCrowd", 1.1)
 	end
 	if mine(f) then
+		goalLabel.Visible = false
+		bellArrow.Visible = false
 		roundLabel.Text = Texts.Get("Santa.FinaleTitle")
 		showBanner(Texts.Get(if (message.attempt or 0) == 0 then "Santa.FinaleCall" else "Santa.FinaleRetry"), 2.5)
 	end
@@ -876,6 +982,9 @@ function SantaController.Start()
 			then
 				f.beatAt = now
 				ImpactFx.Vignette(FEEL.HeartbeatVignette)
+			end
+			if mine(f) then
+				pointToBell(f, now)
 			end
 		end
 	end)

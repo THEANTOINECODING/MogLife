@@ -43,15 +43,13 @@ return {
 		HeartbeatVignette = 0.6,
 	},
 
-	-- Une manche : vie de Santa, rythme des attaques (secondes entre deux), poids de tirage de chaque attaque
+	-- Une manche : vie de Santa, rythme des attaques (secondes entre deux), poids de tirage de chaque attaque.
+	-- D148 (Antoine : « trop d'attaques à la fois ») : une seule attaque en manche 1, puis une nouvelle par manche ;
+	-- le sucre d'orge et la tempête sont retirés (leur code reste, pour une autre saison), rythme plus lent.
 	Rounds = {
-		{ BossHealth = 100, Pace = { 2.8, 3.6 }, Attacks = { Gifts = 3, Snowball = 2 } },
-		{ BossHealth = 100, Pace = { 2.3, 3.0 }, Attacks = { Gifts = 2, Snowball = 2, Sleigh = 2, Cane = 2 } },
-		{
-			BossHealth = 125,
-			Pace = { 2.0, 2.6 },
-			Attacks = { Gifts = 2, Snowball = 1.5, Sleigh = 2, Cane = 2, Blizzard = 1.4 },
-		},
+		{ BossHealth = 100, Pace = { 3.0, 3.8 }, Attacks = { Gifts = 1 } },
+		{ BossHealth = 100, Pace = { 2.7, 3.4 }, Attacks = { Gifts = 2, Sleigh = 2 } },
+		{ BossHealth = 100, Pace = { 2.4, 3.1 }, Attacks = { Gifts = 2, Snowball = 1.5, Sleigh = 2 } },
 	},
 
 	-- Cadeaux qui tombent du ciel : une ombre au sol, autour du joueur
@@ -66,14 +64,15 @@ return {
 	Blizzard = { Safes = 3, SafeRadius = 5.5, Lead = 3.3, Damage = 30 },
 
 	-- Cloches dorées (points faibles) : en toucher une fait mal à Santa
-	Bell = { Every = { 4.2, 6 }, Life = 7, Radius = 4, Damage = 25, DizzyBell = true },
+	-- D148 : plus souvent, plus longtemps et plus grosses (Antoine : « on ne sait pas comment le blesser »)
+	Bell = { Every = { 3, 4.5 }, Life = 9, Radius = 5, Damage = 25, DizzyBell = true },
 
 	-- Finale « Soulever le traîneau » (Minigames/SleighLift, BossFights/Santa) : Needed paliers réussis (Good ou
 	-- Perfect) dans un run de Needed + Spare répétitions ; sinon le traîneau retombe (dégâts) et on recommence plus vite
 	Finale = {
 		Interval = 1.7, -- secondes par palier
-		Needed = 6,
-		Spare = 3,
+		Needed = 5, -- = Balance.Minigames.SleighLift.Notches
+		Spare = 4,
 		FallDamage = 14,
 		Speedup = 0.85, -- intervalle × Speedup à chaque essai raté
 		MinInterval = 1.1,

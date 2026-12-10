@@ -498,22 +498,23 @@ return {
 		-- Finale de Swole Santa (D140) : soulever le traîneau à deux pouces, la barre doit rester droite
 		SleighLift = {
 			PanelHeight = 0.5,
-			Notches = 6, -- crans de la jauge (= Santa.Finale.Needed)
+			Notches = 5, -- crans de la jauge (= Santa.Finale.Needed)
 			NotchTime = 1, -- temps de montée d'un palier (× intervalle), les deux pouces appuyés
 			Lift = 1.6, -- vitesse de redressement quand un seul pouce appuie (pente par seconde)
-			Drift = 0.55, -- Santa gigote : pente par seconde
-			DriftPerLevel = 0.15,
+			Drift = 0.4, -- Santa gigote : pente par seconde (D148 : plus calme, la finale doit se comprendre)
+			DriftPerLevel = 0.08,
 			DriftChange = 1.2, -- secondes entre deux changements de côté
-			LevelZone = 0.3, -- pente acceptée pour monter (zone verte)
+			LevelZone = 0.38, -- pente acceptée pour monter (zone verte)
 			PerfectTilt = 0.1, -- pente moyenne pendant la montée
 			GoodTilt = 0.22,
 			FallTilt = 0.75, -- au-delà, le traîneau glisse…
-			FallTime = 0.7, -- … et retombe après ce temps
+			FallTime = 1, -- … et retombe après ce temps
 			Sink = 0.35, -- les deux pouces levés : le palier en cours redescend (part par seconde)
 			MaxAngle = 35, -- degrés à pente 1
-			KickLevel = 1, -- coups de botte de Santa à partir de ce niveau
+			KickLevel = 3, -- coups de botte de Santa à partir de ce niveau (essais ratés de la finale, D148)
 			KickEvery = 3.2,
 			Kick = 0.45,
+			CoachTilt = 0.2, -- pente au-delà de laquelle la consigne dit de lâcher le côté haut
 		},
 		-- Monsieur Pas-Les-Jambes : glisser vers son poing au moment du choc
 		Wobble = {

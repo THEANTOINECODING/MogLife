@@ -752,6 +752,9 @@ Season.Reward.Santa,,,Santa suit unlocked!,Tenue de Santa débloquée !
 Santa.You,,,You,Toi
 Santa.Intro,,,Swole Santa jumps on the ice! Dodge his attacks!,Swole Santa saute sur la glace ! Esquive ses attaques !
 Santa.BellHint,,,Touch the golden bells to hurt Santa!,Touche les cloches dorées pour blesser Santa !
+Santa.Goal,,,🔔 Touch the golden bells to hurt Santa!,🔔 Touche les cloches dorées pour blesser Santa !
+Santa.BellNew,,,A golden bell! Run and touch it!,Une cloche dorée ! Cours la toucher !
+Santa.BellTag,,,⬇ TOUCH! ⬇,⬇ TOUCHE ! ⬇
 Santa.Round,,,Round {round}/{rounds},Manche {round}/{rounds}
 Santa.Enraged,,,Santa is getting angry! Faster attacks!,Santa s'énerve ! Attaques plus rapides !
 Santa.Dizzy,,,Santa is dizzy: grab the bell!,Santa a le tournis : attrape la cloche !
@@ -767,6 +770,11 @@ Boss.Practice,,,"Practice fight (Studio): nothing to lose, nothing to win.","Com
 Boss.RinkBusy,,,Someone is already fighting Swole Santa at the rink. Go watch!,Quelqu'un affronte déjà Swole Santa à la patinoire. Va regarder !
 Minigame.Hint.SleighLift,,,Hold both sides to lift! Let go of the high side to keep the sleigh level!,Maintiens les deux côtés pour soulever ! Lâche le côté trop haut pour garder le traîneau droit !
 Minigame.Twist.SleighLift.Kick,,,Santa kicks! Balance it fast!,Santa donne des coups de pied ! Rééquilibre vite !
+SleighLift.HoldBoth,,,Hold BOTH sides to lift!,Maintiens LES DEUX côtés pour soulever !
+SleighLift.Lifting,,,Lifting! Keep it level!,Ça monte ! Garde-le bien droit !
+SleighLift.LetGoLeft,,,Too high on the left: let go of the LEFT side!,Trop haut à gauche : lâche le côté GAUCHE !
+SleighLift.LetGoRight,,,Too high on the right: let go of the RIGHT side!,Trop haut à droite : lâche le côté DROIT !
+SleighLift.LetGo,,,LET GO!,LÂCHE !
 Creator.Title,,,Create your character,Crée ton personnage
 Creator.EditTitle,,,Change your look,Change ton look
 Creator.MirrorHint,,,"You can change all of this later, for free, at the mirror in your house.","Tu pourras tout changer plus tard, gratuitement, au miroir de ta maison."

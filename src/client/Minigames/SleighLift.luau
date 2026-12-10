@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local Kit = require(script.Parent.Parent.MinigameKit)
+local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Ui = require(script.Parent.Parent.Ui)
 
 local SETTINGS = Balance.Minigames.SleighLift
@@ -90,15 +91,36 @@ function SleighLift.new(parent: GuiObject, interval: number, onRep: (string) -> 
 	sled.Position = UDim2.fromScale(0.5, -0.9)
 	local santa = self:Emoji(bar, "🎅", 42, 6)
 	santa.Position = UDim2.fromScale(0.5, -1.9)
-	-- Les deux mains (une par pouce) aux bouts de la barre : elles s'allument quand on appuie
+	-- Les deux mains (une par pouce) aux bouts de la barre : elles s'allument quand on appuie. Sous chacune, ce qu'il
+	-- faut faire de ce côté (D148 : la finale doit se comprendre sans lire l'aide) : « HOLD » ou « LET GO! »
 	local hands = {}
+	local orders = {}
 	for _, side in { "Left", "Right" } do
 		local hand = self:Emoji(bar, "✊", 40, 6)
 		hand.AnchorPoint = Vector2.new(0.5, 0)
 		hand.Position = UDim2.fromScale(if side == "Left" then 0.06 else 0.94, 1.1)
 		hand.TextTransparency = 0.5
 		hands[side] = hand
+		orders[side] = Ui.label({
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.fromScale(if side == "Left" then 0.15 else 0.85, 0.8),
+			Size = UDim2.fromScale(0.26, 0.13),
+			Text = Texts.Get("SleighLift.Hold"),
+			TextColor3 = Color3.new(1, 1, 1),
+			ZIndex = 7,
+			Parent = area,
+		})
 	end
+	-- Consigne du moment, en haut : tenir les deux côtés, ça monte, ou lâcher le côté trop haut
+	local coach = Ui.label({
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.54, 0.03),
+		Size = UDim2.fromScale(0.8, 0.16),
+		Text = Texts.Get("SleighLift.HoldBoth"),
+		TextColor3 = GOLD,
+		ZIndex = 7,
+		Parent = area,
+	})
 
 	local held: { [string]: boolean } = {}
 	local tilt = 0 -- -1 (bout gauche en bas) … 1 (bout droit en bas)
@@ -193,6 +215,28 @@ function SleighLift.new(parent: GuiObject, interval: number, onRep: (string) -> 
 		zone.BackgroundTransparency = if levelOk then 0.72 else 0.9
 		for side, hand in hands do
 			hand.TextTransparency = if held[side] then 0 else 0.5
+		end
+		-- Le côté haut : bout gauche quand la barre penche à droite (tilt > 0), et inversement
+		local high = if tilt > SETTINGS.CoachTilt then "Left" elseif tilt < -SETTINGS.CoachTilt then "Right" else nil
+		local flash = 0.5 + 0.5 * math.sin(now * 14)
+		for side, order in orders do
+			if side == high then
+				order.Text = Texts.Get("SleighLift.LetGo")
+				order.TextColor3 = RED:Lerp(Color3.new(1, 1, 1), flash * 0.5)
+			else
+				order.Text = Texts.Get("SleighLift.Hold")
+				order.TextColor3 = if held[side] then GREEN else Color3.new(1, 1, 1)
+			end
+		end
+		if high then
+			coach.Text = Texts.Get(if high == "Left" then "SleighLift.LetGoLeft" else "SleighLift.LetGoRight")
+			coach.TextColor3 = RED:Lerp(Color3.new(1, 1, 1), flash * 0.5)
+		elseif held.Left and held.Right then
+			coach.Text = Texts.Get("SleighLift.Lifting")
+			coach.TextColor3 = GREEN
+		else
+			coach.Text = Texts.Get("SleighLift.HoldBoth")
+			coach.TextColor3 = GOLD
 		end
 		santa.Rotation = math.sin(now * 9) * 6 + tilt * 12
 		setNotchFill()

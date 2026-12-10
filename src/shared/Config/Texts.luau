@@ -970,6 +970,9 @@ local STRINGS: { [string]: string } = {
 	["Santa.You"] = "You",
 	["Santa.Intro"] = "Swole Santa jumps on the ice! Dodge his attacks!",
 	["Santa.BellHint"] = "Touch the golden bells to hurt Santa!",
+	["Santa.Goal"] = "🔔 Touch the golden bells to hurt Santa!",
+	["Santa.BellNew"] = "A golden bell! Run and touch it!",
+	["Santa.BellTag"] = "⬇ TOUCH! ⬇",
 	["Santa.Round"] = "Round {round}/{rounds}",
 	["Santa.Enraged"] = "Santa is getting angry! Faster attacks!",
 	["Santa.Dizzy"] = "Santa is dizzy: grab the bell!",
@@ -986,6 +989,12 @@ local STRINGS: { [string]: string } = {
 	["Boss.RinkBusy"] = "Someone is already fighting Swole Santa at the rink. Go watch!",
 	["Minigame.Hint.SleighLift"] = "Hold both sides to lift! Let go of the high side to keep the sleigh level!",
 	["Minigame.Twist.SleighLift.Kick"] = "Santa kicks! Balance it fast!",
+	["SleighLift.HoldBoth"] = "Hold BOTH sides to lift!",
+	["SleighLift.Lifting"] = "Lifting! Keep it level!",
+	["SleighLift.LetGoLeft"] = "Too high on the left: let go of the LEFT side!",
+	["SleighLift.LetGoRight"] = "Too high on the right: let go of the RIGHT side!",
+	["SleighLift.Hold"] = "HOLD",
+	["SleighLift.LetGo"] = "LET GO!",
 
 	-- Menu de création de personnage (D55)
 	["Creator.Title"] = "Create your character",

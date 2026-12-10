@@ -2,7 +2,20 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
-## 2026-12-10 — Menus rangés pendant les combats
+## 2026-12-10 — Swole Santa plus clair, menus rangés pendant les combats
+
+- **D148 — Combat de Swole Santa simplifié et rendu lisible.** Antoine : « on ne sait pas comment le blesser », « trop d'attaques à la fois », « la finale n'est pas claire ».
+  - **Blesser Santa** :
+    - consigne permanente sous les barres (« 🔔 Touch the golden bells to hurt Santa! ») ;
+    - chaque cloche a un faisceau doré vers le ciel et une étiquette « ⬇ TOUCH! ⬇ » toujours visible ;
+    - une flèche au bord de l'écran montre la cloche la plus proche quand elle est hors champ ;
+    - « A golden bell! Run and touch it! » s'affiche à son apparition ;
+    - un rayon doré part de la cloche touchée jusqu'à Santa.
+    - Cloches plus fréquentes (3 à 4,5 s), plus longues (9 s) et plus grosses (rayon 5).
+  - **Moins d'attaques** : manche 1 cadeaux seulement, manche 2 cadeaux et traîneau, manche 3 cadeaux, boule de neige et traîneau. Le sucre d'orge et la tempête sont retirés (leur code reste). Rythme plus lent, et 100 PV pour Santa à chaque manche.
+  - **Finale** : la consigne du moment est écrite en haut (« Hold BOTH sides to lift! », « Lifting! Keep it level! », « Too high on the left: let go of the LEFT side! »), et sous chaque main « HOLD » ou « LET GO! ». Santa gigote moins. Ses coups de botte arrivent seulement après des essais ratés. 5 paliers au lieu de 6, avec 4 répétitions de marge.
+  - Testé dans Studio, son coupé, combat de dev sans enjeu : consigne, faisceaux et étiquettes affichés, cloche touchée = −25 PV pour Santa avec le rayon doré, consigne de la finale affichée. Pas encore vu à l'image.
+
 
 - **D147 — Pendant un combat, les menus disparaissent et leurs touches ne répondent plus** (`FightHudController`). Signalé par Antoine sur ordinateur, clavier AZERTY : au Colisée, F (fléchir, saisir) ouvrait aussi le sac de snacks.
   - Le contrôleur suit l'attribut `InFight`, déjà posé par le serveur pour tous les combats (Mog-off de boss, Dieu du Pump, Swole Santa).
