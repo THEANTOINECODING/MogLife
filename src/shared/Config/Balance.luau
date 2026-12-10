@@ -117,21 +117,24 @@ return {
 	-- Écran de chargement (src/first/LoadingScreen.client.luau) : il reste au moins MinTime secondes, part dès que le
 	-- jeu est chargé et le client prêt, et jamais plus de MaxTime (sécurité). Le bouton « Skip » apparaît après SkipAfter.
 	Loading = {
-		MinTime = 2.2,
+		-- Écran de chargement (D150, refait le 10/12/2026) : le GOD MOGGER soulève au-dessus de sa tête une barre qui
+		-- EST la barre de progression (un disque par palier, elle plie sous le poids), bulle de BD pour les astuces
+		MinTime = 1.5, -- secondes : au plus tôt (le temps de voir quelque chose)
 		MaxTime = 30,
-		SkipAfter = 12,
-		TipEvery = 3.4, -- secondes par astuce
+		SkipAfter = 10,
+		TipEvery = 4, -- secondes par astuce
 		Tips = 10, -- nombre d'astuces (Texts Loading.Tip.1…N)
-		FadeTime = 0.7,
-		Rays = 14, -- rayons du fond qui tournent
-		RaySpeed = 6, -- degrés par seconde
-		-- Le GOD MOGGER de l'écran de chargement (curls alternés avec haltères, puis double biceps)
+		FadeTime = 0.4,
+		Rays = 16, -- rayons du fond qui tournent
+		RaySpeed = 8, -- degrés par seconde
 		HeroItems = { "Headband", "Sweatbands" }, -- objets de style qu'il porte (StyleItems)
-		CurlTime = 1.8, -- secondes par cycle (un curl de chaque bras) au début du chargement
-		CurlSpeedup = 0.5, -- +50 % de vitesse quand le chargement est fini
-		CurlAngle = 125, -- flexion du coude en haut du curl (degrés)
-		CurlFlare = 25, -- l'avant-bras monte vers l'extérieur (degrés), sinon l'haltère touche le torse
-		FlexHold = 0.9, -- secondes de double biceps avant que l'écran s'efface
+		PressTime = 1.7, -- secondes par développé au début du chargement
+		PressSpeedup = 0.6, -- +60 % de vitesse quand le chargement est fini
+		Plates = 5, -- disques de chaque côté à 100 % (un par palier de chargement)
+		MaxWeight = 1000, -- kg affichés à 100 % (ça se veut absurde)
+		BarLength = 14, -- studs
+		BarBend = 1.8, -- studs : les bouts de la barre plongent de ça à 100 %
+		FinishHold = 0.55, -- secondes : barre tenue au-dessus de la tête, « MOGGED! », puis on entre en jeu
 	},
 	Movement = {
 		WalkSpeed = 16,

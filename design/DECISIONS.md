@@ -4,6 +4,14 @@ Format : date — décision — raison. La plus récente en haut.
 
 ## 2026-12-10 — Swole Santa plus clair, menus rangés pendant les combats
 
+- **D150 — Nouvel écran de chargement, entièrement refait.** Antoine trouvait l'ancien moche, hors DA, trop long et trop vide. Le nouveau est en style BD, comme le reste de l'interface :
+  - **Décor** : fond violet à rayons roses et crème qui tournent, trame de points, logo épais incliné avec un reflet qui passe, sous-titre dans une pastille bordée d'or.
+  - **Héros** : le GOD MOGGER en 3D fait des développés au-dessus de la tête. Sa barre **est** la progression : un disque de couleur de plus de chaque côté à chaque palier (5), et la barre plie sous le poids. Un compteur de kilos absurde saute à chaque disque (20 → 1 000 KG). Il tremble et transpire de plus en plus.
+  - **Astuces** : dites par le héros dans une bulle de BD.
+  - **Fin** : barre verrouillée au-dessus de la tête, étoile « MOGGED! », secousse, flash, et on entre en jeu.
+  - **Plus court** : MinTime 2,2 → 1,5 s, fondu 0,7 → 0,4 s, « Skip » après 10 s au lieu de 12.
+  - Disposition paysage et portrait (téléphone). Réglages dans `Balance.Loading`.
+  - Vérifié dans Studio, son coupé, en paysage, en portrait (390 × 760) et sur l'image finale. La pose est vérifiée par le calcul : la barre passe devant le menton et 1,6 stud au-dessus du crâne. Aucune erreur dans la console.
 - **D149 — Statue de la Gym Family au centre de la ville : une tenue offerte aux membres du groupe Roblox.** Antoine voulait offrir Golden Titan contre une note du jeu. Pour deux raisons, c'est remplacé par une adhésion au groupe (choix d'Antoine) :
   - récompenser un like est contraire aux règles de Roblox, et aucune API ne dit si un joueur a liké ;
   - Golden Titan est un Game Pass à 599 R$.

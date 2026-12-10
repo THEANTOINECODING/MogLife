@@ -1,9 +1,10 @@
--- Écran de chargement (ReplicatedFirst, refait le 08/12/2026) : remplace celui de Roblox dès la première image.
--- À gauche, le GOD MOGGER en 3D (le vrai modèle du jeu, monté par Outfit.Build dans un ViewportFrame) sur un podium :
--- il enchaîne des curls alternés avec deux haltères (montée rapide, contraction, descente contrôlée), transpire, et
--- accélère à mesure que le chargement avance. Un compteur de répétitions saute à chaque rep. À droite : titre, barre
--- de progression en forme de barre de musculation (vraie progression : fichiers, jeu chargé, client prêt), astuces.
--- Quand tout est prêt, il fait un double biceps, puis l'écran s'efface. Bouton « Skip » de secours.
+-- Écran de chargement (ReplicatedFirst, refait le 10/12/2026, D150) : remplace celui de Roblox dès la première image.
+-- Style BD, comme le jeu : fond violet à rayons qui tournent, trame de points, logo épais incliné, bulles.
+-- Le GOD MOGGER en 3D (le vrai modèle du jeu, Outfit.Build dans un ViewportFrame) enchaîne des développés au-dessus
+-- de la tête avec une barre qui EST la barre de progression : un disque de plus de chaque côté à chaque palier, des
+-- disques de plus en plus gros, et la barre plie sous le poids (compteur de kilos absurde). Il transpire et tremble
+-- de plus en plus. Il donne les astuces dans une bulle de BD. Quand tout est prêt : barre verrouillée au-dessus de la
+-- tête, « MOGGED! » qui éclate, flash, et on entre en jeu.
 -- Il part quand le jeu est chargé et que le client a lancé ses contrôleurs (attribut ClientReady du joueur,
 -- src/client/init.client.luau), au plus tôt après Balance.Loading.MinTime, au plus tard après MaxTime.
 -- Les textes, réglages et modèles arrivent avec ReplicatedStorage : jusque-là, le fond animé et un 💪 qui pulse.
@@ -17,11 +18,19 @@ local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local FONT = Enum.Font.FredokaOne
-local TOP = Color3.fromRGB(46, 18, 84)
-local BOTTOM = Color3.fromRGB(255, 120, 40)
-local GOLD = Color3.fromRGB(255, 214, 90)
-local DEEP = Color3.fromRGB(30, 10, 50)
+local INK = Color3.fromRGB(29, 20, 48) -- contour commun de l'interface du jeu (Ui.Ink)
+local TOP = Color3.fromRGB(38, 14, 74)
+local BOTTOM = Color3.fromRGB(128, 32, 140)
+local GOLD = Color3.fromRGB(255, 205, 70)
 local CREAM = Color3.fromRGB(255, 236, 200)
+local PINK = Color3.fromRGB(255, 120, 200)
+local PLATE_COLORS = {
+	Color3.fromRGB(255, 196, 60),
+	Color3.fromRGB(230, 60, 70),
+	Color3.fromRGB(120, 60, 220),
+	Color3.fromRGB(40, 190, 120),
+	Color3.fromRGB(45, 40, 60),
+}
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "MogLoading"
@@ -43,25 +52,60 @@ gradient.Color = ColorSequence.new(TOP, BOTTOM)
 gradient.Rotation = 90
 gradient.Parent = root
 
--- Rayons qui tournent derrière le héros (bandes claires qui s'effacent vers le bord)
-local rays = Instance.new("Frame")
-rays.AnchorPoint = Vector2.new(0.5, 0.5)
-rays.Position = UDim2.fromScale(0.3, 0.5)
-rays.Size = UDim2.fromScale(2.4, 2.4)
+local function corner(parent: Instance, radius: UDim)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = radius
+	c.Parent = parent
+end
+
+local function stroke(parent: Instance, thickness: number, color: Color3?): UIStroke
+	local s = Instance.new("UIStroke")
+	s.Thickness = thickness
+	s.Color = color or INK
+	s.ApplyStrokeMode = if parent:IsA("TextLabel") or parent:IsA("TextButton")
+		then Enum.ApplyStrokeMode.Contextual
+		else Enum.ApplyStrokeMode.Border
+	s.Parent = parent
+	return s
+end
+
+local function frame(parent: Instance, color: Color3, transparency: number?): Frame
+	local f = Instance.new("Frame")
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.BackgroundColor3 = color
+	f.BackgroundTransparency = transparency or 0
+	f.BorderSizePixel = 0
+	f.Parent = parent
+	return f
+end
+
+local function label(name: string, parent: Instance, color: Color3, outline: number?): TextLabel
+	local text = Instance.new("TextLabel")
+	text.Name = name
+	text.AnchorPoint = Vector2.new(0.5, 0.5)
+	text.BackgroundTransparency = 1
+	text.Font = FONT
+	text.TextScaled = true
+	text.TextColor3 = color
+	text.Text = ""
+	if outline then
+		stroke(text, outline)
+	end
+	text.Parent = parent
+	return text
+end
+
+-- ------------------------------------------------------------------ fond : rayons, trame de points
+local rays = frame(root, Color3.new(), 1)
+rays.Size = UDim2.fromScale(2.6, 2.6)
 rays.SizeConstraint = Enum.SizeConstraint.RelativeXX
-rays.BackgroundTransparency = 1
-rays.Parent = root
 
 local function addRays(count: number)
 	for i = 1, count do
-		local ray = Instance.new("Frame")
-		ray.AnchorPoint = Vector2.new(0.5, 0.5)
+		local ray = frame(rays, if i % 2 == 0 then CREAM else PINK, 0.88)
 		ray.Position = UDim2.fromScale(0.5, 0.5)
-		ray.Size = UDim2.fromScale(0.035, 1)
+		ray.Size = UDim2.fromScale(0.05, 1)
 		ray.Rotation = (i - 1) * 180 / count
-		ray.BackgroundColor3 = CREAM
-		ray.BackgroundTransparency = 0.86
-		ray.BorderSizePixel = 0
 		local fade = Instance.new("UIGradient")
 		fade.Rotation = 90
 		fade.Transparency = NumberSequence.new({
@@ -70,89 +114,53 @@ local function addRays(count: number)
 			NumberSequenceKeypoint.new(1, 1),
 		})
 		fade.Parent = ray
-		ray.Parent = rays
 	end
 end
 
--- Contenu : un cadre qui garde ses proportions (téléphone en paysage, tablette, PC, télé)
-local content = Instance.new("Frame")
-content.AnchorPoint = Vector2.new(0.5, 0.5)
+-- Trame de points de BD dans deux coins (points de plus en plus petits vers le centre de l'écran)
+local function halftone(anchor: Vector2, xDir: number, yDir: number)
+	for gx = 0, 7 do
+		for gy = 0, 5 do
+			local fade = 1 - (gx + gy) / 12
+			if fade > 0.05 then
+				local dot = frame(root, Color3.new(1, 1, 1), 0.82)
+				dot.Size = UDim2.fromScale(0.016 * fade, 0.016 * fade)
+				dot.SizeConstraint = Enum.SizeConstraint.RelativeXX
+				dot.Position = UDim2.fromScale(anchor.X + xDir * gx * 0.028, anchor.Y + yDir * gy * 0.05)
+				corner(dot, UDim.new(1, 0))
+			end
+		end
+	end
+end
+halftone(Vector2.new(0.02, 0.96), 1, -1)
+halftone(Vector2.new(0.98, 0.04), -1, 1)
+
+-- Contenu : un cadre qui garde ses proportions (téléphone en paysage ou portrait, tablette, PC, télé)
+local content = frame(root, Color3.new(), 1)
 content.Position = UDim2.fromScale(0.5, 0.5)
-content.Size = UDim2.fromScale(0.94, 0.9)
-content.BackgroundTransparency = 1
-content.Parent = root
+content.Size = UDim2.fromScale(0.96, 0.92)
 local ratio = Instance.new("UIAspectRatioConstraint")
 ratio.AspectRatio = 1.6
 ratio.Parent = content
 
-local function label(
-	name: string,
-	parent: Instance,
-	size: UDim2,
-	position: UDim2,
-	color: Color3,
-	stroke: number?
-): TextLabel
-	local text = Instance.new("TextLabel")
-	text.Name = name
-	text.AnchorPoint = Vector2.new(0.5, 0.5)
-	text.Size = size
-	text.Position = position
-	text.BackgroundTransparency = 1
-	text.Font = FONT
-	text.TextScaled = true
-	text.TextColor3 = color
-	text.Text = ""
-	if stroke then
-		local outline = Instance.new("UIStroke")
-		outline.Thickness = stroke
-		outline.Color = DEEP
-		outline.Parent = text
-	end
-	text.Parent = parent
-	return text
-end
-
-local function circle(parent: Instance, size: number, y: number, color: Color3, transparency: number): Frame
-	local disc = Instance.new("Frame")
-	disc.AnchorPoint = Vector2.new(0.5, 0.5)
-	disc.Position = UDim2.fromScale(0.5, y)
-	disc.Size = UDim2.fromScale(size, size)
-	disc.SizeConstraint = Enum.SizeConstraint.RelativeXX
-	disc.BackgroundColor3 = color
-	disc.BackgroundTransparency = transparency
-	disc.BorderSizePixel = 0
-	Instance.new("UICorner", disc).CornerRadius = UDim.new(1, 0)
-	disc.Parent = parent
-	return disc
-end
-
--- ------------------------------------------------------------------ héros (colonne de gauche)
-local hero = Instance.new("Frame")
+-- ------------------------------------------------------------------ le héros (fenêtre 3D)
+local hero = frame(content, Color3.new(), 1)
 hero.Name = "Hero"
-hero.AnchorPoint = Vector2.new(0.5, 0.5)
-hero.Position = UDim2.fromScale(0.28, 0.5)
-hero.Size = UDim2.fromScale(0.56, 1)
-hero.BackgroundTransparency = 1
-hero.Parent = content
--- Halo de projecteur derrière lui (disques de plus en plus opaques vers le centre)
-local halo = Instance.new("Frame")
-halo.BackgroundTransparency = 1
-halo.Size = UDim2.fromScale(1, 1)
-halo.Parent = hero
-circle(halo, 1.05, 0.5, CREAM, 0.9)
-circle(halo, 0.8, 0.5, CREAM, 0.86)
-circle(halo, 0.55, 0.5, Color3.fromRGB(255, 245, 225), 0.82)
-local haloScale = Instance.new("UIScale")
-haloScale.Parent = halo
+local glow = frame(hero, CREAM, 0.8)
+glow.Position = UDim2.fromScale(0.5, 0.55)
+glow.Size = UDim2.fromScale(0.7, 0.7)
+glow.SizeConstraint = Enum.SizeConstraint.RelativeYY
+corner(glow, UDim.new(1, 0))
+local glowScale = Instance.new("UIScale")
+glowScale.Parent = glow
 
 local viewport = Instance.new("ViewportFrame")
 viewport.Name = "GodMogger"
 viewport.Size = UDim2.fromScale(1, 1)
 viewport.BackgroundTransparency = 1
-viewport.Ambient = Color3.fromRGB(150, 135, 170)
-viewport.LightColor = Color3.fromRGB(255, 240, 220)
-viewport.LightDirection = Vector3.new(-0.6, -0.9, 0.8)
+viewport.Ambient = Color3.fromRGB(165, 140, 190)
+viewport.LightColor = Color3.fromRGB(255, 238, 215)
+viewport.LightDirection = Vector3.new(-0.5, -0.8, 0.9)
 viewport.Parent = hero
 local camera = Instance.new("Camera")
 camera.FieldOfView = 30
@@ -160,139 +168,186 @@ camera.Parent = viewport
 viewport.CurrentCamera = camera
 
 -- En attendant le modèle : un 💪 qui fléchit
-local placeholder = label("Flex", hero, UDim2.fromScale(0.45, 0.3), UDim2.fromScale(0.5, 0.5), Color3.new(1, 1, 1))
+local placeholder = label("Flex", hero, Color3.new(1, 1, 1))
+placeholder.Position = UDim2.fromScale(0.5, 0.5)
+placeholder.Size = UDim2.fromScale(0.4, 0.3)
 placeholder.Text = "💪"
 
--- Compteur de répétitions (saute à chaque rep)
-local reps = label("Reps", hero, UDim2.fromScale(0.55, 0.1), UDim2.fromScale(0.5, 0.07), GOLD, 3)
-reps.Rotation = -4
-local repsScale = Instance.new("UIScale")
-repsScale.Parent = reps
+-- Compteur de kilos sur la barre (autocollant incliné qui saute à chaque disque)
+local weight = label("Weight", content, GOLD, 4)
+weight.Rotation = -5
+local weightScale = Instance.new("UIScale")
+weightScale.Parent = weight
 
--- ------------------------------------------------------------------ titre et progression (colonne de droite)
-local COLUMN = 0.77
-local title = label("Title", content, UDim2.fromScale(0.44, 0.2), UDim2.fromScale(COLUMN, 0.2), GOLD, 4)
-local titleScale = Instance.new("UIScale")
-titleScale.Parent = title
-local subtitle =
-	label("Subtitle", content, UDim2.fromScale(0.42, 0.08), UDim2.fromScale(COLUMN, 0.35), Color3.new(1, 1, 1), 2.5)
+-- ------------------------------------------------------------------ logo
+local logo = frame(content, Color3.new(), 1)
+logo.Name = "Logo"
+logo.Rotation = -4
+local logoShadow = label("TitleShadow", logo, INK, 6)
+logoShadow.Position = UDim2.new(0.5, 6, 0.5, 7)
+logoShadow.Size = UDim2.fromScale(1, 1)
+local title = label("Title", logo, GOLD, 6)
+title.Position = UDim2.fromScale(0.5, 0.5)
+title.Size = UDim2.fromScale(1, 1)
+local titleShine = Instance.new("UIGradient")
+titleShine.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, GOLD),
+	ColorSequenceKeypoint.new(0.45, GOLD),
+	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 250, 225)),
+	ColorSequenceKeypoint.new(0.55, GOLD),
+	ColorSequenceKeypoint.new(1, GOLD),
+})
+titleShine.Rotation = 20
+titleShine.Parent = title
+local logoScale = Instance.new("UIScale")
+logoScale.Parent = logo
 
--- Barre de progression en barre de musculation : la barre se remplit d'or, un disque à chaque bout
-local track = Instance.new("Frame")
-track.AnchorPoint = Vector2.new(0.5, 0.5)
-track.Position = UDim2.fromScale(COLUMN, 0.54)
-track.Size = UDim2.fromScale(0.34, 0.05)
-track.BackgroundColor3 = DEEP
-track.BackgroundTransparency = 0.3
-track.BorderSizePixel = 0
-track.Parent = content
-Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-local trackStroke = Instance.new("UIStroke")
-trackStroke.Thickness = 2.5
-trackStroke.Color = CREAM
-trackStroke.Parent = track
+-- Bandeau du sous-titre (pastille sombre bordée d'or, comme les boutons du jeu)
+local ribbon = frame(content, INK, 0.1)
+ribbon.Name = "Ribbon"
+ribbon.Rotation = -2
+corner(ribbon, UDim.new(1, 0))
+stroke(ribbon, 3, GOLD)
+local subtitle = label("Subtitle", ribbon, Color3.new(1, 1, 1))
+subtitle.Position = UDim2.fromScale(0.5, 0.5)
+subtitle.Size = UDim2.fromScale(0.9, 0.7)
+
+-- ------------------------------------------------------------------ bulle de BD (astuces dites par le héros)
+local bubble = frame(content, Color3.new(1, 1, 1))
+bubble.Name = "Bubble"
+corner(bubble, UDim.new(0.22, 0))
+stroke(bubble, 4)
+local tail = frame(bubble, Color3.new(1, 1, 1))
+tail.Size = UDim2.fromScale(0.21, 0.21)
+tail.SizeConstraint = Enum.SizeConstraint.RelativeYY
+tail.Rotation = 45
+tail.ZIndex = 0
+stroke(tail, 4)
+local tailCover = frame(bubble, Color3.new(1, 1, 1)) -- cache le contour de la queue côté bulle
+tailCover.ZIndex = 2
+local tip = label("Tip", bubble, INK)
+tip.Position = UDim2.fromScale(0.5, 0.5)
+tip.Size = UDim2.fromScale(0.88, 0.76)
+tip.TextWrapped = true
+tip.ZIndex = 3
+local bubbleScale = Instance.new("UIScale")
+bubbleScale.Parent = bubble
+
+-- ------------------------------------------------------------------ progression (pastille + fine barre)
+local pill = frame(content, INK, 0.15)
+pill.Name = "Progress"
+corner(pill, UDim.new(1, 0))
+stroke(pill, 3, GOLD)
+local progressText = label("ProgressText", pill, Color3.new(1, 1, 1))
+progressText.Position = UDim2.fromScale(0.5, 0.36)
+progressText.Size = UDim2.fromScale(0.86, 0.46)
+local track = frame(pill, Color3.fromRGB(70, 50, 100))
+track.Position = UDim2.fromScale(0.5, 0.76)
+track.Size = UDim2.fromScale(0.82, 0.16)
+corner(track, UDim.new(1, 0))
 local fill = Instance.new("Frame")
 fill.Size = UDim2.fromScale(0.02, 1)
 fill.BackgroundColor3 = Color3.new(1, 1, 1)
 fill.BorderSizePixel = 0
 fill.Parent = track
-Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
+corner(fill, UDim.new(1, 0))
 local fillGradient = Instance.new("UIGradient")
-fillGradient.Color = ColorSequence.new(GOLD, Color3.fromRGB(255, 140, 60))
+fillGradient.Color = ColorSequence.new(GOLD, Color3.fromRGB(255, 120, 60))
 fillGradient.Parent = fill
--- Reflet qui glisse le long de la partie remplie
-local shine = Instance.new("Frame")
-shine.Size = UDim2.fromScale(0.25, 1)
-shine.BackgroundColor3 = Color3.new(1, 1, 1)
-shine.BackgroundTransparency = 0.55
-shine.BorderSizePixel = 0
-shine.Parent = fill
-Instance.new("UICorner", shine).CornerRadius = UDim.new(1, 0)
-fill.ClipsDescendants = true
 
-local function plate(side: number)
-	local outer = Instance.new("Frame")
-	outer.AnchorPoint = Vector2.new(if side < 0 then 1 else 0, 0.5)
-	outer.Position = UDim2.fromScale(if side < 0 then 0 else 1, 0.5)
-	outer.Size = UDim2.fromScale(0.07, 3.2)
-	outer.BackgroundColor3 = Color3.fromRGB(45, 40, 60)
-	outer.BorderSizePixel = 0
-	outer.Parent = track
-	Instance.new("UICorner", outer).CornerRadius = UDim.new(0.35, 0)
-	local rim = Instance.new("UIStroke")
-	rim.Thickness = 2.5
-	rim.Color = GOLD
-	rim.Parent = outer
-	local inner = Instance.new("Frame")
-	inner.AnchorPoint = Vector2.new(if side < 0 then 1 else 0, 0.5)
-	inner.Size = UDim2.fromScale(0.6, 0.62)
-	inner.BackgroundColor3 = Color3.fromRGB(70, 62, 90)
-	inner.BorderSizePixel = 0
-	inner.Parent = outer
-	Instance.new("UICorner", inner).CornerRadius = UDim.new(0.35, 0)
-	-- Le petit disque est à l'extérieur du gros
-	inner.Position = UDim2.fromScale(if side < 0 then -0.05 else 1.05, 0.5)
+-- ------------------------------------------------------------------ « MOGGED! » final, flash
+local burst = frame(content, Color3.new(), 1)
+burst.Name = "Burst"
+burst.Visible = false
+burst.SizeConstraint = Enum.SizeConstraint.RelativeYY
+-- Étoile : des carrés tournés, d'abord avec contour, puis les mêmes sans contour par-dessus (seule la silhouette
+-- extérieure garde son trait)
+for layer = 1, 2 do
+	for i = 0, 3 do
+		local spike = frame(burst, if layer == 1 then GOLD else Color3.fromRGB(255, 225, 90))
+		spike.Position = UDim2.fromScale(0.5, 0.5)
+		spike.Size = UDim2.fromScale(0.6, 0.6)
+		spike.Rotation = i * 22.5
+		spike.ZIndex = layer
+		if layer == 1 then
+			stroke(spike, 6)
+		end
+	end
 end
-plate(-1)
-plate(1)
+local mogged = label("Mogged", burst, Color3.new(1, 1, 1), 6)
+mogged.Position = UDim2.fromScale(0.5, 0.5)
+mogged.Size = UDim2.fromScale(0.95, 0.32)
+mogged.Rotation = -8
+mogged.ZIndex = 3
+local burstScale = Instance.new("UIScale")
+burstScale.Scale = 0
+burstScale.Parent = burst
 
-local progressText =
-	label("Progress", content, UDim2.fromScale(0.36, 0.06), UDim2.fromScale(COLUMN, 0.65), Color3.new(1, 1, 1), 1.5)
-local tip = label(
-	"Tip",
-	content,
-	UDim2.fromScale(0.42, 0.17),
-	UDim2.fromScale(COLUMN, 0.84),
-	Color3.fromRGB(255, 240, 220),
-	1.5
-)
-tip.TextWrapped = true
+local flash = frame(root, Color3.new(1, 1, 1), 1)
+flash.AnchorPoint = Vector2.zero
+flash.Size = UDim2.fromScale(1, 1)
+flash.ZIndex = 10
 
 local skip = Instance.new("TextButton")
 skip.Name = "Skip"
 skip.AnchorPoint = Vector2.new(1, 1)
 skip.Position = UDim2.new(1, -16, 1, -16)
 skip.Size = UDim2.fromOffset(120, 48)
-skip.BackgroundColor3 = DEEP
-skip.BackgroundTransparency = 0.25
+skip.BackgroundColor3 = INK
+skip.BackgroundTransparency = 0.2
 skip.Font = FONT
 skip.TextScaled = true
 skip.TextColor3 = Color3.new(1, 1, 1)
 skip.Text = ""
 skip.Visible = false
 skip.Parent = root
-Instance.new("UICorner", skip).CornerRadius = UDim.new(0.3, 0)
+corner(skip, UDim.new(0.3, 0))
+stroke(skip, 2.5, GOLD)
 local skipPad = Instance.new("UIPadding")
 skipPad.PaddingTop = UDim.new(0.2, 0)
 skipPad.PaddingBottom = UDim.new(0.2, 0)
 skipPad.Parent = skip
 
--- Mise en page : paysage (héros à gauche, textes à droite) ou portrait (héros en haut, textes dessous). Le jeu se
--- joue dans les deux sens sur téléphone (StarterGui.ScreenOrientation = Sensor).
+-- ------------------------------------------------------------------ mise en page : paysage ou portrait
+-- Le jeu se joue dans les deux sens sur téléphone (StarterGui.ScreenOrientation = Sensor). Positions et tailles en
+-- part du cadre de contenu ; la queue de la bulle pointe vers le héros.
 type Slot = { position: UDim2, size: UDim2 }
-local LAYOUTS: { [string]: { ratio: number, rays: UDim2, items: { [GuiObject]: Slot } } } = {
+type Layout = {
+	ratio: number,
+	rays: UDim2,
+	tail: UDim2,
+	cover: Slot,
+	items: { [GuiObject]: Slot },
+}
+local LAYOUTS: { [string]: Layout } = {
 	Landscape = {
 		ratio = 1.6,
-		rays = UDim2.fromScale(0.3, 0.5),
+		rays = UDim2.fromScale(0.36, 0.5),
+		tail = UDim2.fromScale(0, 0.55),
+		cover = { position = UDim2.fromScale(0.05, 0.55), size = UDim2.fromScale(0.08, 0.36) },
 		items = {
-			[hero] = { position = UDim2.fromScale(0.28, 0.5), size = UDim2.fromScale(0.56, 1) },
-			[title] = { position = UDim2.fromScale(0.77, 0.2), size = UDim2.fromScale(0.44, 0.2) },
-			[subtitle] = { position = UDim2.fromScale(0.77, 0.35), size = UDim2.fromScale(0.42, 0.08) },
-			[track] = { position = UDim2.fromScale(0.77, 0.54), size = UDim2.fromScale(0.34, 0.05) },
-			[progressText] = { position = UDim2.fromScale(0.77, 0.65), size = UDim2.fromScale(0.36, 0.06) },
-			[tip] = { position = UDim2.fromScale(0.77, 0.84), size = UDim2.fromScale(0.42, 0.17) },
+			[hero] = { position = UDim2.fromScale(0.34, 0.52), size = UDim2.fromScale(0.64, 1.04) },
+			[weight] = { position = UDim2.fromScale(0.34, 0.07), size = UDim2.fromScale(0.28, 0.1) },
+			[logo] = { position = UDim2.fromScale(0.8, 0.16), size = UDim2.fromScale(0.4, 0.2) },
+			[ribbon] = { position = UDim2.fromScale(0.8, 0.32), size = UDim2.fromScale(0.36, 0.08) },
+			[bubble] = { position = UDim2.fromScale(0.79, 0.58), size = UDim2.fromScale(0.36, 0.25) },
+			[pill] = { position = UDim2.fromScale(0.79, 0.86), size = UDim2.fromScale(0.34, 0.12) },
+			[burst] = { position = UDim2.fromScale(0.34, 0.5), size = UDim2.fromScale(0.7, 0.7) },
 		},
 	},
 	Portrait = {
 		ratio = 0.56,
-		rays = UDim2.fromScale(0.5, 0.3),
+		rays = UDim2.fromScale(0.5, 0.42),
+		tail = UDim2.fromScale(0.5, 0),
+		cover = { position = UDim2.fromScale(0.5, 0.11), size = UDim2.fromScale(0.13, 0.2) },
 		items = {
-			[hero] = { position = UDim2.fromScale(0.5, 0.29), size = UDim2.fromScale(1, 0.56) },
-			[title] = { position = UDim2.fromScale(0.5, 0.62), size = UDim2.fromScale(0.92, 0.09) },
-			[subtitle] = { position = UDim2.fromScale(0.5, 0.69), size = UDim2.fromScale(0.86, 0.04) },
-			[track] = { position = UDim2.fromScale(0.5, 0.765), size = UDim2.fromScale(0.68, 0.026) },
-			[progressText] = { position = UDim2.fromScale(0.5, 0.82), size = UDim2.fromScale(0.7, 0.032) },
-			[tip] = { position = UDim2.fromScale(0.5, 0.91), size = UDim2.fromScale(0.92, 0.09) },
+			[logo] = { position = UDim2.fromScale(0.5, 0.075), size = UDim2.fromScale(0.9, 0.09) },
+			[ribbon] = { position = UDim2.fromScale(0.5, 0.15), size = UDim2.fromScale(0.82, 0.042) },
+			[weight] = { position = UDim2.fromScale(0.5, 0.21), size = UDim2.fromScale(0.56, 0.05) },
+			[hero] = { position = UDim2.fromScale(0.5, 0.47), size = UDim2.fromScale(1.05, 0.48) },
+			[bubble] = { position = UDim2.fromScale(0.5, 0.77), size = UDim2.fromScale(0.9, 0.12) },
+			[pill] = { position = UDim2.fromScale(0.5, 0.91), size = UDim2.fromScale(0.8, 0.065) },
+			[burst] = { position = UDim2.fromScale(0.5, 0.45), size = UDim2.fromScale(0.5, 0.5) },
 		},
 	},
 }
@@ -303,6 +358,9 @@ local function layout()
 	local mode = if area.Y > area.X then LAYOUTS.Portrait else LAYOUTS.Landscape
 	ratio.AspectRatio = mode.ratio
 	rays.Position = mode.rays
+	tail.Position = mode.tail
+	tailCover.Position = mode.cover.position
+	tailCover.Size = mode.cover.size
 	for item, slot in mode.items do
 		item.Position = slot.position
 		item.Size = slot.size
@@ -311,22 +369,33 @@ end
 layout()
 root:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 
--- ------------------------------------------------------------------ le GOD MOGGER qui fait ses curls
+-- ------------------------------------------------------------------ le GOD MOGGER et sa barre
 type Piece = { part: BasePart, rest: CFrame, role: string }
 type Drop = { part: BasePart, velocity: Vector3, age: number }
-type Arm = { shoulder: Vector3, elbow: Vector3, side: number }
+type Arm = { shoulder: Vector3, elbow: Vector3, grip: Vector3, side: number }
+type Plate = { part: BasePart, x: number, diameter: number, shownAt: number? }
 
-local rig: { pieces: { Piece }, arms: { [string]: Arm }, head: Vector3, model: Model }? = nil
+local rig: {
+	pieces: { Piece },
+	arms: { [string]: Arm },
+	head: Vector3,
+	model: Model,
+	bar: { BasePart },
+	plates: { Plate },
+}? =
+	nil
 local drops: { Drop } = {}
-local phase = 0 -- avancement des curls (1 = un cycle complet : un curl de chaque bras)
-local flex = 0 -- 0 : curls, 1 : double biceps (fin du chargement)
-local repCount = 0
+local phase = 0 -- avancement des développés (1 = une répétition)
+local lock = 0 -- 0 : développés, 1 : barre verrouillée au-dessus de la tête (fin du chargement)
 local shown = 0 -- progression affichée (lissée)
+local platesShown = 0
+local whip = 0 -- la barre vibre quand un disque arrive ou en haut d'une répétition
+local shake = 0 -- secousse de la caméra (fin)
 local done = false
-local raySpeed = 6
+local raySpeed = 8
 local settings: any = nil
 local onRep: (() -> ())? = nil
-local lastBody = CFrame.new() -- repère du corps à la dernière image (départ des gouttes de sueur)
+local lastBody = CFrame.new()
 
 local ROLE_OF = {
 	RightUpperArm = "RightUpper",
@@ -337,19 +406,10 @@ local ROLE_OF = {
 	LeftHand = "LeftFore",
 }
 
-local function newPart(
-	model: Model,
-	shape: Enum.PartType,
-	size: Vector3,
-	cframe: CFrame,
-	color: Color3,
-	material: Enum.Material,
-	role: string
-)
+local function newPart(model: Model, shape: Enum.PartType, size: Vector3, color: Color3, material: Enum.Material)
 	local part = Instance.new("Part")
 	part.Shape = shape
 	part.Size = size
-	part.CFrame = cframe
 	part.Color = color
 	part.Material = material
 	part.Anchored = true
@@ -357,47 +417,8 @@ local function newPart(
 	part.CastShadow = false
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
-	part:SetAttribute("Role", role)
 	part.Parent = model
 	return part
-end
-
--- Haltère dans la main (poignée de gauche à droite, disques dorés de part et d'autre de la main)
-local function dumbbell(model: Model, grip: Vector3, role: string)
-	local chrome = Color3.fromRGB(205, 205, 215)
-	local gold = Color3.fromRGB(255, 196, 60)
-	local iron = Color3.fromRGB(45, 40, 60)
-	local cylinder = Enum.PartType.Cylinder
-	newPart(model, cylinder, Vector3.new(2.6, 0.32, 0.32), CFrame.new(grip), chrome, Enum.Material.Metal, role)
-	for _, side in { -1, 1 } do
-		newPart(
-			model,
-			cylinder,
-			Vector3.new(0.34, 1.7, 1.7),
-			CFrame.new(grip + Vector3.new(side * 0.95, 0, 0)),
-			gold,
-			Enum.Material.Metal,
-			role
-		)
-		newPart(
-			model,
-			cylinder,
-			Vector3.new(0.22, 1.25, 1.25),
-			CFrame.new(grip + Vector3.new(side * 1.2, 0, 0)),
-			iron,
-			Enum.Material.Metal,
-			role
-		)
-		newPart(
-			model,
-			cylinder,
-			Vector3.new(0.12, 0.5, 0.5),
-			CFrame.new(grip + Vector3.new(side * 1.33, 0, 0)),
-			chrome,
-			Enum.Material.Metal,
-			role
-		)
-	end
 end
 
 local function buildHero(): boolean
@@ -417,161 +438,236 @@ local function buildHero(): boolean
 	if not model or not skeleton then
 		return false
 	end
-	-- Articulations, depuis le squelette : épaule en haut du bras, coude entre bras et avant-bras
+	-- Articulations, depuis le squelette : épaule en haut du bras, coude entre bras et avant-bras, poignée au centre
+	-- de la main modélisée
 	local arms: { [string]: Arm } = {}
 	for name, side in { Right = 1, Left = -1 } do
 		local upper = skeleton[name .. "UpperArm"]
 		local lower = skeleton[name .. "LowerArm"]
-		local hand = skeleton[name .. "Hand"]
 		local span = upper.Y - lower.Y
-		arms[name] = {
-			shoulder = upper + Vector3.new(0, span * 0.8, 0),
-			elbow = upper - Vector3.new(0, span * 0.67, 0),
-			side = side,
-		}
-		-- La poignée dans la paume : au centre de la main modélisée (plus basse que l'os de la main)
-		local grip = hand
+		local grip = skeleton[name .. "Hand"]
 		for _, item in model:GetChildren() do
 			if item:IsA("BasePart") and item:GetAttribute("BodyPart") == name .. "Hand" then
 				grip = item.Position
 				break
 			end
 		end
-		dumbbell(model, grip, name .. "Fore")
+		arms[name] = {
+			shoulder = upper + Vector3.new(0, span * 0.8, 0),
+			elbow = upper - Vector3.new(0, span * 0.67, 0),
+			grip = grip,
+			side = side,
+		}
 	end
-	-- Podium sous ses pieds
-	newPart(
-		model,
-		Enum.PartType.Cylinder,
-		Vector3.new(0.5, 9.4, 9.4),
-		CFrame.new(0, -0.25, 0) * CFrame.Angles(0, 0, math.rad(90)),
-		GOLD,
-		Enum.Material.SmoothPlastic,
-		"Static"
-	)
-	newPart(
-		model,
-		Enum.PartType.Cylinder,
-		Vector3.new(0.55, 8.6, 8.6),
-		CFrame.new(0, -0.22, 0) * CFrame.Angles(0, 0, math.rad(90)),
-		Color3.fromRGB(70, 35, 110),
-		Enum.Material.SmoothPlastic,
-		"Static"
-	)
-
 	local pieces: { Piece } = {}
 	for _, item in model:GetDescendants() do
 		if item:IsA("BasePart") then
 			local bodyPart = item:GetAttribute("BodyPart")
-			local role = item:GetAttribute("Role") or (if bodyPart then ROLE_OF[bodyPart] else nil) or "Body"
-			if role ~= "Static" then
-				table.insert(pieces, { part = item, rest = item.CFrame, role = role })
-			end
+			table.insert(pieces, {
+				part = item,
+				rest = item.CFrame,
+				role = (if bodyPart then ROLE_OF[bodyPart] else nil) or "Body",
+			})
 			item.CastShadow = false
 		end
 	end
+	-- Podium doré sous ses pieds
+	local podium = newPart(model, Enum.PartType.Cylinder, Vector3.new(0.6, 10, 10), GOLD, Enum.Material.SmoothPlastic)
+	podium.CFrame = CFrame.new(0, -0.3, 0) * CFrame.Angles(0, 0, math.rad(90))
+	local top = newPart(
+		model,
+		Enum.PartType.Cylinder,
+		Vector3.new(0.65, 9.2, 9.2),
+		Color3.fromRGB(70, 35, 110),
+		Enum.Material.SmoothPlastic
+	)
+	top.CFrame = CFrame.new(0, -0.27, 0) * CFrame.Angles(0, 0, math.rad(90))
+	-- La barre : des segments chromés (elle plie), des disques de plus en plus gros vers les bouts
+	local bar: { BasePart } = {}
+	for _ = 1, 14 do
+		table.insert(
+			bar,
+			newPart(
+				model,
+				Enum.PartType.Cylinder,
+				Vector3.new(1, 0.42, 0.42),
+				Color3.fromRGB(210, 210, 222),
+				Enum.Material.Metal
+			)
+		)
+	end
+	local plates: { Plate } = {}
+	local half = settings.BarLength / 2
+	for side = -1, 1, 2 do
+		for index = 1, settings.Plates do
+			local diameter = 2.2 + (settings.Plates - index + 1) * 0.55 -- les gros contre les mains
+			local part = newPart(
+				model,
+				Enum.PartType.Cylinder,
+				Vector3.new(0.5, diameter, diameter),
+				PLATE_COLORS[(index - 1) % #PLATE_COLORS + 1],
+				Enum.Material.SmoothPlastic
+			)
+			part.Transparency = 1
+			table.insert(plates, { part = part, x = side * (half - 2.6 + (index - 1) * 0.5), diameter = diameter })
+		end
+	end
 	model.Parent = viewport
-	rig = { pieces = pieces, arms = arms, head = skeleton.Head, model = model }
+	rig = { pieces = pieces, arms = arms, head = skeleton.Head, model = model, bar = bar, plates = plates }
 	return true
 end
 
--- Angle du coude pendant un curl, selon l'avancement u (0 → 1) : montée franche, contraction, descente contrôlée
-local function curlAngle(u: number, top: number): number
-	local function smooth(x: number): number
-		x = math.clamp(x, 0, 1)
-		return x * x * (3 - 2 * x)
-	end
-	if u < 0.36 then
-		return top * smooth(u / 0.36)
-	elseif u < 0.5 then
-		return top * (1 - math.sin((u - 0.36) / 0.14 * math.pi) * 0.04)
-	end
-	return top * (1 - smooth((u - 0.5) / 0.5))
+local function smooth(x: number): number
+	x = math.clamp(x, 0, 1)
+	return x * x * (3 - 2 * x)
 end
 
--- Gouttes de sueur qui jaillissent du front en haut d'une rep
+-- Avancement d'un développé (0 : barre sur les épaules, 1 : bras tendus) : poussée, verrouillage, descente
+local function pressAmount(u: number): number
+	if u < 0.4 then
+		return smooth(u / 0.4)
+	elseif u < 0.55 then
+		return 1
+	end
+	return 1 - smooth((u - 0.55) / 0.45)
+end
+
+-- Gouttes de sueur qui jaillissent du front
 local function sweat()
 	local current = rig
-	local body = lastBody
 	if not current then
 		return
 	end
-	for _ = 1, 2 do
+	for _ = 1, 3 do
 		local side = if math.random() < 0.5 then -1 else 1
-		local start = body * (current.head + Vector3.new(side * 0.55, 0.35, -0.55))
 		local part = newPart(
 			current.model,
 			Enum.PartType.Ball,
-			Vector3.new(0.28, 0.28, 0.28),
-			CFrame.new(start),
+			Vector3.new(0.32, 0.32, 0.32),
 			Color3.fromRGB(140, 210, 255),
-			Enum.Material.Glass,
-			"Fx"
+			Enum.Material.Glass
 		)
+		part.CFrame = CFrame.new(lastBody * (current.head + Vector3.new(side * 0.6, 0.35, -0.6)))
 		part.Transparency = 0.15
 		table.insert(drops, {
 			part = part,
-			velocity = Vector3.new(side * (2 + math.random() * 2), 4 + math.random() * 2, -1 - math.random()),
+			velocity = Vector3.new(side * (2 + math.random() * 2.5), 4 + math.random() * 2, -1 - math.random()),
 			age = 0,
 		})
 	end
 end
 
-local lastU = { Right = 0, Left = 0.5 }
+local lastU = 0
+
+-- Pose du développé, en directions (repère du corps, x vers l'extérieur du bras, -z vers l'avant) : en bas, la barre
+-- devant le menton (coudes en avant, avant-bras dressés) ; en haut, bras tendus au-dessus de la tête
+local LOW_UPPER = Vector3.new(0.22, -0.67, -0.71)
+local LOW_FORE = Vector3.new(-0.1, 0.8, -0.6)
+local HIGH_UPPER = Vector3.new(0.24, 0.97, -0.05)
+local HIGH_FORE = Vector3.new(0.05, 1, 0)
+
+-- Rotation qui amène la direction from sur la direction to
+local function aim(from: Vector3, to: Vector3): CFrame
+	local axis = from:Cross(to)
+	local angle = math.acos(math.clamp(from:Dot(to), -1, 1))
+	if axis.Magnitude < 1e-4 then
+		return CFrame.new()
+	end
+	return CFrame.fromAxisAngle(axis.Unit, angle)
+end
 
 local function animateHero(t: number, dt: number)
 	local current = rig
 	if not current or not settings then
 		return
 	end
-	-- Les curls accélèrent avec le chargement (comme les séries du jeu, D143)
-	local speed = (1 + settings.CurlSpeedup * shown) * math.max(0, 1 - flex)
-	phase += dt / settings.CurlTime * speed
-	local top = math.rad(settings.CurlAngle)
-	local flareAngle = math.rad(settings.CurlFlare)
-	local angles = {}
-	for name, offset in { Right = 0, Left = 0.5 } do
-		local u = (phase + offset) % 1
-		angles[name] = curlAngle(u, top)
-		-- Une rep : le bras vient d'atteindre le haut
-		if lastU[name] < 0.36 and u >= 0.36 and flex == 0 then
-			repCount += 1
-			if onRep then
-				onRep()
-			end
+	-- Les développés accélèrent avec le chargement ; à la fin, la barre reste verrouillée en haut
+	local speed = (1 + settings.PressSpeedup * shown) * (1 - lock)
+	phase += dt / settings.PressTime * speed
+	local u = phase % 1
+	if lastU < 0.4 and u >= 0.4 and lock == 0 then
+		whip = 1
+		if onRep then
+			onRep()
 		end
-		lastU[name] = u
 	end
-	-- Le corps suit l'effort : léger recul du buste et bascule vers le bras qui monte, petit rebond
-	local effortR, effortL = angles.Right / top, angles.Left / top
-	local lean = -math.rad(2.5) * math.max(effortR, effortL) * (1 - flex)
-	local roll = math.rad(3) * (effortR - effortL) * (1 - flex)
-	local bob = math.sin(t * 2.4) * 0.06 + flex * 0.05 * math.sin(t * 40) -- pendant le double biceps : ça tremble
-	local body = CFrame.new(0, bob, 0) * CFrame.Angles(lean, 0, roll)
+	lastU = u
+	local press = pressAmount(u) * (1 - lock) + lock
+
+	-- Le corps : il plie les jambes en bas du mouvement et tremble de plus en plus avec le poids
+	local strain = shown * 0.06 + lock * 0.05
+	local tremble = math.sin(t * 47) * strain + math.sin(t * 31) * strain * 0.6
+	local dip = (1 - press) * 0.35
+	local body = CFrame.new(tremble, -dip + math.sin(t * 2.2) * 0.04, 0) * CFrame.Angles(math.rad(-3) * press, 0, 0)
 	lastBody = body
 
 	local transforms: { [string]: CFrame } = { Body = body }
+	local grips: { [string]: Vector3 } = {}
 	for name, arm in current.arms do
-		-- Curl : l'avant-bras tourne autour du coude vers l'avant, l'épaule avance un peu (vraie triche de curl)
-		-- L'avant-bras monte un peu vers l'extérieur (sinon l'haltère rentre dans ce torse énorme) et le bras s'écarte
-		local effort = angles[name] / top
-		local curlUpper = CFrame.Angles(angles[name] * 0.12, 0, math.rad(4 + 4 * effort) * arm.side)
-		local flare = CFrame.Angles(0, -flareAngle * arm.side, 0)
-		local curlFore = flare * CFrame.Angles(angles[name], 0, 0) * flare:Inverse()
-		-- Double biceps : bras à l'horizontale sur le côté, avant-bras dressés
-		local flexUpper = CFrame.Angles(0, -math.rad(12) * arm.side, math.rad(85) * arm.side)
-		local flexFore = CFrame.Angles(0, 0, math.rad(100) * arm.side)
-		local upperRot = curlUpper:Lerp(flexUpper, flex)
-		local foreRot = curlFore:Lerp(flexFore, flex)
+		-- Directions visées (repère du corps, x vers l'extérieur) : bras puis avant-bras, mêlées selon la poussée
+		local function aimed(low: Vector3, high: Vector3): Vector3
+			local d = low:Lerp(high, press)
+			return Vector3.new(d.X * arm.side, d.Y, d.Z).Unit
+		end
+		local upperRot = aim((arm.elbow - arm.shoulder).Unit, aimed(LOW_UPPER, HIGH_UPPER))
 		local upper = body * CFrame.new(arm.shoulder) * upperRot * CFrame.new(-arm.shoulder)
+		local elbow = upper * arm.elbow
+		local restFore = upper:VectorToWorldSpace((arm.grip - arm.elbow).Unit)
+		local foreRot = aim(restFore, body:VectorToWorldSpace(aimed(LOW_FORE, HIGH_FORE)))
+		local fore = CFrame.new(elbow) * foreRot * CFrame.new(-elbow) * upper
 		transforms[name .. "Upper"] = upper
-		transforms[name .. "Fore"] = upper * CFrame.new(arm.elbow) * foreRot * CFrame.new(-arm.elbow)
+		transforms[name .. "Fore"] = fore
+		grips[name] = fore * arm.grip
 	end
 	for _, piece in current.pieces do
-		if piece.role ~= "Fx" then
-			piece.part.CFrame = (transforms[piece.role] or body) * piece.rest
-		end
+		piece.part.CFrame = (transforms[piece.role] or body) * piece.rest
 	end
+
+	-- La barre passe par les deux mains ; ses bouts plongent sous le poids et vibrent
+	whip = math.max(0, whip - dt * 2.2)
+	local center = (grips.Right + grips.Left) / 2
+	local axis = grips.Right - grips.Left
+	axis = if axis.Magnitude > 1e-3 then axis.Unit else Vector3.xAxis
+	local back = axis:Cross(Vector3.yAxis)
+	back = if back.Magnitude > 1e-3 then back.Unit else Vector3.zAxis
+	local frameCF = CFrame.fromMatrix(center, axis, back:Cross(axis))
+	local hand = (grips.Right - grips.Left).Magnitude / 2
+	local half = settings.BarLength / 2
+	local bend = settings.BarBend * (platesShown / settings.Plates) * (1 + 0.35 * math.sin(t * 26) * whip)
+	local function sag(x: number): number
+		local outside = math.max(0, math.abs(x) - hand) / math.max(half - hand, 0.1)
+		return -bend * outside * outside
+	end
+	local function slope(x: number): number
+		local h = 0.05
+		return (sag(x + h) - sag(x - h)) / (2 * h)
+	end
+	local count = #current.bar
+	for index, segment in current.bar do
+		local x0 = -half + (index - 1) * settings.BarLength / count
+		local x1 = -half + index * settings.BarLength / count
+		local p0, p1 = Vector3.new(x0, sag(x0), 0), Vector3.new(x1, sag(x1), 0)
+		local length = (p1 - p0).Magnitude
+		segment.Size = Vector3.new(length + 0.05, 0.42, 0.42)
+		segment.CFrame = frameCF * CFrame.new((p0 + p1) / 2) * CFrame.Angles(0, 0, math.atan2(p1.Y - p0.Y, p1.X - p0.X))
+	end
+	for index, plate in current.plates do
+		local order = (index - 1) % settings.Plates + 1
+		local visible = order <= platesShown
+		if visible and not plate.shownAt then
+			plate.shownAt = t
+		end
+		-- Il arrive en grossissant (petit rebond)
+		local age = if plate.shownAt then t - plate.shownAt else 0
+		local pop = if visible then math.min(1, age / 0.18) else 0
+		local over = if visible and age < 0.35 then 1 + math.sin(math.min(age / 0.35, 1) * math.pi) * 0.25 else 1
+		local d = plate.diameter * pop * over
+		plate.part.Transparency = if visible then 0 else 1
+		plate.part.Size = Vector3.new(0.5, math.max(d, 0.05), math.max(d, 0.05))
+		local x = plate.x
+		plate.part.CFrame = frameCF * CFrame.new(x, sag(x), 0) * CFrame.Angles(0, 0, math.atan(slope(x)))
+	end
+
 	-- Sueur : chute avec gravité, disparaît
 	for index = #drops, 1, -1 do
 		local drop = drops[index]
@@ -584,12 +680,17 @@ local function animateHero(t: number, dt: number)
 			table.remove(drops, index)
 		end
 	end
-	-- Caméra en trois quarts qui tourne doucement ; elle recule pour le double biceps (bras écartés)
-	local angle = math.rad(22 + math.sin(t * 0.45) * 10)
-	local distance = 24.5 + flex * 3.5
-	local focus = Vector3.new(0, 4.1 + flex * 0.6, 0)
-	camera.CFrame =
-		CFrame.lookAt(focus + Vector3.new(math.sin(angle) * distance, 2.2, -math.cos(angle) * distance), focus)
+
+	-- Caméra un peu au-dessus des yeux (la barre passe sous le visage) en trois quarts qui oscille ; secousse à la fin
+	shake = math.max(0, shake - dt * 3)
+	local angle = math.rad(-18 + math.sin(t * 0.4) * 8)
+	local distance = 31
+	local focus = Vector3.new(0, 5.8, 0)
+	local jolt = Vector3.new(math.sin(t * 61), math.sin(t * 53), 0) * shake * 0.5
+	camera.CFrame = CFrame.lookAt(
+		focus + Vector3.new(math.sin(angle) * distance, 2.5, -math.cos(angle) * distance) + jolt,
+		focus + jolt
+	)
 end
 
 -- ------------------------------------------------------------------ animation de l'écran
@@ -598,18 +699,17 @@ local started = os.clock()
 local beat = RunService.RenderStepped:Connect(function(dt)
 	local t = os.clock() - started
 	rays.Rotation += raySpeed * dt
-	haloScale.Scale = 1 + math.sin(t * 2.4) * 0.04
-	titleScale.Scale = 1 + math.sin(t * 2.6) * 0.035
-	-- Reflet qui glisse sur la barre
-	shine.Position = UDim2.fromScale((t * 0.6) % 1.6 - 0.3, 0)
+	glowScale.Scale = 1 + math.sin(t * 2.4) * 0.05
+	logoScale.Scale = 1 + math.sin(t * 2.6) * 0.03
+	titleShine.Offset = Vector2.new((t * 0.5) % 2.4 - 1.2, 0)
 	if rig then
 		animateHero(t, dt)
 	else
 		local pump = math.max(0, math.sin(t * 4.2))
 		placeholder.Rotation = -12 + pump * 18
-		placeholder.Size = UDim2.fromScale(0.45 + pump * 0.05, 0.3 + pump * 0.04)
 	end
-	repsScale.Scale += (1 - repsScale.Scale) * math.min(1, dt * 10)
+	weightScale.Scale += (1 - weightScale.Scale) * math.min(1, dt * 10)
+	bubbleScale.Scale += (1 - bubbleScale.Scale) * math.min(1, dt * 12)
 end)
 
 -- ------------------------------------------------------------------ textes et réglages (dès que Shared arrive)
@@ -622,20 +722,28 @@ settings = LOADING
 raySpeed = LOADING.RaySpeed
 addRays(LOADING.Rays)
 title.Text = Texts.Get("Loading.Title")
+logoShadow.Text = title.Text
 subtitle.Text = Texts.Get("Loading.Subtitle")
 skip.Text = Texts.Get("Loading.Skip")
+mogged.Text = Texts.Get("Loading.Mogged")
 
+local function showWeight()
+	local kilos = 20 + (LOADING.MaxWeight - 20) * platesShown / LOADING.Plates
+	weight.Text = Texts.Get("Loading.Weight", { weight = Format.Short(math.floor(kilos)) })
+end
+showWeight()
 onRep = function()
-	reps.Text = Texts.Get("Loading.Reps", { count = Format.Short(repCount) })
-	repsScale.Scale = 1.35
 	sweat()
+end
+local function onPlate()
+	showWeight()
+	weightScale.Scale = 1.4
 end
 
 task.spawn(function()
 	local ok, built = pcall(buildHero)
 	if ok and built then
 		placeholder.Visible = false
-		reps.Text = Texts.Get("Loading.Reps", { count = Format.Short(repCount) })
 	elseif not ok then
 		warn("[Loading] GOD MOGGER indisponible :", built)
 	end
@@ -644,8 +752,7 @@ end)
 local tipIndex = math.random(1, LOADING.Tips)
 local function showTip()
 	tip.Text = Texts.Get(`Loading.Tip.{tipIndex}`)
-	tip.TextTransparency = 1
-	TweenService:Create(tip, TweenInfo.new(0.35), { TextTransparency = 0 }):Play()
+	bubbleScale.Scale = 0.85
 	tipIndex = tipIndex % LOADING.Tips + 1
 end
 showTip()
@@ -662,7 +769,7 @@ local function ready(): boolean
 	return game:IsLoaded() and player:GetAttribute("ClientReady") == true
 end
 
--- Part : double biceps, le titre grossit, tout s'efface, puis l'écran est détruit
+-- Part : barre verrouillée au-dessus de la tête, « MOGGED! » qui éclate, flash, tout s'efface
 local function finish()
 	if done then
 		return
@@ -675,16 +782,19 @@ local function finish()
 	if rig then
 		local pose = Instance.new("NumberValue")
 		pose.Changed:Connect(function(value)
-			flex = value
+			lock = value
 		end)
-		TweenService:Create(pose, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Value = 1 })
+		TweenService:Create(pose, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Value = 1 })
 			:Play()
-		task.wait(LOADING.FlexHold)
-	else
-		task.wait(0.35)
 	end
+	burst.Visible = true
+	shake = 1
+	TweenService:Create(burstScale, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 })
+		:Play()
+	task.wait(LOADING.FinishHold)
+	flash.BackgroundTransparency = 0.15
 	local fade = TweenInfo.new(LOADING.FadeTime, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-	TweenService:Create(titleScale, fade, { Scale = 1.35 }):Play()
+	TweenService:Create(burstScale, fade, { Scale = 1.6 }):Play()
 	TweenService:Create(root, fade, { BackgroundTransparency = 1 }):Play()
 	TweenService:Create(viewport, fade, { ImageTransparency = 1 }):Play()
 	for _, item in root:GetDescendants() do
@@ -721,6 +831,13 @@ while not done do
 	-- Jamais en arrière ; ne colle pas à 100 % avant d'être vraiment prêt
 	target = math.min(math.max(target, shown), if ready() then 1 else 0.96)
 	shown += (target - shown) * math.min(1, dt * 4)
+	-- Disques : un de plus de chaque côté à chaque palier
+	local wanted = math.floor(shown * LOADING.Plates + 1e-3)
+	if wanted > platesShown then
+		platesShown = wanted
+		whip = 1.4
+		onPlate()
+	end
 	fill.Size = UDim2.fromScale(math.max(shown, 0.02), 1)
 	progressText.Text = Texts.Get("Loading.Progress", { percent = math.floor(shown * 100) })
 	if elapsed >= LOADING.SkipAfter then
