@@ -94,9 +94,9 @@ local function build(anchor: Instance)
 	-- Panneau : titre, tenue offerte, consigne
 	local sign = Instance.new("BillboardGui")
 	sign.Name = "GroupStatueSign"
-	sign.Size = UDim2.fromOffset(320, 130)
-	sign.StudsOffsetWorldSpace = Vector3.new(0, 13.5, 0)
-	sign.MaxDistance = 140
+	sign.Size = UDim2.fromScale(SETTINGS.SignSize[1], SETTINGS.SignSize[2])
+	sign.StudsOffsetWorldSpace = Vector3.new(0, SETTINGS.SignHeight, 0)
+	sign.MaxDistance = SETTINGS.SignDistance
 	sign.LightInfluence = 0
 	sign.Adornee = anchor
 	sign.Parent = anchor

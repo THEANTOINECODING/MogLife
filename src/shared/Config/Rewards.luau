@@ -13,7 +13,15 @@ return {
 		-- qui avaient déjà réclamé. ❓ Golden Hour en attendant une tenue dédiée (il faudrait l'importer dans Studio)
 		StyleSet = "GoldenHour",
 		-- Statue de la place (world/Map/Town/GroupStatue, GroupStatueController) : invite, mannequin qui tourne
-		Statue = { PromptDistance = 12, Spin = 0.35, Scale = 1 },
+		Statue = {
+			PromptDistance = 12,
+			Spin = 0.35,
+			Scale = 1,
+			-- Panneau au-dessus de la statue : taille en studs (il rapetisse avec la distance), visible de près seulement
+			SignSize = { 6, 2.4 },
+			SignHeight = 13,
+			SignDistance = 45,
+		},
 	},
 
 	-- Codes (en majuscules) : une fois par joueur. Expires = os.time() de fin (0 = jamais).
