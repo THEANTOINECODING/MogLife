@@ -16,6 +16,8 @@ import bmesh
 from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if not os.path.exists(os.path.join(HERE, "render_page_art.py")):  # lancé par exec() depuis un autre script
+    HERE = r"C:\Users\antoi\Documents\MogLife\tools\blender"
 _shots = os.environ.get("MOG_SHOTS")
 os.environ["MOG_SHOTS"] = ""  # on ne veut que les outils de render_page_art
 exec(open(os.path.join(HERE, "render_page_art.py"), encoding="utf-8").read())
@@ -416,6 +418,338 @@ def shot_versus(boss, boss_height, arms, boss_x, night, rim_boss, snow=False, bo
     finish("versus_" + boss, PX, PX * 9 // 16)
 
 
+# ------------------------------------------------------------------------------------- version 4 (D154)
+# Quatre images très différentes, chacune dans un vrai lieu du jeu (couleurs et matières relevées dans Studio) :
+# icône = Mur des Colosses en plein jour ; progression = garage de maman | Colosses au soleil ; Swole Santa = village
+# de Noël la nuit, vu par-dessus l'épaule du joueur ; Dieu du Pump = Colisée au coucher du soleil, le boss qui flotte.
+KITS = os.path.join(EXPORT, "props")
+GAME = {  # matières du jeu (MapProps dans Studio)
+    "Marble": srgb(240, 226, 196),
+    "Gold": srgb(214, 164, 52),
+    "GoldS": srgb(232, 182, 60),
+    "Glow": srgb(255, 196, 70),
+    "SeasonGlow": srgb(255, 198, 120),
+    "Snow": srgb(242, 247, 255),
+    "Ice": srgb(168, 214, 245),
+    "Bulb1": srgb(255, 70, 70),
+    "Bulb2": srgb(80, 230, 110),
+    "Bulb3": srgb(255, 210, 60),
+    "Bulb4": srgb(90, 170, 255),
+}
+_mats = {}
+
+
+def game_mat(kind):
+    if kind in _mats:
+        return _mats[kind]
+    if kind in ("Glow", "SeasonGlow") or kind.startswith("Bulb"):
+        m = emissive(kind, GAME[kind], 6 if kind.startswith("Bulb") else 4)
+    elif kind in ("Gold", "GoldS"):
+        m = metal(kind, GAME[kind], 0.28, 1.0)
+    elif kind == "Snow":
+        m = flat(kind, GAME[kind], 0.7)
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Subsurface Weight"].default_value = 0.2
+    elif kind == "Ice":
+        m = flat(kind, GAME[kind], 0.08)
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Transmission Weight"].default_value = 0.5
+    else:
+        m = flat(kind, GAME[kind], 0.35)  # marbre poli
+    _mats[kind] = m
+    return m
+
+
+def import_kit(fbx, palette=None):
+    """Importe un FBX d'objets du jeu (tous dans le même repère) ; matières selon le suffixe, comme dans Studio"""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=os.path.join(KITS, fbx))
+    kit = {}
+    pal = bpy.data.images.load(os.path.join(KITS, palette)) if palette else None
+    for o in [o for o in bpy.data.objects if o not in before]:
+        if o.type != "MESH":
+            continue
+        n = o.name.split(".")[0]
+        suffix = n.split("_")[-1]
+        kind = None
+        if n.startswith("Colossus") or n.startswith("StatueWall"):
+            kind = {"Gold": "Gold", "Glow": "Glow"}.get(suffix, "Marble")
+        elif suffix in ("Snow", "Ice"):
+            kind = suffix
+        elif suffix == "Glow":
+            kind = "SeasonGlow"
+        elif suffix == "Gold":
+            kind = "GoldS"
+        elif suffix.startswith("Bulb"):
+            kind = suffix
+        if kind:
+            o.data.materials.clear()
+            o.data.materials.append(game_mat(kind))
+        elif pal:
+            for m in o.data.materials:
+                if m:
+                    textured(m, pal)
+                    tex = next((x for x in m.node_tree.nodes if x.type == "TEX_IMAGE"), None)
+                    if tex:
+                        tex.image = pal
+        for p_ in o.data.polygons:
+            p_.use_smooth = False
+        o.hide_render = True
+        o.hide_viewport = True
+        kit[n] = o
+    return kit
+
+
+def put(kit, names, pos, rz=0.0, s=1.0):
+    """Copie un groupe de pièces (même repère) en pos, tourné de rz degrés, à l'échelle s"""
+    m = Matrix.Translation(Vector(pos)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Scale(s, 4)
+    out = []
+    for n in names:
+        if n not in kit:
+            continue
+        o = kit[n].copy()
+        DECOR.objects.link(o)
+        o.hide_render = False
+        o.hide_viewport = False
+        o.matrix_world = m @ kit[n].matrix_world
+        out.append(o)
+    return out
+
+
+def group(kit, base):
+    return [n for n in kit if n == base or n.startswith(base + "_")]
+
+
+def bottom_of(kit, base):
+    lo, hi = bounds([kit[base]])
+    return lo, hi
+
+
+def sun(direction, strength, color, angle=2.0):
+    ld = bpy.data.lights.new("Sun", "SUN")
+    ld.energy = strength
+    ld.color = color
+    ld.angle = math.radians(angle)
+    lo = bpy.data.objects.new("Sun", ld)
+    lo.rotation_euler = Vector(direction).to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(lo)
+    return lo
+
+
+def sky(top, horizon, strength=1.0, haze=0.0):
+    night_world(top, horizon, strength, haze)
+
+
+def plane(size, z, color, rough=0.6, name="Ground"):
+    bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z))
+    g = bpy.context.active_object
+    g.name = name
+    g.data.materials.append(flat(name, color, rough))
+    for c in g.users_collection:
+        c.objects.unlink(g)
+    DECOR.objects.link(g)
+    return g
+
+
+def colossi(kit, y, z=0.0, spacing=34.0, order=("Colossus_Torch", "Colossus_Flex", "Colossus_Atlas"), rz=float(os.environ.get("MOG_RZ", "0")),
+            x0=0.0):
+    """Mur des Colosses : modules de marbre et statues géantes (or, lueurs), face à la caméra"""
+    made = []
+    n = len(order)
+    for k, name in enumerate(order):
+        x = x0 + (k - (n - 1) / 2) * spacing
+        made += put(kit, ["StatueWall_Module"], (x, y, z), rz)
+        made += put(kit, group(kit, name), (x, y, z), rz)
+        made += put(kit, ["StatueWall_Pier"], (x + spacing / 2, y, z), rz)
+    return made
+
+
+def clouds(n, seed, area, z):
+    import random
+    rnd = random.Random(seed)
+    for _ in range(n):
+        o = prop(PROPS, "Cloud", (rnd.uniform(*area[0]), rnd.uniform(*area[1]), z + rnd.uniform(-6, 8)),
+                 rnd.uniform(0, 360), rnd.uniform(2.5, 4.5))
+        o.data.materials.clear()
+        o.data.materials.append(game_mat_cloud())
+
+
+def game_mat_cloud():
+    if "Cloud" not in _mats:
+        m = flat("Cloud", srgb(255, 255, 255), 0.9)
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Subsurface Weight"].default_value = 0.5
+        b.inputs["Emission Color"].default_value = (1, 0.97, 0.92, 1)
+        b.inputs["Emission Strength"].default_value = 0.25
+        _mats["Cloud"] = m
+    return _mats["Cloud"]
+
+
+def snowfall(n, seed, x, y, z):
+    import random
+    rnd = random.Random(seed)
+    mat = emissive("Flake", (1, 1, 1, 1), 1.2)
+    for _ in range(n):
+        p = (rnd.uniform(*x), rnd.uniform(*y), rnd.uniform(*z))
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rnd.uniform(0.05, 0.13), location=p)
+        f = bpy.context.active_object
+        f.data.materials.append(mat)
+        for c in f.users_collection:
+            c.objects.unlink(f)
+        DECOR.objects.link(f)
+
+
+def halo(center, radius, facing_dir):
+    bpy.ops.mesh.primitive_torus_add(major_radius=radius, minor_radius=radius * 0.07, location=center)
+    t = bpy.context.active_object
+    t.rotation_euler = Vector(facing_dir).to_track_quat("Z", "Y").to_euler()
+    t.data.materials.append(emissive("Halo", srgb(255, 214, 90), 18))
+    for c in t.users_collection:
+        c.objects.unlink(t)
+    DECOR.objects.link(t)
+    return t
+
+
+def day_look():
+    look_setup()
+    scene.view_settings.exposure = float(os.environ.get("MOG_EXPOSURE_DAY", "-0.7"))
+
+
+def shot_icon4():
+    """Icône : le GOD MOGGER crie en double biceps au pied des Colosses dorés, plein soleil, ciel bleu"""
+    reset()
+    day_look()
+    sky((0.08, 0.28, 0.95), (0.55, 0.78, 1.0), 1.4)
+    kit = import_kit("Props_StatueWall.fbx")
+    plane(400, 0, srgb(214, 196, 168), 0.5)
+    colossi(kit, 48, 0, 34, ("Colossus_Torch", "Colossus_Flex", "Colossus_Scepter"))
+    clouds(7, 4, ((-70, 70), (90, 150)), 70)
+    hero("GodMogger", (0, 0, 0), -8, "DoubleBiceps", HERO_ITEMS, "Determined", head=1.8, legs=12)
+    sun((0.35, 0.8, -0.55), 2.6, (1.0, 0.93, 0.8), 3)
+    light("Fill", (6, -14, 4), 2500, 14, (0.75, 0.85, 1.0), (0, 0, 6))
+    light("RimL", (-9, 8, 10), 9000, 4, (1.0, 0.8, 0.45), (0, 0, 7))
+    light("RimR", (9, 8, 10), 9000, 4, (1.0, 0.8, 0.45), (0, 0, 7))
+    cam.location = Vector((0.8, -10.5, 2.2))
+    cinema((0, 0, 7.4), 10.5, 4.0, 22)
+    finish("icon4", int(PX * 0.6), int(PX * 0.6))
+
+
+def shot_garage():
+    """Moitié « avant » : le Normie peine dans le garage de maman (ampoule nue, poussière, bric-à-brac)"""
+    reset()
+    look_setup()
+    sky((0.02, 0.03, 0.06), (0.05, 0.06, 0.1), 0.6, haze=0.03)
+    shell = prop(PROPS, "Garage_Interior", (0, 6, 0), 0)
+    for name, pos, rz in (("Garage_Workbench", (-8.5, 13, 0), 0), ("Garage_Fridge", (9.5, 12.5, 0), 0),
+                          ("Garage_WashingMachine", (6, 13, 0), 0), ("Garage_BoxStack", (-10, 7, 0), 20),
+                          ("Garage_Tire", (-4.5, 13.5, 0), 8), ("Garage_PizzaBoxes", (3, 3, 0), 30),
+                          ("Garage_GasCan", (-9, 2, 0), 0), ("WatermelonDumbbell", (2.5, -1, 0), 70)):
+        prop(PROPS, name, pos, rz)
+    normie = hero("Normie", (-1.2, 0, 0), 14, "Struggle", (), "Nervous", head=1.5, legs=5, mouth=False)
+    r, l = hand_points(normie)
+    back = Vector((0, 1.0, 0.1))
+    normie += barbell(r + back, l + back, 7, 0.1, [(0.75, 0.25)], 1.8)
+    lean = rot_about(Vector((-1.2, 0, 0)), "Y", -10)
+    for o in normie:
+        o.matrix_world = lean @ o.matrix_world
+    # Ampoule nue au plafond, lumière froide de la porte
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.35, location=(0.5, 3, 10.2))
+    b = bpy.context.active_object
+    b.data.materials.append(emissive("Bulb", srgb(255, 200, 120), 40))
+    point("BulbLight", (0.5, 3, 9.6), 2600, (1.0, 0.72, 0.42), 0.3)
+    light("Door", (-2, -16, 7), 2200, 14, (0.55, 0.65, 1.0), (-1, 2, 3))
+    cam.location = Vector((2.2, -13, 3.4))
+    cinema((-1.0, 0, 4.6), 13.2, 2.8, 26)
+    finish("garage", PX, PX * 9 // 16)
+
+
+def shot_olympus():
+    """Moitié « après » : le GOD MOGGER soulève la barre géante dorée devant les Colosses, au soleil"""
+    reset()
+    day_look()
+    sky((0.1, 0.3, 0.95), (0.98, 0.82, 0.55), 1.5)
+    kit = import_kit("Props_StatueWall.fbx")
+    plane(400, 0, srgb(214, 196, 168), 0.5)
+    colossi(kit, 42, 0, 34, ("Colossus_Atlas", "Colossus_Flex", "Colossus_Torch"), x0=6)
+    clouds(6, 9, ((-60, 80), (80, 140)), 60)
+    god = hero("GodMogger", (3.5, 0, 0), -14, "Press", HERO_ITEMS, "Determined", head=1.45, legs=12)
+    r, l = hand_points(god)
+    barbell(r, l, 21, 0.26, [(2.5, 0.8), (2.1, 0.7), (1.7, 0.6)], 1.5, gold=True)
+    sun((-0.55, 0.6, -0.55), 3.0, (1.0, 0.88, 0.68), 3)
+    light("Fill", (10, -14, 4), 2500, 14, (0.75, 0.85, 1.0), (3.5, 0, 6))
+    light("Rim", (12, 10, 12), 12000, 5, (1.0, 0.75, 0.4), (3.5, 0, 7))
+    cam.location = Vector((0.5, -19, 0.9))
+    cinema((0.5, 0, 10.5), 19, 5.0, 16)
+    scene.view_settings.exposure = -1.0
+    finish("olympus", PX, PX * 9 // 16)
+
+
+def shot_santa4():
+    """Swole Santa : village de Noël la nuit ; le joueur de dos (double biceps de dos) face au boss géant"""
+    reset()
+    look_setup()
+    sky((0.01, 0.02, 0.07), (0.06, 0.1, 0.22), 1.0, haze=0.006)
+    kit = import_kit("Props_Season.fbx", "Season_Palette.png")
+    put(kit, group(kit, "Season_Plaza"), (0, 6, 0))
+    put(kit, group(kit, "Season_SantaStage"), (4, 22, 0), 180)
+    put(kit, group(kit, "Season_GiantTree"), (-20, 40, 0))
+    put(kit, group(kit, "Season_RinkTree"), (26, 30, 0))
+    for name, pos, rz in (("Season_ChaletCocoa", (-24, 14, 0), 60), ("Season_ChaletCookies", (28, 12, 0), -60),
+                          ("Season_PineC", (-36, 34, 0), 0), ("Season_PineA", (36, 42, 0), 0),
+                          ("Season_PineB", (-14, 52, 0), 0), ("Season_PineB", (16, 56, 0), 40),
+                          ("Season_Lantern", (-9, 8, 0), 0), ("Season_Lantern", (13, 9, 0), 0),
+                          ("Season_GiftsA", (-6, 14, 0), 20), ("Season_GiftsB", (11, 16, 0), -30),
+                          ("Season_Snowman", (-15, 18, 0), 30), ("Season_DriftA", (-12, 2, 0), 0),
+                          ("Season_DriftB", (14, 0, 0), 40)):
+        put(kit, group(kit, name), pos, rz)
+    for pos in ((-9, 8, 8.6), (13, 9, 8.6)):
+        point("Lantern", pos, 900, (1.0, 0.72, 0.4), 0.4)
+    for pos in ((-24, 14, 4), (28, 12, 4)):
+        point("Chalet", pos, 3000, (1.0, 0.6, 0.3), 1.0)
+    plane(500, -0.05, srgb(236, 242, 252), 0.75, "SnowGround")
+    hero("GodMogger", (-6.0, -3.5, 0), 205, "DoubleBiceps", HERO_ITEMS, "Determined", head=1.4, legs=14, mouth=False)
+    b = place_boss("Santa", Vector((3.6, 9, 0)), facing=-22, height=13.5)
+    pose_boss(b, 72, 120, 0)
+    smooth([o for o in b if o.type == "MESH"])
+    sun((0.4, 0.6, -0.7), 0.35, (0.55, 0.7, 1.0), 2)  # lune
+    spot("SantaKey", (0, -6, 20), (4.2, 9, 7), 60000, (1.0, 0.82, 0.62), 30, 0.6, 1.2)
+    spot("SantaRim", (12, 22, 14), (4.2, 9, 8), 50000, (0.5, 0.8, 1.0), 28, 0.5, 1.0)
+    spot("HeroRim", (-16, 4, 10), (-6, -3.5, 6), 20000, (1.0, 0.45, 0.35), 30, 0.5, 1.0)
+    spot("HeroRim2", (2, 6, 12), (-6, -3.5, 6), 12000, (1.0, 0.8, 0.5), 30, 0.5, 1.0)
+    spot("HeroBack", (-8, -16, 12), (-6, -3.5, 6), 9000, (0.7, 0.8, 1.0), 30, 0.6, 1.0)
+    snowfall(320, 5, (-26, 26), (-10, 30), (0.3, 22))
+    cam.location = Vector((-3.0, -18.5, 4.2))
+    cinema((2.2, 8, 8.2), 21, 3.2, 26)
+    finish("santa4", PX, PX * 9 // 16)
+
+
+def shot_pumpgod4():
+    """Dieu du Pump : le Colisée au coucher du soleil, le boss géant flotte avec son halo derrière le joueur"""
+    reset()
+    look_setup()
+    sky((0.45, 0.12, 0.35), (1.0, 0.5, 0.18), 2.2, haze=0.004)
+    arena()
+    for x in (-11, 11):
+        prop(ARENA, "Colosseum_Brazier", (x, 4, 0))
+        fire((x, 4, 3.7), 1.1, seed=int(x))
+    hero("GodMogger", (-3.4, -5, 0), 10, "DoubleBiceps", HERO_ITEMS, "Determined", head=1.65, legs=14)
+    b = place_boss("PumpGod", Vector((4.2, 11, 3.5)), facing=-14, height=17)
+    pose_boss(b, 42, 96, 0)
+    smooth([o for o in b if o.type == "MESH"])
+    head = head_of(b) or Vector((0, 10, 18))
+    halo(head + Vector((0, 1.6, 0.6)), 4.2, (0, -1, 0))
+    sun((0.1, -0.9, -0.22), 3.2, (1.0, 0.55, 0.25), 4)  # soleil bas derrière le boss
+    spot("HeroKey", (-9, -18, 10), (-3.4, -5, 6), 22000, (1.0, 0.85, 0.7), 30, 0.6, 1.2)
+    light("HeroFill", (6, -16, 3), 2500, 14, (0.85, 0.7, 1.0), (-3.4, -5, 5))
+    spot("BossUnder", (4, 1, 1), (4.2, 11, 14), 40000, (1.0, 0.6, 0.25), 40, 0.6, 1.0)
+    spot("HeroRimL", (-14, 4, 10), (-3.4, -5, 7), 16000, (1.0, 0.55, 0.2), 28, 0.5, 1.0)
+    spot("HeroRimR", (10, 4, 10), (-3.4, -5, 7), 16000, (0.95, 0.4, 0.8), 28, 0.5, 1.0)
+    spot("BossKey", (-6, -6, 24), (4.2, 11, 14), 60000, (1.0, 0.8, 0.6), 30, 0.6, 1.2)
+    cam.location = Vector((0.2, -18.5, 1.6))
+    cinema((0.8, 2, 9.2), 13.5, 3.5, 22)
+    finish("pumpgod4", PX, PX * 9 // 16)
+
+
 SHOTS = {
     "icon": shot_icon,
     "transform": shot_transform,
@@ -423,7 +757,13 @@ SHOTS = {
                                         (0.5, 1.0, 0.6), snow=True),
     "versus_PumpGod": lambda: shot_versus("PumpGod", 9.4, (42, 96), 5.4, ((0.03, 0.01, 0.04), (0.3, 0.08, 0.05)),
                                           (0.4, 0.8, 1.0)),
+    "icon4": shot_icon4,
+    "garage": shot_garage,
+    "olympus": shot_olympus,
+    "santa4": shot_santa4,
+    "pumpgod4": shot_pumpgod4,
 }
+V4 = "icon4,garage,olympus,santa4,pumpgod4"
 
-for shot in [s for s in (os.environ.get("MOG_SHOTS") or ",".join(SHOTS)).split(",") if s]:
+for shot in [s for s in (os.environ.get("MOG_SHOTS") or V4).split(",") if s and s != "none"]:
     SHOTS[shot]()

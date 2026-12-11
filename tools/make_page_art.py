@@ -2,7 +2,7 @@
 
 1. blender -b assets/blender/wardrobe.blend --python tools/blender/render_page_scenes.py   (MOG_INTERP=Linear)
 2. py -3 tools/make_page_art.py
-(Version actuelle : v3, scènes 3D « cinéma », D153 ; les fonctions v1 et v2 restent pour mémoire.)
+(Version actuelle : v4, quatre lieux du jeu, D154 ; les fonctions v1 à v3 restent pour mémoire.)
 
 Entrée : assets/export/page/raw/*.png (fond transparent). Sortie : assets/export/page/
   icon_godmogger.png (512 x 512) ; thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png (1920 x 1080).
@@ -553,10 +553,105 @@ def post_versus(color):
     return run
 
 
+# ------------------------------------------------------------------------------------------------ version 4
+# Quatre images très différentes, chacune dans un vrai lieu du jeu (D154) : Colosses en plein jour (icône), garage de
+# maman | Colosses au soleil (progression), village de Noël la nuit (Swole Santa), Colisée au crépuscule (Dieu du Pump).
+
+
+def load(name):
+    return Image.open(os.path.join(RAW, "scene_" + name + ".png")).convert("RGB")
+
+
+def finish4(img, out_name, size, bloom_args=None, grade_args=None, post=None, vig=0.4):
+    img = bloom(img, **(bloom_args or {}))
+    img = grade(img, **(grade_args or {})).convert("RGBA")
+    if post:
+        img = post(img) or img
+    vignette(img, vig)
+    img.convert("RGB").resize(size, Image.LANCZOS).save(os.path.join(OUT, out_name), optimize=True)
+
+
+def icon4():
+    img = load("icon4")
+
+    def post(im):
+        w, h = im.size
+        d = ImageDraw.Draw(im)
+        for sx, sy, r in ((0.16, 0.16, 0.035), (0.84, 0.12, 0.04), (0.9, 0.42, 0.022), (0.1, 0.45, 0.02)):
+            sparkle(d, w * sx, h * sy, w * r, (255, 255, 240, 255))
+        sweat(im, w * 0.33, h * 0.42, int(w * 0.07), 30)
+        sweat(im, w * 0.67, h * 0.4, int(w * 0.06), -30)
+    finish4(img, "icon_godmogger.png", (512, 512), {"threshold": 250, "strength": 0.35},
+            {"contrast": 1.18, "saturation": 1.35, "brightness": 0.95}, post, 0.25)
+
+
+def thumb_progression4():
+    """Avant | après : le garage (gauche, froid et terne) et les Colosses au soleil (droite), coupés en biais par
+    une déchirure dorée qui brille, flèches vers la droite"""
+    gar = load("garage")
+    oly = load("olympus")
+    gw, gh = gar.size
+    gar = grade(gar, 1.08, 0.75, 1.12)
+    gar = gar.crop((int(gw * 0.28), 0, int(gw * 0.28) + int(gw * 0.66), gh)).resize((int(W * 0.66), H), Image.LANCZOS)
+    ow, oh = oly.size
+    oly = bloom(oly, 250, 0.02, 0.4)
+    oly = grade(oly, 1.15, 1.3, 0.98)
+    oly = oly.crop((0, 0, int(ow * 0.8), oh)).resize((int(W * 0.8), H), Image.LANCZOS)
+    img = Image.new("RGBA", (W, H))
+    img.paste(oly, (W - oly.width, 0))
+    # Déchirure en zigzag de haut en bas
+    rnd = random.Random(8)
+    pts = []
+    steps = 14
+    for k in range(steps + 1):
+        y = H * k / steps
+        x = W * (0.47 - 0.07 * (k / steps)) + rnd.uniform(-22, 22)
+        pts.append((x, y))
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(0, 0)] + pts + [(0, H)], fill=255)
+    left = Image.new("RGBA", (W, H))
+    left.paste(gar, (0, 0))
+    img.paste(left, (0, 0), mask)
+    edge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    de = ImageDraw.Draw(edge)
+    de.line(pts, fill=(255, 210, 90, 255), width=26, joint="curve")
+    img.alpha_composite(edge.filter(ImageFilter.GaussianBlur(18)))
+    img.alpha_composite(edge.filter(ImageFilter.GaussianBlur(6)))
+    de2 = ImageDraw.Draw(img)
+    de2.line(pts, fill=(*INK, 255), width=14, joint="curve")
+    de2.line(pts, fill=(255, 236, 160, 255), width=6, joint="curve")
+    # Flèches dorées qui montent vers le GOD MOGGER
+    chevrons(img, W * 0.42, H * 0.84, 90, 3, GOLD)
+    sparks(img, W * 0.75, H * 0.35, W * 0.2, 90, 4)
+    d = ImageDraw.Draw(img)
+    for sx, sy, r in ((0.62, 0.1, 0.018), (0.95, 0.08, 0.022), (0.86, 0.04, 0.014)):
+        sparkle(d, W * sx, H * sy, W * r, (255, 255, 235, 255))
+    sweat(img, W * 0.3, H * 0.24, int(W * 0.026), 30)
+    sweat(img, W * 0.2, H * 0.27, int(W * 0.022), -30)
+    vignette(img, 0.3)
+    img.convert("RGB").save(os.path.join(OUT, "thumb_progression.png"), optimize=True)
+
+
+def thumb_santa4():
+    def post(im):
+        w, h = im.size
+        sparks(im, w * 0.6, h * 0.45, w * 0.12, 40, 11, ((180, 220, 255), (255, 255, 255), (255, 220, 150)))
+    finish4(load("santa4"), "thumb_versus_santa.png", (W, H), {"threshold": 248, "strength": 0.6, "radius": 0.012},
+            {"contrast": 1.08, "saturation": 1.3, "brightness": 1.05}, post, 0.35)
+
+
+def thumb_pumpgod4():
+    def post(im):
+        w, h = im.size
+        sparks(im, w * 0.5, h * 0.6, w * 0.35, 140, 13)
+    finish4(load("pumpgod4"), "thumb_versus_pumpgod.png", (W, H), {"threshold": 248, "strength": 0.5},
+            {"contrast": 1.08, "saturation": 1.25, "brightness": 1.0}, post, 0.35)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    finish_v3("icon", (512, 512), "icon_godmogger.png", post_icon)
-    finish_v3("transform", (W, H), "thumb_progression.png", post_transform)
-    finish_v3("versus_Santa", (W, H), "thumb_versus_santa.png", post_versus((120, 255, 160)))
-    finish_v3("versus_PumpGod", (W, H), "thumb_versus_pumpgod.png", post_versus((120, 200, 255)))
+    icon4()
+    thumb_progression4()
+    thumb_santa4()
+    thumb_pumpgod4()
     print("Page : icon_godmogger.png, thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png")
