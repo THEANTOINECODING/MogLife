@@ -2,6 +2,13 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-12-11 — Icône et vignettes refaites d'après les jeux Roblox qui marchent
+
+- **D152 — Icône et 3 vignettes refaites (v2), modelées sur les vignettes des jeux en tête des classements.** Antoine trouvait les v1 « complètement nulles ».
+  - **Analyse** (classement « tendances » et recherche « gym » sur roblox.com, décembre 2026) : un seul sujet énorme qui remplit le cadre ; l'accessoire du genre lisible en tout petit (barre ou haltère géante) ; contraste avant / après (« Day 1 / Day 200 », « LV.1 → LV.1000 ») ; fonds saturés et clairs ; contour épais, sujet détaché du fond ; visage expressif. Les v1 n'avaient ni accessoire, ni action, ni sol, et un fond violet terne.
+  - **Rendus** (`render_page_art.py`, plans `icon2`, `transform`, `versus2_Santa`, `versus2_PumpGod`, `MOG_INTERP=Linear`) : Cycles, contour d'encre Freestyle (silhouettes), ombre au sol (attrape-ombre), barre géante dorée qui plie (comme l'écran de chargement), tête grossie (x1,3 à x1,8) pour que le visage se lise, poses des boss par leurs os.
+  - **Composition** (`make_page_art.py`, `icon2`, `thumb_transform`, `thumb_versus2`) : icône = GOD MOGGER qui soulève la barre géante ; vignette 1 = Normie sous la pluie écrasé par une barre vide | GOD MOGGER et sa barre dorée ; vignettes 2 et 3 = face-à-face en double biceps (Swole Santa sur fond vert, Dieu du Pump sur fond bleu pour trancher avec son orange). Toujours sans texte. Mêmes noms de fichiers, même ordre (LANCEMENT.md étape 4). Les badges (v1) ne changent pas.
+
 ## 2026-12-10 — Swole Santa plus clair, menus rangés pendant les combats
 
 - **D151 — Icône, vignettes et badges refaits en rendus 3D des vrais modèles du jeu.** Antoine les voulait bien plus beaux et dans la DA.

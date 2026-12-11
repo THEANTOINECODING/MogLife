@@ -287,10 +287,163 @@ def thumb_versus(raw_name, out_name, right_inner, right_outer, accent, snow=Fals
     img.convert("RGB").save(os.path.join(OUT, out_name), optimize=True)
 
 
+# ------------------------------------------------------------------------------------------------ version 2
+# Inspirée des vignettes qui marchent sur Roblox (muscu, tendances) : un sujet énorme qui remplit le cadre, l'accessoire
+# du genre (barre géante) lisible en tout petit, un contraste avant / après, fonds clairs et saturés, contour épais.
+# Rendus : tools/blender/render_page_art.py (plans icon2, transform, versus2_*), cadrés dans Blender (pas de recadrage).
+
+
+def ink_outline(raw, width):
+    """Contour d'encre autour du sujet seulement (l'ombre au sol, semi-transparente, n'en a pas)"""
+    solid = raw.getchannel("A").point(lambda v: 255 if v > 200 else 0)
+    m = solid.filter(ImageFilter.MaxFilter(width * 2 + 1)).filter(ImageFilter.GaussianBlur(1.0))
+    layer = Image.new("RGBA", raw.size, (*INK, 255))
+    layer.putalpha(m)
+    out = Image.new("RGBA", raw.size, (0, 0, 0, 0))
+    out.alpha_composite(layer)
+    out.alpha_composite(raw)
+    return out
+
+
+def white_halo(raw, width, alpha=150):
+    """Halo clair derrière le sujet, pour qu'il se détache du fond"""
+    solid = raw.getchannel("A").point(lambda v: 255 if v > 200 else 0)
+    m = solid.filter(ImageFilter.MaxFilter(width * 2 + 1)).filter(ImageFilter.GaussianBlur(width * 0.8))
+    layer = Image.new("RGBA", raw.size, (255, 248, 225, 255))
+    layer.putalpha(m.point(lambda v: v * alpha // 255))
+    return layer
+
+
+def shake_lines(img, cx, cy, r, count, width, side, seed=5):
+    """Petits arcs de vibration à côté d'un objet lourd (côté -1 à gauche, 1 à droite)"""
+    d = ImageDraw.Draw(img)
+    for k in range(count):
+        rr = r * (1 + 0.28 * k)
+        box = [cx - rr, cy - rr, cx + rr, cy + rr]
+        a0, a1 = (-35, 35) if side > 0 else (145, 215)
+        d.arc(box, a0, a1, fill=(*INK, 255), width=width + 6)
+        d.arc(box, a0, a1, fill=(*WHITE, 255), width=width)
+
+
+def effort_marks(img, cx, cy, size):
+    """Traits d'effort de BD au-dessus de la tête (trois traits qui rayonnent)"""
+    d = ImageDraw.Draw(img)
+    for a in (-60, -90, -120):
+        r = math.radians(a)
+        p0 = (cx + size * 0.55 * math.cos(r), cy + size * 0.55 * math.sin(r))
+        p1 = (cx + size * math.cos(r), cy + size * math.sin(r))
+        d.line([p0, p1], fill=(*INK, 255), width=int(size * 0.2))
+        d.line([p0, p1], fill=(*WHITE, 255), width=int(size * 0.1))
+
+
+def chevrons(img, x, y, size, count, color):
+    d = ImageDraw.Draw(img)
+    for k in range(count):
+        cx = x + k * size * 0.75
+        pts = [(cx, y - size / 2), (cx + size * 0.45, y), (cx, y + size / 2), (cx - size * 0.22, y + size / 2),
+               (cx + size * 0.23, y), (cx - size * 0.22, y - size / 2)]
+        d.polygon(pts, fill=(*color, 255), outline=(*INK, 255), width=max(4, int(size * 0.09)))
+
+
+def icon2():
+    S = 1024
+    img = radial(S, S, (255, 214, 90), (130, 20, 160), center=(0.5, 0.42), reach=0.58)
+    img.alpha_composite(rays(S, S, (255, 245, 200), 70, count=18, center=(0.5, 0.42), fade=0.9))
+    img.alpha_composite(rays(S, S, (255, 120, 210), 60, count=18, center=(0.5, 0.42), turn=math.pi / 18, fade=0.9))
+    halftone(img, (0, 1), 24, 8, (120, 20, 150), 120)
+    halftone(img, (1, 1), 24, 8, (120, 20, 150), 120)
+    raw = Image.open(os.path.join(RAW, "icon2_hero.png")).convert("RGBA").resize((S, S), Image.LANCZOS)
+    img.alpha_composite(white_halo(raw, 14, 130))
+    img.alpha_composite(ink_outline(raw, 7))
+    # La barre tremble, il transpire, ça brille
+    shake_lines(img, S * 0.06, S * 0.42, S * 0.2, 2, 9, -1)
+    shake_lines(img, S * 0.95, S * 0.4, S * 0.24, 2, 9, 1)
+    sweat(img, S * 0.36, S * 0.5, 70, 30)
+    sweat(img, S * 0.64, S * 0.47, 60, -32)
+    d = ImageDraw.Draw(img)
+    for sx, sy, r in ((0.17, 0.3, 36), (0.88, 0.22, 42), (0.08, 0.55, 22), (0.92, 0.6, 26)):
+        sparkle(d, S * sx, S * sy, r, (255, 255, 240, 255))
+    vignette(img, 0.3)
+    img.resize((512, 512), Image.LANCZOS).convert("RGB").save(os.path.join(OUT, "icon_godmogger.png"), optimize=True)
+
+
+def thumb_transform():
+    # Gauche : le Normie, fond gris-bleu triste ; droite : le GOD MOGGER, explosion dorée
+    sad = radial(W, H, (120, 135, 170), (40, 44, 72), center=(0.2, 0.5), reach=0.6)
+    win = radial(W, H, (255, 210, 80), (150, 25, 150), center=(0.68, 0.38), reach=0.55)
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(W * 0.42, 0), (W, 0), (W, H), (W * 0.34, H)], fill=255)
+    img = sad.copy()
+    img.paste(win, (0, 0), mask)
+    r = rays(W, H, (255, 245, 200), 60, count=24, center=(0.68, 0.38), fade=0.9)
+    r.putalpha(ImageChops.multiply(r.getchannel("A"), mask))
+    img.alpha_composite(r)
+    halftone(img, (0, 1), 30, 9, (25, 28, 50), 110)
+    halftone(img, (1, 0), 30, 9, (130, 30, 150), 90)
+    # Pluie sur le Normie
+    rnd = random.Random(4)
+    d = ImageDraw.Draw(img)
+    for _ in range(70):
+        x, y = rnd.uniform(0, W * 0.4), rnd.uniform(0, H)
+        if x < W * 0.42 - (y / H) * W * 0.08:
+            d.line([(x, y), (x - 10, y + 34)], fill=(200, 215, 240, 150), width=4)
+    # Bordure de la coupe : trait d'encre et liseré doré
+    d.line([(W * 0.42, 0), (W * 0.34, H)], fill=(*INK, 255), width=22)
+    d.line([(W * 0.42, 0), (W * 0.34, H)], fill=(*GOLD, 255), width=8)
+    raw = Image.open(os.path.join(RAW, "transform.png")).convert("RGBA").resize((W, H), Image.LANCZOS)
+    img.alpha_composite(white_halo(raw, 12, 110))
+    img.alpha_composite(ink_outline(raw, 6))
+    chevrons(img, W * 0.37, H * 0.9, 80, 3, GOLD)
+    sweat(img, W * 0.19, H * 0.44, 60, 30)
+    sweat(img, W * 0.275, H * 0.45, 50, -30)
+    sweat(img, W * 0.17, H * 0.56, 40, 50)
+    shake_lines(img, W * 0.12, H * 0.66, H * 0.06, 2, 7, -1)
+    shake_lines(img, W * 0.385, H * 0.6, H * 0.06, 2, 7, 1)
+    d = ImageDraw.Draw(img)
+    for sx, sy, rr in ((0.55, 0.12, 40), (0.95, 0.08, 46), (0.56, 0.6, 26), (0.97, 0.62, 30), (0.78, 0.06, 26)):
+        sparkle(d, W * sx, H * sy, rr, (255, 255, 240, 255))
+    vignette(img, 0.35)
+    img.convert("RGB").save(os.path.join(OUT, "thumb_progression.png"), optimize=True)
+
+
+def thumb_versus2(raw_name, out_name, right_inner, right_outer, accent, snow=False):
+    left = radial(W, H, (255, 130, 220), (110, 20, 150), center=(0.25, 0.42), reach=0.55)
+    right = radial(W, H, right_inner, right_outer, center=(0.75, 0.42), reach=0.6)
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(W * 0.56, 0), (W, 0), (W, H), (W * 0.46, H)], fill=255)
+    img = left.copy()
+    img.paste(right, (0, 0), mask)
+    img.alpha_composite(rays(W, H, (255, 245, 210), 55, count=26, center=(0.5, 0.36), fade=0.95))
+    halftone(img, (0, 1), 30, 9, (120, 20, 150), 100)
+    halftone(img, (1, 1), 30, 9, tuple(c // 2 for c in right_outer), 110)
+    burst(img, W * 0.5, H * 0.3, 260, 150, 12, GOLD, 10, rotate=0.1)
+    burst(img, W * 0.5, H * 0.3, 165, 95, 12, mix(GOLD, WHITE, 0.6), 0, rotate=0.35)
+    bolt(img, (W * 0.53, -20), (W * 0.5, H * 0.45), 30, mix(GOLD, WHITE, 0.3), INK, zig=5, seed=2)
+    bolt(img, (W * 0.5, H * 0.45), (W * 0.47, H + 30), 30, mix(GOLD, WHITE, 0.3), INK, zig=5, seed=7)
+    img.alpha_composite(glow(W, H, W * 0.75, H * 0.45, 380, accent, 120))
+    if snow:
+        rnd = random.Random(12)
+        d = ImageDraw.Draw(img)
+        for _ in range(120):
+            x, y, rr = rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(3, 10)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(255, 255, 255, rnd.randint(150, 235)))
+    raw = Image.open(os.path.join(RAW, raw_name)).convert("RGBA").resize((W, H), Image.LANCZOS)
+    img.alpha_composite(white_halo(raw, 12, 110))
+    img.alpha_composite(ink_outline(raw, 6))
+    sweat(img, W * 0.24, H * 0.36, 52, 30)
+    sweat(img, W * 0.4, H * 0.33, 46, -30)
+    d = ImageDraw.Draw(img)
+    for sx, sy, rr in ((0.06, 0.12, 40), (0.94, 0.08, 44), (0.04, 0.62, 26), (0.97, 0.66, 30)):
+        sparkle(d, W * sx, H * sy, rr, (255, 255, 240, 255))
+    vignette(img, 0.35)
+    img.convert("RGB").save(os.path.join(OUT, out_name), optimize=True)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    icon()
-    thumb_progression()
-    thumb_versus("versus_PumpGod.png", "thumb_versus_pumpgod.png", (255, 170, 60), (120, 30, 10), (255, 190, 60))
-    thumb_versus("versus_Santa.png", "thumb_versus_santa.png", (60, 170, 90), (10, 50, 30), (255, 80, 80), snow=True)
+    icon2()
+    thumb_transform()
+    thumb_versus2("versus2_PumpGod.png", "thumb_versus_pumpgod.png", (110, 210, 255), (20, 40, 130), (120, 220, 255))
+    thumb_versus2("versus2_Santa.png", "thumb_versus_santa.png", (120, 230, 140), (10, 90, 50), (255, 90, 90),
+                  snow=True)
     print("Page : icon_godmogger.png, thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png")
