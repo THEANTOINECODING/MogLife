@@ -1051,8 +1051,8 @@ def thumb_pumpgod6():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    icon6()
-    thumb_progression6()
-    thumb_santa6()
-    thumb_pumpgod6()
+    icon5()
+    thumb_progression5()
+    thumb_santa5()
+    thumb_pumpgod5()
     print("Page : icon_godmogger.png, thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png")

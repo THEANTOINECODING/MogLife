@@ -197,6 +197,9 @@ def tinted(mat, tint, stage, clean=True):
     return tinted_mats[key]
 
 
+LAST_POSE = {}  # matrices de la dernière pose (bras, placement) : le corps anatomique des vignettes les suit
+
+
 def place_stage(stage, origin, facing=0.0, pose="Rest", expression="Confident", items=(), scale=1.0, left_pose=None,
                 head_scale=1.0):
     """Copie le corps d'un stade (et ses objets de style) en origin, tourné de facing degrés autour de Z, posé"""
@@ -252,6 +255,7 @@ def place_stage(stage, origin, facing=0.0, pose="Rest", expression="Confident", 
         if p.get("hand"):
             # La main se replie au poignet vers la tête (poing contracté)
             hand = rot_about(fore @ J(side + "Wrist"), "Y", sign * p["hand"]) @ fore
+        LAST_POSE[side] = (upper, fore, hand)
         for o, part in made:
             if part == side + "UpperArm":
                 o.matrix_world = upper @ o.matrix_world
@@ -268,6 +272,7 @@ def place_stage(stage, origin, facing=0.0, pose="Rest", expression="Confident", 
                 o.matrix_world = grow @ o.matrix_world
     # Placement : origine du corps au sol en origin, tourné et mis à l'échelle
     place = Matrix.Translation(origin) @ Matrix.Rotation(math.radians(facing), 4, "Z") @ Matrix.Scale(scale, 4) @ Matrix.Translation(-base)
+    LAST_POSE.update(place=place, J=J, head=head_scale, base=Vector(base))
     for o, _ in made:
         o.matrix_world = place @ o.matrix_world
     return [o for o, _ in made]

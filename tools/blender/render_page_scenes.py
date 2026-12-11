@@ -24,6 +24,7 @@ if not os.path.exists(os.path.join(HERE, "render_page_art.py")):  # lancé par e
 _shots = os.environ.get("MOG_SHOTS")
 os.environ["MOG_SHOTS"] = ""  # on ne veut que les outils de render_page_art
 exec(open(os.path.join(HERE, "render_page_art.py"), encoding="utf-8").read())
+exec(open(os.path.join(HERE, "anatomy.py"), encoding="utf-8").read())
 os.environ["MOG_SHOTS"] = _shots or ""
 
 PX = int(os.environ.get("MOG_PX", "1920"))
@@ -303,10 +304,15 @@ def shout(objs, forward, size=1.0, open_=0.6):
 
 
 def hero(stage, origin, facing, pose, items=(), expression="Determined", head=1.3, legs=0.0, mouth=True,
-         left_pose=None):
+         left_pose=None, anat=None):
     objs = place_stage(stage, Vector(origin), facing=facing, pose=pose, items=items, expression=expression,
                        head_scale=head, left_pose=left_pose)
     bpy.context.view_layer.update()
+    if anat is None:
+        anat = stage == "GodMogger" and os.environ.get("MOG_ANATOMY", "1") == "1"
+    if anat:
+        anatomy(objs, stage)
+        bpy.context.view_layer.update()
     if legs:
         spread_legs(objs, stage, Vector(origin), facing, legs)
         bpy.context.view_layer.update()
@@ -318,7 +324,7 @@ def hero(stage, origin, facing, pose, items=(), expression="Determined", head=1.
         # Corps lissé (pas la tête ni le visage, qui sont collés dessus)
         for o in objs:
             n = o.name
-            if o.type == "MESH" and not any(k in n for k in ("Head", "Mouth", "Brow", "Eyes", "Hair", "Lip", "Teeth",
+            if o.type == "MESH" and not any(k in n for k in ("Anatomy", "Head", "Mouth", "Brow", "Eyes", "Hair", "Lip", "Teeth",
                                                                 "Tongue", "Inside")):
                 for p_ in o.data.polygons:
                     p_.use_smooth = True
@@ -1104,7 +1110,7 @@ SHOTS = {
     "santa6": shot_santa6,
     "pumpgod6": shot_pumpgod6,
 }
-V4 = "icon6,before6,after6,santa6,pumpgod6"
+V4 = "icon5,garage5,olympus5,santa5,pumpgod5"
 
 for shot in [s for s in (os.environ.get("MOG_SHOTS") or V4).split(",") if s and s != "none"]:
     SHOTS[shot]()
