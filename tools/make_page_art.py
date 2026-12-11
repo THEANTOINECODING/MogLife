@@ -2,7 +2,7 @@
 
 1. blender -b assets/blender/wardrobe.blend --python tools/blender/render_page_scenes.py   (MOG_INTERP=Linear)
 2. py -3 tools/make_page_art.py
-(Version actuelle : v4, quatre lieux du jeu, D154 ; les fonctions v1 à v3 restent pour mémoire.)
+(Version actuelle : v5, personnages détourés et effets 2D, D155 ; les fonctions v1 à v4 restent pour mémoire.)
 
 Entrée : assets/export/page/raw/*.png (fond transparent). Sortie : assets/export/page/
   icon_godmogger.png (512 x 512) ; thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png (1920 x 1080).
@@ -13,7 +13,7 @@ import math
 import os
 import random
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "..", "assets", "export", "page", "raw")
@@ -648,10 +648,288 @@ def thumb_pumpgod4():
             {"contrast": 1.08, "saturation": 1.25, "brightness": 1.0}, post, 0.35)
 
 
+# ------------------------------------------------------------------------------------------------ version 5
+# D155 : personnages détourés grâce au masque rendu par Blender (scene_<plan>_mask*.png) : fond assombri, aura de
+# flammes, éclairs, rayons et lignes de vitesse DERRIÈRE eux, contour d'encre net, puis les personnages par-dessus.
+
+
+def load5(name):
+    img = Image.open(os.path.join(RAW, f"scene_{name}.png")).convert("RGB")
+    mask = Image.open(os.path.join(RAW, f"scene_{name}_mask.png")).split()[-1]
+    boss_path = os.path.join(RAW, f"scene_{name}_mask_boss.png")
+    boss = Image.open(boss_path).split()[-1] if os.path.exists(boss_path) else None
+    return img, mask, boss
+
+
+def grow(mask, px):
+    """Masque élargi de px pixels (bords doux)"""
+    m = mask.point(lambda v: 255 if v > 100 else 0)
+    k = 2 * int(px) + 1
+    # MaxFilter est lent sur les grands noyaux : on réduit, on dilate, on agrandit
+    f = max(1, int(px // 6))
+    small = m.resize((m.width // f, m.height // f), Image.BILINEAR)
+    small = small.filter(ImageFilter.MaxFilter(max(3, (k // f) | 1)))
+    return small.resize(m.size, Image.BILINEAR).point(lambda v: 255 if v > 90 else 0).filter(ImageFilter.GaussianBlur(1.2))
+
+
+def add_light(base, layer_rgb, alpha):
+    """Ajoute une lumière (mode addition) avec un masque d'intensité"""
+    lit = Image.composite(layer_rgb, Image.new("RGB", base.size, (0, 0, 0)), alpha)
+    return ImageChops.add(base, lit)
+
+
+def background(img, subject, dark=0.72, sat=0.85, blur=0.0, tint=None):
+    """Assombrit et désature le fond (hors personnages) pour que les personnages sautent aux yeux ; tint : dégradé
+    (haut, bas) mêlé au fond"""
+    bg = ImageEnhance.Brightness(ImageEnhance.Color(img).enhance(sat)).enhance(dark)
+    if tint:
+        g = Image.new("RGB", (1, 256))
+        for y in range(256):
+            t = y / 255
+            g.putpixel((0, y), tuple(int(tint[0][i] * (1 - t) + tint[1][i] * t) for i in range(3)))
+        g = g.resize(img.size, Image.BILINEAR)
+        bg = ImageChops.overlay(bg, g) if len(tint) < 3 else Image.blend(bg, g, tint[2])
+    if blur:
+        bg = bg.filter(ImageFilter.GaussianBlur(blur))
+    return Image.composite(img, bg, subject.filter(ImageFilter.GaussianBlur(6)))
+
+
+def rays(size, center, color, count, seed, spread=1.0, length=1.6, width=0.035, power=1.0):
+    """Rayons de lumière qui partent d'un point (derrière un personnage)"""
+    w, h = size
+    rnd = random.Random(seed)
+    layer = Image.new("L", size, 0)
+    d = ImageDraw.Draw(layer)
+    cx, cy = center
+    for k in range(count):
+        a = (k + rnd.uniform(-0.3, 0.3)) / count * 2 * math.pi * spread - math.pi / 2 * (spread < 1)
+        wa = width * rnd.uniform(0.5, 1.4)
+        L = max(w, h) * length
+        p1 = (cx + math.cos(a - wa) * L, cy + math.sin(a - wa) * L)
+        p2 = (cx + math.cos(a + wa) * L, cy + math.sin(a + wa) * L)
+        d.polygon([(cx, cy), p1, p2], fill=int(rnd.uniform(90, 200)))
+    layer = layer.filter(ImageFilter.GaussianBlur(max(w, h) * 0.006))
+    # Plus fort près du centre
+    fall = Image.new("L", size, 0)
+    fd = ImageDraw.Draw(fall)
+    R = max(w, h) * 0.9
+    for r in range(int(R), 0, -int(R / 40)):
+        fd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=int(255 * min(1.0, power * (1 - r / R) ** 1.3)))
+    return Image.new("RGB", size, color), ImageChops.multiply(layer, fall)
+
+
+def focus_lines(size, center, inner, count, seed, alpha=150):
+    """Lignes de vitesse de manga qui convergent vers le sujet (sur le bord de l'image)"""
+    w, h = size
+    rnd = random.Random(seed)
+    layer = Image.new("L", size, 0)
+    d = ImageDraw.Draw(layer)
+    cx, cy = center
+    R = math.hypot(w, h)
+    for _ in range(count):
+        a = rnd.uniform(0, 2 * math.pi)
+        r0 = inner * rnd.uniform(1.0, 1.5)
+        wa = rnd.uniform(0.002, 0.008)
+        p0 = (cx + math.cos(a) * r0, cy + math.sin(a) * r0)
+        d.polygon([p0, (cx + math.cos(a - wa) * R, cy + math.sin(a - wa) * R),
+                   (cx + math.cos(a + wa) * R, cy + math.sin(a + wa) * R)], fill=alpha)
+    return layer.filter(ImageFilter.GaussianBlur(1.0))
+
+
+def aura(mask, size_px, seed, rise=1.0):
+    """Aura de flammes (façon super-pouvoir) : le contour du personnage étiré vers le haut en langues de feu"""
+    w, h = mask.size
+    rnd = random.Random(seed)
+    m = mask.point(lambda v: 255 if v > 100 else 0)
+    acc = Image.new("L", (w, h), 0)
+    steps = 10
+    for k in range(steps):
+        dy = int(size_px * rise * 2.2 * k / steps)
+        shifted = ImageChops.offset(m, 0, -dy)
+        if dy:
+            ImageDraw.Draw(shifted).rectangle((0, h - dy, w, h), fill=0)
+        acc = ImageChops.lighter(acc, shifted.point(lambda v, k=k: int(v * (1 - k / steps) ** 0.7)))
+    halo = acc.filter(ImageFilter.GaussianBlur(size_px * 0.55))
+    # Langues : bruit étiré en hauteur
+    nw, nh = max(8, w // int(size_px * 0.9)), max(4, h // int(size_px * 4))
+    noise = Image.new("L", (nw, nh))
+    noise.putdata([int(rnd.uniform(0, 255)) for _ in range(nw * nh)])
+    noise = noise.resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(size_px * 0.15))
+    noise = noise.point(lambda v: max(0, min(255, int((v - 70) * 2.0))))
+    tongues = ImageChops.multiply(halo.point(lambda v: min(255, v * 2)), noise)
+    a = ImageChops.lighter(tongues, halo.point(lambda v: int(v * 0.55)))
+    return a
+
+
+def apply_aura(img, mask, size_px, seed, outer, inner, strength=1.0):
+    a = aura(mask, size_px, seed)
+    a = a.point(lambda v: min(255, int(v * strength)))
+    img = add_light(img, Image.new("RGB", img.size, outer), a)
+    core = a.point(lambda v: max(0, min(255, int((v - 120) * 2.2))))
+    return add_light(img, Image.new("RGB", img.size, inner), core)
+
+
+def bolt(size, p0, p1, seed, jag=0.18, depth=6, branches=3):
+    """Éclair : déplacement du point milieu, avec branches ; renvoie la liste des segments"""
+    rnd = random.Random(seed)
+
+    def split(a, b, d):
+        if d == 0:
+            return [a, b]
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        nx, ny = -(b[1] - a[1]) / (L or 1), (b[0] - a[0]) / (L or 1)
+        off = rnd.uniform(-jag, jag) * L
+        m = (mx + nx * off, my + ny * off)
+        return split(a, m, d - 1)[:-1] + split(m, b, d - 1)
+
+    main = split(p0, p1, depth)
+    paths = [main]
+    for _ in range(branches):
+        i = rnd.randrange(len(main) // 4, len(main) * 3 // 4)
+        a = main[i]
+        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * rnd.uniform(0.2, 0.4)
+        ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0]) + rnd.uniform(-1.0, 1.0)
+        paths.append(split(a, (a[0] + math.cos(ang) * L, a[1] + math.sin(ang) * L), depth - 2))
+    return paths
+
+
+def draw_bolts(img, paths, color, width):
+    glow = Image.new("L", img.size, 0)
+    core = Image.new("L", img.size, 0)
+    dg, dc = ImageDraw.Draw(glow), ImageDraw.Draw(core)
+    for k, pts in enumerate(paths):
+        f = 1.0 if k == 0 else 0.55
+        dg.line(pts, fill=255, width=int(width * 3 * f), joint="curve")
+        dc.line(pts, fill=255, width=max(2, int(width * f)), joint="curve")
+    img = add_light(img, Image.new("RGB", img.size, color), glow.filter(ImageFilter.GaussianBlur(width * 4)))
+    img = add_light(img, Image.new("RGB", img.size, color), glow.filter(ImageFilter.GaussianBlur(width * 1.2)))
+    return add_light(img, Image.new("RGB", img.size, (255, 255, 255)), core.filter(ImageFilter.GaussianBlur(0.8)))
+
+
+def cutout(img, original, mask, ink_px, ink=INK, rim=None, rim_px=0):
+    """Contour d'encre net (et liseré lumineux) puis les personnages, nets, par-dessus les effets (la lueur des
+    effets est faite ici, avant de poser les personnages : elle ne déborde pas sur eux)"""
+    img = bloom(img, 240, 0.016, 0.5)
+    if rim:
+        big = grow(mask, ink_px + rim_px)
+        img = add_light(img, Image.new("RGB", img.size, rim), big.filter(ImageFilter.GaussianBlur(rim_px * 1.5)))
+        img.paste(Image.new("RGB", img.size, rim), mask=big)
+    img.paste(Image.new("RGB", img.size, ink), mask=grow(mask, ink_px))
+    m = mask.point(lambda v: 255 if v > 128 else int(v * 1.6) if v > 30 else 0)
+    img.paste(original, mask=m)
+    return img
+
+
+def finish5(img, out_name, size, vig=0.35, contrast=1.08, sat=1.18, bright=1.0, glow=(253, 0.15)):
+    img = bloom(img, glow[0], 0.016, glow[1])
+    img = grade(img, contrast, sat, bright).convert("RGBA")
+    vignette(img, vig)
+    img = img.convert("RGB")
+    if img.size != size:
+        img = img.resize(size, Image.LANCZOS)
+    img.save(os.path.join(OUT, out_name), optimize=True)
+    return img
+
+
+def icon5():
+    src, mask, _ = load5("icon5")
+    w, h = src.size
+    img = background(src, mask, 0.75, 0.8, tint=((40, 110, 255), (255, 170, 60)))
+    c = (w * 0.5, h * 0.36)
+    img = add_light(img, *rays(src.size, c, (255, 200, 90), 22, 3, power=0.55))
+    img = apply_aura(img, mask, w * 0.04, 7, (255, 140, 20), (255, 245, 190), 0.95)
+    img = cutout(img, src, mask, w * 0.011, rim=(255, 240, 190), rim_px=w * 0.006)
+    d = ImageDraw.Draw(img)
+    for sx, sy, r in ((0.13, 0.17, 0.04), (0.87, 0.14, 0.045), (0.9, 0.5, 0.025), (0.09, 0.52, 0.022)):
+        sparkle(d, w * sx, h * sy, w * r, (255, 255, 235, 255))
+    finish5(img, "icon_godmogger.png", (512, 512), 0.3, 1.1, 1.25)
+
+
+def thumb_progression5():
+    gar, gmask, _ = load5("garage5")
+    oly, omask, _ = load5("olympus5")
+    W_, H_ = W, H
+    # Gauche : garage terne et froid, le Normie détouré en fin contour
+    g = background(gar, gmask, 0.7, 0.55)
+    g = cutout(g, ImageEnhance.Color(gar).enhance(0.8), gmask, gar.width * 0.006)
+    g = grade(g, 1.05, 0.7, 1.05)
+    g = Image.blend(g, Image.new("RGB", g.size, (60, 80, 130)), 0.18)
+    gw, gh = g.size
+    g = g.crop((int(gw * 0.16), 0, int(gw * 0.16) + int(gw * 0.6), gh)).resize((int(W_ * 0.6), H_), Image.LANCZOS)
+    g = g.convert("RGBA")
+    for sx, sy, ang in ((0.62, 0.2, 30), (0.4, 0.26, -30), (0.66, 0.36, 20)):
+        sweat(g, g.width * sx, H_ * sy, int(W_ * 0.024), ang)
+    # Droite : soleil, aura dorée, rayons
+    ow, oh = oly.size
+    o = background(oly, omask, 0.75, 0.85, tint=((50, 120, 255), (255, 170, 60)))
+    o = add_light(o, *rays(oly.size, (ow * 0.5, oh * 0.3), (255, 200, 90), 26, 5, power=0.55))
+    o = apply_aura(o, omask, ow * 0.03, 11, (255, 140, 20), (255, 245, 190), 0.95)
+    o = cutout(o, oly, omask, ow * 0.007, rim=(255, 240, 190), rim_px=ow * 0.004)
+    o = o.crop((int(ow * 0.14), 0, int(ow * 0.86), oh)).resize((int(W_ * 0.72), H_), Image.LANCZOS)
+    img = Image.new("RGB", (W_, H_))
+    img.paste(o, (W_ - o.width, 0))
+    rnd = random.Random(8)
+    pts = []
+    for k in range(15):
+        y = H_ * k / 14
+        pts.append((W_ * (0.5 - 0.08 * (k / 14)) + rnd.uniform(-24, 24), y))
+    m = Image.new("L", (W_, H_), 0)
+    ImageDraw.Draw(m).polygon([(0, 0)] + pts + [(0, H_)], fill=255)
+    left = Image.new("RGB", (W_, H_))
+    left.paste(g.convert("RGB"), (0, 0))
+    img.paste(left, (0, 0), m)
+    edge = Image.new("L", (W_, H_), 0)
+    ImageDraw.Draw(edge).line(pts, fill=255, width=30, joint="curve")
+    img = add_light(img, Image.new("RGB", (W_, H_), (255, 190, 60)), edge.filter(ImageFilter.GaussianBlur(22)))
+    d = ImageDraw.Draw(img)
+    d.line(pts, fill=INK, width=16, joint="curve")
+    d.line(pts, fill=(255, 238, 170), width=7, joint="curve")
+    img = img.convert("RGBA")
+    chevrons(img, W_ * 0.4, H_ * 0.86, 92, 3, GOLD)
+    d = ImageDraw.Draw(img)
+    for sx, sy, r in ((0.6, 0.1, 0.02), (0.95, 0.1, 0.024), (0.84, 0.05, 0.015)):
+        sparkle(d, W_ * sx, H_ * sy, W_ * r, (255, 255, 235, 255))
+    finish5(img.convert("RGB"), "thumb_progression.png", (W_, H_), 0.3, 1.06, 1.12)
+
+
+def thumb_santa5():
+    src, mask, boss = load5("santa5")
+    w, h = src.size
+    hero = ImageChops.subtract(mask.point(lambda v: 255 if v > 100 else 0), boss.point(lambda v: 255 if v > 100 else 0))
+    img = background(src, mask, 0.7, 0.9)
+    fl = focus_lines(src.size, (w * 0.5, h * 0.45), w * 0.38, 150, 4, 110)
+    img = add_light(img, Image.new("RGB", src.size, (200, 225, 255)), fl)
+    img = apply_aura(img, boss, w * 0.03, 5, (255, 40, 40), (255, 220, 200), 1.1)
+    img = apply_aura(img, hero, w * 0.03, 9, (40, 220, 255), (230, 255, 255), 1.1)
+    for k, (a, b) in enumerate((((w * 0.42, h * 0.08), (w * 0.52, h * 0.62)), ((w * 0.5, h * 0.02), (w * 0.47, h * 0.5)))):
+        img = draw_bolts(img, bolt(src.size, a, b, 20 + k, branches=4), (120, 200, 255) if k else (255, 90, 80), w * 0.003)
+    img = cutout(img, src, mask, w * 0.006, rim=(255, 255, 255), rim_px=w * 0.002)
+    img = img.convert("RGBA")
+    sparks(img, w * 0.5, h * 0.4, w * 0.12, 30, 11, ((180, 220, 255), (255, 255, 255), (255, 200, 180)))
+    finish5(img.convert("RGB"), "thumb_versus_santa.png", (W, H), 0.38, 1.08, 1.2, 1.05)
+
+
+def thumb_pumpgod5():
+    src, mask, boss = load5("pumpgod5")
+    w, h = src.size
+    hero = ImageChops.subtract(mask.point(lambda v: 255 if v > 100 else 0), boss.point(lambda v: 255 if v > 100 else 0))
+    img = background(src, mask, 0.72, 0.95)
+    bb = boss.getbbox() or (0, 0, w, h)
+    c = ((bb[0] + bb[2]) / 2, bb[1] + (bb[3] - bb[1]) * 0.2)
+    img = add_light(img, *rays(src.size, c, (255, 190, 90), 30, 7, length=1.3, power=0.8))
+    img = apply_aura(img, boss, w * 0.035, 3, (200, 60, 255), (255, 210, 255), 1.1)
+    img = apply_aura(img, hero, w * 0.035, 13, (255, 130, 20), (255, 245, 190), 1.2)
+    img = cutout(img, src, mask, w * 0.006, rim=(255, 230, 180), rim_px=w * 0.002)
+    img = img.convert("RGBA")
+    sparks(img, w * 0.45, h * 0.6, w * 0.35, 120, 13)
+    finish5(img.convert("RGB"), "thumb_versus_pumpgod.png", (W, H), 0.38, 1.06, 1.15)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    icon4()
-    thumb_progression4()
-    thumb_santa4()
-    thumb_pumpgod4()
+    icon5()
+    thumb_progression5()
+    thumb_santa5()
+    thumb_pumpgod5()
     print("Page : icon_godmogger.png, thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png")

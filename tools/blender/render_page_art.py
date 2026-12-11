@@ -83,6 +83,8 @@ POSES = {
     "Press": {"upper": 98, "fore": 80, "twist": 8, "hand": -10},
     "PressHigh": {"upper": 128, "fore": 50, "twist": 6, "hand": -10},
     "Struggle": {"upper": 74, "fore": 66, "twist": 12, "hand": -10},
+    # Double biceps de vignette : bras à l'horizontale, avant-bras dressés un peu en arrière, poings serrés
+    "Biceps": {"upper": 94, "fore": 104, "twist": -16, "hand": 75},
 }
 
 
@@ -130,9 +132,9 @@ def tint_of(name, stage):
 exported_atlas = {}
 
 
-def tinted(mat, tint, stage):
+def tinted(mat, tint, stage, clean=True):
     """Matériau teint : l'atlas exporté pour le jeu (avec la transparence du voile) par-dessus la teinte"""
-    key = (mat.name, tint)
+    key = (mat.name, tint, clean)
     if key not in tinted_mats:
         m = mat.copy()
         nt = m.node_tree
@@ -147,7 +149,18 @@ def tinted(mat, tint, stage):
         mix.data_type = "RGBA"
         a_color = next(i for i in mix.inputs if i.identifier == "A_Color")
         a_color.default_value = TINTS[tint]
-        nt.links.new(tex.outputs["Alpha"], mix.inputs["Factor"])
+        noise = float(os.environ.get("MOG_SKIN_NOISE", "0.25")) if (tint == "Skin" and clean) else 1.0
+        if noise < 1.0:
+            # Atténue le grain de l'atlas (256 px) sur la peau : en gros plan il fait des taches
+            mul = nt.nodes.new("ShaderNodeMath")
+            mul.operation = "MULTIPLY"
+            mul.inputs[1].default_value = noise
+            nt.links.new(tex.outputs["Alpha"], mul.inputs[0])
+            nt.links.new(mul.outputs[0], mix.inputs["Factor"])
+            bsdf.inputs["Subsurface Weight"].default_value = 0.12
+            bsdf.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+        else:
+            nt.links.new(tex.outputs["Alpha"], mix.inputs["Factor"])
         nt.links.new(tex.outputs["Color"], mix.inputs["B"])
         nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
         bsdf.inputs["Roughness"].default_value = 0.38 if tint == "Skin" else 0.55  # peau huilée de culturiste
@@ -181,7 +194,7 @@ def place_stage(stage, origin, facing=0.0, pose="Rest", expression="Confident", 
             # Les objets du .blend portent un matériau d'aperçu (attaché à l'objet) : on met le nôtre à la place
             for slot in o.material_slots:
                 slot.link = "OBJECT"
-                slot.material = tinted(src.data.materials[0], tint, stage)
+                slot.material = tinted(src.data.materials[0], tint, stage, clean="Foot" not in name)
         scene.collection.objects.link(o)
         o.hide_render = False
         o.hide_viewport = False

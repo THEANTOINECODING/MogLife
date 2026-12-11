@@ -175,6 +175,7 @@ def look_setup(samples=None):
     scene.cycles.max_bounces = 6
     scene.view_settings.exposure = float(os.environ.get("MOG_EXPOSURE", "-0.55"))
     scene.view_settings.view_transform = os.environ.get("MOG_VIEW", "Standard")
+    scene.render.use_freestyle = os.environ.get("MOG_LINES", "0") == "1"  # v5 : contour net fait en 2D (masque)
 
 
 def arena(floor_tint=None):
@@ -319,6 +320,54 @@ def finish(name, w, h):
     scene.render.filepath = os.path.join(OUT, "scene_" + name + ".png")
     bpy.ops.render.render(write_still=True)
     print("Scene:", scene.render.filepath)
+    if os.environ.get("MOG_MASK", "1") == "1":
+        mask_pass(name)
+
+
+def tag(objs, group):
+    for o in objs:
+        o["mask"] = group
+
+
+def mask_pass(name):
+    """Masque des personnages (blanc sur transparent), même cadrage et même flou : contour, aura et effets en 2D"""
+    hidden = []
+    for o in scene.objects:
+        if o.hide_render:
+            continue
+        cols = set(o.users_collection)
+        if o.type != "MESH" or DECOR in cols or NO_INK in cols:
+            o.hide_render = True
+            hidden.append(o)
+    world, samples, transparent = scene.world, scene.cycles.samples, scene.render.film_transparent
+    blank = bpy.data.worlds.new("MaskWorld")
+    scene.world = blank
+    white = bpy.data.materials.get("MaskWhite") or emissive("MaskWhite", (1, 1, 1, 1), 1.0)
+    vl = bpy.context.view_layer
+    vl.material_override = white
+    scene.render.film_transparent = True
+    scene.cycles.samples = 12
+    scene.cycles.use_denoising = False
+    use_fs = scene.render.use_freestyle
+    scene.render.use_freestyle = False
+    scene.render.filepath = os.path.join(OUT, "scene_" + name + "_mask.png")
+    bpy.ops.render.render(write_still=True)
+    print("Mask:", scene.render.filepath)
+    groups = sorted({o["mask"] for o in scene.objects if not o.hide_render and "mask" in o})
+    for g in groups:
+        others = [o for o in scene.objects if not o.hide_render and o.get("mask") != g]
+        for o in others:
+            o.hide_render = True
+        scene.render.filepath = os.path.join(OUT, "scene_" + name + "_mask_" + g + ".png")
+        bpy.ops.render.render(write_still=True)
+        for o in others:
+            o.hide_render = False
+    vl.material_override = None
+    scene.world, scene.cycles.samples, scene.render.film_transparent = world, samples, transparent
+    scene.cycles.use_denoising = True
+    scene.render.use_freestyle = use_fs
+    for o in hidden:
+        o.hide_render = False
 
 
 def reset():
@@ -612,7 +661,7 @@ def halo(center, radius, facing_dir):
 
 def day_look():
     look_setup()
-    scene.view_settings.exposure = float(os.environ.get("MOG_EXPOSURE_DAY", "-0.7"))
+    scene.view_settings.exposure = float(os.environ.get("MOG_EXPOSURE_DAY", "-0.5"))
 
 
 def shot_icon4():
@@ -656,6 +705,9 @@ def shot_garage():
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.35, location=(0.5, 3, 10.2))
     b = bpy.context.active_object
     b.data.materials.append(emissive("Bulb", srgb(255, 200, 120), 40))
+    for c in b.users_collection:
+        c.objects.unlink(b)
+    DECOR.objects.link(b)
     point("BulbLight", (0.5, 3, 9.6), 2600, (1.0, 0.72, 0.42), 0.3)
     light("Door", (-2, -16, 7), 2200, 14, (0.55, 0.65, 1.0), (-1, 2, 3))
     cam.location = Vector((2.2, -13, 3.4))
@@ -750,6 +802,152 @@ def shot_pumpgod4():
     finish("pumpgod4", PX, PX * 9 // 16)
 
 
+# ------------------------------------------------------------------------------------- version 5 (D155)
+# Personnages bien plus grands dans le cadre, vraie pose double biceps, peau sans grain, sans contour Freestyle
+# (contour net, aura et effets ajoutés en 2D grâce au masque des personnages : make_page_art.py).
+def village(kit):
+    put(kit, group(kit, "Season_Plaza"), (0, 6, 0))
+    put(kit, group(kit, "Season_SantaStage"), (6, 26, 0), 180)
+    put(kit, group(kit, "Season_GiantTree"), (-14, 34, 0))
+    for name, pos, rz in (("Season_ChaletCocoa", (-22, 16, 0), 60), ("Season_ChaletCookies", (24, 14, 0), -60),
+                          ("Season_PineC", (-32, 30, 0), 0), ("Season_PineA", (32, 36, 0), 0),
+                          ("Season_PineB", (-8, 46, 0), 0), ("Season_PineB", (18, 48, 0), 40),
+                          ("Season_Lantern", (-10, 6, 0), 0), ("Season_Lantern", (12, 7, 0), 0),
+                          ("Season_GiftsA", (-7, 10, 0), 20), ("Season_GiftsB", (10, 12, 0), -30),
+                          ("Season_Snowman", (-15, 14, 0), 30), ("Season_Sleigh", (17, 20, 0), -50)):
+        put(kit, group(kit, name), pos, rz)
+    for pos in ((-10, 6, 8.6), (12, 7, 8.6)):
+        point("Lantern", pos, 900, (1.0, 0.72, 0.4), 0.4)
+    for pos in ((-22, 16, 4), (24, 14, 4)):
+        point("Chalet", pos, 3000, (1.0, 0.6, 0.3), 1.0)
+    plane(500, -0.05, srgb(236, 242, 252), 0.75, "SnowGround")
+
+
+def shot_icon5():
+    """Icône : gros plan du GOD MOGGER qui crie en double biceps, les Colosses dorés flous derrière, plein soleil"""
+    reset()
+    day_look()
+    sky((0.06, 0.24, 0.92), (0.5, 0.75, 1.0), 0.9)
+    kit = import_kit("Props_StatueWall.fbx")
+    plane(400, 0, srgb(214, 196, 168), 0.5)
+    colossi(kit, 40, 0, 34, ("Colossus_Torch", "Colossus_Flex", "Colossus_Scepter"))
+    hero("GodMogger", (0, 0, 0), -8, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=8)
+    sun((0.3, -0.55, -0.75), 3.0, (1.0, 0.85, 0.6), 3)  # contre-jour : les Colosses dans l'ombre bleue
+    spot("Key", (-5, -12, 12), (0, 0, 7), 26000, (1.0, 0.92, 0.82), 30, 0.7, 1.5)
+    light("Fill", (6, -10, 4), 1500, 10, (0.75, 0.85, 1.0), (0, 0, 7))
+    spot("RimL", (-8, 7, 10), (0, 0, 7), 40000, (1.0, 0.78, 0.35), 25, 0.5, 0.6)
+    spot("RimR", (8, 7, 10), (0, 0, 7), 40000, (1.0, 0.78, 0.35), 25, 0.5, 0.6)
+    cam.location = Vector((0.5, -7.8, 5.4))
+    cinema((0, 0, 7.7), 8.0, 2.2, 28)
+    scene.view_settings.exposure = -0.85
+    finish("icon5", int(PX * 0.6), int(PX * 0.6))
+
+
+def shot_garage5():
+    """Avant : le Normie, minuscule et en sueur, écrasé par une barre dans le garage de maman"""
+    reset()
+    look_setup()
+    sky((0.02, 0.03, 0.06), (0.05, 0.06, 0.1), 0.6, haze=0.03)
+    prop(PROPS, "Garage_Interior", (0, 6, 0), 0)
+    for name, pos, rz in (("Garage_Workbench", (-8.5, 13, 0), 0), ("Garage_Fridge", (6.5, 12.5, 0), 0),
+                          ("Garage_WashingMachine", (3.5, 13, 0), 0), ("Garage_BoxStack", (-9, 7, 0), 20),
+                          ("Garage_Tire", (-4.5, 13.5, 0), 8), ("Garage_PizzaBoxes", (3, 2, 0), 30),
+                          ("WatermelonDumbbell", (-4, -1, 0), 70)):
+        prop(PROPS, name, pos, rz)
+    normie = hero("Normie", (0, 0, 0), 10, "Struggle", (), "Nervous", head=1.35, legs=5, mouth=False)
+    r, l = hand_points(normie)
+    back = Vector((0, 0.9, 0.1))
+    normie += barbell(r + back, l + back, 7, 0.1, [(0.75, 0.25)], 1.8)
+    lean = rot_about(Vector((0, 0, 0)), "Y", -10)
+    for o in normie:
+        o.matrix_world = lean @ o.matrix_world
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.35, location=(0.5, 3, 10.2))
+    b = bpy.context.active_object
+    b.data.materials.append(emissive("Bulb", srgb(255, 200, 120), 40))
+    for c in b.users_collection:
+        c.objects.unlink(b)
+    DECOR.objects.link(b)
+    point("BulbLight", (0.5, 3, 9.6), 2600, (1.0, 0.72, 0.42), 0.3)
+    light("Door", (-2, -16, 7), 2200, 14, (0.55, 0.65, 1.0), (0, 2, 3))
+    spot("Rim", (4, 8, 9), (0, 0, 4), 9000, (0.6, 0.75, 1.0), 30, 0.5, 0.8)
+    cam.location = Vector((1.0, -8.8, 3.6))
+    cinema((0, 0, 4.3), 9.0, 2.4, 26)
+    finish("garage5", PX, PX * 9 // 16)
+
+
+def shot_olympus5():
+    """Après : le GOD MOGGER soulève la barre géante dorée au pied des Colosses, contre-plongée, plein soleil"""
+    reset()
+    day_look()
+    sky((0.1, 0.3, 0.95), (0.98, 0.82, 0.55), 0.75)
+    kit = import_kit("Props_StatueWall.fbx")
+    plane(400, 0, srgb(214, 196, 168), 0.5)
+    colossi(kit, 36, 0, 34, ("Colossus_Atlas", "Colossus_Flex", "Colossus_Torch"))
+    god = hero("GodMogger", (0, 0, 0), -10, "Press", HERO_ITEMS, "Determined", head=1.35, legs=12)
+    r, l = hand_points(god)
+    barbell(r, l, 15, 0.22, [(2.2, 0.7), (1.85, 0.6), (1.5, 0.5)], 1.2, gold=True)
+    sun((-0.3, -0.55, -0.75), 3.2, (1.0, 0.85, 0.6), 3)
+    spot("Key", (-5, -12, 10), (0, 0, 7), 22000, (1.0, 0.92, 0.82), 30, 0.7, 1.5)
+    spot("RimL", (-9, 8, 10), (0, 0, 8), 36000, (1.0, 0.75, 0.35), 25, 0.5, 0.6)
+    spot("RimR", (9, 8, 10), (0, 0, 8), 36000, (1.0, 0.75, 0.35), 25, 0.5, 0.6)
+    cam.location = Vector((0.4, -13.5, 1.6))
+    cinema((0, 0, 8.6), 13.5, 3.0, 22)
+    scene.view_settings.exposure = -0.7
+    finish("olympus5", PX, PX * 9 // 16)
+
+
+def shot_santa5():
+    """Swole Santa : face-à-face de trois quarts dans le village de Noël la nuit ; Santa géant, les deux crient"""
+    reset()
+    look_setup()
+    sky((0.01, 0.02, 0.07), (0.06, 0.1, 0.22), 1.0, haze=0.006)
+    village(import_kit("Props_Season.fbx", "Season_Palette.png"))
+    hero("GodMogger", (-4.6, -1.5, 0), 34, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=10)
+    b = place_boss("Santa", Vector((4.4, 2.5, 0)), facing=-30, height=13.5)
+    tag(b, "boss")
+    pose_boss(b, 72, 120, 0)
+    smooth([o for o in b if o.type == "MESH"])
+    sun((0.4, 0.6, -0.7), 0.3, (0.55, 0.7, 1.0), 2)
+    spot("SantaKey", (8, -14, 16), (4.4, 2.5, 8), 40000, (1.0, 0.85, 0.7), 30, 0.7, 1.4)
+    spot("SantaRim", (12, 14, 12), (4.4, 2.5, 8), 45000, (1.0, 0.3, 0.25), 28, 0.5, 0.8)
+    spot("HeroKey", (-9, -14, 12), (-4.6, -1.5, 6), 24000, (0.85, 0.92, 1.0), 30, 0.7, 1.4)
+    spot("HeroRim", (-14, 8, 10), (-4.6, -1.5, 6), 30000, (0.3, 1.0, 0.5), 28, 0.5, 0.8)
+    spot("Mid", (0, 10, 14), (0, 0, 6), 25000, (0.6, 0.8, 1.0), 30, 0.5, 0.8)
+    light("LowFill", (0, -12, 2), 3000, 12, (0.85, 0.88, 1.0), (0, 0, 4))
+    light("SantaFill", (12, -8, 6), 2500, 10, (1.0, 0.85, 0.75), (4.4, 2.5, 8))
+    snowfall(320, 5, (-26, 26), (-6, 30), (0.3, 22))
+    cam.location = Vector((0, -18.5, 3.0))
+    cinema((0, 1, 7.6), 19, 3.0, 26)
+    finish("santa5", PX, PX * 9 // 16)
+
+
+def shot_pumpgod5():
+    """Dieu du Pump : Colisée au crépuscule, le boss géant flotte avec son halo, le joueur au premier plan"""
+    reset()
+    look_setup()
+    sky((0.45, 0.12, 0.35), (1.0, 0.5, 0.18), 2.2, haze=0.004)
+    arena()
+    for x in (-11, 11):
+        prop(ARENA, "Colosseum_Brazier", (x, 4, 0))
+        fire((x, 4, 3.7), 1.1, seed=int(x))
+    hero("GodMogger", (-3.6, -6.5, 0), 14, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=12)
+    b = place_boss("PumpGod", Vector((4.2, 9, 3.5)), facing=-16, height=17)
+    tag(b, "boss")
+    pose_boss(b, 42, 96, 0)
+    smooth([o for o in b if o.type == "MESH"])
+    head = head_of(b) or Vector((4.2, 9, 18))
+    halo(head + Vector((0, 1.6, 0.6)), 4.2, (0, -1, 0))
+    sun((0.1, -0.9, -0.22), 3.2, (1.0, 0.55, 0.25), 4)
+    spot("HeroKey", (-9, -19, 10), (-3.6, -6.5, 6), 22000, (1.0, 0.88, 0.75), 30, 0.6, 1.2)
+    spot("HeroRimL", (-14, 2, 10), (-3.6, -6.5, 7), 26000, (1.0, 0.55, 0.2), 28, 0.5, 1.0)
+    spot("HeroRimR", (8, 2, 10), (-3.6, -6.5, 7), 26000, (0.95, 0.4, 0.8), 28, 0.5, 1.0)
+    spot("BossUnder", (4, 1, 1), (4.2, 9, 14), 40000, (1.0, 0.6, 0.25), 40, 0.6, 1.0)
+    spot("BossKey", (-6, -8, 24), (4.2, 9, 14), 55000, (1.0, 0.8, 0.6), 30, 0.6, 1.2)
+    cam.location = Vector((0.0, -18.5, 1.6))
+    cinema((0.8, 0, 9.0), 12.5, 3.2, 22)
+    finish("pumpgod5", PX, PX * 9 // 16)
+
+
 SHOTS = {
     "icon": shot_icon,
     "transform": shot_transform,
@@ -762,8 +960,13 @@ SHOTS = {
     "olympus": shot_olympus,
     "santa4": shot_santa4,
     "pumpgod4": shot_pumpgod4,
+    "icon5": shot_icon5,
+    "garage5": shot_garage5,
+    "olympus5": shot_olympus5,
+    "santa5": shot_santa5,
+    "pumpgod5": shot_pumpgod5,
 }
-V4 = "icon4,garage,olympus,santa4,pumpgod4"
+V4 = "icon5,garage5,olympus5,santa5,pumpgod5"
 
 for shot in [s for s in (os.environ.get("MOG_SHOTS") or V4).split(",") if s and s != "none"]:
     SHOTS[shot]()
