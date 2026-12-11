@@ -2,6 +2,13 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-12-11 — Icône et vignettes en vraies scènes 3D façon cinéma
+
+- **D153 — Icône et 3 vignettes refaites une 3e fois (v3), en scènes 3D éclairées comme au cinéma.** Antoine trouvait la v2 « encore très mauvaise, peu attrayante et peu qualitative » et rejetait tout (personnages, fonds, composition, rendu) ; il a choisi « scène 3D cinéma ».
+  - **Scènes** (`tools/blender/render_page_scenes.py`, réutilise les outils de `render_page_art.py`) : l'arène du Colisée du jeu (`colosseum.blend` : sol à l'emblème, tribunes et foule en arc), la nuit, brume volumétrique où passent des projecteurs colorés, braseros allumés (flammes et lumière orange), profondeur de champ (foule floue), Cycles. Fini les fonds 2D à rayons.
+  - **Personnages** : jambes écartées (posture de force), tête grossie, grande bouche ouverte qui crie collée au visage (le GOD MOGGER), boss lissés et posés par leurs os.
+  - **Finition** (`make_page_art.py`, `finish_v3`) : halo lumineux sur les lumières fortes, contraste et couleurs, voile froid sur le Normie et doré sur le GOD MOGGER, étincelles, choc d'énergie entre les adversaires. Toujours sans texte, mêmes fichiers et même ordre (LANCEMENT.md étape 4). D152 (v2) est remplacée.
+
 ## 2026-12-11 — Icône et vignettes refaites d'après les jeux Roblox qui marchent
 
 - **D152 — Icône et 3 vignettes refaites (v2), modelées sur les vignettes des jeux en tête des classements.** Antoine trouvait les v1 « complètement nulles ».

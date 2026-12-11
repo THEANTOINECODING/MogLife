@@ -1,7 +1,8 @@
 """Icône et vignettes de la page du jeu (sans texte), à partir des rendus 3D de Blender.
 
-1. blender -b assets/blender/wardrobe.blend --python tools/blender/render_page_art.py
+1. blender -b assets/blender/wardrobe.blend --python tools/blender/render_page_scenes.py   (MOG_INTERP=Linear)
 2. py -3 tools/make_page_art.py
+(Version actuelle : v3, scènes 3D « cinéma », D153 ; les fonctions v1 et v2 restent pour mémoire.)
 
 Entrée : assets/export/page/raw/*.png (fond transparent). Sortie : assets/export/page/
   icon_godmogger.png (512 x 512) ; thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png (1920 x 1080).
@@ -439,11 +440,123 @@ def thumb_versus2(raw_name, out_name, right_inner, right_outer, accent, snow=Fal
     img.convert("RGB").save(os.path.join(OUT, out_name), optimize=True)
 
 
+# ------------------------------------------------------------------------------------------------ version 3
+# Vraies scènes 3D (tools/blender/render_page_scenes.py : arène du jeu la nuit, projecteurs, brume, flou) ; ici on
+# ne fait que la finition « cinéma » : halo lumineux (bloom), contraste, couleurs, étincelles, vignettage.
+from PIL import ImageEnhance  # noqa: E402
+
+
+def bloom(img, threshold=246, radius=0.018, strength=0.55):
+    w, h = img.size
+    gray = img.convert("L").point(lambda v: 255 if v > threshold else int(v * (v / 255) ** 24))
+    bright = Image.composite(img.convert("RGB"), Image.new("RGB", img.size, (0, 0, 0)), gray)
+    glow1 = bright.filter(ImageFilter.GaussianBlur(max(w, h) * radius))
+    glow2 = bright.filter(ImageFilter.GaussianBlur(max(w, h) * radius * 3))
+    out = ImageChops.add(img.convert("RGB"), glow1.point(lambda v: int(v * strength)))
+    return ImageChops.add(out, glow2.point(lambda v: int(v * strength * 0.6)))
+
+
+def grade(img, contrast=1.1, saturation=1.22, brightness=0.97):
+    img = ImageEnhance.Contrast(img).enhance(contrast)
+    img = ImageEnhance.Color(img).enhance(saturation)
+    return ImageEnhance.Brightness(img).enhance(brightness)
+
+
+def tint(img, color, alpha, box=None, feather=0.0):
+    """Voile de couleur (ombres froides ou chaudes) sur tout ou partie de l'image"""
+    w, h = img.size
+    layer = Image.new("RGBA", (w, h), (*color, 0))
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).rectangle(box or [0, 0, w, h], fill=alpha)
+    if feather:
+        m = m.filter(ImageFilter.GaussianBlur(feather))
+    layer.putalpha(m)
+    base = img.convert("RGBA")
+    blended = ImageChops.soft_light(base.convert("RGB"), Image.new("RGB", (w, h), color)).convert("RGBA")
+    base.paste(blended, (0, 0), m)
+    return base
+
+
+def sparks(img, cx, cy, spread, count, seed, colors=((255, 220, 120), (255, 160, 60), (255, 255, 230))):
+    """Étincelles et braises qui volent (traits lumineux flous)"""
+    w, h = img.size
+    rnd = random.Random(seed)
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for _ in range(count):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = abs(rnd.gauss(0, spread))
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a) * 0.7
+        ln = rnd.uniform(4, 22) * w / 1920
+        col = rnd.choice(colors)
+        d.line([(x, y), (x + ln * math.cos(a), y + ln * math.sin(a))], fill=(*col, rnd.randint(160, 255)),
+               width=max(2, int(rnd.uniform(2, 5) * w / 1920)))
+    glow_ = layer.filter(ImageFilter.GaussianBlur(6 * w / 1920))
+    img.alpha_composite(glow_)
+    img.alpha_composite(glow_)
+    img.alpha_composite(layer)
+
+
+def clash(img, cx, cy, r, color):
+    """Choc d'énergie entre deux adversaires : cœur blanc, halo coloré, rayons fins"""
+    w, h = img.size
+    img.alpha_composite(glow(w, h, cx, cy, r * 2.0, color, 110))
+    img.alpha_composite(glow(w, h, cx, cy, r * 0.6, (255, 250, 230), 200))
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rnd = random.Random(9)
+    for _ in range(26):
+        a = rnd.uniform(0, 2 * math.pi)
+        l1 = r * rnd.uniform(1.6, 3.6)
+        d.line([(cx + r * 0.3 * math.cos(a), cy + r * 0.3 * math.sin(a)), (cx + l1 * math.cos(a), cy + l1 * math.sin(a))],
+               fill=(255, 250, 220, 200), width=max(2, int(4 * w / 1920)))
+    img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(2)))
+
+
+def finish_v3(name, size, out_name, post=None, bloom_args=None, grade_args=None, square=None):
+    img = Image.open(os.path.join(RAW, "scene_" + name + ".png")).convert("RGB")
+    img = bloom(img, **(bloom_args or {}))
+    img = grade(img, **(grade_args or {})).convert("RGBA")
+    if post:
+        img = post(img) or img
+    vignette(img, 0.45)
+    img = img.convert("RGB").resize(size, Image.LANCZOS)
+    img.save(os.path.join(OUT, out_name), optimize=True)
+
+
+def post_icon(img):
+    w, h = img.size
+    sparks(img, w * 0.5, h * 0.35, w * 0.35, 90, 2)
+    for sx, sy, r in ((0.15, 0.2, 0.03), (0.86, 0.14, 0.035), (0.92, 0.48, 0.02)):
+        sparkle(ImageDraw.Draw(img), w * sx, h * sy, w * r, (255, 255, 235, 255))
+
+
+def post_transform(img):
+    w, h = img.size
+    img = tint(img, (60, 90, 170), 150, [0, 0, int(w * 0.4), h], feather=w * 0.08)  # le Normie, dans le froid
+    img = tint(img, (255, 170, 60), 50, [int(w * 0.48), 0, w, h], feather=w * 0.08)  # le GOD MOGGER, dans l'or
+    sparks(img, w * 0.66, h * 0.3, w * 0.22, 120, 4)
+    d = ImageDraw.Draw(img)
+    for sx, sy, r in ((0.58, 0.1, 0.018), (0.93, 0.08, 0.022), (0.8, 0.04, 0.014)):
+        sparkle(d, w * sx, h * sy, w * r, (255, 255, 235, 255))
+    sweat(img, w * 0.375, h * 0.4, int(w * 0.024), -30)
+    sweat(img, w * 0.29, h * 0.42, int(w * 0.02), 30)
+    return img
+
+
+def post_versus(color):
+    def run(img):
+        w, h = img.size
+        clash(img, w * 0.5, h * 0.36, w * 0.025, color)
+        sparks(img, w * 0.5, h * 0.36, w * 0.09, 110, 6)
+        return img
+    return run
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    icon2()
-    thumb_transform()
-    thumb_versus2("versus2_PumpGod.png", "thumb_versus_pumpgod.png", (110, 210, 255), (20, 40, 130), (120, 220, 255))
-    thumb_versus2("versus2_Santa.png", "thumb_versus_santa.png", (120, 230, 140), (10, 90, 50), (255, 90, 90),
-                  snow=True)
+    finish_v3("icon", (512, 512), "icon_godmogger.png", post_icon)
+    finish_v3("transform", (W, H), "thumb_progression.png", post_transform)
+    finish_v3("versus_Santa", (W, H), "thumb_versus_santa.png", post_versus((120, 255, 160)))
+    finish_v3("versus_PumpGod", (W, H), "thumb_versus_pumpgod.png", post_versus((120, 200, 255)))
     print("Page : icon_godmogger.png, thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png")
