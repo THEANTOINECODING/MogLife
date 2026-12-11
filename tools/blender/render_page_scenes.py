@@ -15,6 +15,9 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix
 
+# Corps des vignettes (D156) : peau bronzée et huilée, creux des muscles marqués
+for _k, _v in (("MOG_OIL", "0.5"), ("MOG_CAVITY", "1"), ("MOG_SKIN_RGB", "214,140,96"), ("MOG_INTERP", "Linear")):
+    os.environ.setdefault(_k, _v)
 HERE = os.path.dirname(os.path.abspath(__file__))
 if not os.path.exists(os.path.join(HERE, "render_page_art.py")):  # lancé par exec() depuis un autre script
     HERE = r"C:\Users\antoi\Documents\MogLife\tools\blender"
@@ -291,7 +294,7 @@ def shout(objs, forward, size=1.0, open_=0.6):
     h = width * open_
     shape("MouthLip", width * 1.14, h * 1.12, width * 0.1, flat("Lip", srgb(29, 20, 48)), 0.012, dy=width * 0.04)
     shape("MouthInside", width, h, width * 0.06, flat("Inside", srgb(90, 14, 30)), 0.02)
-    shape("MouthTeeth", width * 0.9, width * 0.13, width * 0.05, flat("Teeth", srgb(255, 252, 240), 0.3), 0.028,
+    shape("MouthTeeth", width * 0.9, width * 0.13, width * 0.05, emissive("Teeth", srgb(255, 252, 240), 0.5), 0.028,
           dy=-width * 0.02, bottom_round=False)
     shape("MouthTongue", width * 0.6, h * 0.34, width * 0.05, flat("Tongue", srgb(235, 90, 110), 0.4), 0.026,
           dy=-h * 0.62)
@@ -310,6 +313,17 @@ def hero(stage, origin, facing, pose, items=(), expression="Determined", head=1.
     if mouth:
         fwd = Matrix.Rotation(math.radians(facing), 4, "Z") @ Vector((0, -1, 0))
         shout(objs, fwd)
+    sub = int(os.environ.get("MOG_SUBDIV", "1"))
+    if sub:
+        # Corps lissé (pas la tête ni le visage, qui sont collés dessus)
+        for o in objs:
+            n = o.name
+            if o.type == "MESH" and not any(k in n for k in ("Head", "Mouth", "Brow", "Eyes", "Hair", "Lip", "Teeth",
+                                                                "Tongue", "Inside")):
+                for p_ in o.data.polygons:
+                    p_.use_smooth = True
+                m = o.modifiers.new("Sub", "SUBSURF")
+                m.levels = m.render_levels = sub
     return objs
 
 
@@ -948,6 +962,125 @@ def shot_pumpgod5():
     finish("pumpgod5", PX, PX * 9 // 16)
 
 
+# ------------------------------------------------------------------------------------- version 6 (D156)
+# D'après les vignettes de musculation qui marchent sur Roblox : un seul message par image, fonds clairs et
+# lumineux, corps bronzés et huilés aux muscles bien dessinés, personnages énormes dans le cadre.
+def shot_icon6():
+    """Icône : gros plan du GOD MOGGER qui crie en double biceps devant les Colosses dorés, ciel bleu"""
+    reset()
+    day_look()
+    sky((0.05, 0.3, 1.0), (0.55, 0.8, 1.0), 1.0)
+    kit = import_kit("Props_StatueWall.fbx")
+    plane(400, 0, srgb(214, 196, 168), 0.5)
+    colossi(kit, 85, 0, 34, ("Colossus_Torch", "Colossus_Flex", "Colossus_Scepter"))
+    hero("GodMogger", (0, 0, 0), -12, "Biceps", HERO_ITEMS, "Determined", head=1.5, legs=8)
+    sun((0.45, 0.75, -0.5), 2.6, (1.0, 0.9, 0.75), 3)
+    spot("Key", (-7, -11, 13), (0, 0, 7.5), 22000, (1.0, 0.94, 0.86), 30, 0.25, 0.5)
+    light("Fill", (7, -10, 5), 1200, 10, (0.75, 0.85, 1.0), (0, 0, 7))
+    spot("RimL", (-9, 7, 10), (0, 0, 7.5), 50000, (0.7, 0.85, 1.0), 30, 0.2, 0.3)
+    spot("RimR", (9, 7, 10), (0, 0, 7.5), 50000, (1.0, 0.8, 0.45), 30, 0.2, 0.3)
+    cam.location = Vector((1.6, -12.5, 7.2))
+    cinema((0, 0, 7.9), 12.6, 2.8, 42)
+    scene.view_settings.exposure = -0.95
+    finish("icon6", int(PX * 0.6), int(PX * 0.6))
+
+
+def shot_before6():
+    """Jour 1 : le Normie tente une double biceps dans le garage de maman, sous l'ampoule (même cadrage qu'après)"""
+    reset()
+    look_setup()
+    sky((0.02, 0.03, 0.06), (0.05, 0.06, 0.1), 0.6, haze=0.02)
+    prop(PROPS, "Garage_Interior", (0, 6, 0), 0)
+    for name, pos, rz in (("Garage_Workbench", (-8.5, 13, 0), 0), ("Garage_Fridge", (6.5, 12.5, 0), 0),
+                          ("Garage_WashingMachine", (3.5, 13, 0), 0), ("Garage_BoxStack", (-9, 7, 0), 20),
+                          ("Garage_Tire", (-4.5, 13.5, 0), 8), ("WatermelonDumbbell", (-3.5, 2.5, 0), 70)):
+        prop(PROPS, name, pos, rz)
+    hero("Normie", (0, 0, 0), 8, "Biceps", (), "Nervous", head=1.3, legs=3, mouth=False)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.35, location=(0.5, 3, 10.2))
+    b = bpy.context.active_object
+    b.data.materials.append(emissive("Bulb", srgb(255, 200, 120), 40))
+    for c in b.users_collection:
+        c.objects.unlink(b)
+    DECOR.objects.link(b)
+    point("BulbLight", (0.5, 3, 9.6), 2600, (1.0, 0.72, 0.42), 0.3)
+    spot("Key", (-5, -10, 10), (0, 0, 5), 9000, (0.85, 0.9, 1.0), 30, 0.4, 0.6)
+    spot("Rim", (5, 7, 9), (0, 0, 5), 12000, (0.6, 0.75, 1.0), 30, 0.3, 0.5)
+    cam.location = Vector((0.5, -7.0, 6.4))
+    cinema((0, 0, 5.2), 7.0, 2.4, 28)
+    finish("before6", PX, PX * 9 // 16)
+
+
+def shot_after6():
+    """Jour 200 : la même double biceps, version GOD MOGGER, au pied des Colosses en plein soleil"""
+    reset()
+    day_look()
+    sky((0.05, 0.3, 1.0), (0.98, 0.82, 0.55), 1.0)
+    kit = import_kit("Props_StatueWall.fbx")
+    plane(400, 0, srgb(214, 196, 168), 0.5)
+    colossi(kit, 80, 0, 34, ("Colossus_Atlas", "Colossus_Flex", "Colossus_Torch"))
+    hero("GodMogger", (0, 0, 0), -8, "Biceps", HERO_ITEMS, "Determined", head=1.5, legs=10)
+    sun((0.45, 0.75, -0.5), 2.6, (1.0, 0.9, 0.75), 3)
+    spot("Key", (-7, -11, 13), (0, 0, 7), 22000, (1.0, 0.94, 0.86), 30, 0.25, 0.5)
+    spot("RimL", (-9, 7, 10), (0, 0, 7), 50000, (0.7, 0.85, 1.0), 30, 0.2, 0.3)
+    spot("RimR", (9, 7, 10), (0, 0, 7), 50000, (1.0, 0.8, 0.45), 30, 0.2, 0.3)
+    cam.location = Vector((0.6, -19, 6.2))
+    cinema((0, 0, 8.6), 19, 3.5, 36)
+    scene.view_settings.exposure = -0.95
+    finish("after6", PX, PX * 9 // 16)
+
+
+def shot_santa6():
+    """Swole Santa : face-à-face en double biceps dans le village de Noël enneigé, en plein jour"""
+    reset()
+    day_look()
+    sky((0.1, 0.4, 1.0), (0.8, 0.9, 1.0), 1.0)
+    village(import_kit("Props_Season.fbx", "Season_Palette.png"))
+    hero("GodMogger", (-4.8, -1.5, 0), 36, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=10)
+    b = place_boss("Santa", Vector((4.4, 2.5, 0)), facing=-30, height=13.5)
+    tag(b, "boss")
+    pose_boss(b, 72, 120, 0)
+    smooth([o for o in b if o.type == "MESH"])
+    sun((0.35, 0.8, -0.5), 2.8, (1.0, 0.95, 0.85), 3)
+    spot("HeroKey", (-10, -12, 12), (-4.8, -1.5, 7), 20000, (1.0, 0.95, 0.88), 30, 0.25, 0.5)
+    spot("SantaKey", (9, -12, 14), (4.4, 2.5, 8), 26000, (1.0, 0.92, 0.85), 30, 0.3, 0.6)
+    spot("RimL", (-14, 8, 10), (-4.8, -1.5, 7), 40000, (0.6, 0.85, 1.0), 30, 0.2, 0.3)
+    spot("RimR", (14, 12, 12), (4.4, 2.5, 8), 40000, (1.0, 0.7, 0.6), 30, 0.2, 0.3)
+    snowfall(260, 5, (-26, 26), (-6, 30), (0.3, 22))
+    cam.location = Vector((0, -18.5, 3.2))
+    cinema((0, 1, 7.6), 19, 3.0, 26)
+    scene.view_settings.exposure = -0.95
+    finish("santa6", PX, PX * 9 // 16)
+
+
+def shot_pumpgod6():
+    """Dieu du Pump : Colisée au coucher du soleil, le boss géant flotte avec son halo derrière le joueur"""
+    reset()
+    look_setup()
+    sky((0.35, 0.2, 0.7), (1.0, 0.6, 0.25), 2.4, haze=0.003)
+    arena()
+    for x in (-11, 11):
+        prop(ARENA, "Colosseum_Brazier", (x, 4, 0))
+        fire((x, 4, 3.7), 1.1, seed=int(x))
+    hero("GodMogger", (-3.8, -6.5, 0), 16, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=12)
+    b = place_boss("PumpGod", Vector((4.2, 9, 3.5)), facing=-16, height=17)
+    tag(b, "boss")
+    pose_boss(b, 42, 96, 0)
+    smooth([o for o in b if o.type == "MESH"])
+    head = head_of(b) or Vector((4.2, 9, 18))
+    halo(head + Vector((0, 1.6, 0.6)), 4.2, (0, -1, 0))
+    sun((0.1, -0.9, -0.3), 3.0, (1.0, 0.6, 0.3), 4)
+    spot("HeroKey", (-10, -18, 12), (-3.8, -6.5, 7), 26000, (1.0, 0.9, 0.78), 30, 0.25, 0.5)
+    light("HeroFill", (6, -16, 4), 1500, 12, (0.85, 0.75, 1.0), (-3.8, -6.5, 6))
+    spot("HeroRimL", (-14, 2, 10), (-3.8, -6.5, 7), 40000, (1.0, 0.6, 0.25), 28, 0.2, 0.3)
+    spot("HeroRimR", (8, 2, 10), (-3.8, -6.5, 7), 30000, (0.9, 0.5, 1.0), 28, 0.2, 0.3)
+    spot("BossUnder", (4, 1, 1), (4.2, 9, 14), 40000, (1.0, 0.6, 0.25), 40, 0.6, 1.0)
+    spot("BossKey", (-6, -8, 24), (4.2, 9, 14), 60000, (1.0, 0.85, 0.65), 30, 0.6, 1.2)
+    cam.location = Vector((0.0, -19, 2.0))
+    cinema((0.8, 0, 9.0), 12.8, 3.2, 22)
+    scene.view_settings.exposure = -0.8
+    finish("pumpgod6", PX, PX * 9 // 16)
+
+
 SHOTS = {
     "icon": shot_icon,
     "transform": shot_transform,
@@ -965,8 +1098,13 @@ SHOTS = {
     "olympus5": shot_olympus5,
     "santa5": shot_santa5,
     "pumpgod5": shot_pumpgod5,
+    "icon6": shot_icon6,
+    "before6": shot_before6,
+    "after6": shot_after6,
+    "santa6": shot_santa6,
+    "pumpgod6": shot_pumpgod6,
 }
-V4 = "icon5,garage5,olympus5,santa5,pumpgod5"
+V4 = "icon6,before6,after6,santa6,pumpgod6"
 
 for shot in [s for s in (os.environ.get("MOG_SHOTS") or V4).split(",") if s and s != "none"]:
     SHOTS[shot]()

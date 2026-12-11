@@ -2,7 +2,7 @@
 
 1. blender -b assets/blender/wardrobe.blend --python tools/blender/render_page_scenes.py   (MOG_INTERP=Linear)
 2. py -3 tools/make_page_art.py
-(Version actuelle : v5, personnages détourés et effets 2D, D155 ; les fonctions v1 à v4 restent pour mémoire.)
+(Version actuelle : v6, d'après les vignettes de musculation qui marchent, D156 ; v1 à v5 restent pour mémoire.)
 
 Entrée : assets/export/page/raw/*.png (fond transparent). Sortie : assets/export/page/
   icon_godmogger.png (512 x 512) ; thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png (1920 x 1080).
@@ -926,10 +926,133 @@ def thumb_pumpgod5():
     finish5(img.convert("RGB"), "thumb_versus_pumpgod.png", (W, H), 0.38, 1.06, 1.15)
 
 
+# ------------------------------------------------------------------------------------------------ version 6
+# D156 : d'après les vignettes de musculation qui marchent sur Roblox : un seul message par image, fonds clairs,
+# personnages énormes et nets ; effets plus sobres (liseré coloré, quelques rayons, étincelles).
+
+
+def split_masks(mask, boss):
+    m = mask.point(lambda v: 255 if v > 100 else 0)
+    if boss is None:
+        return m, None
+    b = boss.point(lambda v: 255 if v > 100 else 0)
+    return ImageChops.subtract(m, b), b
+
+
+def glow_edge(img, mask, color, px, strength=1.0):
+    """Liseré de lumière colorée autour d'un personnage (derrière lui)"""
+    big = grow(mask, px)
+    a = big.filter(ImageFilter.GaussianBlur(px * 1.2)).point(lambda v: min(255, int(v * strength)))
+    return add_light(img, Image.new("RGB", img.size, color), a)
+
+
+def icon6():
+    src, mask, _ = load5("icon6")
+    w, h = src.size
+    img = background(src, mask, 0.85, 0.9, tint=((40, 120, 255), (255, 190, 80)))
+    img = add_light(img, *rays(src.size, (w * 0.5, h * 0.45), (255, 215, 120), 20, 3, power=0.4))
+    img = apply_aura(img, mask, w * 0.03, 7, (255, 150, 30), (255, 245, 190), 0.55)
+    img = cutout(img, src, mask, w * 0.009, rim=(255, 255, 255), rim_px=w * 0.006)
+    img = img.convert("RGBA")
+    d = ImageDraw.Draw(img)
+    for sx, sy, r in ((0.12, 0.15, 0.045), (0.88, 0.13, 0.05), (0.92, 0.52, 0.028), (0.08, 0.55, 0.025)):
+        sparkle(d, w * sx, h * sy, w * r, (255, 255, 235, 255))
+    sweat(img, w * 0.24, h * 0.26, int(w * 0.04), 30)
+    sweat(img, w * 0.78, h * 0.24, int(w * 0.035), -30)
+    finish5(img.convert("RGB"), "icon_godmogger.png", (512, 512), 0.25, 1.08, 1.2)
+
+
+def thumb_progression6():
+    """Jour 1 | jour 200 sans texte : la même double biceps, Normie dans le garage (froid) et GOD MOGGER devant les
+    Colosses (soleil), coupés en biais par un éclair doré ; flèches qui vont vers la droite"""
+    bef, bmask, _ = load5("before6")
+    aft, amask, _ = load5("after6")
+    b = background(bef, bmask, 0.65, 0.6, tint=((40, 60, 120), (20, 30, 70)))
+    b = cutout(b, bef, bmask, bef.width * 0.007, rim=(170, 200, 255), rim_px=bef.width * 0.003)
+    b = Image.blend(b, Image.new("RGB", b.size, (70, 100, 170)), 0.12)
+    a = background(aft, amask, 0.85, 0.95, tint=((40, 120, 255), (255, 190, 80)))
+    a = add_light(a, *rays(aft.size, (aft.width * 0.5, aft.height * 0.4), (255, 215, 120), 24, 5, power=0.5))
+    a = apply_aura(a, amask, aft.width * 0.03, 11, (255, 150, 30), (255, 245, 190), 0.6)
+    a = cutout(a, aft, amask, aft.width * 0.007, rim=(255, 255, 255), rim_px=aft.width * 0.004)
+    bw, bh = b.size
+    b = b.crop((int(bw * 0.2), 0, int(bw * 0.8), bh)).resize((int(W * 0.56), H), Image.LANCZOS)
+    aw, ah = a.size
+    a = a.crop((int(aw * 0.12), 0, int(aw * 0.88), ah)).resize((int(W * 0.7), H), Image.LANCZOS)
+    img = Image.new("RGB", (W, H))
+    img.paste(a, (W - a.width, 0))
+    rnd = random.Random(8)
+    pts = []
+    for k in range(15):
+        pts.append((W * (0.5 - 0.06 * (k / 14)) + rnd.uniform(-18, 18), H * k / 14))
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).polygon([(0, 0)] + pts + [(0, H)], fill=255)
+    left = Image.new("RGB", (W, H))
+    left.paste(b, (0, 0))
+    img.paste(left, (0, 0), m)
+    edge = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(edge).line(pts, fill=255, width=26, joint="curve")
+    img = add_light(img, Image.new("RGB", (W, H), (255, 190, 60)), edge.filter(ImageFilter.GaussianBlur(20)))
+    d = ImageDraw.Draw(img)
+    d.line(pts, fill=INK, width=16, joint="curve")
+    d.line(pts, fill=(255, 240, 175), width=7, joint="curve")
+    img = img.convert("RGBA")
+    for sx, sy, ang in ((0.2, 0.2, 30), (0.38, 0.24, -30), (0.33, 0.12, 15)):
+        sweat(img, W * sx, H * sy, int(W * 0.02), ang)
+    chevrons(img, W * 0.41, H * 0.84, 92, 3, GOLD)
+    d = ImageDraw.Draw(img)
+    for sx, sy, r in ((0.58, 0.12, 0.02), (0.95, 0.1, 0.024), (0.9, 0.55, 0.016), (0.55, 0.6, 0.014)):
+        sparkle(d, W * sx, H * sy, W * r, (255, 255, 235, 255))
+    finish5(img.convert("RGB"), "thumb_progression.png", (W, H), 0.28, 1.06, 1.12)
+
+
+def flash(img, center, r, color):
+    """Éclat lumineux doux (choc entre deux poings) : halo coloré et cœur blanc, en mode addition"""
+    a = Image.new("L", img.size, 0)
+    d = ImageDraw.Draw(a)
+    cx, cy = center
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+    img = add_light(img, Image.new("RGB", img.size, color), a.filter(ImageFilter.GaussianBlur(r * 0.8)))
+    core = Image.new("L", img.size, 0)
+    ImageDraw.Draw(core).ellipse((cx - r * 0.35, cy - r * 0.35, cx + r * 0.35, cy + r * 0.35), fill=255)
+    return add_light(img, Image.new("RGB", img.size, (255, 255, 255)), core.filter(ImageFilter.GaussianBlur(r * 0.2)))
+
+
+def thumb_santa6():
+    src, mask, boss = load5("santa6")
+    w, h = src.size
+    hero, b = split_masks(mask, boss)
+    img = background(src, mask, 0.9, 1.0, tint=((50, 130, 255), (230, 240, 255)))
+    fl = focus_lines(src.size, (w * 0.5, h * 0.45), w * 0.42, 120, 4, 120)
+    img = add_light(img, Image.new("RGB", src.size, (255, 255, 255)), fl)
+    img = glow_edge(img, b, (255, 60, 60), w * 0.012, 1.2)
+    img = glow_edge(img, hero, (60, 200, 255), w * 0.012, 1.2)
+    img = cutout(img, src, mask, w * 0.006, rim=(255, 255, 255), rim_px=w * 0.003)
+    img = img.convert("RGBA")
+    img = flash(img.convert("RGB"), (w * 0.46, h * 0.33), w * 0.07, (150, 225, 255)).convert("RGBA")
+    sparks(img, w * 0.46, h * 0.33, w * 0.08, 40, 11, ((255, 255, 255), (180, 230, 255), (255, 200, 180)))
+    finish5(img.convert("RGB"), "thumb_versus_santa.png", (W, H), 0.3, 1.08, 1.15)
+
+
+def thumb_pumpgod6():
+    src, mask, boss = load5("pumpgod6")
+    w, h = src.size
+    hero, b = split_masks(mask, boss)
+    img = background(src, mask, 0.8, 1.0)
+    bb = boss.getbbox() or (0, 0, w, h)
+    c = ((bb[0] + bb[2]) / 2, bb[1] + (bb[3] - bb[1]) * 0.18)
+    img = add_light(img, *rays(src.size, c, (255, 200, 100), 28, 7, length=1.3, power=0.6))
+    img = apply_aura(img, b, w * 0.03, 3, (190, 70, 255), (255, 215, 255), 0.7)
+    img = glow_edge(img, hero, (255, 160, 40), w * 0.012, 1.2)
+    img = cutout(img, src, mask, w * 0.006, rim=(255, 240, 200), rim_px=w * 0.003)
+    img = img.convert("RGBA")
+    sparks(img, w * 0.45, h * 0.6, w * 0.35, 80, 13)
+    finish5(img.convert("RGB"), "thumb_versus_pumpgod.png", (W, H), 0.32, 1.06, 1.12)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    icon5()
-    thumb_progression5()
-    thumb_santa5()
-    thumb_pumpgod5()
+    icon6()
+    thumb_progression6()
+    thumb_santa6()
+    thumb_pumpgod6()
     print("Page : icon_godmogger.png, thumb_progression.png, thumb_versus_pumpgod.png, thumb_versus_santa.png")

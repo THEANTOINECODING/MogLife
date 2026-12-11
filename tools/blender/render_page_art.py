@@ -84,7 +84,7 @@ POSES = {
     "PressHigh": {"upper": 128, "fore": 50, "twist": 6, "hand": -10},
     "Struggle": {"upper": 74, "fore": 66, "twist": 12, "hand": -10},
     # Double biceps de vignette : bras à l'horizontale, avant-bras dressés un peu en arrière, poings serrés
-    "Biceps": {"upper": 94, "fore": 104, "twist": -16, "hand": 75},
+    "Biceps": {"upper": 94, "fore": 104, "twist": -16, "hand": 75, "wrist": 90},
 }
 
 
@@ -149,7 +149,10 @@ def tinted(mat, tint, stage, clean=True):
         mix.data_type = "RGBA"
         a_color = next(i for i in mix.inputs if i.identifier == "A_Color")
         a_color.default_value = TINTS[tint]
+        if tint == "Skin" and os.environ.get("MOG_SKIN_RGB"):
+            a_color.default_value = srgb(*[int(v) for v in os.environ["MOG_SKIN_RGB"].split(",")])
         noise = float(os.environ.get("MOG_SKIN_NOISE", "0.25")) if (tint == "Skin" and clean) else 1.0
+        color_out = None
         if noise < 1.0:
             # Atténue le grain de l'atlas (256 px) sur la peau : en gros plan il fait des taches
             mul = nt.nodes.new("ShaderNodeMath")
@@ -159,11 +162,37 @@ def tinted(mat, tint, stage, clean=True):
             nt.links.new(mul.outputs[0], mix.inputs["Factor"])
             bsdf.inputs["Subsurface Weight"].default_value = 0.12
             bsdf.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+            cav = float(os.environ.get("MOG_CAVITY", "0"))
+            if cav:
+                # Relief des muscles : les creux (occlusion locale) s'assombrissent et rougissent un peu, comme une
+                # peau réelle entre deux muscles ; les bosses restent claires
+                ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+                ao.inputs["Distance"].default_value = float(os.environ.get("MOG_CAVITY_DIST", "0.45"))
+                ao.samples = 16
+                ramp = nt.nodes.new("ShaderNodeValToRGB")
+                ramp.color_ramp.elements[0].position = 0.25
+                ramp.color_ramp.elements[0].color = (0.35, 0.12, 0.08, 1)
+                ramp.color_ramp.elements[1].position = 0.95
+                ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+                nt.links.new(ao.outputs["AO"], ramp.inputs["Fac"])
+                shade = nt.nodes.new("ShaderNodeMix")
+                shade.data_type = "RGBA"
+                shade.blend_type = "MULTIPLY"
+                shade.inputs["Factor"].default_value = cav
+                nt.links.new(mix.outputs["Result"], next(i for i in shade.inputs if i.identifier == "A_Color"))
+                nt.links.new(ramp.outputs["Color"], next(i for i in shade.inputs if i.identifier == "B_Color"))
+                color_out = shade.outputs["Result"]
         else:
             nt.links.new(tex.outputs["Alpha"], mix.inputs["Factor"])
         nt.links.new(tex.outputs["Color"], mix.inputs["B"])
-        nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+        nt.links.new(color_out if color_out else mix.outputs["Result"], bsdf.inputs["Base Color"])
         bsdf.inputs["Roughness"].default_value = 0.38 if tint == "Skin" else 0.55  # peau huilée de culturiste
+        oil = float(os.environ.get("MOG_OIL", "0")) if tint == "Skin" else 0.0
+        if oil:
+            # Peau huilée de culturiste : vernis brillant qui dessine chaque muscle
+            bsdf.inputs["Coat Weight"].default_value = oil
+            bsdf.inputs["Coat Roughness"].default_value = 0.12
+            bsdf.inputs["Roughness"].default_value = 0.32
         tinted_mats[key] = m
     return tinted_mats[key]
 
