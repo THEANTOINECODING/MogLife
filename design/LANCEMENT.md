@@ -48,7 +48,9 @@ Configure → **Places** ou **Basic Info → Icon / Thumbnails** :
   3. `thumb_versus_pumpgod.png` : combat contre le Dieu du Pump.
   Ce sont des rendus 3D des vrais modèles du jeu, sans texte (version finale du 12/12/2026, D157).
 
-Roblox modère les images : compter quelques minutes avant qu'elles apparaissent.
+- **Vidéo** (facultative, payante : environ 500 Robux sur le Creator Hub ; 30 s maximum) : `assets/export/page/video_godmogger.mp4`, à ajouter dans la même liste que les vignettes (bouton d'ajout de vidéo). Elle enchaîne les scènes des vignettes en mouvement (garage du Normie, GOD MOGGER, face-à-face Swole Santa, Dieu du Pump, plan final), sans texte ni son (D159). Roblox ne l'affiche pas sur Xbox, PlayStation ni en VR : les vignettes restent indispensables.
+
+Roblox modère les images et les vidéos : compter quelques minutes avant qu'elles apparaissent.
 
 ## Étape 5 — Questionnaire de maturité et accès public (15 min)
 
