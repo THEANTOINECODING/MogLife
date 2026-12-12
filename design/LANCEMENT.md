@@ -46,7 +46,7 @@ Configure → **Places** ou **Basic Info → Icon / Thumbnails** :
   1. `thumb_progression.png` : de Normie à GOD MOGGER, ce qu'on fait dans le jeu ;
   2. `thumb_versus_santa.png` : combat contre Swole Santa (à remonter en 1ʳᵉ position jusqu'au 6 janvier si tu veux mettre Noël en avant) ;
   3. `thumb_versus_pumpgod.png` : combat contre le Dieu du Pump.
-  Ce sont des rendus 3D des vrais modèles du jeu, sans texte (refaits le 10/12/2026, D151).
+  Ce sont des rendus 3D des vrais modèles du jeu, sans texte (version finale du 12/12/2026, D157).
 
 Roblox modère les images : compter quelques minutes avant qu'elles apparaissent.
 
@@ -75,7 +75,7 @@ Où : Creator Hub → MOG LIFE → **Associated Items → Badges → Create a Ba
 | `Boss_Brayan.png` | Bronze Breaker | You out-mogged Brayan the Bronzed. Not even his tan could save him. |
 | `Season_Santa.png` | Swole Santa Lifted | You lifted Swole Santa's sleigh. You're on the strong list! |
 | `Season_ElfChief.png` | Snowball Champion | You beat Jingles, Head Elf, in a snowball Mog-off. |
-| `Season_Reindeer.png` | Antler Wrestler | You out-mogged Rudolph, the Ripped Reindeer, on the ice. |
+| `Season_Reindeer.png` | Antler Wrestler | You out-mogged Blitz, the Ripped Reindeer, on the ice. |
 
 Les 3 badges de Noël sont en tête, car la saison ferme le 6 janvier.
 
