@@ -100,7 +100,7 @@ def anatomy(objs, stage="GodMogger", mass=1.0):
     tel((0, 0.5, 5.3), (1.5 * m, 0.62 * m, 1.2))  # dos
     tel((0, -0.05, 4.15), (1.22 * m, 0.85 * m, 0.95))  # ventre
     tel((0, -0.05, 3.55), (1.42 * m, 0.88 * m, 0.42))  # taille (sous le short)
-    tel((0, 0.1, 6.45), (0.62, 0.55, 0.7))  # cou (la tête est remontée, voir plus bas)
+    tel((0, 0.15, 6.7), (0.6, 0.55, 0.85))  # cou (la tête est remontée, voir plus bas)
     for s in (1, -1):
         # Pectoraux : grosse plaque qui avance, bord inférieur net, sillon au milieu ; haut de la poitrine
         tel((s * 0.98, -1.0, 5.72), (1.0 * m, 0.55 * m, 0.66 * m), Quaternion((0, 1, 0), math.radians(s * -12)), 3.0)
@@ -116,7 +116,7 @@ def anatomy(objs, stage="GodMogger", mass=1.0):
                 Quaternion((0, 1, 0), math.radians(s * 25)), 2.2)
         tel((s * 1.2, -0.5, 4.05), (0.42 * m, 0.45 * m, 0.6), None, 2.0)
         tel((s * 1.7, 0.2, 5.2), (0.55 * m, 0.75 * m, 1.0), None, 2.0)
-        tel((s * 0.85, 0.2, 6.38), (0.88 * m, 0.6 * m, 0.4 * m), Quaternion((0, 1, 0), math.radians(s * 24)), 2.2)
+        tel((s * 0.85, 0.25, 6.3), (0.85 * m, 0.55 * m, 0.38 * m), Quaternion((0, 1, 0), math.radians(s * 24)), 2.2)
     # ---------------------------------------------------------------------------------------------- bras
     for side, s in (("Left", 1), ("Right", -1)):
         upper, fore, hand = P[side]
@@ -167,7 +167,7 @@ def anatomy(objs, stage="GodMogger", mass=1.0):
             o.hide_render = True
             o.hide_viewport = True
     # La tête du jeu est posée très bas (menton dans la poitrine) : on la remonte au-dessus des trapèzes
-    lift = Matrix.Translation(place.to_3x3() @ Vector((0, 0, float(os.environ.get("MOG_HEAD_LIFT", "0.45")))))
+    lift = Matrix.Translation(place.to_3x3() @ Vector((0, 0, float(os.environ.get("MOG_HEAD_LIFT", "0.95")))))
     for o in objs:
         if o.name.startswith(stage + "_") and part_of(o.name.split(".")[0], stage) == "Head":
             o.matrix_world = lift @ o.matrix_world

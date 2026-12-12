@@ -851,7 +851,7 @@ def shot_icon5():
     kit = import_kit("Props_StatueWall.fbx")
     plane(400, 0, srgb(214, 196, 168), 0.5)
     colossi(kit, 40, 0, 34, ("Colossus_Torch", "Colossus_Flex", "Colossus_Scepter"))
-    hero("GodMogger", (0, 0, 0), -8, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=8)
+    hero("GodMogger", (0, 0, 0), -8, "Biceps", HERO_ITEMS, "Determined", head=1.55, legs=8, mouth=False)
     sun((0.3, -0.55, -0.75), 3.0, (1.0, 0.85, 0.6), 3)  # contre-jour : les Colosses dans l'ombre bleue
     spot("Key", (-5, -12, 12), (0, 0, 7), 26000, (1.0, 0.92, 0.82), 30, 0.7, 1.5)
     light("Fill", (6, -10, 4), 1500, 10, (0.75, 0.85, 1.0), (0, 0, 7))
@@ -877,7 +877,7 @@ def shot_garage5():
     normie = hero("Normie", (0, 0, 0), 10, "Struggle", (), "Nervous", head=1.35, legs=5, mouth=False)
     r, l = hand_points(normie)
     back = Vector((0, 0.9, 0.1))
-    normie += barbell(r + back, l + back, 7, 0.1, [(0.75, 0.25)], 1.8)
+    normie += barbell(r + back, l + back, 6.2, 0.1, [(0.95, 0.3), (0.8, 0.25)], 1.1)
     lean = rot_about(Vector((0, 0, 0)), "Y", -10)
     for o in normie:
         o.matrix_world = lean @ o.matrix_world
@@ -890,8 +890,8 @@ def shot_garage5():
     point("BulbLight", (0.5, 3, 9.6), 2600, (1.0, 0.72, 0.42), 0.3)
     light("Door", (-2, -16, 7), 2200, 14, (0.55, 0.65, 1.0), (0, 2, 3))
     spot("Rim", (4, 8, 9), (0, 0, 4), 9000, (0.6, 0.75, 1.0), 30, 0.5, 0.8)
-    cam.location = Vector((1.0, -8.8, 3.6))
-    cinema((0, 0, 4.3), 9.0, 2.4, 26)
+    cam.location = Vector((0.6, -11.5, 3.4))
+    cinema((0, 0, 3.9), 11.5, 3.2, 26)
     finish("garage5", PX, PX * 9 // 16)
 
 
@@ -903,7 +903,7 @@ def shot_olympus5():
     kit = import_kit("Props_StatueWall.fbx")
     plane(400, 0, srgb(214, 196, 168), 0.5)
     colossi(kit, 36, 0, 34, ("Colossus_Atlas", "Colossus_Flex", "Colossus_Torch"))
-    god = hero("GodMogger", (0, 0, 0), -10, "Press", HERO_ITEMS, "Determined", head=1.35, legs=12)
+    god = hero("GodMogger", (0, 0, 0), -10, "Press", HERO_ITEMS, "Determined", head=1.55, legs=12, mouth=False)
     r, l = hand_points(god)
     barbell(r, l, 15, 0.22, [(2.2, 0.7), (1.85, 0.6), (1.5, 0.5)], 1.2, gold=True)
     sun((-0.3, -0.55, -0.75), 3.2, (1.0, 0.85, 0.6), 3)
@@ -922,7 +922,7 @@ def shot_santa5():
     look_setup()
     sky((0.01, 0.02, 0.07), (0.06, 0.1, 0.22), 1.0, haze=0.006)
     village(import_kit("Props_Season.fbx", "Season_Palette.png"))
-    hero("GodMogger", (-4.6, -1.5, 0), 34, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=10)
+    hero("GodMogger", (-4.6, -1.5, 0), 34, "Biceps", HERO_ITEMS, "Determined", head=1.55, legs=10, mouth=False)
     b = place_boss("Santa", Vector((4.4, 2.5, 0)), facing=-30, height=13.5)
     tag(b, "boss")
     pose_boss(b, 72, 120, 0)
@@ -950,7 +950,7 @@ def shot_pumpgod5():
     for x in (-11, 11):
         prop(ARENA, "Colosseum_Brazier", (x, 4, 0))
         fire((x, 4, 3.7), 1.1, seed=int(x))
-    hero("GodMogger", (-3.6, -6.5, 0), 14, "Biceps", HERO_ITEMS, "Determined", head=1.35, legs=12)
+    hero("GodMogger", (-3.6, -6.5, 0), 14, "Biceps", HERO_ITEMS, "Determined", head=1.55, legs=12, mouth=False)
     b = place_boss("PumpGod", Vector((4.2, 9, 3.5)), facing=-16, height=17)
     tag(b, "boss")
     pose_boss(b, 42, 96, 0)

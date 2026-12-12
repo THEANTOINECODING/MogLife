@@ -835,15 +835,15 @@ def finish5(img, out_name, size, vig=0.35, contrast=1.08, sat=1.18, bright=1.0, 
 def icon5():
     src, mask, _ = load5("icon5")
     w, h = src.size
-    img = background(src, mask, 0.75, 0.8, tint=((40, 110, 255), (255, 170, 60)))
+    img = background(src, mask, 0.97, 0.95, tint=((60, 130, 255), (255, 190, 90), 0.12))
     c = (w * 0.5, h * 0.36)
-    img = add_light(img, *rays(src.size, c, (255, 200, 90), 22, 3, power=0.55))
-    img = apply_aura(img, mask, w * 0.04, 7, (255, 140, 20), (255, 245, 190), 0.95)
+    img = add_light(img, *rays(src.size, c, (255, 210, 120), 22, 3, power=0.3))
+    img = apply_aura(img, mask, w * 0.025, 7, (255, 150, 30), (255, 245, 190), 0.55)
     img = cutout(img, src, mask, w * 0.011, rim=(255, 240, 190), rim_px=w * 0.006)
     d = ImageDraw.Draw(img)
     for sx, sy, r in ((0.13, 0.17, 0.04), (0.87, 0.14, 0.045), (0.9, 0.5, 0.025), (0.09, 0.52, 0.022)):
         sparkle(d, w * sx, h * sy, w * r, (255, 255, 235, 255))
-    finish5(img, "icon_godmogger.png", (512, 512), 0.3, 1.1, 1.25)
+    finish5(img, "icon_godmogger.png", (512, 512), 0.2, 1.1, 1.25)
 
 
 def thumb_progression5():
@@ -851,20 +851,24 @@ def thumb_progression5():
     oly, omask, _ = load5("olympus5")
     W_, H_ = W, H
     # Gauche : garage terne et froid, le Normie détouré en fin contour
-    g = background(gar, gmask, 0.7, 0.55)
+    g = background(gar, gmask, 1.0, 0.85)
     g = cutout(g, ImageEnhance.Color(gar).enhance(0.8), gmask, gar.width * 0.006)
     g = grade(g, 1.05, 0.7, 1.05)
-    g = Image.blend(g, Image.new("RGB", g.size, (60, 80, 130)), 0.18)
+    g = Image.blend(g, Image.new("RGB", g.size, (60, 80, 130)), 0.08)
     gw, gh = g.size
-    g = g.crop((int(gw * 0.16), 0, int(gw * 0.16) + int(gw * 0.6), gh)).resize((int(W_ * 0.6), H_), Image.LANCZOS)
+    # Le Normie entier (barre comprise) centré dans la partie gauche visible (avant la déchirure)
+    nb = gmask.point(lambda v: 255 if v > 100 else 0).getbbox() or (0, 0, gw, gh)
+    cw = int(gw * 0.78)
+    x0 = max(0, min(gw - cw, int((nb[0] + nb[2]) / 2 - cw * 0.24 / 0.6)))
+    g = g.crop((x0, 0, x0 + cw, gh)).resize((int(W_ * 0.6), H_), Image.LANCZOS)
     g = g.convert("RGBA")
-    for sx, sy, ang in ((0.62, 0.2, 30), (0.4, 0.26, -30), (0.66, 0.36, 20)):
+    for sx, sy, ang in ((0.52, 0.18, 30), (0.24, 0.22, -30), (0.55, 0.32, 20)):
         sweat(g, g.width * sx, H_ * sy, int(W_ * 0.024), ang)
     # Droite : soleil, aura dorée, rayons
     ow, oh = oly.size
-    o = background(oly, omask, 0.75, 0.85, tint=((50, 120, 255), (255, 170, 60)))
-    o = add_light(o, *rays(oly.size, (ow * 0.5, oh * 0.3), (255, 200, 90), 26, 5, power=0.55))
-    o = apply_aura(o, omask, ow * 0.03, 11, (255, 140, 20), (255, 245, 190), 0.95)
+    o = background(oly, omask, 0.97, 0.95, tint=((60, 130, 255), (255, 190, 90), 0.12))
+    o = add_light(o, *rays(oly.size, (ow * 0.5, oh * 0.3), (255, 210, 120), 26, 5, power=0.3))
+    o = apply_aura(o, omask, ow * 0.02, 11, (255, 150, 30), (255, 245, 190), 0.55)
     o = cutout(o, oly, omask, ow * 0.007, rim=(255, 240, 190), rim_px=ow * 0.004)
     o = o.crop((int(ow * 0.14), 0, int(ow * 0.86), oh)).resize((int(W_ * 0.72), H_), Image.LANCZOS)
     img = Image.new("RGB", (W_, H_))
@@ -890,40 +894,40 @@ def thumb_progression5():
     d = ImageDraw.Draw(img)
     for sx, sy, r in ((0.6, 0.1, 0.02), (0.95, 0.1, 0.024), (0.84, 0.05, 0.015)):
         sparkle(d, W_ * sx, H_ * sy, W_ * r, (255, 255, 235, 255))
-    finish5(img.convert("RGB"), "thumb_progression.png", (W_, H_), 0.3, 1.06, 1.12)
+    finish5(img.convert("RGB"), "thumb_progression.png", (W_, H_), 0.2, 1.06, 1.12)
 
 
 def thumb_santa5():
     src, mask, boss = load5("santa5")
     w, h = src.size
     hero = ImageChops.subtract(mask.point(lambda v: 255 if v > 100 else 0), boss.point(lambda v: 255 if v > 100 else 0))
-    img = background(src, mask, 0.7, 0.9)
+    img = background(src, mask, 1.05, 1.0)
     fl = focus_lines(src.size, (w * 0.5, h * 0.45), w * 0.38, 150, 4, 110)
     img = add_light(img, Image.new("RGB", src.size, (200, 225, 255)), fl)
-    img = apply_aura(img, boss, w * 0.03, 5, (255, 40, 40), (255, 220, 200), 1.1)
-    img = apply_aura(img, hero, w * 0.03, 9, (40, 220, 255), (230, 255, 255), 1.1)
+    img = apply_aura(img, boss, w * 0.02, 5, (255, 40, 40), (255, 220, 200), 0.6)
+    img = apply_aura(img, hero, w * 0.02, 9, (40, 220, 255), (230, 255, 255), 0.6)
     for k, (a, b) in enumerate((((w * 0.42, h * 0.08), (w * 0.52, h * 0.62)), ((w * 0.5, h * 0.02), (w * 0.47, h * 0.5)))):
         img = draw_bolts(img, bolt(src.size, a, b, 20 + k, branches=4), (120, 200, 255) if k else (255, 90, 80), w * 0.003)
     img = cutout(img, src, mask, w * 0.006, rim=(255, 255, 255), rim_px=w * 0.002)
     img = img.convert("RGBA")
     sparks(img, w * 0.5, h * 0.4, w * 0.12, 30, 11, ((180, 220, 255), (255, 255, 255), (255, 200, 180)))
-    finish5(img.convert("RGB"), "thumb_versus_santa.png", (W, H), 0.38, 1.08, 1.2, 1.05)
+    finish5(img.convert("RGB"), "thumb_versus_santa.png", (W, H), 0.22, 1.08, 1.2, 1.05)
 
 
 def thumb_pumpgod5():
     src, mask, boss = load5("pumpgod5")
     w, h = src.size
     hero = ImageChops.subtract(mask.point(lambda v: 255 if v > 100 else 0), boss.point(lambda v: 255 if v > 100 else 0))
-    img = background(src, mask, 0.72, 0.95)
+    img = background(src, mask, 1.0, 1.0)
     bb = boss.getbbox() or (0, 0, w, h)
     c = ((bb[0] + bb[2]) / 2, bb[1] + (bb[3] - bb[1]) * 0.2)
-    img = add_light(img, *rays(src.size, c, (255, 190, 90), 30, 7, length=1.3, power=0.8))
-    img = apply_aura(img, boss, w * 0.035, 3, (200, 60, 255), (255, 210, 255), 1.1)
-    img = apply_aura(img, hero, w * 0.035, 13, (255, 130, 20), (255, 245, 190), 1.2)
+    img = add_light(img, *rays(src.size, c, (255, 200, 110), 30, 7, length=1.3, power=0.4))
+    img = apply_aura(img, boss, w * 0.022, 3, (200, 60, 255), (255, 210, 255), 0.6)
+    img = apply_aura(img, hero, w * 0.022, 13, (255, 130, 20), (255, 245, 190), 0.6)
     img = cutout(img, src, mask, w * 0.006, rim=(255, 230, 180), rim_px=w * 0.002)
     img = img.convert("RGBA")
-    sparks(img, w * 0.45, h * 0.6, w * 0.35, 120, 13)
-    finish5(img.convert("RGB"), "thumb_versus_pumpgod.png", (W, H), 0.38, 1.06, 1.15)
+    sparks(img, w * 0.45, h * 0.6, w * 0.35, 50, 13)
+    finish5(img.convert("RGB"), "thumb_versus_pumpgod.png", (W, H), 0.22, 1.06, 1.15)
 
 
 # ------------------------------------------------------------------------------------------------ version 6
