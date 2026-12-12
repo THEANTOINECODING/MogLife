@@ -140,8 +140,10 @@ function BeachChairs:Pose(
 	end
 	-- Mains : elles partent du repos, saisissent le transat par dessous, le gardent, puis le lâchent et reviennent
 	local hold = plateau(u, 0.04, GRAB, PLACE, 0.96)
-	local toChair = (held.Position - root.Position) * Vector3.new(1, 0, 1)
-	toChair = if toChair.Magnitude > 0.3 then toChair.Unit else root.LookVector
+	-- Direction du transat vue du joueur, penchée vers l'avant : quand le transat passe au-dessus de sa tête, elle
+	-- tourne en continu (sans le terme vers l'avant, elle s'annulait puis basculait d'un coup : saut de la prise)
+	local toChair = (held.Position - root.Position) * Vector3.new(1, 0, 1) + root.LookVector * 1.2
+	toChair = if toChair.Magnitude > 0.05 then toChair.Unit else root.LookVector
 	local edge = held.Position - toChair * (CHAIR.X * 0.5 - 0.2) - held.UpVector * (CHAIR.Y * 0.5 + 0.15)
 	local along = held.LookVector
 	local tremble = if failing then math.sin(time * 40) * 0.05 * smooth((u - LIFT) / 0.1) else 0

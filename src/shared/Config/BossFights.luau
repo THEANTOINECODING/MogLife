@@ -72,7 +72,7 @@ return {
 		GiantBall = 7, -- diamètre de la boule géante de la fin
 	},
 
-	-- Rudolph, le renne bodybuildé (D140) : duel de force, le joueur tient Rudolph par les bois et le fait plier.
+	-- Antlerzilla, le renne bodybuildé (D140) : duel de force, le joueur tient Antlerzilla par les bois et le fait plier.
 	-- Dernière manche, son nez rouge s'allume. Fin : il bascule sur le côté (ou repousse le joueur à genoux).
 	Reindeer = {
 		Distance = 2.1,

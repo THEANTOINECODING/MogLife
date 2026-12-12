@@ -262,6 +262,17 @@ local function flushWorld(only: Player?)
 	end
 end
 
+-- Aura dorée du champion de la manche (D158), s'il est sur ce serveur : attribut répliqué, dessiné par AuraController
+local function crown(entry: Entry?)
+	if not entry then
+		return
+	end
+	local player = Players:GetPlayerByUserId(entry.userId)
+	if player then
+		player:SetAttribute("RushChampionEnds", os.time() + MogRush.ChampionAura.Duration)
+	end
+end
+
 local function announcePodium(roundId: number)
 	task.wait(MogRush.PodiumReadDelay)
 	local list = readTop(roundId, MogRush.PodiumSize)
@@ -271,6 +282,7 @@ local function announcePodium(roundId: number)
 	end
 	podium = list
 	local first = list[1]
+	crown(first)
 	if first then
 		Remotes.Notify:FireAllClients({
 			key = "MogRush.Champion",
@@ -307,6 +319,7 @@ local function rollIfNeeded()
 				table.remove(localPodium)
 			end
 			podium = localPodium
+			crown(localPodium[1])
 		end
 		Remotes.Notify:FireAllClients({ key = "MogRush.NewRound" })
 		if not storeDisabled then

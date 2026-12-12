@@ -38,7 +38,7 @@ end
 
 local Levels: { Level } = {
 	{
-		Mog = 130_000,
+		Mog = 180_000,
 		Cash = 1_500,
 		-- Les colonnes tombent dès l'échauffement
 		Changes = { { Kind = "AddAttack", Round = 1, Attack = "Columns", Weight = 2 } },
@@ -46,7 +46,7 @@ local Levels: { Level } = {
 		Glow = rgb(255, 250, 225),
 	},
 	{
-		Mog = 185_000,
+		Mog = 260_000,
 		Cash = 2_000,
 		-- Cinq éclairs au lieu de trois
 		Changes = { { Kind = "Add", Path = { "Attacks", "Bolts", "Count" }, Value = 2 } },
@@ -54,7 +54,7 @@ local Levels: { Level } = {
 		Glow = rgb(205, 248, 255),
 	},
 	{
-		Mog = 260_000,
+		Mog = 360_000,
 		Cash = 2_500,
 		-- Les anneaux du géant arrivent dès la 2e manche
 		Changes = { { Kind = "AddAttack", Round = 2, Attack = "Rings", Weight = 2 } },
@@ -62,7 +62,7 @@ local Levels: { Level } = {
 		Glow = rgb(210, 255, 220),
 	},
 	{
-		Mog = 360_000,
+		Mog = 500_000,
 		Cash = 3_000,
 		-- Il enchaîne parfois deux attaques sans souffler
 		Changes = { { Kind = "Combo", Chance = 0.3 } },
@@ -70,7 +70,7 @@ local Levels: { Level } = {
 		Glow = rgb(190, 210, 255),
 	},
 	{
-		Mog = 500_000,
+		Mog = 700_000,
 		Cash = 3_500,
 		-- Les dalles de mosaïque jaillissent aussi pendant l'Olympe en colère
 		Changes = { { Kind = "AddAttack", Round = 3, Attack = "Tiles", Weight = 2 } },
@@ -78,7 +78,7 @@ local Levels: { Level } = {
 		Glow = rgb(230, 200, 255),
 	},
 	{
-		Mog = 690_000,
+		Mog = 970_000,
 		Cash = 4_000,
 		-- Plus que deux cercles sûrs dans l'orage
 		Changes = { { Kind = "Add", Path = { "Attacks", "Storm", "Safe" }, Value = -1 } },
@@ -86,7 +86,7 @@ local Levels: { Level } = {
 		Glow = rgb(255, 210, 240),
 	},
 	{
-		Mog = 950_000,
+		Mog = 1_330_000,
 		Cash = 4_500,
 		-- Le char de shake traverse l'échauffement
 		Changes = { { Kind = "AddAttack", Round = 1, Attack = "Chariot", Weight = 2 } },
@@ -94,7 +94,7 @@ local Levels: { Level } = {
 		Glow = rgb(255, 220, 170),
 	},
 	{
-		Mog = 1_300_000,
+		Mog = 1_820_000,
 		Cash = 5_000,
 		-- Le cercle sacré se fait rare
 		Changes = {
@@ -105,7 +105,7 @@ local Levels: { Level } = {
 		Glow = rgb(255, 190, 190),
 	},
 	{
-		Mog = 1_800_000,
+		Mog = 2_520_000,
 		Cash = 5_500,
 		-- Javelots plus rapides, et il enchaîne encore plus souvent
 		Changes = {
@@ -116,7 +116,7 @@ local Levels: { Level } = {
 		Glow = rgb(255, 215, 90),
 	},
 	{
-		Mog = 2_500_000,
+		Mog = 3_500_000,
 		Cash = 6_000,
 		-- Suplex final plus rapide : anneaux qui se referment plus vite, jauge de lancer plus vive
 		Changes = {

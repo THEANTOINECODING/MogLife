@@ -8,13 +8,13 @@
 return {
 	-- Ensemble (StyleSets, id) -> identifiant du Game Pass
 	StyleSets = {
-		CosmicEmperor = 2092438182, -- 599 R$
-		GoldenTitan = 2093512155, -- 599 R$
-		NeonPhantom = 2094484138, -- 299 R$
-		GymDragon = 2094370204, -- 499 R$ (D122)
-		EternalSun = 2092636210, -- 399 R$
-		MechaMogger = 2094406171, -- 399 R$
-		MarbleStatue = 2092726212, -- 299 R$
-		InfernalDemon = 2093134096, -- 499 R$
+		CosmicEmperor = 2092438182, -- 399 R$ (D158, 599 avant)
+		GoldenTitan = 2093512155, -- 399 R$ (D158, 599 avant)
+		NeonPhantom = 2094484138, -- 149 R$ (D158, 299 avant)
+		GymDragon = 2094370204, -- 299 R$ (D158, 499 avant ; D122)
+		EternalSun = 2092636210, -- 249 R$ (D158, 399 avant)
+		MechaMogger = 2094406171, -- 249 R$ (D158, 399 avant)
+		MarbleStatue = 2092726212, -- 149 R$ (D158, 299 avant)
+		InfernalDemon = 2093134096, -- 299 R$ (D158, 499 avant)
 	},
 }

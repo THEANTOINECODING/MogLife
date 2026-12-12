@@ -75,7 +75,7 @@ Où : Creator Hub → MOG LIFE → **Associated Items → Badges → Create a Ba
 | `Boss_Brayan.png` | Bronze Breaker | You out-mogged Brayan the Bronzed. Not even his tan could save him. |
 | `Season_Santa.png` | Swole Santa Lifted | You lifted Swole Santa's sleigh. You're on the strong list! |
 | `Season_ElfChief.png` | Snowball Champion | You beat Jingles, Head Elf, in a snowball Mog-off. |
-| `Season_Reindeer.png` | Antler Wrestler | You out-mogged Blitz, the Ripped Reindeer, on the ice. |
+| `Season_Reindeer.png` | Antler Wrestler | You out-mogged Antlerzilla, the Ripped Reindeer, on the ice. |
 
 Les 3 badges de Noël sont en tête, car la saison ferme le 6 janvier.
 
@@ -137,6 +137,6 @@ Noter tout ce qui gêne (texte coupé, bouton trop petit, animation bizarre) et 
 
 ## Questions encore ouvertes (n'empêchent pas de lancer)
 
-1. Économie : les séries qui accélèrent donnent environ 9 % de Mog en plus par minute (estimé, D143). Garder, ou baisser le Mog par répétition ?
-2. Prix Robux de départ (`Products.luau`, `GamePasses.luau`) : ceux de l'étude D129, modifiables à tout moment dans le Creator Hub.
-3. Rudolph : nom gardé par Antoine en connaissance de cause (D143).
+1. Économie : le rythme vise maintenant 2 h 30 jusqu'au Dieu du Pump (D158, seuils ×1,4). À vérifier avec les vrais joueurs de l'alpha.
+2. Prix Robux : tenues à 149-399 R$ (D158), à mettre à jour dans le Creator Hub (Monetization → Passes).
+3. Renne de Noël : Antlerzilla (D158).

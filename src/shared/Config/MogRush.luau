@@ -14,6 +14,21 @@ return {
 	PodiumReadDelay = 50, -- après la fin d'une manche, attente avant de lire ses champions (les serveurs envoient)
 	SendEvery = 5, -- secondes entre deux envois du tableau aux joueurs (le Mog local avance plus vite)
 
+	-- Champion de la manche (D158, choix d'Antoine) : aura dorée 30 min, visible par tous, sans effet sur les gains.
+	-- Donnée au champion s'il est sur ce serveur au moment de l'annonce.
+	ChampionAura = {
+		Duration = 30 * 60,
+		Color = Color3.fromRGB(255, 200, 60),
+		Rate = 14,
+		Size = { 0.25, 0.05 },
+		Lifetime = 1.8,
+		Speed = 1.2,
+		Rise = 2.2,
+		LightBrightness = 1.2,
+		LightRange = 9,
+		MaxDistance = 180,
+	},
+
 	-- Classement mondial du Mog total (deux faces du tableau sur quatre, demande d'Antoine du 21/11) : Mog actuel de
 	-- chaque joueur, tous serveurs, jamais remis à zéro. Écrit au rythme de FlushEvery, lu au rythme de ReadEvery.
 	World = {

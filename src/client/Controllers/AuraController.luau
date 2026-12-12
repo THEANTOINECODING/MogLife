@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 
 local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local Boosts = require(ReplicatedStorage.Shared.Config.Boosts)
+local MogRush = require(ReplicatedStorage.Shared.Config.MogRush)
 
 local SOFT = "rbxasset://textures/particles/smoke_main.dds" -- bouffée douce : une lueur, pas des étincelles
 local AURA_NAME = "BoostAura"
@@ -18,6 +19,9 @@ local CHECK_INTERVAL = 0.5
 type Aura = { id: string, attachment: Attachment, emitter: ParticleEmitter, light: PointLight }
 
 local auras: { [Player]: Aura } = {}
+-- Aura dorée du champion du Mog Rush (D158, attribut RushChampionEnds en os.time), en plus d'un éventuel boost
+local crowns: { [Player]: Attachment } = {}
+local SPARKLE = "rbxasset://textures/particles/sparkles_main.dds"
 
 local AuraController = {}
 
@@ -101,6 +105,55 @@ local function wanted(player: Player, here: Vector3?): (string?, BasePart?)
 	return id, root
 end
 
+local function buildCrown(root: BasePart): Attachment
+	local cfg = MogRush.ChampionAura
+	local attachment = Instance.new("Attachment")
+	attachment.Name = "RushChampionAura"
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Texture = SPARKLE
+	emitter.Color = ColorSequence.new(cfg.Color, Color3.new(1, 1, 1))
+	emitter.LightEmission = 1
+	emitter.LightInfluence = 0
+	emitter.Lifetime = NumberRange.new(cfg.Lifetime * 0.6, cfg.Lifetime)
+	emitter.Rate = cfg.Rate
+	emitter.Size = NumberSequence.new(cfg.Size[1], cfg.Size[2])
+	emitter.Speed = NumberRange.new(cfg.Speed * 0.5, cfg.Speed)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.Acceleration = Vector3.new(0, cfg.Rise, 0)
+	emitter.Shape = Enum.ParticleEmitterShape.Cylinder
+	emitter.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	emitter.Parent = attachment
+	local light = Instance.new("PointLight")
+	light.Color = cfg.Color
+	light.Range = cfg.LightRange
+	light.Brightness = cfg.LightBrightness
+	light.Shadows = false
+	light.Parent = attachment
+	attachment.Parent = root
+	return attachment
+end
+
+local function refreshCrown(player: Player, here: Vector3?)
+	local cfg = MogRush.ChampionAura
+	local endsAt = player:GetAttribute("RushChampionEnds")
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local want = typeof(endsAt) == "number"
+		and workspace:GetServerTimeNow() < endsAt
+		and root ~= nil
+		and root:IsA("BasePart")
+		and (not here or (root.Position - here).Magnitude <= cfg.MaxDistance)
+	local current = crowns[player]
+	if current and (not want or current.Parent ~= root) then
+		current:Destroy()
+		crowns[player] = nil
+		current = nil
+	end
+	if want and not current and root and root:IsA("BasePart") then
+		crowns[player] = buildCrown(root)
+	end
+end
+
 function AuraController.Refresh(player: Player)
 	local camera = workspace.CurrentCamera
 	local id, root = wanted(player, camera and camera.CFrame.Position)
@@ -112,6 +165,7 @@ function AuraController.Refresh(player: Player)
 	if id and root and not aura then
 		auras[player] = build(root, id)
 	end
+	refreshCrown(player, camera and camera.CFrame.Position)
 end
 
 -- Pour les tests dans Studio : boost dont l'aura est affichée pour ce joueur (nil sans aura)
@@ -125,6 +179,9 @@ local function watch(player: Player)
 		AuraController.Refresh(player)
 	end)
 	player:GetAttributeChangedSignal("BoostAuraEnds"):Connect(function()
+		AuraController.Refresh(player)
+	end)
+	player:GetAttributeChangedSignal("RushChampionEnds"):Connect(function()
 		AuraController.Refresh(player)
 	end)
 	player.CharacterAdded:Connect(function(character)
@@ -144,6 +201,11 @@ function AuraController.Start()
 		auras[player] = nil
 		if aura then
 			aura.attachment:Destroy()
+		end
+		local crown = crowns[player]
+		crowns[player] = nil
+		if crown then
+			crown:Destroy()
 		end
 	end)
 	-- Fin du boost (aucun attribut ne change à ce moment-là) et joueurs qui entrent ou sortent de la distance

@@ -31,7 +31,7 @@ local List: { Stage } = {
 		id = "Normie",
 		boss = {
 			id = "Kevin",
-			mogRequired = 50,
+			mogRequired = 70, -- D158 : tous les seuils ×1,4 (objectif 2 h 30 jusqu'au Dieu du Pump)
 			minigame = "Reaction",
 			interval = 1.4,
 			-- D131 : le premier boss doit se gagner même maladroit (simulation : un joueur à 15 % de Perfect perdait)
@@ -44,7 +44,7 @@ local List: { Stage } = {
 		id = "GymRat",
 		boss = {
 			id = "Brayan",
-			mogRequired = 600,
+			mogRequired = 850,
 			minigame = "Spotlight",
 			interval = 1.5,
 			skill = { perfect = 0.18, good = 0.5 },
@@ -56,7 +56,7 @@ local List: { Stage } = {
 		id = "Bro",
 		boss = {
 			id = "CoachTurbo",
-			mogRequired = 3_800,
+			mogRequired = 5_300,
 			minigame = "Beats",
 			interval = 0.67, -- D110 : +35 % de vitesse (0,9 avant), notes et boss plus rapides
 			skill = { perfect = 0.25, good = 0.5 },
@@ -68,7 +68,7 @@ local List: { Stage } = {
 		id = "Alpha",
 		boss = {
 			id = "NoLegs",
-			mogRequired = 13_000,
+			mogRequired = 18_000,
 			minigame = "Trace", -- D110 : « Tracer la pose » remplace Wobble (trop proche du jeu de Kevin)
 			interval = 2.2, -- une pose à tracer par répétition
 			skill = { perfect = 0.38, good = 0.47 }, -- D110 : plus dur (« trop facile » ; 0,25 / 0,5 avant)
@@ -80,7 +80,7 @@ local List: { Stage } = {
 		id = "Chad",
 		boss = {
 			id = "BlockKing",
-			mogRequired = 36_000,
+			mogRequired = 50_000,
 			minigame = "Combo",
 			interval = 2.8,
 			skill = { perfect = 0.2, good = 0.52 }, -- ~63 points par répétition (D87 : encore plus facile à battre)
@@ -92,7 +92,7 @@ local List: { Stage } = {
 		id = "Gigachad",
 		boss = {
 			id = "PumpGod",
-			mogRequired = 85_000,
+			mogRequired = 120_000,
 			firstWinCash = 800,
 			arena = true,
 		},
