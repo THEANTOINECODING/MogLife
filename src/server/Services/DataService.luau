@@ -2,7 +2,9 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local ServerScriptService = game:GetService("ServerScriptService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local ProfileStore = require(ServerScriptService.ServerPackages.ProfileStore)
 local Balance = require(ReplicatedStorage.Shared.Config.Balance)
@@ -11,6 +13,13 @@ local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local STORE_NAME = "PlayerData_v1"
 
 local store = ProfileStore.New(STORE_NAME, Balance.StartingData)
+-- Tests dans Studio en « nouveau joueur » : avec l'attribut MockData = true sur ServerStorage (posé avant de lancer le
+-- test), chaque joueur reçoit un profil neuf gardé en mémoire et jamais sauvegardé. La vraie sauvegarde n'est pas
+-- touchée, même si le test s'arrête d'un coup. Sans effet en jeu publié.
+if RunService:IsStudio() and ServerStorage:GetAttribute("MockData") == true then
+	store = store.Mock
+	warn("[DataService] MockData : profils de test en mémoire, rien n'est sauvegardé")
+end
 local profiles = {}
 local loadedEvent = Instance.new("BindableEvent")
 

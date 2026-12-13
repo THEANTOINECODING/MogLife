@@ -14,29 +14,29 @@ return {
 		Alpha = 1115700757352744,
 		Chad = 2569466250346366,
 		Gigachad = 2843096376638918,
-		GodMogger = 0,
+		GodMogger = 2971193636257121,
 	},
 
 	-- Boss battu au moins une fois (identifiant du boss -> numéro du badge)
 	Bosses = {
-		Kevin = 0,
-		Brayan = 0,
-		CoachTurbo = 0,
-		NoLegs = 0,
-		BlockKing = 0,
-		PumpGod = 0,
+		Kevin = 2733798399302911,
+		Brayan = 2268179881291724,
+		CoachTurbo = 41954178360003,
+		NoLegs = 2626579705993431,
+		BlockKing = 2136894302522572,
+		PumpGod = 2049501876920197,
 	},
 
 	-- Boss de Noël battu au moins une fois (D140, data.SeasonBosses) : badges qui restent sur le profil toute l'année
 	SeasonBosses = {
-		ElfChief = 0,
-		Reindeer = 0,
-		Santa = 0,
+		ElfChief = 825137892605592,
+		Reindeer = 4398758259797889,
+		Santa = 3961697686411706,
 	},
 
 	-- Ascension (D139) : cran franchi (index = cran -> numéro du badge), 10 badges à créer
-	Ascension = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+	Ascension = { 3631967648210683, 3255236664309700, 2600108640442597, 2764463905032755, 0, 0, 0, 0, 0, 0 },
 
 	-- Première série notée S (meilleure note d'un exercice ≥ ce score, Balance.Grade)
-	FirstS = { id = 0, score = 95 },
+	FirstS = { id = 408507165739868, score = 95 },
 }

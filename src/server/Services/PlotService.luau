@@ -80,8 +80,11 @@ local function spawnCFrame(plot: Model): CFrame?
 		return nil
 	end
 	-- Le trottoir laisse la caméra derrière le personnage sans traverser le mur de la maison.
-	-- Le repère du point d'apparition regarde la rue : on fait face à la maison.
-	return spawn.CFrame * CFrame.new(0, 0, -8) * CFrame.Angles(0, math.pi, 0) + Vector3.new(0, 2, 0)
+	-- Le repère du point d'apparition regarde la rue : on fait face à la maison. Décalé de 4,5 studs sur le côté : à la
+	-- fin de l'intro, la caméra est derrière et à gauche du personnage, et sans ce décalage un feu tricolore ou un
+	-- lampadaire du trottoir se trouve entre elle et lui (vérifié sur les 20 maisons).
+	return spawn.CFrame * CFrame.new(0, 0, -8) * CFrame.Angles(0, math.pi, 0) * CFrame.new(-4.5, 0, 0)
+		+ Vector3.new(0, 2, 0)
 end
 
 local function sendHome(player: Player, character: Model)
