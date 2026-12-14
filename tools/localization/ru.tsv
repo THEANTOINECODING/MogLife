@@ -1,0 +1,1127 @@
+# Traductions (ru) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	Следующий босс: {boss}
+Hud.BossReady	Готов сразиться с {boss}!
+Hud.MaxStage	Ты GOD MOGGER
+Hud.ComingSoon	Следующий босс: {boss} (скоро!)
+Station.Train	Тренироваться
+Station.Steal	Занять место ({price} R$)
+Station.Stolen	{name} заплатил, чтобы занять твоё место! Весь твой Mog остаётся с тобой.
+Station.Protected	Этот бро под защитой ещё {seconds} сек.!
+Exercise.Curl	Сгибания с арбузом
+Exercise.PushUp	Отжимания
+Exercise.BenchPress	Жим лёжа
+Exercise.PullUp	Подтягивания
+Exercise.JumpRope	Скакалка
+Minigame.Perfect	ИДЕАЛЬНО!
+Minigame.Good	ХОРОШО
+Minigame.Miss	МИМО
+Minigame.Streak	{streak} подряд
+Minigame.OnFire	В УДАРЕ!
+Minigame.Hint.Alternate	Нажимай на сторону светящейся руки в ритм!
+Minigame.Hint.Beats	Нажимай на сторону ноты, когда она касается линии!
+Minigame.Hint.Catch	Веди пальцем, чтобы ловить продукты!
+Minigame.Hint.Combo	Проводи стрелки по порядку, быстро!
+Minigame.Hint.Gauge	Нажми, когда стрелка в зелёной зоне. Золото = полная мощь!
+Minigame.Hint.Hammer	Нажми, когда молоток точно над гвоздём!
+Minigame.Hint.HoldRelease	Держи, чтобы толкать, отпусти в зелёной зоне!
+Minigame.Hint.Lanes	Проведи влево или вправо, чтобы попасть на свободную полосу!
+Minigame.Hint.Pressure	Нажми, когда педаль наверху, чтобы втоптать её!
+Minigame.Hint.Reaction	Проводи туда, куда показывает Кевин, как можно быстрее!
+Minigame.Hint.Ring	Нажми, когда кольцо коснётся круга!
+Minigame.Hint.Rope	Нажми, чтобы прыгнуть, когда скакалка у твоих ног!
+Minigame.Hint.Sequence	Запомни путь туриста, потом проведи его!
+Minigame.Hint.Spotlight	Веди крем от солнца к солнцу!
+Minigame.Hint.Stack	Нажми, чтобы опустить шезлонг прямо на стопку!
+Minigame.Hint.Steer	Веди влево и вправо, чтобы остаться на дороге!
+Minigame.Hint.Swipe	Проведи вверх, когда дыня окажется у тебя в руках!
+Minigame.Hint.Tilt	Опустись до зелёной линии, потом отпусти, чтобы встать!
+Minigame.Hint.Twist	Нажми на крышку, чтобы выпустить воздух, потом проведи, чтобы открутить!
+Minigame.Hint.Snowball	Оттяни назад и отпусти, чтобы попасть в эльфа!
+Minigame.Hint.Antlers	Крути пальцем, чтобы сцепить свои рога с его рогами!
+Minigame.Hint.Wobble	Проведи к кулаку, когда он бьёт!
+Minigame.Hint.Trace	Начни с зелёной точки и обведи позу, пока не вышло время!
+Minigame.Twist.Swipe.Slow	Бросок черепахой: летит выше, подожди!
+Minigame.Twist.Ring.Double	Двойное кольцо: нажми дважды!
+Minigame.Twist.Ring.Red	Красное кольцо: не нажимай!
+Minigame.Twist.HoldRelease.Drift	Теперь зелёная зона двигается!
+Minigame.Twist.Tilt.Pause	Присед с паузой: держись в зелёном, пока круг не заполнится!
+Minigame.Twist.Alternate.Both	Обе руки: нажми обе стороны одновременно!
+Minigame.Twist.Alternate.Swing	Ритм меняется, не зевай!
+Minigame.Twist.Rope.Fast	Красная скакалка: она быстрая!
+Minigame.Twist.Rope.Fake	Осторожно, в конце скакалка замедляется!
+Minigame.Twist.Hold	ДЕРЖИ
+Minigame.Twist.Twist.TapFirst	Сначала нажми на крышку, чтобы выпустить воздух!
+Minigame.Twist.Twist.Tight	Упрямая крышка: нажимай чаще!
+Minigame.Twist.Tok	ТОК!
+Minigame.Twist.Pssht	ПШШШ!
+Minigame.Twist.TapCue	ЖМИ!
+Minigame.Twist.TwistCue	ВЕДИ!
+Minigame.Twist.Pressure.Leak	Дырявая шина: промах выпускает воздух!
+Minigame.Twist.Pressure.Big	Грузовой велосипед: большая шина, больше нажатий!
+Minigame.Twist.Pressure.Puff	ФЬЮХ!
+Minigame.Twist.Hammer.Bent	Кривой гвоздь: бей дважды!
+Minigame.Twist.Hammer.Thumb	Не попади по пальцу ребёнка!
+Minigame.Twist.Lanes.Double	Две волны подряд!
+Minigame.Twist.Catch.Hazard	Не лови обувь и камни!
+Minigame.Twist.Catch.Bounce	Прыгучий фрукт, следи за ним!
+Minigame.Twist.Reaction.Four	Теперь он показывает ещё вверх и вниз!
+Minigame.Twist.Reaction.Feint	Серая стрелка: это обман, жди!
+Minigame.Twist.Spotlight.Cloud	Облака закрывают солнце, уворачивайся!
+Minigame.Twist.Snowball.Gift	Не попади в эльфа с подарком!
+Minigame.Twist.Snowball.Wind	Ветер! Цель против него!
+Minigame.Twist.Antlers.Push	Он давит в ответ! Следуй за его рогами!
+Minigame.Twist.Antlers.Double	Двойной захват: два угла подряд!
+Minigame.Twist.Beats.Long	Длинная нота: держи до конца!
+Minigame.Twist.Wobble.Up	Удары летят и сверху!
+Minigame.Twist.Wobble.Double	Двойной удар!
+Minigame.Twist.Trace.Hard	Позы сложнее: молния, двойной бицепс, звезда!
+Minigame.Twist.Trace.Mirror	Зеркальные и наклонённые позы, не зевай!
+Minigame.Twist.Combo.Long	Теперь пять стрелок!
+Minigame.ComboBroken	Комбо прервано!
+Boost.Prompt	Купить буст
+Boost.Checkout	Касса
+Boost.Title	Топливо для прогресса
+Boost.Subtitle	Перекусы кладутся в сумку. Съешь один когда хочешь: больше Mog на время.
+Boost.Effect	x{multiplier} Mog на {minutes} мин
+Boost.Buy	Купить: {price}
+Boost.Locked	Открывается на стадии {stage}.
+Boost.Bought	{boost}: буст активен {minutes} мин!
+Boost.BagFull	Сумка полна
+Boost.Stored	{boost} в сумке ({count})! Нажми «Перекусы», чтобы съесть.
+Boost.StockFull	В сумку больше не влезет {boost}. Сначала съешь один!
+Boost.BagTitle	Сумка перекусов
+Boost.BagHint	Один буст за раз. Выбирай топливо!
+Boost.BagEmpty	Сумка пуста. Купи перекусы в Shake Shack.
+Boost.OneAtATime	{boost} ещё действует. Один буст за раз!
+Boost.EatBusy	Сначала закончи дело, потом перекус!
+Boost.Eat	Съесть
+Boost.Snacks	🍱 Перекусы x{count}
+Data.LoadFailed	Не удалось загрузить твоё сохранение. Зайди снова!
+Data.SessionEnded	Твоё сохранение открыто на другом сервере. Зайди снова!
+Boost.ProteinShake	Протеиновый коктейль
+Boost.TurboJuice	Турбо-сок из капусты
+Boost.GiantSteak	Нелепо огромный стейк
+Boost.GoldenEggs	Завтрак из золотого яйца
+Mentor.Tip.Shop.Boosts	Буст не тренируется за тебя. Но каждое повторение считается больше.
+Minigame.ComboStep	Шаг {step} из {total}
+Minigame.Control.Choose.Touch	Нажми нужную плитку
+Minigame.Control.Choose.Keyboard	Выбирай: Влево / Вверх / Вправо
+Minigame.Control.Choose.Gamepad	Выбирай крестовиной
+Minigame.Control.Flick.Touch	Нажми коротко или дважды, когда скакалка касается земли
+Minigame.Control.Flick.Keyboard	Влево = коротко  •  Вправо = дважды
+Minigame.Control.Flick.Gamepad	Крестовина влево = коротко  •  вправо = дважды
+Minigame.Control.Aim.Touch	Тяни, чтобы прицелиться, потом отпусти
+Minigame.Control.Aim.Keyboard	Рули WASD, Пробел — выстрел
+Minigame.Control.Aim.Gamepad	Целься левым стиком, A — выстрел
+Minigame.Control.Hold.Touch	Держи и отпусти на золотой отметке
+Minigame.Control.Hold.Keyboard	Держи Пробел, отпусти на золотой отметке
+Minigame.Control.Hold.Gamepad	Держи A, отпусти на золотой отметке
+Minigame.Control.FindPull.Touch	Держи отмеченное место, чтобы тянуть
+Minigame.Control.FindPull.Keyboard	Держи нужное направление, чтобы тянуть
+Minigame.Control.FindPull.Gamepad	Держи нужное направление на крестовине
+Minigame.Control.FindHold.Touch	Держи место утечки, отпусти на золоте
+Minigame.Control.FindHold.Keyboard	Держи нужное направление, отпусти на золоте
+Minigame.Control.FindHold.Gamepad	Держи нужную кнопку крестовины, отпусти на золоте
+Minigame.Control.Grip.Touch	Держи нужную плитку, отпусти на золоте
+Minigame.Control.Grip.Keyboard	Держи Влево / Вверх / Вправо, отпусти на золоте
+Series.Complete	Подход завершён! +{mog} Mog
+Series.Accuracy	Точность {score}%
+Objective.Short.Boss	Брось вызов {boss}!
+Objective.Short.TryExercise	Попробуй {exercise}
+Objective.Short.Train	{exercise} до {mog} Mog
+Objective.Short.Top	Реванш с Богом Пампа
+Cutscene.Skip	Пропустить
+Cutscene.Intro1	Добро пожаловать в MUSCLE CITY
+Cutscene.Intro2	Город, где все до смешного накачанные...
+Cutscene.Intro3	...кроме тебя.
+Cutscene.Intro4	Пора покинуть мамин гараж и стать GOD MOGGER.
+Cutscene.BossTitle	ПОЯВИЛСЯ ДИКИЙ БОСС
+Cutscene.BossStage	Страж стадии {stage}
+Objective.Boss	Ты готов! Брось вызов {boss}.
+Objective.TryExercise	Новое упражнение открыто: попробуй {exercise}!
+Objective.Train	Тренируйся ({exercise} даёт больше всего) до {mog} Mog для {boss}.
+Objective.Top	Ты GOD MOGGER! Реванш с Богом Пампа в Колизее ради славы.
+Series.Record	Рекорд: {record}%
+Series.NewRecord	НОВЫЙ РЕКОРД!
+Mastery.Rank.None	Без ранга
+Mastery.Rank.Silver	Серебро
+Mastery.Rank.Gold	Золото
+Mastery.Rank.Platinum	Платина
+Mastery.Rank.Emerald	Изумруд
+Mastery.Rank.Ruby	Рубин
+Mastery.Rank.Diamond	Алмаз
+Mastery.Rank.Obsidian	Обсидиан
+Mastery.Rank.Cosmic	Космос
+Mastery.Rank.Legend	ЛЕГЕНДА
+Mastery.Window.Title	МАСТЕРСТВО
+Mastery.Window.Subtitle	Хорошо играй на тренажёре, чтобы его освоить. Каждый уровень даёт больше Mog на нём!
+Mastery.Window.Footer	Общее мастерство: {levels} / {max} ур.
+Mastery.Window.Tip	Идеальные повторения и оценки S дают больше всего опыта мастерства.
+Mastery.LevelRank	Ур. {level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	Пока без бонуса
+Mastery.XpMax	МАКС. УРОВЕНЬ
+Mastery.Next	Далее: {rank} (+{bonus}% Mog)
+Mastery.Maxed	Полностью освоен. Уважение.
+Mastery.Locked	Победи {boss}, чтобы открыть этот тренажёр
+Mastery.EndBar	Мастерство «{exercise}»: {rank}
+Mastery.UpTitle	МАСТЕРСТВО: {rank}!
+Mastery.UpSubtitle	{exercise}: +{bonus}% Mog на этом тренажёре
+Series.NoGrade	Нет оценки за этот подход
+Series.Continue	Продолжить
+Series.Done	Готово
+Series.TooFar	Ты отошёл от тренажёра.
+Series.Locked	Откроется после победы над {boss}.
+Boss.Challenge	Вызов
+Boss.Required	Нужно: {required} Mog (у тебя {mog})
+Boss.Drip	Твой Drip: +{percent}% очков
+Boss.Ready	Ты готов. Если проиграешь Mog-off, потеряешь {mog} Mog и {cash} Cash.
+Boss.NotReady	Он выглядит НАМНОГО сильнее тебя. Если проиграешь, потеряешь {mog} Mog и {cash} Cash.
+Boss.NotReadyFuture	Сначала победи {boss}! Если сразишься сейчас, потеряешь {mog} Mog и {cash} Cash.
+Boss.Rematch	Реванш для веселья. Без награды, без риска.
+Boss.ReadyArena	Бой проходит в Колизее. Если проиграешь, потеряешь {mog} Mog.
+Boss.RematchArena	Реванш в Колизее ради славы. Если проиграешь, потеряешь {mog} Mog.
+Boss.ArenaBusy	Кто-то уже сражается с Богом Пампа. Иди смотреть и болеть!
+Boss.Fight	В бой!
+Boss.FightAnyway	Всё равно в бой
+Boss.Later	Позже
+Boss.RoundTitle	Раунд {round} / {rounds}: перемогай {boss}!
+Boss.RoundWon	Раунд {round}: {score} против {opponent}. Ты победил!
+Boss.RoundLost	Раунд {round}: {score} против {opponent}. Он забирает раунд!
+Boss.Scoreboard	Ты {score}  против  {opponent} {boss}
+Boss.Mogged	ЗАМОГАН одним взглядом! Ты потерял {mog} Mog и {cash} Cash.
+Boss.Victory	ПОБЕДА! {boss} замоган прямо на орбиту!
+Boss.NewStage	Теперь ты {stage}!
+Boss.RewardItem	Новый предмет стиля: {item}
+Boss.RematchWon	Ты снова замогал {boss}. Легенда.
+Boss.Defeat	На этот раз победил {boss}. Ты потерял {mog} Mog и {cash} Cash. Тренируйся и возвращайся!
+Boss.DefeatRematch	На этот раз победил {boss}. Тренируйся и возвращайся!
+Boss.Aborted	Ты покинул бой.
+Boss.Ok	Погнали!
+BossLine.Kevin	Начну с понедельника. С какого? С какого-нибудь.
+BossLine.Brayan	Я не загораю. Я сияю.
+BossLine.CoachTurbo	ТЫ НЕВЕРОЯТЕН, ТУРБО! ...А, ты тоже здесь.
+BossLine.NoLegs	Ноги — это миф. Равновесие — это образ жизни.
+BossLine.BlockKing	Преклонись перед веером. Веер — это корона.
+BossLine.PumpGod	Приходи в мой Колизей, маленький бицепс. Толпа хочет шоу.
+BossLine.ElfChief	Я упаковываю тысячу подарков в день. Бицепсами.
+BossLine.Reindeer	Мой нос светится. Мои рога поднимают. Твои сани — мои.
+BossLine.Santa	Хо-хо-ПОГОДИ. Думаешь, ты в списке сильных?
+Boss.You	ТЫ
+Boss.Go	MOG!
+Boss.RoundBanner	РАУНД {round}
+Boss.RoundFaster	Быстрее. Точнее. Злее.
+Boss.FinalRound	ФИНАЛЬНЫЙ РАУНД
+Boss.RoundWonShort	РАУНД ВЫИГРАН!
+Boss.RoundLostShort	РАУНД ПРОИГРАН
+Boss.MoggedStamp	ЗАМОГАН!
+Menu.Home	Дом
+Menu.Store	Магазин
+Menu.Rewards	Награды
+Menu.Houses	Дома
+Menu.Mastery	Мастерство
+Menu.Invite	Пригласить
+Menu.News	Новости
+Menu.More	Ещё
+Menu.Less	Меньше
+MogRush.Subtitle	🌍 ВЕСЬ МИР · ВСЕ СЕРВЕРЫ · MOG С ТРЕНИРОВОК
+MogRush.ResetsIn	⏱️ Сброс через {time}
+MogRush.Empty	Ещё никто не тренировался. Будь первым! 💪
+MogRush.LastChampions	ЧЕМПИОНЫ ПРОШЛОГО РАША
+MogRush.Hint	Каждые 30 минут все начинают с 0
+MogRush.NewRoundFlash	НОВЫЙ РАШ!
+MogRush.NewRound	⏱️ Начинается новый Mog Rush! Все начинают с 0.
+MogRush.Champion	🏆 {name} выиграл прошлый Mog Rush с {mog} Mog!
+MogRush.ToastFirst	🏆 Ты №1 в мировом Mog Rush!
+MogRush.ToastTop	🌍 Ты №{rank} в мировом Mog Rush!
+MogWorld.Title	ТОП МИРА
+MogWorld.Subtitle	🌍 ВСЕ СЕРВЕРЫ · ВЕСЬ MOG · ЗА ВСЁ ВРЕМЯ
+MogWorld.Tagline	👑 Самые могучие Моггеры Roblox
+MogWorld.Empty	Легенд пока нет. Будь первым! 💪
+MogWorld.StatusFirst	Ты Моггер №1 в мире! 🗿
+MogWorld.StatusRanked	Ты №{rank} в мире. Поднимайся выше!
+MogWorld.StatusOutside	Пока не в мировом топ-{count}. Тренируйся дальше!
+MogWorld.Never	👑 НИКОГДА НЕ СБРАСЫВАЕТСЯ 👑
+MogWorld.Hint	Весь Mog каждого игрока на всех серверах
+News.Title	Новости и награды
+News.Heading	Что нового
+News.Line.Codes	🎟️ Появились коды! Введи MOGLAUNCH и получи бесплатный Cash.
+News.Line.Badges	🏅 Значки за каждую стадию и каждого замоганного босса!
+News.Line.Friends	👥 Тренируйся с друзьями: +10% Mog за каждого друга на сервере (до +30%).
+News.Line.GoldenHour	🔥 Золотой час пампа каждую субботу в 18:00 UTC: x1,5 Mog для всех!
+News.Line.Away	🥤 Твой шейкер приносит Cash, пока тебя нет (до 8 часов).
+Starter.Heading	Стартовый набор (только один раз)
+Starter.Ribbon	ТОЛЬКО ОДИН РАЗ
+Starter.Content	{cash} Cash, x2 Mog на {minutes} минут и эксклюзивный титул Day One.
+Starter.Offer	Стартовый набор, только один раз: {cash} Cash, x2 Mog на {minutes} минут и титул Day One!
+Group.Heading	Вступи в группу MOG LIFE
+Group.Content	Вступи в нашу группу Roblox и забери {amount} Cash и эксклюзивный титул Gym Family.
+Group.Join	Вступить в группу
+Group.Claim	Забрать
+Codes.Placeholder	Введи код
+Codes.Redeem	Активировать
+Rewards.CodeInvalid	Такого кода нет или его срок истёк.
+Rewards.CodeUsed	Ты уже использовал этот код.
+Rewards.CodeCash	Код активирован: +{amount} Cash!
+Rewards.CodeBoost	Код активирован: x{multiplier} Mog на {minutes} минут!
+Rewards.TryLater	Roblox не отвечает. Попробуй чуть позже.
+Rewards.GroupJoinFirst	Сначала вступи в группу, потом забери награду.
+Rewards.GroupThanks	Добро пожаловать в Gym Family! +{amount} Cash
+Group.Welcome	Добро пожаловать в Gym Family! Ты получил наряд {outfit} и {amount} Cash!
+Group.OutfitGift	Подарок от Gym Family: наряд {outfit} теперь твой!
+Group.StatueTitle	ВСТУПАЙ В GYM FAMILY
+Group.StatueReward	БЕСПЛАТНЫЙ НАРЯД: {outfit}
+Group.StatueHow	Вступи в группу MOG LIFE и забери его здесь!
+Group.StatueClaimed	Спасибо, что ты в Gym Family! 💪
+Group.StatueAction	Забрать бесплатный наряд
+Rewards.ReferralThanks	{name} сделал первый подход благодаря тебе: +{amount} Cash!
+Rewards.FriendBadge	👥 Друзья: +{percent}% Mog
+Rewards.GoldenSoon	🔥 Золотой час пампа через {time}
+Rewards.GoldenActive	🔥 Золотой час пампа: x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 Начался Золотой час пампа: x{multiplier} Mog для всех!
+Away.Text	Твой шейкер работал, пока тебя не было ({hours} ч): +{amount} Cash!
+Away.TextCapped	Твой шейкер работал, пока тебя не было (макс. 8 ч): +{amount} Cash!
+Away.Ok	Круто!
+Nick.Title.Recruiter	Вербовщик
+Creator.TitleNeeds.DayOne	🔒 {title} (Стартовый набор)
+Creator.TitleNeeds.GymFamily	🔒 {title} (вступи в группу)
+Creator.TitleNeeds.Recruiter	🔒 {title} (пригласи друга)
+House.Visiting	Дом {name}  ❤ {likes}
+House.Like	❤ Нравится
+House.Liked	❤ Понравилось!
+House.LookAround	Осмотрись…
+House.VisitFirst	Сначала немного осмотри дом, потом ставь лайк!
+House.LikedYours	{name} понравился твой дом! +{cash} Cash
+House.YouLiked	Тебе понравился дом {name}!
+House.Title	Лучшие дома
+House.TabServer	Этот сервер
+House.TabGlobal	Топ мира
+House.Hint	Заходи в дома и лайкай лучшие. Лайки приносят хозяину Cash!
+House.RowServer	❤ {likes}  ·  Уют {comfort}
+House.Visit	Посетить
+House.VisitLiked	Посетить ❤
+House.EmptyServer	Здесь пока ни у кого больше нет дома.
+House.EmptyGlobal	Мировой рейтинг загружается… Загляни позже!
+Movement.Run	БЕГ
+Settings.Title	Настройки
+Settings.On	Вкл.
+Settings.Off	Выкл.
+Settings.Music	Музыка
+Settings.Music.Hint	Фоновая музыка
+Settings.Sounds	Звуковые эффекты
+Settings.Sounds.Hint	Повторения, награды, мелодии
+Settings.ScreenFx	Эффекты экрана
+Settings.ScreenFx.Hint	Тряска, вспышки и особые атаки боссов
+Settings.OutfitFx	Эффекты нарядов
+Settings.OutfitFx.Hint	Частицы нарядов, а также следы и ауры всех игроков
+Settings.Vibration.Hint	Телефон или геймпад вибрирует при каждом повторении
+Settings.CloseUp	Камера крупным планом
+Settings.CloseUp.Hint	Приближение к персонажу во время тренировки
+Settings.Names	Имена игроков
+Settings.Names.Hint	Имена над другими игроками
+Settings.Players	Показывать других игроков
+Settings.Players.Hint	Скрой их, чтобы разгрузить экран
+Event.GoldenDumbbells.Title	ЗОЛОТЫЕ ГАНТЕЛИ!
+Event.GoldenDumbbells.Desc	По всему городу крутятся золотые гантели. Следуй за лучами света! Одна из них МЕГА.
+Event.GoldenDumbbells.Got	Золотая гантель! +{cash} Cash
+Event.GoldenDumbbells.GotMega	МЕГА ЗОЛОТАЯ ГАНТЕЛЬ! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name} схватил МЕГА золотую гантель!
+Event.GoldenDumbbells.Left	Осталось гантелей: {count}
+Event.FreeShakes.Title	ДОЖДЬ ИЗ КОКТЕЙЛЕЙ!
+Event.FreeShakes.Desc	На площадь на парашютах падают протеиновые коктейли. Хватай, это бесплатно!
+Event.FreeShakes.Got	Бесплатный {boost}! Твой прогресс стал сочнее.
+Event.FreeShakes.Already	Один коктейль на бро. Оставь другим!
+Event.FreeShakes.Stronger	У тебя уже действует более сильный буст!
+Event.FreeShakes.Left	Осталось коктейлей: {count}
+Event.KevinInvasion.Title	НАШЕСТВИЕ КЕВИНОВ!
+Event.KevinInvasion.Desc	Кевины захватили площадь! Жми MOG, когда Кевин встаёт в позу, чтобы сдуть его.
+Event.KevinInvasion.Left	Замогано Кевинов: {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 Король Кевин: осталось {count} могов
+Event.KevinInvasion.Now	СЕЙЧАС!
+Event.KevinInvasion.Early	РАНО!
+Event.KevinInvasion.Far	Подойди ближе к Кевину!
+Event.KevinInvasion.Hint	Жди позу...
+Event.KevinInvasion.King	👑 КОРОЛЬ КЕВИН ЗДЕСЬ! Замогайте его вместе!
+Event.KevinInvasion.KingHit	КОРОЛЬ КЕВИН: ОСТАЛОСЬ {count}!
+Event.KevinInvasion.KingDown	{name} замогал КОРОЛЯ КЕВИНА!
+Event.KevinInvasion.Victory	Король Кевин повержен! +{cash} Cash
+Event.KevinInvasion.Best	Ты замогал больше всех Кевинов ({count})! Настоящий Kevin Buster.
+Event.KevinInvasion.Escaped	Король Кевин сбежал... В следующий раз, бро!
+Creator.TitleNeeds.KevinBuster	🔒 {title} (замогай больше всех Кевинов во время Нашествия Кевинов)
+Event.RunawayPiano.Title	СБЕЖАВШЕЕ ПИАНИНО!
+Event.RunawayPiano.Desc	У пианино выросли ноги, и оно сбежало! Повали его {count} раз, чтобы остановить.
+Event.RunawayPiano.Prompt	Повалить!
+Event.RunawayPiano.Tackled	{name} повалил пианино! Осталось {count}!
+Event.RunawayPiano.Left	Осталось захватов: {count}
+Event.RunawayPiano.Got	Ты остановил сбежавшее пианино! +{cash} Cash
+Event.RunawayPiano.Helped	Командная работа! Ты помог остановить пианино. +{cash} Cash
+Event.RunawayPiano.Stopped	{name} остановил сбежавшее пианино!
+Event.RunawayPiano.Tired	Пианино выдохлось. ВАЛИ ЕГО СЕЙЧАС!
+Event.Ended	Событие окончено!
+Event.TimeLeft	Осталось {seconds} с
+Spot.Prompt	Страховать
+Spot.Lifter	{name} страхует тебя! +{bonus}% Mog
+Spot.Spotter	Ты страхуешь {name}. Подбодри!
+Spot.Ended	Страховка окончена: +{mog} Mog за помощь {name}
+Emote.Pose1	Двойной бицепс
+Emote.Pose5	Победа
+BossSpecial.Kevin	ТИХИЙ ЧАС!
+BossSpecial.Kevin.Hint	Лень Кевина заразна... не спи!
+BossSpecial.Brayan	БРОНЗОВЫЙ БЛЕСК!
+BossSpecial.Brayan.Hint	Не смотри прямо на загар!
+BossSpecial.CoachTurbo	СВИСТОК-ТРЕНИРОВКА!
+BossSpecial.CoachTurbo.Hint	Тренер не перестаёт свистеть.
+BossSpecial.NoLegs	ШАТАНИЕ!
+BossSpecial.NoLegs.Hint	Ни ног, ни равновесия, ни пощады!
+BossSpecial.BlockKing	КОРОЛЕВСКИЙ ВЕТЕР!
+BossSpecial.BlockKing.Hint	Королевский веер сдувает всё!
+BossSpecial.PumpGod	МЕГА ПАМП!
+BossSpecial.PumpGod.Hint	Даже экран качается!
+BossSpecial.Whistle	ФЬЮТЬ!
+BossTaunt.Kevin.Ahead	Видишь? Тренировки переоценены. Тихий час.
+BossTaunt.Kevin.Behind	Стой стой стой, я не был готов. Ещё раз!
+BossTaunt.Brayan.Ahead	Тебя ослепило моё сияние. Бывает.
+BossTaunt.Brayan.Behind	Эй! Ты загораживаешь мне солнце!
+BossTaunt.CoachTurbo.Ahead	ВОТ ЭТО Я ПОНИМАЮ ТУРБО-ПОБЕДА! Для меня.
+BossTaunt.CoachTurbo.Behind	ЕЩЁ ОДНО ПОВТОРЕНИЕ! Стоп, нет, не для ТЕБЯ!
+BossTaunt.NoLegs.Ahead	Держись наверху. Как мой верх.
+BossTaunt.NoLegs.Behind	Я... теряю равновесие. Буквально.
+BossTaunt.BlockKing.Ahead	Веер одобряет. Еле-еле.
+BossTaunt.BlockKing.Behind	Веер! Сильнее веер! БЫСТРЕЕ!
+BossSpecial.ElfChief	СНЕЖНАЯ БУРЯ!
+BossSpecial.ElfChief.Hint	Эльфы швыряют всё подряд!
+BossTaunt.ElfChief.Ahead	Слишком медленно! Мастерская никогда не спит!
+BossTaunt.ElfChief.Behind	Снег в ушах! Нечестно!
+BossSpecial.Reindeer	ЛУЧ КРАСНОГО НОСА!
+BossSpecial.Reindeer.Hint	Его нос освещает всё небо!
+BossTaunt.Reindeer.Ahead	Я таскаю сани по всему миру. Ты лёгкий.
+BossTaunt.Reindeer.Behind	Мои рога... гнутся!
+BossSpecial.Santa	ХО-ХО-ДЕРЖИ!
+BossSpecial.Santa.Hint	Весёлый великан напрягает мышцы!
+BossTaunt.Santa.Ahead	Уголь тебе, маленький бицепс!
+BossTaunt.Santa.Behind	Моя борода! Заплатишь печеньем!
+Npc.Mom	Мама
+Npc.Courier	Нервный курьер
+Npc.Kid	Маленький сосед
+Npc.Neighbor	Сосед
+Npc.MrsDoRe	Миссис До-Ре
+Npc.Lifeguard	Уставший спасатель
+Npc.Grocer	Неуклюжий продавец
+Npc.Tourist	Потерявшийся турист
+Npc.VendorClothes	Стилистка Коко
+Npc.VendorFurniture	Декоратор Дэйв
+Npc.VendorGrocery	Барри-Штрихкод
+Npc.Mentor	Таинственный тренер
+Mentor.Prompt	Слушать
+Mentor.TutorialPrompt	Покажи, как надо
+Tutorial.Progress	Шаг {step}/{total}
+Tutorial.Marker	ЗДЕСЬ
+Tutorial.Train.Goal	Сделай подход сгибаний в своём гараже
+Tutorial.Train.Say	Нормис в мамином гараже... Отлично. Бери арбузы и качай бицепс, юнец.
+Tutorial.HelpMom.Goal	Помоги маме открыть банку с огурцами
+Tutorial.HelpMom.Say	Мышцы — ничто без цели. У твоей мамы есть банка. Иди.
+Tutorial.TryLook.Goal	Примерь новый образ в барбершопе
+Tutorial.TryLook.Say	Cash нужен для стиля. В барбершопе любой образ можно примерить бесплатно. Сходи.
+Tutorial.MogKevin.Goal	Набери 50 Mog и брось вызов Кевину
+Tutorial.MogKevin.Say	Кевин уже шесть лет начинает завтра. Потренируйся и замогай его.
+Tutorial.Done	Ты замогал Кевина. Путь к GOD MOGGER открыт. Я буду наблюдать... откуда-то.
+Mentor.StageUp	Теперь ты {stage}. У твоих плеч теперь своя погода.
+Mentor.UnlockExercise	Новое упражнение открыто: {exercise}!
+Mentor.UnlockHelp	{npc} срочно нужны твои мышцы. Помоги за Cash.
+Mentor.NextBoss	Следующий вызов: {boss}. Возвращайся с {mog} Mog.
+Mentor.Tip.Shop.Clothes	Не одежда делает моггера. Но помогает. Коснись вещи, чтобы примерить.
+Mentor.Tip.Shop.Barber	Крутая стрижка даёт ноль силы и бесконечную уверенность. Примерь перед покупкой.
+Mentor.Tip.Shop.Furniture	Чемпиону нужен достойный домашний зал. Купи здесь и обставь свой дом.
+Mentor.Tip.Shop.Mirror	Зеркало никогда не лжёт. Оно только преувеличивает.
+Mentor.Proverb1	Один мудрец однажды покачал бицепс арбузом. Потом съел его. Баланс, юнец.
+Mentor.Proverb2	Мышцы растут, пока ты отдыхаешь. Так что отдыхай. Потом поднимай. Потом отдыхай ещё усерднее.
+Mentor.Proverb4	Пропустишь день ног — день ног пропустит тебя.
+Mentor.Proverb5	Каждый God Mogger когда-то был нормисом с мечтой и банкой огурцов.
+Mentor.Proverb6	Пей воду. Поднимай тяжёлое. Помогай маме.
+Mentor.Proverb7	Протеин временен. Прогресс вечен.
+Mentor.Proverb8	Чтобы замогать босса, сначала замогай себя.
+Mentor.Proverb9	Если штанга кажется тяжёлой, штанга права. Слушай штангу.
+Mentor.Proverb10	Пот — это просто мышцы, плачущие от счастья.
+Help.BeachChairs	Сложи шезлонги спасателя
+Help.Groceries	Поймай продукты продавца
+Help.Directions	Покажи туристу дорогу
+HelpLine.BeachChairs	Наконец-то башня, достойная моего свистка.
+HelpLine.Groceries	Ни одного разбитого яйца! Чудо!
+HelpLine.Directions	Влево, влево, вверх... Пойду лучше за твоей тенью.
+Help.Action	Помочь
+Help.OpenJar	Открой мамину банку с огурцами
+Help.PumpTire	Накачай шину курьеру
+Help.Nails	Забей гвозди в домик на дереве
+Help.PushCar	Толкни машину соседа
+Help.Piano	Перенеси пианино миссис До-Ре
+HelpLine.OpenJar	Эта банка издевается надо мной уже три года.
+HelpLine.PumpTire	Мои доставки спасены! Почти все.
+HelpLine.Nails	Лучший. Домик на дереве. В мире.
+HelpLine.PushCar	Обычно она заводится. Обычно.
+HelpLine.Piano	Осторожно, оно настроено!
+Help.Thanks	{npc}: Спасибо, чемпион! +{cash} Cash
+Help.DressCodeBonus	{npc} в восторге от твоего наряда: бонус за дресс-код +{cash} Cash!
+Help.DripTip	Чаевые за твой drip: +{cash} Cash!
+Compliment.T0.1	Классная пижама, бро. Смелый выбор.
+Compliment.T0.2	Ты одевался в темноте?
+Compliment.T0.3	Сначала мышцы, мода потом, да?
+Compliment.T1.1	О, кто-то сходил по магазинам!
+Compliment.T1.2	Сегодня выглядишь свежо!
+Compliment.T1.3	Образ начинает получаться!
+Compliment.T2.1	Ого, вот это серьёзный drip!
+Compliment.T2.2	Вот ЭТО образ!
+Compliment.T2.3	Можно с тобой сфотографироваться?
+Compliment.T3.1	Это что... легенда моды?!
+Compliment.T3.2	Твой drip меня ослепляет!
+Compliment.T3.3	Я бы заплатил, лишь бы постоять рядом с этим нарядом!
+DressCode.Ask	{line} Дресс-код: {code} = +{percent}% Cash!
+DressCode.Met	{line} Обожаю {code}! +{percent}% Cash тебе!
+DressCode.FullSet	полный комплект в тон
+DressCode.Hair	стильная стрижка
+DressCode.Beard	борода
+DressCode.Face	стиль лица
+DressCode.Accessory	аксессуар
+Help.Complete	Дело сделано! +{cash} Cash
+Help.CompleteFlawless	БЕЗУПРЕЧНО! +{cash} Cash
+Help.CompleteNothing	Ты всё пропустил... 0 Cash
+Help.Cooldown	{npc} нужно отдохнуть. Возвращайся через {seconds} с.
+Shop.Mirror	Зеркало
+Shop.Title	Зеркало стиля
+Shop.Category.Hair	Волосы
+Shop.Category.Top	Верх
+Shop.Category.Sets	Наряды
+Shop.Category.Beard	Бороды
+Shop.Category.Bottom	Низ
+Shop.Category.Face	Лицо
+Shop.Category.Trail	Следы
+Shop.Category.Entrance	Появления
+Luxury.Desc.Trail	{item}: за тобой повсюду тянется светящийся след!
+Luxury.Desc.Aura	{item}: аура вокруг тебя, которую видят все!
+Luxury.Desc.Entrance	{item}: эффектное появление в начале дуэли или боя с боссом!
+Style.SweatStreak	Потный след
+Style.ProteinRibbon	Протеиновая лента
+Style.GoldenGains	Золотой прогресс
+Style.RainbowFlex	Радужный флекс
+Style.SteamyPump	Дымящийся памп
+Style.MuscleSparks	Мышечные искры
+Style.FlexFlames	Пламя флекса
+Style.CosmicMog	Космический Mog
+Style.ConfettiCannon	Конфетти-пушка
+Style.SmokeBomb	Дымовая шашка
+Style.ThunderStomp	Громовой топот
+Style.GodRays	Божественные лучи
+Shop.Confirm	Подтвердить {price}?
+Shop.PendingPrice	Скоро
+Shop.BuyRobux	Купить: R$ {price}
+Shop.BuyRobuxNoPrice	Купить за Robux
+Shop.PremiumTag	МАКС. DRIP
+Shop.Equip	Надеть
+Shop.Equipped	Надето ✔
+Shop.BossReward	Победи {boss}
+Shop.HairColor	Цвет волос и бороды
+Shop.HairColorOriginal	Натуральный
+Shop.TryingOn	Примерка: {item}
+Shop.YourLook	Твой образ
+Shop.NotEnough	Не хватает Cash! Помогай людям в городе.
+Shop.Bought	Новый образ: {item}!
+Shop.Store.Clothes	Магазин одежды
+Shop.Store.Barber	Барбершоп
+Shop.Title.Wardrobe	Твой гардероб
+Shop.WardrobeEmpty	Здесь пока пусто. Загляни в магазины города за стилем!
+Bus.Prompt	Сесть на автобус
+Bus.Title	Куда едем, чемпион?
+Bus.Stop.Plaza	Городская площадь
+Bus.Stop.Shops	Магазины
+Bus.Stop.Gym	Спортзал
+Bus.Stop.Park	Парк
+Bus.Stop.Arena	Арена боссов
+Bus.Stop.Colosseum	Колизей
+Colosseum.PortalTo	Подняться в Колизей
+Colosseum.PortalBack	Назад в город
+Colosseum.PortalName	Золотой портал
+PumpGod.Name	БОГ ПАМПА
+PumpGod.Roll	КУВЫРОК
+PumpGod.Intro	Уходи от красных зон! Перепрыгивай волны!
+PumpGod.Defeat	Бог Пампа оказался слишком силён... Тренируйся и возвращайся!
+PumpGod.Stopped	Бой окончен.
+PumpGod.Watching	{name} сражается с Богом Пампа!
+PumpGod.PunchNow	УДАР!
+PumpGod.ParryNow	ПАРИРОВАНИЕ!
+PumpGod.GrabNow	ЗАХВАТ
+PumpGod.ThrowNow	БРОСОК!
+PumpGod.HoldNow	ДЕРЖИ!
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	Он выдохся! Беги к нему и жми FLEX, чтобы ударить!
+PumpGod.Tip.Beat	Третий удар, когда кнопка светится: MOG PUNCH!
+PumpGod.Tip.Javelin	Копьё-молния! Жми FLEX, когда оно долетит, чтобы отбить!
+PumpGod.Tip.Disc	Упал золотой блин! FLEX — схватить, ещё раз FLEX — бросить!
+PumpGod.Tip.Sacred	Священный круг! Встань в него и держи FLEX!
+PumpGod.Victory	ПОБЕДА! Бог Пампа улетает в небо!
+PumpGod.VictoryWatch	{name} победил Бога Пампа!
+PumpGod.DefeatMog	Бог Пампа оказался слишком силён... Ты теряешь {mog} Mog. Тренируйся и возвращайся!
+PumpGod.Round1	РАУНД 1: БОЖЕСТВЕННАЯ РАЗМИНКА
+PumpGod.Round2	РАУНД 2: ДВЕНАДЦАТЬ ПОДВИГОВ
+PumpGod.Round3	РАУНД 3: ОЛИМП В ГНЕВЕ
+PumpGod.Finale	ФИНАЛ: ОЛИМПИЙСКИЙ СУПЛЕКС!
+PumpGod.RewardTitle	👑 ТЫ ЗАМОГАЛ БОГА! 👑
+PumpGod.RewardName	Новый титул: GOD MOGGER
+PumpGod.RewardLaurel	Золотой лавровый венок!
+PumpGod.RewardStatue	Твоя золотая статуя стоит в Колизее!
+PumpGod.Tip.Leap	Он прыгает на тебя! Двигайся и выкатывайся из круга!
+PumpGod.Tip.Tiles	Уходи с светящихся плит!
+PumpGod.Tip.Gaze	Испепеляющий взгляд! Спрячься за колонной!
+PumpGod.Tip.Storm	Встань в безопасный круг!
+PumpGod.Tip.Finale	Жми FLEX, когда кольца сойдутся: схвати его, подними 3 раза, а наверху проведи ВВЕРХ!
+PumpGod.SuplexThrow	БРОСОК ⬆
+PumpGod.SuplexGrab	ХВАТАЙ!
+PumpGod.SuplexHeave	ВЫШЕ!
+PumpGod.SuplexWait	ДЕРЖИСЬ...
+PumpGod.SuplexGrip	Он на коленях! ХВАТАЙ ЕГО!
+PumpGod.SuplexLocked	ЗАХВАТ!
+PumpGod.SuplexStep	ВЫШЕ {step}/{steps}!
+PumpGod.SuplexMissed	МИМО!
+PumpGod.SuplexEarlyShove	Рано! Он оттолкнул тебя!
+PumpGod.SuplexLateShove	Поздно! Он оттолкнул тебя!
+PumpGod.SuplexEarlySlip	Рано! Он выскальзывает!
+PumpGod.SuplexLateSlip	Поздно! Он выскальзывает!
+PumpGod.SuplexAim	ПРОВЕДИ ВВЕРХ НАВЕРХУ!
+PumpGod.SuplexMiss	Он рухнул на тебя! Поднимай снова, быстрее!
+PumpGod.SuplexThrown	ОЛИМПИЙСКИЙ СУПЛЕКС!
+PumpGod.Cheer	БОЛЕТЬ!
+PumpGod.CheerLeft	Осталось {left}
+PumpGod.Crowd.Amphora	Толпа бросает коктейль!
+PumpGod.Crowd.Petals	Толпа бросает лепестки! Бог отвлёкся!
+PumpGod.Crowd.Chant	Толпа скандирует! Следующее парирование проще!
+Statue.Empty	Твоя статуя здесь?
+Statue.Champion	👑 {name}: GOD MOGGER
+Guard.Kicked	Слишком много запросов с твоего устройства. Зайди снова!
+Plot.Free	Свободный дом
+Plot.Owner	Дом {name}
+Furniture.Store	Мебельный магазин
+Furniture.Title	Мега Уютная Мебель
+Furniture.Hint	Купи здесь и обставь свой дом.
+Furniture.HomeTitle	Обставить: {slot}
+Furniture.HomeHint	Выбери, что будет здесь. Нажми ещё раз, чтобы убрать.
+Furniture.Decorate	Обставить
+Furniture.Place	Поставить
+Furniture.Placed	Стоит ✔
+Furniture.Owned	Твоё ✔
+Furniture.AtStore	В магазине
+Furniture.Bought	Новая мебель: {item}! Иди обставлять дом.
+Furniture.Comfort	Уют: {comfort}. Отдохни дома, чтобы получить +{percent}% Mog на {minutes} мин.
+Rest.Rested	Хорошо отдохнул! +{percent}% Mog на {minutes} мин после выхода из дома.
+Rest.Badge	Отдохнул +{percent}% Mog {time}
+Rest.BadgeHome	Отдых дома: +{percent}% Mog
+Style.Drip	Твой Drip: +{percent}% против боссов
+Slot.Sofa	Диван
+Slot.Tv	ТВ
+Slot.Bed	Кровать
+Slot.Rug	Ковёр
+Slot.Poster	Стена
+Slot.Plant	Растение
+Slot.Lamp	Лампа
+Slot.Trophy	Полка с трофеями
+Furniture.SaggyCouch	Продавленный диван
+Furniture.BenchSofa	Диван-скамья для жима
+Furniture.LeopardSofa	Леопардовый диван
+Furniture.ThroneSofa	Золотой трон
+Furniture.TubeTv	Старый ламповый телевизор
+Furniture.GiantScreen	Гигантский экран
+Furniture.Mattress	Матрас на полу
+Furniture.RaceCarBed	Кровать-гоночная машина
+Furniture.PizzaRug	Ковёр-пицца
+Furniture.ZebraRug	Ковёр-зебра
+Furniture.GoldRug	Королевский ковёр
+Furniture.FlexPoster	Постер с флексом
+Furniture.SunsetPoster	Постер с закатом
+Furniture.NeonDumbbell	Неоновая вывеска-гантель
+Furniture.Cactus	Крошечный кактус
+Furniture.ShakerPlant	Растение-шейкер
+Furniture.LavaLamp	Лава-лампа
+Furniture.DumbbellLamp	Лампа-гантель
+Furniture.BronzeCup	Кубок за участие
+Furniture.GoldenDumbbell	Золотая гантель
+Furniture.BicepStatue	Мраморный бюст Моггера
+Style.Banana	Гигантский кок-банан
+Style.Mullet	Деловой маллет
+Style.Mohawk	Розовый ирокез
+Style.ShinyBald	Блестящая лысина
+Style.Pompadour	Помпадур в метр
+Style.Curly	Кудрявая копна
+Style.LongHair	Длинные локоны
+Style.Bun	Пучок на макушке
+Style.Bob	Каре
+Style.LumberBeard	Борода лесоруба
+Style.Goatee	Злая эспаньолка
+Style.Handlebar	Усы-руль
+Style.ChinStrap	Шкиперская бородка судьбы
+Style.FluoShorts	Неоновые шорты для зала
+Style.VelvetJoggers	Бархатные джоггеры
+Style.LeatherPants	Скрипучие кожаные штаны
+Style.FrownBrows	Устрашающие брови
+Style.SparkleSmile	Ослепительная улыбка
+Style.MegaJaw	Мега-челюсть
+Style.TightTank	Слишком тесная майка
+Style.MogTank	Чёрная майка Mog
+Style.Hawaiian	Гавайская рубашка
+Style.TrackJacket	Ретро-олимпийка
+Style.BoxerRobe	Халат боксёра
+Style.Headband	Повязка от пота
+Style.Sweatbands	Напульсники
+Style.DumbbellShades	Очки-гантели
+Style.ShakerBackpack	Рюкзак-шейкер
+Style.GoldChain	Гигантская золотая цепь
+Style.PajamaTop	Счастливая пижама Кевина
+Style.BronzeMedal	Бронзовая медаль за загар
+Style.CoachWhistle	Свисток Турбо
+Style.ReindeerAntlers	Оленьи рога и красный нос
+Style.SantaSuitTop	Куртка Swole Santa
+Style.SantaSuitBottom	Штаны Swole Santa
+Style.TinySocks	Гигантские носки Mr. No-Legs
+Style.RoyalFan	Королевский веер
+Style.CosmicEmperorTop	Верх Cosmic Emperor
+Style.CosmicEmperorBottom	Низ Cosmic Emperor
+Style.GoldenTitanTop	Верх Golden Titan
+Style.GoldenTitanBottom	Низ Golden Titan
+Style.NeonPhantomTop	Верх Neon Phantom
+Style.NeonPhantomBottom	Низ Neon Phantom
+Style.GymDragonTop	Верх Gym Dragon
+Style.GymDragonBottom	Низ Gym Dragon
+Style.EternalSunTop	Верх Eternal Sun
+Style.EternalSunBottom	Низ Eternal Sun
+Style.MechaMoggerTop	Верх Mecha-Mogger
+Style.MechaMoggerBottom	Низ Mecha-Mogger
+Style.MarbleStatueTop	Верх Marble Statue
+Style.MarbleStatueBottom	Низ Marble Statue
+Style.InfernalDemonTop	Верх Infernal Demon
+Style.InfernalDemonBottom	Низ Infernal Demon
+Style.PaperCrownTop	Верх «Бумажная корона»
+Style.PaperCrownBottom	Низ «Бумажная корона»
+Boss.Brayan	Брайан Загорелый
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	Король района
+Boss.PumpGod	Бог Пампа
+Boss.ElfChief	Бубенчик, главный эльф
+Boss.Reindeer	Антлерзилла, накачанный олень
+Season.Welcome.Christmas	Добро пожаловать на SWOLE POLE! Тебя ждут три праздничных босса.
+Season.Closed.Christmas	SWOLE POLE завалило снегом. Откроется через {time}!
+Season.Reward.ElfChief	Новогодний дом открыт! Снег, гирлянды и ёлка у твоего дома.
+Season.Reward.Reindeer	Оленьи рога и красный нос открыты!
+Season.Reward.Santa	Костюм Санты открыт!
+Santa.You	Ты
+Santa.Intro	Swole Santa выпрыгивает на лёд! Уворачивайся от атак!
+Santa.BellHint	Касайся золотых колокольчиков, чтобы ранить Санту!
+Santa.Goal	🔔 Касайся золотых колокольчиков, чтобы ранить Санту!
+Santa.BellNew	Золотой колокольчик! Беги и коснись его!
+Santa.BellTag	⬇ КОСНИСЬ! ⬇
+Santa.Round	Раунд {round}/{rounds}
+Santa.Enraged	Санта злится! Атаки быстрее!
+Santa.Dizzy	У Санты кружится голова: хватай колокольчик!
+Santa.Ding	ДИНЬ!
+Santa.FinaleTitle	Подними сани!
+Santa.FinaleCall	Санта выдохся! ПОДНИМИ ЕГО САНИ!
+Santa.FinaleRetry	Ещё! Выше!
+Santa.FinaleFall	Сани упали! Ещё раз, быстрее!
+Santa.Win	САНТА ПОДНЯТ! Ты в списке сильных!
+Santa.Lose	Этот раунд за Сантой! Хо-хо-хо!
+Boss.ReadyRink	Бой проходит на катке. Если проиграешь, потеряешь {cash} Cash и {mog} Mog.
+Boss.Practice	Тренировочный бой (Studio): нечего терять, нечего выигрывать.
+Boss.RinkBusy	Кто-то уже сражается со Swole Santa на катке. Иди посмотри!
+Minigame.Hint.SleighLift	Держи обе стороны, чтобы поднять! Отпусти высокую сторону, чтобы сани были ровно!
+Minigame.Twist.SleighLift.Kick	Санта пинается! Быстро выровняй!
+SleighLift.HoldBoth	Держи ОБЕ стороны, чтобы поднять!
+SleighLift.Lifting	Поднимаем! Держи ровно!
+SleighLift.LetGoLeft	Слишком высоко слева: отпусти ЛЕВУЮ сторону!
+SleighLift.LetGoRight	Слишком высоко справа: отпусти ПРАВУЮ сторону!
+SleighLift.LetGo	ОТПУСТИ!
+Creator.Title	Создай персонажа
+Creator.EditTitle	Измени образ
+Creator.MirrorHint	Всё это можно бесплатно изменить позже у зеркала в твоём доме.
+Creator.Tab.Body	Тело
+Creator.Tab.Skin	Кожа
+Creator.Tab.Eyes	Глаза
+Creator.Tab.Outfit	Наряд
+Creator.Tab.Name	Имя
+Creator.Gender.M	Мужской
+Creator.Gender.F	Женский
+Creator.BodyHint	Все начинают макарониной. Зал сделает остальное.
+Creator.SkinTone	Тон кожи
+Creator.FunColors	Яркие цвета
+Creator.HairStyle	Стрижка
+Creator.HairColor	Цвет волос
+Creator.BaseHair	Классика
+Creator.MoreHair	Больше стрижек у барбера!
+Creator.EyeColor	Цвет глаз
+Creator.Expression.Confident	Уверенный
+Creator.Expression.Nervous	Нервный
+Creator.Expression.Determined	Решительный
+Creator.TopColor	Цвет верха
+Creator.ShortsColor	Цвет шорт
+Creator.NickTitle	Прозвище
+Creator.NamePreview	Все будут звать тебя:
+Creator.Random	Случайно
+Creator.Future	Увидеть себя в будущем
+Creator.Now	Назад в настоящее
+Creator.FutureCaption	Ты, как GOD MOGGER... однажды.
+Creator.Save	Сохранить
+Creator.Cancel	Отмена
+Creator.Saved	Выглядишь отлично!
+Mirror.Prompt	Сменить образ
+Mirror.NotYours	Это не твоё зеркало, бро.
+Nick.Title.TheWall	Стена
+Nick.Title.NoDaysOff	Без выходных
+Nick.Title.LegDay	День ног
+Nick.Title.MirrorSelfie	Селфи в зеркале
+Nick.Title.PreWorkout	Предтрен
+Nick.Title.BeastMode	Режим зверя
+Nick.Title.SixPack	Кубики пресса
+Nick.Title.ThePump	Памп
+Nick.Title.TankTop	Майка
+Nick.Title.TheFlex	Флекс
+Nick.Title.RepCounter	Счётчик повторений
+Nick.Title.IronLung	Железные лёгкие
+Nick.Title.Noodle	Макаронина
+Nick.Title.WeeklyWarrior	Недельный воин
+Nick.Title.NeverSkips	Никогда не пропускает
+Nick.Title.CalendarCrusher	Сокрушитель календаря
+Nick.Title.WristWrecker	Ломатель запястий
+Nick.Title.IronGrip	Железная хватка
+Nick.Title.Unmoggable	Незамогаемый
+Creator.RewardTitles	Эксклюзивные титулы
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 x{count} недельных трофеев)
+Creator.TitleNeedsWins	🔒 {title} ({count} побед в дуэлях)
+Creator.TitleNeedsGod	🔒 {title} (победи Бога Пампа)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise}: мастерство {rank})
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (каждый тренажёр на ЛЕГЕНДЕ)
+Nick.Title.MasteryCurl5	Знаток сгибаний
+Nick.Title.MasteryCurl10	Повелитель дынь
+Nick.Title.MasteryPushUp5	Боец с полом
+Nick.Title.MasteryPushUp10	Толкатель Земли
+Nick.Title.MasteryBenchPress5	Барон скамьи
+Nick.Title.MasteryBenchPress10	Император скамьи
+Nick.Title.MasterySquat5	Учёный приседа
+Nick.Title.MasterySquat10	Титан квадрицепсов
+Nick.Title.MasteryPullUp5	Висящий на турнике
+Nick.Title.MasteryPullUp10	Хулиган гравитации
+Nick.Title.MasteryJumpRope5	Волшебник скакалки
+Nick.Title.MasteryJumpRope10	Лорд прыжков
+Nick.Title.MasteryMachine	Машина мастерства
+Title.Unlocked	Новый титул открыт: {title}! Выбери его у зеркала дома.
+Nick.Title.GhostLifter	Призрачный атлет
+Nick.Title.StatueBeliever	Верующий в статую
+Nick.Title.SewerGains	Прогресс из канализации
+Nick.Title.NeverForget	Никогда не забывай
+Secret.Found	СЕКРЕТ НАЙДЕН
+Secret.FoundTitle	Секретный титул открыт: {title}
+Secret.Progress	Найдено секретов: {found}/{total}
+Secret.GhostLifter.Action	Поднять
+Secret.GhostLifter.Line	бууу... хорошая техника
+Secret.SewerGains.Action	Постучать
+Secret.SewerGains.Line	Никогда не пропускай день крысы!
+Secret.NeverForget.Line	Никогда не забывай, откуда ты пришёл, бро!
+Store.Title	Магазин Robux
+Store.MogTitle	Наборы Mog: подберись ближе к следующему боссу
+Store.CashTitle	Сундуки Cash: оденься на зависть всем
+Store.BoostTitle	Бусты Mog: каждое повторение считается вдвойне
+Store.TabMog	Mog
+Store.CashPack1	Маленький сундук
+Store.CashPack2	Большой сундук
+Store.CashPack3	Золотой сундук
+Store.MogPack1	Быстрый памп
+Store.MogPack2	Большой памп
+Store.MogPack3	Памп размером с босса
+Store.BoostTime	на {minutes} минут игры
+Store.BoostNote	Таймер идёт только во время игры. Повторная покупка добавляет время.
+Store.BoostActive	x{multiplier} Mog активен: осталось {time}
+Store.BoostGot	x{multiplier} Mog ещё на {minutes} минут! Спасибо за поддержку!
+Store.OutfitPerks	Уникальная аура и эффекты, видимые всем. Макс. Drip и +{bonus}% против боссов.
+Store.Owned	Твоё
+Store.Wearing	Надето
+Store.NotOnSale	Пока не продаётся
+Display.View	Смотреть
+Store.MogGot	+{amount} Mog! Спасибо за поддержку!
+Store.CashGot	+{amount} Cash! Спасибо за поддержку!
+Store.BossWin	{boss} слишком силён? Победи сейчас и переходи на следующую стадию!
+Store.NoThanks	Нет, спасибо
+Store.BestValue	ВЫГОДНЕЕ ВСЕГО
+Store.Celebrate.Cash	+{amount} CASH!
+Store.Celebrate.Mog	+{amount} MOG!
+Store.Celebrate.Boost	x{multiplier} MOG!
+Store.Celebrate.BoostTime	Каждое повторение считается вдвойне {minutes} минут игры!
+Store.Celebrate.Thanks	Спасибо за поддержку, легенда!
+Boss.VictoryBought	Ты пропустил {boss}!
+Tour.Clothes.Title	Добро пожаловать в магазин одежды!
+Tour.Clothes.Line	Новые шмотки, новый прогресс. Поверь, бро.
+Tour.Clothes.Mirror	Примеряй наряды у зеркал
+Tour.Barber.Title	Добро пожаловать к барберу!
+Tour.Barber.Line	Садись, бро. Твои волосы пропускают день ног.
+Tour.Barber.Mirror	Стрижки, бороды и лица: выбери зеркало
+Tour.Furniture.Title	Добро пожаловать в мебельный магазин!
+Tour.Furniture.Line	Уютный дом — отдохнувший бро. Отдохнувшие бро растут!
+Tour.Furniture.FurnitureShop	Купи мебель у прилавка и обставь свой дом
+Tour.Grocery.Title	Добро пожаловать в продуктовый!
+Tour.Grocery.Line	Мои перекусы такие сильные, что мышцы скажут спасибо.
+Tour.Grocery.BoostShop	Перекусы ускоряют прирост Mog на несколько минут
+Duel.Prompt	Армрестлинг
+Duel.InviteFrom	{name} вызывает тебя на армрестлинг! Проигравший теряет {percent}% своего Mog.
+Duel.Accept	Давай!
+Duel.Decline	Не сейчас
+Duel.InviteSent	Вызов на армрестлинг отправлен {name}! Проигравший теряет {percent}% своего Mog.
+Duel.NoAnswer	{name} не ответил. Может, в другой раз!
+Duel.Declined	{name} сейчас не хочет бороться на руках.
+Duel.Blocked	{name} недавно отказался. Дай ему передохнуть!
+Duel.Busy	{name} сейчас занят.
+Duel.NotReady	{name} ещё разминается. Сначала ему нужно пройти обучение!
+Duel.InvitesOff	У {name} выключены приглашения на дуэли.
+Duel.TooFar	Подойди ближе к {name}, чтобы бросить вызов!
+Duel.Cooldown	Отдышись, прежде чем отправлять новое приглашение!
+Duel.NoRoom	Здесь нет места для стола армрестлинга. Найди ровное свободное место!
+Duel.BotName	Манекен из зала
+Duel.Tagline	Та же шкала. Тот же тайминг. Чистое мастерство!
+Duel.Go	ДАВИ!
+Duel.RoundTitle	Раунд {round} / {rounds}: положи руку {name}!
+Duel.FinalRound	ФИНАЛЬНЫЙ РАУНД!
+Duel.RoundFaster	Стрелка быстрее, зона меньше!
+Duel.RoundLost	РАУНД ПРОИГРАН!
+Duel.RoundDraw	НИЧЬЯ!
+Duel.Knockout	Рука прижата к столу!
+Duel.Result.Won	Ты победил {name}!
+Duel.Result.Lost	{name} победил тебя!
+Duel.Result.Draw	Ничья с {name}!
+Duel.Forfeit	Ты покинул дуэль
+Duel.Cancelled	Дуэль отменена
+Duel.Score	Раунды: {wins} - {theirWins}
+Duel.RewardMog	+{mog} Mog за победу!
+Duel.LostMog	-{mog} Mog. Тренируйся и отомсти!
+Duel.Capped	Только ради славы: награды прекращаются после {count} дуэлей в день с одним игроком.
+Duel.NotValid	Без награды: сделай хотя бы {hits} хороших нажатий, чтобы засчиталось.
+Duel.TotalWins	Победы в дуэлях: {wins}
+Settings.Duels	Приглашения на дуэль
+Settings.Duels.Hint	Разрешить другим игрокам вызывать тебя на армрестлинг
+Settings.XmasHouse	Новогодний дом
+Settings.XmasHouse.Hint	Снег, гирлянды, ёлка и снеговик у твоего дома
+Daily.Tab.Today	СЕГОДНЯ
+Daily.Tab.Week	НА ЭТОЙ НЕДЕЛЕ
+Daily.Headline	☀️ СЕГОДНЯ ☀️
+Daily.UpTo	ДО 💵 {cash} CASH СЕГОДНЯ!
+Daily.ResetsIn	Новые задания через {time}
+Daily.Quest.Series	Сделай {target} тренировочных подходов
+Daily.Quest.PerfectReps	Сделай {target} ИДЕАЛЬНЫХ повторений
+Daily.Quest.SeriesAt	Сделай {target} подходов «{exercise}»
+Daily.Quest.MogEarned	Заработай {target} Mog на тренировках
+Daily.Quest.Helps	Помоги {target} жителям
+Daily.Quest.FlawlessHelp	Помоги жителю без единого промаха
+Daily.Quest.CityEvent	Поучаствуй в городском событии
+Daily.Quest.GradeA	Получи оценку A или S в {target} подходах
+Daily.Quest.OnFire	Войди В УДАР (макс. комбо) в подходе
+Daily.Quest.MasteryXp	Заработай {target} опыта мастерства
+Daily.Short.Series	Тренировочные подходы
+Daily.Short.PerfectReps	Идеальные повторения
+Daily.Short.SeriesAt	Подходы на тренажёре
+Daily.Short.MogEarned	Заработано Mog
+Daily.Short.Helps	Помощь жителям
+Daily.Short.FlawlessHelp	Безупречная помощь
+Daily.Short.CityEvent	Городское событие
+Daily.Short.GradeA	Лучшие оценки
+Daily.Short.OnFire	В УДАРЕ
+Daily.Short.MasteryXp	Опыт мастерства
+Daily.QuestDone	Ежедневное задание выполнено: {quest}! Забери в «Наградах».
+Daily.Bonus	Выполни все 3: бесплатно {boost} x{count}
+Daily.BonusClaim	Получить
+Daily.Carried	Добавлены вчерашние незабранные награды за задания: +{cash} Cash!
+Daily.CarriedBoost	Вчерашний незабранный перекус добавлен в твой запас!
+Calendar.Title	📅 КАЛЕНДАРЬ ЗАЛА
+Calendar.Header	{filled}/{total} клеток · Круг {cycle}
+Calendar.Hint	Играй {minutes} мин в любой день, чтобы заполнить следующую клетку. Пропуски дней ничего не сбрасывают!
+Calendar.Today	Сегодняшняя клетка заполнена! Возвращайся в другой день за следующей.
+Calendar.Claim	ЗАБРАТЬ {count}
+Calendar.ClaimOne	ЗАБРАТЬ!
+Calendar.Wait	Играй {minutes} мин
+Calendar.Done	До скорого ✔
+Calendar.DayReady	📅 Клетка календаря {day} готова! Забери её в «Наградах».
+Calendar.Played	Дней сыграно: {days}
+Reward.Cash	+{cash} CASH!
+Reward.Style	НОВОЕ: {item}!
+Reward.FromQuest	Ежедневное задание выполнено!
+Reward.FromBonus	Все ежедневные задания выполнены! Награда в твоём запасе перекусов.
+Reward.FromCalendar	Клетка календаря {day}
+Reward.FromCalendarMany	{count} клеток календаря!
+Reward.StyleTip	Надень в разделе «Стиль»!
+Style.LoyalStreak	Верный след
+Style.DevotionGlow	Сияние преданности
+Style.CalendarConfetti	Конфетти календаря
+Style.LoyalCrown	Верная корона
+Shop.Reward.Calendar7	Клетка календаря 7
+Shop.Reward.Calendar14	Клетка календаря 14
+Shop.Reward.Calendar21	Клетка календаря 21
+Shop.Reward.Calendar30	Клетка календаря 30
+Nick.Title.Calendar30	Верный атлет
+Nick.Title.Calendar60	Железный завсегдатай
+Nick.Title.Calendar100	Мебель для зала
+Creator.TitleNeeds.Calendar30	🔒 {title} (играй 30 дней)
+Creator.TitleNeeds.Calendar60	🔒 {title} (играй 60 дней)
+Creator.TitleNeeds.Calendar100	🔒 {title} (играй 100 дней)
+Weekly.Headline	🔥 НА ЭТОЙ НЕДЕЛЕ 🔥
+Weekly.UpTo	ДО 💵 {cash} CASH!!
+Weekly.Go	ПОГНАЛИ! ➜
+Weekly.ResetsIn	Новые испытания через {time}
+Weekly.Claim	ЗАБРАТЬ +{cash}
+Weekly.Claimed	Забрано ✔
+Weekly.ClaimedCash	Награда за недельное испытание: +{cash} Cash!
+Weekly.Bonus	Выполни все 3: 🏆 недельный трофей + {cash} Cash
+Weekly.BonusClaim	Забрать трофей
+Weekly.Trophy	🏆 Недельный трофей получен! +{cash} Cash. Трофеи: {count}
+Weekly.TrophyLate	🏆 Трофей прошлой недели твой! Трофеи: {count}
+Weekly.ChallengeDone	Недельное испытание выполнено: {challenge}! Забери при следующем входе.
+Weekly.Carried	Награды, которые ты не забрал на прошлой неделе: +{cash} Cash!
+Weekly.DayStamped	Недельный сундук: день отмечен! ({count}/7)
+Weekly.ChestHint	Играй {minutes} мин в день, чтобы отметить клетку. Отмечено дней: {days}/7
+Weekly.ChestToday	Сегодня отмечено! Отмечено дней: {days}/7
+Weekly.ChestOpen	Открыть +{cash}
+Weekly.ChestSunday	Откроется в воскресенье
+Weekly.ChestOpened	Открыто ✔
+Weekly.ChestBurst	+{cash} Cash!
+Weekly.ChestReward	Недельный сундук: +{cash} Cash за {days} дн. прогресса!
+Weekly.Footer	🏆 {trophies}   Дуэли: {wins}П {losses}Пр {draws}Н
+Weekly.Challenge.GradeS	Получи оценку S в {target} подходах
+Weekly.Challenge.FlawlessHelps	Помоги {target} жителям без промахов
+Weekly.Challenge.CityEvents	Поучаствуй в {target} городских событиях
+Weekly.Challenge.Duels	Сыграй {target} дуэлей в армрестлинг
+Weekly.Challenge.DuelWins	Выиграй {target} дуэлей в армрестлинг
+Weekly.Challenge.MogOffs	Выиграй {target} Mog-off против боссов
+Weekly.Challenge.Spots	Страхуй других игроков {target} повторений
+Weekly.Short.GradeS	Оценки S
+Weekly.Short.Helps	Рука помощи
+Weekly.Short.FlawlessHelps	Безупречный помощник
+Weekly.Short.CityEvents	Городские события
+Weekly.Short.Duels	Армрестлинг
+Weekly.Short.DuelWins	Победы в армрестлинге
+Weekly.Short.MogOffs	Mog-off против боссов
+Weekly.Short.Spots	Страхующий
+Ascension.PanelTitle	✦ ВОЗНЕСЕНИЕ {level} ✦
+Ascension.Announce	✨ {name} достиг ВОЗНЕСЕНИЯ {level}!
+Ascension.Rule.1	Теперь колонны падают во время разминки!
+Ascension.Rule.2	Пять молний вместо трёх!
+Ascension.Rule.3	Кольца силы появляются во 2 раунде!
+Ascension.Rule.4	Иногда он проводит две атаки подряд без передышки!
+Ascension.Rule.5	Мозаичные плиты взрываются в 3 раунде!
+Ascension.Rule.6	В буре осталось всего 2 безопасных круга!
+Ascension.Rule.7	Колесница с коктейлями врывается в разминку!
+Ascension.Rule.8	Священный круг появляется гораздо реже!
+Ascension.Rule.9	Копья быстрее и ещё больше комбо!
+Ascension.Rule.10	Финальный суплекс быстрее!
+Ascension.Harder	У Бога Пампа +{hp}% здоровья, и он бьёт на {damage}% сильнее.
+Ascension.Open	✦ ВОЗНЕСЕНИЕ {level} открыто! Новое правило: {rule}
+Ascension.NoLoss	Если проиграешь, весь твой Mog останется с тобой.
+Ascension.Loss	Если проиграешь, потеряешь {mog} Mog.
+Ascension.Locked	✦ Далее: ВОЗНЕСЕНИЕ {level} при {required} Mog (у тебя {mog}).
+Ascension.Max	✦ Ты достиг последнего ВОЗНЕСЕНИЯ. Ты выше богов!
+Ascension.Fight	Вознестись!
+Ascension.FightIntro	ВОЗНЕСЕНИЕ {level}! {rule}
+Ascension.Watching	{name} идёт на ВОЗНЕСЕНИЕ {level}!
+Ascension.VictoryWatch	{name} достиг ВОЗНЕСЕНИЯ {level}!
+Ascension.Victory	ВОЗНЕСЕНИЕ {level}!
+Ascension.VictoryTitle	Новый титул: {title}
+Ascension.RewardAura	Твоя аура Вознесения крепнет!
+Ascension.RewardBody	Твоё тело растёт: +{percent}% к размеру!
+Ascension.RewardNext	Далее: ВОЗНЕСЕНИЕ {level} при {mog} Mog.
+Ascension.RewardMax	Последнее ВОЗНЕСЕНИЕ достигнуто. Легендарно!
+Club.Title	КЛУБ ЗАЛА
+Club.Subtitle	Объединяйся с бро и качайтесь вместе на всех серверах!
+Club.SubtitleIn	Каждое повторение каждого участника наполняет сундук клуба!
+Club.CreateHeader	Создай свой клуб
+Club.NamePlaceholder	Название клуба
+Club.IconLabel	Эмблема
+Club.ColorLabel	Цвет
+Club.CreateButton	Создать ({cost} Cash)
+Club.CreateLocked	Достигни стадии {stage}, чтобы создать клуб. Вступить можно и сейчас!
+Club.JoinHeader	Вступить в клуб
+Club.JoinButton	Вступить
+Club.JoinHint	Спроси код клуба у участника.
+Club.Members	{count}/{max} участников
+Club.Code	Код: {code}
+Club.CodeHint	Дай этот код другу, чтобы он вступил с любого сервера.
+Club.WeekHeader	Сундук клуба на неделю
+Club.WeekMog	{mog} Mog за эту неделю
+Club.Tier	Сундук уровня {tier}
+Club.TierNeed	Клуб набирает {mog} Mog
+Club.Claim	Забрать {cash} Cash
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	Забрано ✓
+Club.ResetsIn	Новый сундук через {time}
+Club.MembersHeader	Участники
+Club.Leader	👑 Лидер
+Club.Online	● Здесь
+Club.Offline	Не в сети
+Club.InviteHeader	Пригласи игроков с этого сервера
+Club.InviteNone	Все игроки здесь уже в клубах.
+Club.FullHint	Твой клуб заполнен!
+Club.InviteSentShort	Отправлено!
+Club.RankHeader	Лучшие клубы недели
+Club.RankEmpty	На этой неделе ни один клуб ещё не качался. Будь первым!
+Club.RankMog	{mog} Mog
+Club.Bonus	Участники клуба на твоём сервере считаются друзьями для командного бонуса.
+Club.Leave	Покинуть клуб
+Club.LeaveConfirm	Нажми ещё раз, чтобы выйти
+Club.InviteTitle	{from} приглашает тебя!
+Club.InviteBody	Вступить в клуб {name} ({members}/{max} участников)?
+Club.Accept	Вступить!
+Club.Error	Сервис клубов занят. Попробуй чуть позже!
+Club.AlreadyIn	Ты уже в клубе.
+Club.StageLocked	Чтобы создать клуб, нужна стадия повыше.
+Club.NotEnoughCash	Чтобы создать клуб, нужно {cost} Cash!
+Club.NameLength	В названии клуба должно быть от {min} до {max} символов.
+Club.Wait	Полегче, бро! Подожди пару секунд.
+Club.NameRejected	Такое название нельзя. Выбери другое!
+Club.Created	Клуб {name} создан! Код: {code}
+Club.CodeUnknown	Нет клуба с таким кодом.
+Club.Full	Этот клуб заполнен ({max} участников).
+Club.Joined	Добро пожаловать в {name}!
+Club.MemberJoined	{name} вступил в клуб!
+Club.Left	Ты покинул {name}.
+Club.MemberLeft	{name} покинул клуб.
+Club.NewOwner	Теперь ты лидер клуба!
+Club.Removed	Ты больше не в своём клубе.
+Club.InviteSent	Приглашение отправлено {name}!
+Club.InviteDeclined	{name} отклонил приглашение.
+Objective.Short.Ascend	Вознесись: сразись с Богом Пампа
+Objective.Ascend	У тебя достаточно Mog для ВОЗНЕСЕНИЯ {level}! Реванш с Богом Пампа в Колизее.
+Objective.Short.AscendTrain	Набери {mog} Mog: Вознесение {level}
+Objective.AscendTrain	Тренируйся до {mog} Mog, чтобы открыть ВОЗНЕСЕНИЕ {level}, и снова победи Бога Пампа.
+Objective.Short.AscendMax	Выше богов ✦10
+Objective.AscendMax	Ты достиг последнего ВОЗНЕСЕНИЯ! Реванш с Богом Пампа ради славы, или помоги другу подняться.
+Nick.Title.Ascension1	Вознесённый
+Nick.Title.Ascension2	Поднимающий облака
+Nick.Title.Ascension3	Качок небес
+Nick.Title.Ascension4	Флексер бурь
+Nick.Title.Ascension5	Звёздный жим
+Nick.Title.Ascension6	Кометный бицепс
+Nick.Title.Ascension7	Бро-туманность
+Nick.Title.Ascension8	Галактический качок
+Nick.Title.Ascension9	Космический Моггер
+Nick.Title.Ascension10	Выше богов
+Creator.TitleNeeds.Ascension1	🔒 {title} (достигни ВОЗНЕСЕНИЯ 1)
+Creator.TitleNeeds.Ascension2	🔒 {title} (достигни ВОЗНЕСЕНИЯ 2)
+Creator.TitleNeeds.Ascension3	🔒 {title} (достигни ВОЗНЕСЕНИЯ 3)
+Creator.TitleNeeds.Ascension4	🔒 {title} (достигни ВОЗНЕСЕНИЯ 4)
+Creator.TitleNeeds.Ascension5	🔒 {title} (достигни ВОЗНЕСЕНИЯ 5)
+Creator.TitleNeeds.Ascension6	🔒 {title} (достигни ВОЗНЕСЕНИЯ 6)
+Creator.TitleNeeds.Ascension7	🔒 {title} (достигни ВОЗНЕСЕНИЯ 7)
+Creator.TitleNeeds.Ascension8	🔒 {title} (достигни ВОЗНЕСЕНИЯ 8)
+Creator.TitleNeeds.Ascension9	🔒 {title} (достигни ВОЗНЕСЕНИЯ 9)
+Creator.TitleNeeds.Ascension10	🔒 {title} (достигни ВОЗНЕСЕНИЯ 10)
+Loading.Subtitle	стань GOD MOGGER 💪🗿
+Loading.Progress	Качаемся... {percent}%
+Loading.Ready	ПОРА КАЧАТЬСЯ!
+Loading.Reps	{count} ПОВТОРЕНИЙ
+Loading.Tip.1	Совет: у каждого упражнения своя мини-игра. Найди любимую!
+Loading.Tip.2	Совет: ИДЕАЛЬНЫЕ повторения дают гораздо больше Mog, чем хорошие.
+Loading.Tip.3	Совет: помогай жителям, чтобы заработать Cash на свой drip.
+Loading.Tip.4	Совет: чтобы перемогать босса, нужно достаточно Mog.
+Loading.Tip.5	Совет: отдохни дома, чтобы вернуться с бонусом к прогрессу.
+Loading.Tip.6	Факт: Кевин никогда не пропускал день ног. И никогда его не делал.
+Loading.Tip.7	Факт: статуя в парке на 100% состоит из протеина.
+Loading.Tip.8	Совет: вызывай кого угодно на армрестлинг, шансы всегда равны.
+Loading.Tip.9	Совет: вступи в клуб зала, чтобы вместе открывать недельный сундук клуба.
+Loading.Tip.10	Факт: Swole Santa жмёт лёжа свои собственные сани.
