@@ -167,13 +167,13 @@ function MinigameController.SetGameplayLocked(locked: boolean, reason: string?)
 	local touchGui = player:FindFirstChildOfClass("PlayerGui")
 		and player.PlayerGui:FindFirstChild("TouchGui") :: ScreenGui?
 	if touchGui then
+		-- Toujours rendues à la fin du blocage : retenir leur état laissait le joystick caché pour de bon si une
+		-- autre fenêtre l'avait déjà caché au moment du blocage (personnage immobile sur téléphone)
 		if active then
-			if savedTouchGuiEnabled == nil then
-				savedTouchGuiEnabled = touchGui.Enabled
-			end
+			savedTouchGuiEnabled = true
 			touchGui.Enabled = false
 		elseif savedTouchGuiEnabled ~= nil then
-			touchGui.Enabled = savedTouchGuiEnabled
+			touchGui.Enabled = true
 			savedTouchGuiEnabled = nil
 		end
 	end

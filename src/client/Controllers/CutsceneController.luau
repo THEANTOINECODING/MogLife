@@ -137,7 +137,8 @@ local hiddenGuis: { ScreenGui } = {}
 local function setInterfaceHidden(hidden: boolean)
 	if hidden then
 		for _, other in player:WaitForChild("PlayerGui"):GetChildren() do
-			if other:IsA("ScreenGui") and other ~= gui and other.Enabled then
+			-- Jamais les commandes tactiles (TouchGui) : MinigameController les gère (voir CreatorController)
+			if other:IsA("ScreenGui") and other ~= gui and other.Enabled and other.Name ~= "TouchGui" then
 				other.Enabled = false
 				table.insert(hiddenGuis, other)
 			end
