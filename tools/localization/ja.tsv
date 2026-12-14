@@ -1,0 +1,1127 @@
+# Traductions (ja) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	次のボス：{boss}
+Hud.BossReady	{boss}に挑む準備OK！
+Hud.MaxStage	君はGOD MOGGERだ
+Hud.ComingSoon	次のボス：{boss}（近日登場！）
+Station.Train	トレーニング
+Station.Steal	場所を奪う（{price} R$）
+Station.Stolen	{name}がお金を払って君の場所を奪った！Mogはすべてそのまま残るよ。
+Station.Protected	このブロはあと{seconds}秒守られている！
+Exercise.Curl	スイカカール
+Exercise.PushUp	腕立て伏せ
+Exercise.BenchPress	ベンチプレス
+Exercise.PullUp	懸垂
+Exercise.JumpRope	縄跳び
+Minigame.Perfect	パーフェクト！
+Minigame.Good	グッド
+Minigame.Miss	ミス
+Minigame.Streak	{streak}連続
+Minigame.OnFire	絶好調！
+Minigame.Hint.Alternate	光っている手の側をリズムに合わせてタップ！
+Minigame.Hint.Beats	音符が線に触れたらその側をタップ！
+Minigame.Hint.Catch	親指をスライドして食料品をキャッチ！
+Minigame.Hint.Combo	矢印を順番にスワイプ、素早く！
+Minigame.Hint.Gauge	針が緑のときにタップ。金 = フルパワー！
+Minigame.Hint.Hammer	ハンマーが釘の真上に来たらタップ！
+Minigame.Hint.HoldRelease	長押しで押す、緑のゾーンで離す！
+Minigame.Hint.Lanes	左右にスワイプして空いているレーンへ！
+Minigame.Hint.Pressure	ペダルが上にあるときにタップして踏み込もう！
+Minigame.Hint.Reaction	ケビンが指す方向にできるだけ速くスワイプ！
+Minigame.Hint.Ring	リングが円に触れたらタップ！
+Minigame.Hint.Rope	縄が足元に来たらタップでジャンプ！
+Minigame.Hint.Sequence	観光客の道順を見て、なぞろう！
+Minigame.Hint.Spotlight	日焼け止めを太陽の方へスライド！
+Minigame.Hint.Stack	タップしてイスを山の真上に落とそう！
+Minigame.Hint.Steer	左右にスライドして道から外れないように！
+Minigame.Hint.Swipe	メロンが手に落ちてきたら上にスワイプ！
+Minigame.Hint.Tilt	緑の線まで下げて、離して立ち上がろう！
+Minigame.Hint.Twist	フタをタップして空気を抜き、スワイプで回して開けよう！
+Minigame.Hint.Snowball	引いて離し、エルフに当てよう！
+Minigame.Hint.Antlers	指を回して自分の角を相手の角に絡ませよう！
+Minigame.Hint.Wobble	拳が来たらその方向にスワイプ！
+Minigame.Hint.Trace	緑の点から始めて、時間切れ前にポーズをなぞろう！
+Minigame.Twist.Swipe.Slow	カメ投げ：高く飛ぶ、待って！
+Minigame.Twist.Ring.Double	ダブルリング：2回タップ！
+Minigame.Twist.Ring.Red	赤いリング：タップしないで！
+Minigame.Twist.HoldRelease.Drift	今度は緑のゾーンが動く！
+Minigame.Twist.Tilt.Pause	ポーズスクワット：円が満タンになるまで緑にキープ！
+Minigame.Twist.Alternate.Both	両手：両側を同時にタップ！
+Minigame.Twist.Alternate.Swing	リズムが変わる、集中！
+Minigame.Twist.Rope.Fast	赤い縄：速いぞ！
+Minigame.Twist.Rope.Fake	注意、最後に縄が遅くなる！
+Minigame.Twist.Hold	キープ
+Minigame.Twist.Twist.TapFirst	まずフタをタップして空気を抜こう！
+Minigame.Twist.Twist.Tight	頑固なフタ：もっとタップ！
+Minigame.Twist.Tok	コン！
+Minigame.Twist.Pssht	プシュー！
+Minigame.Twist.TapCue	タップ！
+Minigame.Twist.TwistCue	スワイプ！
+Minigame.Twist.Pressure.Leak	穴あきタイヤ：ミスすると空気が抜ける！
+Minigame.Twist.Pressure.Big	カーゴバイク：大きなタイヤ、もっと踏もう！
+Minigame.Twist.Pressure.Puff	シュッ！
+Minigame.Twist.Hammer.Bent	曲がった釘：2回叩こう！
+Minigame.Twist.Hammer.Thumb	子どもの親指を叩かないで！
+Minigame.Twist.Lanes.Double	2つの波が連続！
+Minigame.Twist.Catch.Hazard	靴や石はキャッチしないで！
+Minigame.Twist.Catch.Bounce	弾む果物、目で追おう！
+Minigame.Twist.Reaction.Four	今度は上と下も指すぞ！
+Minigame.Twist.Reaction.Feint	灰色の矢印：フェイントだ、待って！
+Minigame.Twist.Spotlight.Cloud	雲が太陽を隠す、よけよう！
+Minigame.Twist.Snowball.Gift	プレゼントを運ぶエルフに当てないで！
+Minigame.Twist.Snowball.Wind	風だ！風上を狙え！
+Minigame.Twist.Antlers.Push	押し返してくる！角の動きについていこう！
+Minigame.Twist.Antlers.Double	ダブルロック：2つの角度が連続！
+Minigame.Twist.Beats.Long	ロングノート：最後までキープ！
+Minigame.Twist.Wobble.Up	パンチは上からも来る！
+Minigame.Twist.Wobble.Double	ダブルパンチ！
+Minigame.Twist.Trace.Hard	難しいポーズ：稲妻、ダブルバイセップス、星！
+Minigame.Twist.Trace.Mirror	反転・傾いたポーズ、集中！
+Minigame.Twist.Combo.Long	今度は矢印5つ！
+Minigame.ComboBroken	コンボが途切れた！
+Boost.Prompt	ブーストを買う
+Boost.Checkout	レジ
+Boost.Title	筋肉の燃料
+Boost.Subtitle	おやつはバッグに入る。好きなときに食べよう：しばらくMogアップ。
+Boost.Effect	{minutes}分間 x{multiplier} Mog
+Boost.Buy	購入：{price}
+Boost.Locked	ステージ{stage}で解放。
+Boost.Bought	{boost}：ブースト{minutes}分間有効！
+Boost.BagFull	バッグがいっぱい
+Boost.Stored	{boost}をバッグに追加（{count}）！おやつをタップして食べよう。
+Boost.StockFull	バッグにこれ以上{boost}は入らない。先に1つ食べよう！
+Boost.BagTitle	おやつバッグ
+Boost.BagHint	ブーストは1つずつ。燃料を選ぼう！
+Boost.BagEmpty	バッグは空っぽ。Shake Shackでおやつを買おう。
+Boost.OneAtATime	{boost}はまだ効いている。ブーストは1つずつ！
+Boost.EatBusy	今やっていることを終わらせてから、おやつにしよう！
+Boost.Eat	食べる
+Boost.Snacks	🍱 おやつ x{count}
+Data.LoadFailed	進行状況を読み込めなかった。もう一度参加してね！
+Data.SessionEnded	進行状況が別のサーバーで開かれた。もう一度参加してね！
+Boost.ProteinShake	プロテインシェイク
+Boost.TurboJuice	ターボケールジュース
+Boost.GiantSteak	ばかでかいステーキ
+Boost.GoldenEggs	金の卵の朝ごはん
+Mentor.Tip.Shop.Boosts	ブーストは代わりに鍛えてはくれない。でも1回1回の価値が上がる。
+Minigame.ComboStep	ステップ {step} / {total}
+Minigame.Control.Choose.Touch	合うマスをタップ
+Minigame.Control.Choose.Keyboard	左 / 上 / 右で選ぶ
+Minigame.Control.Choose.Gamepad	十字キーで選ぶ
+Minigame.Control.Flick.Touch	縄が地面に当たったら短く、または2回タップ
+Minigame.Control.Flick.Keyboard	左 = 短く  •  右 = 2回
+Minigame.Control.Flick.Gamepad	十字キー左 = 短く  •  右 = 2回
+Minigame.Control.Aim.Touch	ドラッグで狙って、離す
+Minigame.Control.Aim.Keyboard	WASDで操作、スペースで発射
+Minigame.Control.Aim.Gamepad	左スティックで狙い、Aで発射
+Minigame.Control.Hold.Touch	長押しして、金のマークで離す
+Minigame.Control.Hold.Keyboard	スペースを長押し、金のマークで離す
+Minigame.Control.Hold.Gamepad	Aを長押し、金のマークで離す
+Minigame.Control.FindPull.Touch	印のある場所を長押しして引く
+Minigame.Control.FindPull.Keyboard	合う方向を長押しして引く
+Minigame.Control.FindPull.Gamepad	十字キーで合う方向を長押し
+Minigame.Control.FindHold.Touch	漏れている場所を長押し、金で離す
+Minigame.Control.FindHold.Keyboard	合う方向を長押し、金で離す
+Minigame.Control.FindHold.Gamepad	合う十字キーを長押し、金で離す
+Minigame.Control.Grip.Touch	合うマスを長押し、金で離す
+Minigame.Control.Grip.Keyboard	左 / 上 / 右を長押し、金で離す
+Series.Complete	セット完了！+{mog} Mog
+Series.Accuracy	精度 {score}%
+Objective.Short.Boss	{boss}に挑戦！
+Objective.Short.TryExercise	{exercise}をやってみよう
+Objective.Short.Train	{mog} Mogまで{exercise}
+Objective.Short.Top	パンプの神と再戦
+Cutscene.Skip	スキップ
+Cutscene.Intro1	MUSCLE CITYへようこそ
+Cutscene.Intro2	誰もがありえないほどムキムキな街...
+Cutscene.Intro3	...君以外は。
+Cutscene.Intro4	母さんのガレージを出て、GOD MOGGERになる時だ。
+Cutscene.BossTitle	野生のボスが現れた
+Cutscene.BossStage	ステージ{stage}の門番
+Objective.Boss	準備OK！{boss}に挑もう。
+Objective.TryExercise	新しい種目が解放：{exercise}をやってみよう！
+Objective.Train	{boss}に向けて{mog} Mogまで鍛えよう（{exercise}が一番効率的）。
+Objective.Top	君はGOD MOGGERだ！栄光のためにコロシアムでパンプの神と再戦しよう。
+Series.Record	記録：{record}%
+Series.NewRecord	新記録！
+Mastery.Rank.None	ランクなし
+Mastery.Rank.Silver	シルバー
+Mastery.Rank.Gold	ゴールド
+Mastery.Rank.Platinum	プラチナ
+Mastery.Rank.Emerald	エメラルド
+Mastery.Rank.Ruby	ルビー
+Mastery.Rank.Diamond	ダイヤモンド
+Mastery.Rank.Obsidian	オブシディアン
+Mastery.Rank.Cosmic	コズミック
+Mastery.Rank.Legend	レジェンド
+Mastery.Window.Title	マスタリー
+Mastery.Window.Subtitle	マシンで上手にプレイしてマスターしよう。レベルごとにそのマシンのMogが増える！
+Mastery.Window.Footer	マスタリー合計：{levels} / {max} レベル
+Mastery.Window.Tip	パーフェクトとSランクで一番多くマスタリーXPがもらえる。
+Mastery.LevelRank	Lv {level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	まだボーナスなし
+Mastery.XpMax	最大レベル
+Mastery.Next	次：{rank}（+{bonus}% Mog）
+Mastery.Maxed	完全にマスター。リスペクト。
+Mastery.Locked	{boss}を倒してこのマシンを解放
+Mastery.EndBar	{exercise}のマスタリー：{rank}
+Mastery.UpTitle	{rank}マスタリー！
+Mastery.UpSubtitle	{exercise}：このマシンで+{bonus}% Mog
+Series.NoGrade	このセットは評価なし
+Series.Continue	続ける
+Series.Done	完了
+Series.TooFar	ステーションから離れた。
+Series.Locked	{boss}を倒すと解放。
+Boss.Challenge	挑戦
+Boss.Required	必要：{required} Mog（所持 {mog}）
+Boss.Drip	君のDrip：スコア+{percent}%
+Boss.Ready	準備OK。Mog-offに負けると{mog} Mogと{cash} Cashを失う。
+Boss.NotReady	相手は君よりずっと強そうだ。負けると{mog} Mogと{cash} Cashを失う。
+Boss.NotReadyFuture	先に{boss}を倒そう！今戦うと{mog} Mogと{cash} Cashを失う。
+Boss.Rematch	お楽しみの再戦。報酬なし、リスクなし。
+Boss.ReadyArena	戦いはコロシアムで。負けると{mog} Mogを失う。
+Boss.RematchArena	栄光のためのコロシアムでの再戦。負けると{mog} Mogを失う。
+Boss.ArenaBusy	誰かがすでにパンプの神と戦っている。観戦して応援しよう！
+Boss.Fight	戦う！
+Boss.FightAnyway	それでも戦う
+Boss.Later	あとで
+Boss.RoundTitle	ラウンド {round} / {rounds}：{boss}よりMogを稼げ！
+Boss.RoundWon	ラウンド {round}：{score} 対 {opponent}。このラウンドは君の勝ち！
+Boss.RoundLost	ラウンド {round}：{score} 対 {opponent}。このラウンドは相手の勝ち！
+Boss.Scoreboard	君 {score}  対  {opponent} {boss}
+Boss.Mogged	ひとにらみでMOGされた！{mog} Mogと{cash} Cashを失った。
+Boss.Victory	勝利！{boss}を軌道までMOGった！
+Boss.NewStage	君は{stage}になった！
+Boss.RewardItem	新しいスタイルアイテム：{item}
+Boss.RematchWon	また{boss}をMOGった。レジェンド。
+Boss.Defeat	今回は{boss}の勝ち。{mog} Mogと{cash} Cashを失った。鍛えて出直そう！
+Boss.DefeatRematch	今回は{boss}の勝ち。鍛えて出直そう！
+Boss.Aborted	戦いから離脱した。
+Boss.Ok	行くぞ！
+BossLine.Kevin	月曜から始める。どの月曜？いつかの月曜。
+BossLine.Brayan	俺は日焼けしない。輝くんだ。
+BossLine.CoachTurbo	最高だよ、ターボ！...あ、君もいたんだ。
+BossLine.NoLegs	脚なんて神話だ。バランスこそ生き方だ。
+BossLine.BlockKing	扇の前にひざまずけ。扇こそ王冠なり。
+BossLine.PumpGod	我がコロシアムへ来い、小さな上腕二頭筋よ。観客はショーを望んでいる。
+BossLine.ElfChief	1日に千個のプレゼントを包む。上腕二頭筋でな。
+BossLine.Reindeer	俺の鼻は光る。俺の角は持ち上げる。お前のソリは俺のものだ。
+BossLine.Santa	ホッホッ、ホー、待った。強い子リストに載ってると思ってるのか？
+Boss.You	君
+Boss.Go	MOG！
+Boss.RoundBanner	ラウンド {round}
+Boss.RoundFaster	もっと速く。もっと正確に。もっと容赦なく。
+Boss.FinalRound	最終ラウンド
+Boss.RoundWonShort	ラウンド勝利！
+Boss.RoundLostShort	ラウンド敗北
+Boss.MoggedStamp	MOGされた！
+Menu.Home	ホーム
+Menu.Store	ショップ
+Menu.Rewards	報酬
+Menu.Houses	ハウス
+Menu.Mastery	マスタリー
+Menu.Invite	招待
+Menu.News	ニュース
+Menu.More	もっと
+Menu.Less	閉じる
+MogRush.Subtitle	🌍 世界 · 全サーバー · トレーニングのMOG
+MogRush.ResetsIn	⏱️ {time}後にリセット
+MogRush.Empty	まだ誰もトレーニングしていない。一番乗りしよう！💪
+MogRush.LastChampions	前回のラッシュの王者
+MogRush.Hint	30分ごとに全員0から再スタート
+MogRush.NewRoundFlash	新しいラッシュ！
+MogRush.NewRound	⏱️ 新しいMog Rushが始まる！全員0からスタート。
+MogRush.Champion	🏆 {name}が{mog} Mogで前回のMog Rushを制した！
+MogRush.ToastFirst	🏆 世界のMog Rushで1位！
+MogRush.ToastTop	🌍 世界のMog Rushで{rank}位！
+MogWorld.Title	世界トップ
+MogWorld.Subtitle	🌍 全サーバー · 総MOG · 歴代
+MogWorld.Tagline	👑 Robloxで最強のMoggerたち
+MogWorld.Empty	まだレジェンドはいない。一番乗りしよう！💪
+MogWorld.StatusFirst	君は世界1位のMoggerだ！🗿
+MogWorld.StatusRanked	世界{rank}位。もっと上を目指そう！
+MogWorld.StatusOutside	まだ世界トップ{count}に入っていない。鍛え続けよう！
+MogWorld.Never	👑 リセットなし 👑
+MogWorld.Hint	全サーバーの全プレイヤーの総Mog
+News.Title	ニュースと報酬
+News.Heading	新着情報
+News.Line.Codes	🎟️ コード登場！MOGLAUNCHで無料Cashをゲット。
+News.Line.Badges	🏅 全ステージと、MOGったボスごとにバッジ！
+News.Line.Friends	👥 フレンドと一緒に鍛えよう：サーバー内のフレンド1人につき+10% Mog（最大+30%）。
+News.Line.GoldenHour	🔥 毎週土曜18:00 UTCはゴールデンパンプアワー：全員x1.5 Mog！
+News.Line.Away	🥤 シェイカーが留守中にCashを稼ぐ（最大8時間）。
+Starter.Heading	スターターパック（1回限り）
+Starter.Ribbon	1回限り
+Starter.Content	{cash} Cash、{minutes}分間x2 Mog、限定称号Day One。
+Starter.Offer	スターターパック、1回限り：{cash} Cash、{minutes}分間x2 Mog、称号Day One！
+Group.Heading	MOG LIFEグループに参加
+Group.Content	Robloxグループに参加して、{amount} Cashと限定称号Gym Familyを受け取ろう。
+Group.Join	グループに参加
+Group.Claim	受け取る
+Codes.Placeholder	コードを入力
+Codes.Redeem	交換
+Rewards.CodeInvalid	このコードは存在しないか、期限切れです。
+Rewards.CodeUsed	このコードはもう使用済み。
+Rewards.CodeCash	コード交換：+{amount} Cash！
+Rewards.CodeBoost	コード交換：{minutes}分間x{multiplier} Mog！
+Rewards.TryLater	Robloxが応答しない。少ししてからもう一度試してね。
+Rewards.GroupJoinFirst	先にグループに参加してから報酬を受け取ろう。
+Rewards.GroupThanks	Gym Familyへようこそ！+{amount} Cash
+Group.Welcome	Gym Familyへようこそ！{outfit}の衣装と{amount} Cashをゲット！
+Group.OutfitGift	Gym Familyからのプレゼント：{outfit}の衣装は君のもの！
+Group.StatueTitle	GYM FAMILYに参加
+Group.StatueReward	無料衣装：{outfit}
+Group.StatueHow	MOG LIFEグループに参加して、ここで受け取ろう！
+Group.StatueClaimed	Gym Familyの一員でいてくれてありがとう！💪
+Group.StatueAction	無料衣装を受け取る
+Rewards.ReferralThanks	{name}が君のおかげで初セットを達成：+{amount} Cash！
+Rewards.FriendBadge	👥 フレンド：+{percent}% Mog
+Rewards.GoldenSoon	🔥 ゴールデンパンプアワーまで{time}
+Rewards.GoldenActive	🔥 ゴールデンパンプアワー：x{multiplier} Mog（{time}）
+Rewards.GoldenStarted	🔥 ゴールデンパンプアワー開始：全員x{multiplier} Mog！
+Away.Text	留守中にシェイカーが働いた（{hours}時間）：+{amount} Cash！
+Away.TextCapped	留守中にシェイカーが働いた（最大8時間）：+{amount} Cash！
+Away.Ok	いいね！
+Nick.Title.Recruiter	リクルーター
+Creator.TitleNeeds.DayOne	🔒 {title}（スターターパック）
+Creator.TitleNeeds.GymFamily	🔒 {title}（グループに参加）
+Creator.TitleNeeds.Recruiter	🔒 {title}（フレンドを招待）
+House.Visiting	{name}の家  ❤ {likes}
+House.Like	❤ いいね
+House.Liked	❤ いいね済み！
+House.LookAround	見て回ろう…
+House.VisitFirst	いいねの前に少し見て回ろう！
+House.LikedYours	{name}が君の家にいいね！+{cash} Cash
+House.YouLiked	{name}の家にいいねした！
+House.Title	人気の家
+House.TabServer	このサーバー
+House.TabGlobal	世界トップ
+House.Hint	家を訪ねて、最高の家にいいねしよう。いいねで持ち主にCashが入る！
+House.RowServer	❤ {likes}  ·  快適度 {comfort}
+House.Visit	訪問
+House.VisitLiked	訪問 ❤
+House.EmptyServer	ここにはまだ他に家を持っている人がいない。
+House.EmptyGlobal	世界ランキングを読み込み中…またすぐ見に来てね！
+Movement.Run	ダッシュ
+Settings.Title	設定
+Settings.On	オン
+Settings.Off	オフ
+Settings.Music	音楽
+Settings.Music.Hint	BGM
+Settings.Sounds	効果音
+Settings.Sounds.Hint	レップ、報酬、ジングル
+Settings.ScreenFx	画面エフェクト
+Settings.ScreenFx.Hint	揺れ、フラッシュ、ボスの必殺技
+Settings.OutfitFx	衣装エフェクト
+Settings.OutfitFx.Hint	衣装のパーティクル、それに全員のトレイルとオーラ
+Settings.Vibration.Hint	レップごとにスマホやコントローラーが振動
+Settings.CloseUp	クローズアップカメラ
+Settings.CloseUp.Hint	トレーニング中にキャラクターにズーム
+Settings.Names	プレイヤー名
+Settings.Names.Hint	他のプレイヤーの頭上の名前
+Settings.Players	他のプレイヤーを表示
+Settings.Players.Hint	非表示にして画面を軽くする
+Event.GoldenDumbbells.Title	ゴールデンダンベル！
+Event.GoldenDumbbells.Desc	ゴールデンダンベルが街中で回っている。光の柱を追え！1つはMEGAだ。
+Event.GoldenDumbbells.Got	ゴールデンダンベル！+{cash} Cash
+Event.GoldenDumbbells.GotMega	MEGAゴールデンダンベル！+{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name}がMEGAゴールデンダンベルをゲット！
+Event.GoldenDumbbells.Left	残りのダンベル：{count}
+Event.FreeShakes.Title	シェイクの雨！
+Event.FreeShakes.Desc	プロテインシェイクがパラシュートで広場に降ってくる。1つ取ろう、無料だ！
+Event.FreeShakes.Got	無料の{boost}！筋肉がさらにジューシーに。
+Event.FreeShakes.Already	シェイクは1人1つ。みんなの分も残そう！
+Event.FreeShakes.Stronger	もっと強いブーストがすでに有効だ！
+Event.FreeShakes.Left	残りのシェイク：{count}
+Event.KevinInvasion.Title	ケビン襲来！
+Event.KevinInvasion.Desc	ケビンたちが広場を占拠！ケビンがポーズを取ったらMOGを押して吹き飛ばそう。
+Event.KevinInvasion.Left	MOGったケビン：{count}/{goal}
+Event.KevinInvasion.KingLeft	👑 キングケビン：あと{count}回MOG
+Event.KevinInvasion.Now	今だ！
+Event.KevinInvasion.Early	早すぎ！
+Event.KevinInvasion.Far	ケビンに近づこう！
+Event.KevinInvasion.Hint	ポーズを待て...
+Event.KevinInvasion.King	👑 キングケビン登場！みんなでMOGれ！
+Event.KevinInvasion.KingHit	キングケビン：あと{count}！
+Event.KevinInvasion.KingDown	{name}がキングケビンをMOGった！
+Event.KevinInvasion.Victory	キングケビン撃破！+{cash} Cash
+Event.KevinInvasion.Best	一番多くケビンをMOGった（{count}）！真のKevin Buster。
+Event.KevinInvasion.Escaped	キングケビンは逃げた... また今度な、ブロ！
+Creator.TitleNeeds.KevinBuster	🔒 {title}（ケビン襲来で一番多くケビンをMOGる）
+Event.RunawayPiano.Title	逃げ出したピアノ！
+Event.RunawayPiano.Desc	ピアノに脚が生えて逃げ出した！{count}回タックルして止めよう。
+Event.RunawayPiano.Prompt	タックル！
+Event.RunawayPiano.Tackled	{name}がピアノにタックル！あと{count}！
+Event.RunawayPiano.Left	残りのタックル：{count}
+Event.RunawayPiano.Got	逃げ出したピアノを止めた！+{cash} Cash
+Event.RunawayPiano.Helped	チームワーク！ピアノを止めるのを手伝った。+{cash} Cash
+Event.RunawayPiano.Stopped	{name}が逃げ出したピアノを止めた！
+Event.RunawayPiano.Tired	ピアノが息切れ。今タックルだ！
+Event.Ended	イベント終了！
+Event.TimeLeft	残り{seconds}秒
+Spot.Prompt	補助
+Spot.Lifter	{name}が補助してくれている！+{bonus}% Mog
+Spot.Spotter	{name}を補助中。盛り上げよう！
+Spot.Ended	補助終了：{name}を手伝って+{mog} Mog
+Emote.Pose1	ダブルバイセップス
+Emote.Pose5	勝利
+BossSpecial.Kevin	お昼寝タイム！
+BossSpecial.Kevin.Hint	ケビンの怠け癖はうつる... 起きてろ！
+BossSpecial.Brayan	ブロンズの輝き！
+BossSpecial.Brayan.Hint	日焼けを直視するな！
+BossSpecial.CoachTurbo	ホイッスル特訓！
+BossSpecial.CoachTurbo.Hint	コーチが笛を吹き続ける。
+BossSpecial.NoLegs	ぐらぐら！
+BossSpecial.NoLegs.Hint	脚なし、バランスなし、容赦なし！
+BossSpecial.BlockKing	ロイヤルウィンド！
+BossSpecial.BlockKing.Hint	王家の扇がすべてを吹き飛ばす！
+BossSpecial.PumpGod	MEGAパンプ！
+BossSpecial.PumpGod.Hint	画面までパンプしている！
+BossSpecial.Whistle	ピーッ！
+BossTaunt.Kevin.Ahead	ほらね？トレーニングなんて過大評価さ。お昼寝タイム。
+BossTaunt.Kevin.Behind	待って待って待って、準備できてなかった。もう1回！
+BossTaunt.Brayan.Ahead	俺の輝きで目がくらんだな。よくあることさ。
+BossTaunt.Brayan.Behind	おい！日差しをさえぎるな！
+BossTaunt.CoachTurbo.Ahead	これぞターボな勝利！俺のな。
+BossTaunt.CoachTurbo.Behind	あと1レップ！待て、違う、君のためじゃない！
+BossTaunt.NoLegs.Ahead	上にいろ。俺の上半身みたいに。
+BossTaunt.NoLegs.Behind	バランスが... 崩れる。文字通り。
+BossTaunt.BlockKing.Ahead	扇は認める。ギリギリで。
+BossTaunt.BlockKing.Behind	扇！もっとあおげ！もっと速く！
+BossSpecial.ElfChief	吹雪！
+BossSpecial.ElfChief.Hint	エルフたちが何でも投げてくる！
+BossTaunt.ElfChief.Ahead	遅すぎる！工房は眠らない！
+BossTaunt.ElfChief.Behind	耳に雪が！ずるい！
+BossSpecial.Reindeer	赤鼻ビーム！
+BossSpecial.Reindeer.Hint	奴の鼻が空全体を照らす！
+BossTaunt.Reindeer.Ahead	世界中でソリを引いている。君なんて軽いもんだ。
+BossTaunt.Reindeer.Behind	俺の角が... 曲がる！
+BossSpecial.Santa	ホッホッ、キープ！
+BossSpecial.Santa.Hint	陽気な巨人がポーズを決める！
+BossTaunt.Santa.Ahead	君には石炭だ、小さな上腕二頭筋！
+BossTaunt.Santa.Behind	わしのヒゲが！クッキーで償ってもらうぞ！
+Npc.Mom	母さん
+Npc.Courier	焦る配達員
+Npc.Kid	小さなご近所さん
+Npc.Neighbor	ご近所さん
+Npc.MrsDoRe	ドレミさん
+Npc.Lifeguard	疲れ果てたライフガード
+Npc.Grocer	ドジな八百屋
+Npc.Tourist	迷子の観光客
+Npc.VendorClothes	スタイリストのココ
+Npc.VendorFurniture	デコレーターのデイブ
+Npc.VendorGrocery	バーコードのバリー
+Npc.Mentor	謎のコーチ
+Mentor.Prompt	話を聞く
+Mentor.TutorialPrompt	やり方を見せて
+Tutorial.Progress	ステップ {step}/{total}
+Tutorial.Marker	ここ
+Tutorial.Train.Goal	ガレージでカールを1セットやろう
+Tutorial.Train.Say	母親のガレージにいるNormie... 完璧だ。そのスイカを持ってカールしろ、若者よ。
+Tutorial.HelpMom.Goal	母さんのピクルスの瓶を開けるのを手伝おう
+Tutorial.HelpMom.Say	目的のない筋肉は無意味だ。お前の母には瓶がある。行け。
+Tutorial.TryLook.Goal	床屋で新しいスタイルを試そう
+Tutorial.TryLook.Say	Cashはスタイルのためにある。床屋ではどんなスタイルも無料で試せる。見てこい。
+Tutorial.MogKevin.Goal	50 Mogに到達して、ケビンに挑もう
+Tutorial.MogKevin.Say	ケビンは6年間「明日から始める」と言っている。鍛えて、MOGってやれ。
+Tutorial.Done	ケビンをMOGったな。GOD MOGGERへの道は開かれた。見守っているぞ... どこかから。
+Mentor.StageUp	お前は{stage}になった。お前の肩にはもう独自の天気がある。
+Mentor.UnlockExercise	新しい種目が解放：{exercise}！
+Mentor.UnlockHelp	{npc}が今すぐ君の筋肉を必要としている。手伝ってCashを稼ごう。
+Mentor.NextBoss	次の挑戦：{boss}。{mog} Mogを持って戻ってこい。
+Mentor.Tip.Shop.Clothes	服がMoggerを作るわけではない。だが役には立つ。アイテムをタップして試着しよう。
+Mentor.Tip.Shop.Barber	いい髪型はパワーゼロ、自信は無限大。買う前に試そう。
+Mentor.Tip.Shop.Furniture	チャンピオンにはふさわしいホームジムが必要だ。ここで買って、家を飾ろう。
+Mentor.Tip.Shop.Mirror	鏡は決して嘘をつかない。ただ大げさなだけだ。
+Mentor.Proverb1	ある賢者はスイカでカールし、そしてそれを食べた。バランスだ、若者よ。
+Mentor.Proverb2	筋肉は休んでいる間に育つ。だから休め。そして持ち上げろ。そしてもっと本気で休め。
+Mentor.Proverb4	脚の日をサボれば、脚の日もお前をサボる。
+Mentor.Proverb5	すべてのGod Moggerは、かつて夢とピクルスの瓶を持つNormieだった。
+Mentor.Proverb6	水を飲め。重いものを持て。母を手伝え。
+Mentor.Proverb7	プロテインは一時的。筋肉は永遠。
+Mentor.Proverb8	ボスをMOGるには、まず自分をMOGらねばならない。
+Mentor.Proverb9	バーベルが重いと感じるなら、バーベルが正しい。バーベルの声を聞け。
+Mentor.Proverb10	汗とは、筋肉が喜びで流す涙にすぎない。
+Help.BeachChairs	ライフガードのイスを積み上げよう
+Help.Groceries	八百屋の食料品をキャッチしよう
+Help.Directions	観光客に道を教えよう
+HelpLine.BeachChairs	ついに、俺の笛にふさわしい塔が。
+HelpLine.Groceries	卵が1つも割れてない！奇跡だ！
+HelpLine.Directions	左、左、上... 君の影についていくよ。
+Help.Action	手伝う
+Help.OpenJar	母さんのピクルスの瓶を開ける
+Help.PumpTire	配達員の自転車のタイヤに空気を入れる
+Help.Nails	ツリーハウスの釘を打つ
+Help.PushCar	ご近所さんの車を押す
+Help.Piano	ドレミさんのピアノを運ぶ
+HelpLine.OpenJar	あの瓶には3年間バカにされてきたのよ。
+HelpLine.PumpTire	配達物が救われた！ほとんどね。
+HelpLine.Nails	最高の。ツリーハウス。史上。
+HelpLine.PushCar	いつもはかかるんだ。いつもは。
+HelpLine.Piano	気をつけて、調律済みよ！
+Help.Thanks	{npc}：ありがとう、チャンピオン！+{cash} Cash
+Help.DressCodeBonus	{npc}は君の衣装が大好き：ドレスコードボーナス +{cash} Cash！
+Help.DripTip	君のDripにチップ：+{cash} Cash！
+Compliment.T0.1	いいパジャマだね、ブロ。大胆な選択だ。
+Compliment.T0.2	暗闇で服を選んだの？
+Compliment.T0.3	筋肉が先、ファッションはあと、ってこと？
+Compliment.T1.1	おっ、誰かショッピングしてきたね！
+Compliment.T1.2	今日はキマってるね！
+Compliment.T1.3	その衣装、効いてきてるよ！
+Compliment.T2.1	わお、そのDripは本気だ！
+Compliment.T2.2	これぞ本物のスタイル！
+Compliment.T2.3	一緒に写真撮ってもいい？
+Compliment.T3.1	あれって... ファッションのレジェンド？！
+Compliment.T3.2	君のDripがまぶしすぎる！
+Compliment.T3.3	その衣装の隣に立つだけでお金を払いたい！
+DressCode.Ask	{line} ドレスコード：{code} = +{percent}% Cash！
+DressCode.Met	{line} {code}最高！君に+{percent}% Cash！
+DressCode.FullSet	完全コーデ
+DressCode.Hair	おしゃれな髪型
+DressCode.Beard	ヒゲ
+DressCode.Face	顔のスタイル
+DressCode.Accessory	アクセサリー
+Help.Complete	仕事完了！+{cash} Cash
+Help.CompleteFlawless	完璧！+{cash} Cash
+Help.CompleteNothing	全部外した... 0 Cash
+Help.Cooldown	{npc}は休憩が必要。{seconds}秒後にまた来てね。
+Shop.Mirror	鏡
+Shop.Title	スタイルの鏡
+Shop.Category.Hair	髪
+Shop.Category.Top	トップス
+Shop.Category.Sets	衣装
+Shop.Category.Beard	ヒゲ
+Shop.Category.Bottom	ボトムス
+Shop.Category.Face	顔
+Shop.Category.Trail	トレイル
+Shop.Category.Entrance	登場演出
+Luxury.Desc.Trail	{item}：光るトレイルがどこでもついてくる！
+Luxury.Desc.Aura	{item}：みんなに見えるオーラが君を包む！
+Luxury.Desc.Entrance	{item}：決闘やボス戦の開始時に派手な登場！
+Style.SweatStreak	汗のトレイル
+Style.ProteinRibbon	プロテインリボン
+Style.GoldenGains	黄金の筋肉
+Style.RainbowFlex	レインボーフレックス
+Style.SteamyPump	湯気のパンプ
+Style.MuscleSparks	筋肉スパーク
+Style.FlexFlames	フレックスの炎
+Style.CosmicMog	コズミックMog
+Style.ConfettiCannon	紙吹雪キャノン
+Style.SmokeBomb	煙幕
+Style.ThunderStomp	雷鳴ストンプ
+Style.GodRays	神々しい光
+Shop.Confirm	{price}で確定しますか？
+Shop.PendingPrice	近日登場
+Shop.BuyRobux	購入：R$ {price}
+Shop.BuyRobuxNoPrice	Robuxで購入
+Shop.PremiumTag	最大DRIP
+Shop.Equip	装備
+Shop.Equipped	装備中 ✔
+Shop.BossReward	{boss}を倒す
+Shop.HairColor	髪とヒゲの色
+Shop.HairColorOriginal	ナチュラル
+Shop.TryingOn	試着中：{item}
+Shop.YourLook	君のスタイル
+Shop.NotEnough	Cashが足りない！街の人を手伝おう。
+Shop.Bought	新しいスタイル：{item}！
+Shop.Store.Clothes	服屋
+Shop.Store.Barber	床屋
+Shop.Title.Wardrobe	君のワードローブ
+Shop.WardrobeEmpty	まだ何もない。街のお店を回ってスタイルを見つけよう！
+Bus.Prompt	バスに乗る
+Bus.Title	どこへ行く、チャンピオン？
+Bus.Stop.Plaza	街の広場
+Bus.Stop.Shops	ショップ
+Bus.Stop.Gym	ジム
+Bus.Stop.Park	公園
+Bus.Stop.Arena	ボスアリーナ
+Bus.Stop.Colosseum	コロシアム
+Colosseum.PortalTo	コロシアムへ昇る
+Colosseum.PortalBack	街に戻る
+Colosseum.PortalName	黄金のポータル
+PumpGod.Name	パンプの神
+PumpGod.Roll	ローリング
+PumpGod.Intro	赤いゾーンを避けろ！波を飛び越えろ！
+PumpGod.Defeat	パンプの神は強すぎた... 鍛えて出直そう！
+PumpGod.Stopped	戦いは終わった。
+PumpGod.Watching	{name}がパンプの神と戦っている！
+PumpGod.PunchNow	パンチ！
+PumpGod.ParryNow	パリィ！
+PumpGod.GrabNow	つかむ
+PumpGod.ThrowNow	投げる！
+PumpGod.HoldNow	キープ！
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	息切れしている！駆け寄ってFLEXで攻撃！
+PumpGod.Tip.Beat	ボタンが光ったら3発目：MOG PUNCH！
+PumpGod.Tip.Javelin	稲妻の槍！届いたらFLEXで打ち返せ！
+PumpGod.Tip.Disc	黄金のプレートが落ちた！FLEXで拾い、もう一度FLEXで投げろ！
+PumpGod.Tip.Sacred	聖なる円！中に立ってFLEXを長押し！
+PumpGod.Victory	勝利！パンプの神が空へ吹っ飛ぶ！
+PumpGod.VictoryWatch	{name}がパンプの神を倒した！
+PumpGod.DefeatMog	パンプの神は強すぎた... {mog} Mogを失った。鍛えて出直そう！
+PumpGod.Round1	ラウンド1：神のウォームアップ
+PumpGod.Round2	ラウンド2：十二の功業
+PumpGod.Round3	ラウンド3：オリンポスの怒り
+PumpGod.Finale	決勝：オリンピック・スープレックス！
+PumpGod.RewardTitle	👑 神をMOGった！ 👑
+PumpGod.RewardName	新しい称号：GOD MOGGER
+PumpGod.RewardLaurel	黄金の月桂冠！
+PumpGod.RewardStatue	君の黄金像がコロシアムに立っている！
+PumpGod.Tip.Leap	飛びかかってくる！動き続けて円の外へ転がれ！
+PumpGod.Tip.Tiles	光るタイルから離れろ！
+PumpGod.Tip.Gaze	灼熱の視線！柱の陰に隠れろ！
+PumpGod.Tip.Storm	安全な円に入れ！
+PumpGod.Tip.Finale	リングが重なったらFLEXをタップ：つかんで、3回持ち上げ、頂点で上にスワイプ！
+PumpGod.SuplexThrow	投げる ⬆
+PumpGod.SuplexGrab	つかめ！
+PumpGod.SuplexHeave	上げろ！
+PumpGod.SuplexWait	こらえろ...
+PumpGod.SuplexGrip	ひざをついた！つかめ！
+PumpGod.SuplexLocked	ロック完了！
+PumpGod.SuplexStep	上げろ {step}/{steps}！
+PumpGod.SuplexMissed	ミス！
+PumpGod.SuplexEarlyShove	早すぎ！押し返された！
+PumpGod.SuplexLateShove	遅すぎ！押し返された！
+PumpGod.SuplexEarlySlip	早すぎ！すべり落ちる！
+PumpGod.SuplexLateSlip	遅すぎ！すべり落ちる！
+PumpGod.SuplexAim	頂点で上にスワイプ！
+PumpGod.SuplexMiss	押しつぶされた！もう一度、もっと速く持ち上げろ！
+PumpGod.SuplexThrown	オリンピック・スープレックス！
+PumpGod.Cheer	応援！
+PumpGod.CheerLeft	あと{left}
+PumpGod.Crowd.Amphora	観客がシェイクを投げ入れた！
+PumpGod.Crowd.Petals	観客が花びらをまいた！神の気がそれた！
+PumpGod.Crowd.Chant	観客のコール！次のパリィが簡単に！
+Statue.Empty	ここに君の像を？
+Statue.Champion	👑 {name}：GOD MOGGER
+Guard.Kicked	デバイスからのリクエストが多すぎる。もう一度参加してね！
+Plot.Free	空き家
+Plot.Owner	{name}の家
+Furniture.Store	家具屋
+Furniture.Title	メガ快適家具
+Furniture.Hint	ここで買って、家を飾ろう。
+Furniture.HomeTitle	飾る：{slot}
+Furniture.HomeHint	ここに置くものを選ぼう。もう一度タップで外す。
+Furniture.Decorate	飾る
+Furniture.Place	置く
+Furniture.Placed	配置済み ✔
+Furniture.Owned	所持 ✔
+Furniture.AtStore	お店にて
+Furniture.Bought	新しい家具：{item}！家を飾りに行こう。
+Furniture.Comfort	快適度：{comfort}。家でくつろぐと{minutes}分間+{percent}% Mog。
+Rest.Rested	しっかり休んだ！家を出てから{minutes}分間+{percent}% Mog。
+Rest.Badge	休息済み +{percent}% Mog {time}
+Rest.BadgeHome	家での休息：+{percent}% Mog
+Style.Drip	君のDrip：ボス戦で+{percent}%
+Slot.Sofa	ソファ
+Slot.Tv	テレビ
+Slot.Bed	ベッド
+Slot.Rug	ラグ
+Slot.Poster	壁
+Slot.Plant	植物
+Slot.Lamp	ランプ
+Slot.Trophy	トロフィー棚
+Furniture.SaggyCouch	へたったソファ
+Furniture.BenchSofa	ベンチプレスソファ
+Furniture.LeopardSofa	ヒョウ柄ソファ
+Furniture.ThroneSofa	黄金の玉座
+Furniture.TubeTv	古いブラウン管テレビ
+Furniture.GiantScreen	巨大スクリーン
+Furniture.Mattress	床置きマットレス
+Furniture.RaceCarBed	レーシングカーベッド
+Furniture.PizzaRug	ピザラグ
+Furniture.ZebraRug	ゼブラ柄ラグ
+Furniture.GoldRug	王家のラグ
+Furniture.FlexPoster	フレックスのポスター
+Furniture.SunsetPoster	夕焼けのポスター
+Furniture.NeonDumbbell	ダンベルのネオンサイン
+Furniture.Cactus	ちっちゃなサボテン
+Furniture.ShakerPlant	プロテインシェイカーの植物
+Furniture.LavaLamp	ラバランプ
+Furniture.DumbbellLamp	ダンベルランプ
+Furniture.BronzeCup	参加賞トロフィー
+Furniture.GoldenDumbbell	黄金のダンベル
+Furniture.BicepStatue	大理石のMogger胸像
+Style.Banana	巨大バナナリーゼント
+Style.Mullet	ビジネスマレット
+Style.Mohawk	ピンクのモヒカン
+Style.ShinyBald	ピカピカのスキンヘッド
+Style.Pompadour	1メートルのポンパドール
+Style.Curly	もじゃもじゃカール
+Style.LongHair	ロングヘア
+Style.Bun	トップノット
+Style.Bob	ボブ
+Style.LumberBeard	木こりヒゲ
+Style.Goatee	悪役のヤギひげ
+Style.Handlebar	カイゼルひげ
+Style.ChinStrap	運命のヒゲ
+Style.FluoShorts	ネオンのジム短パン
+Style.VelvetJoggers	ベロアのジョガーパンツ
+Style.LeatherPants	きしむレザーパンツ
+Style.FrownBrows	威圧的な眉
+Style.SparkleSmile	まぶしい笑顔
+Style.MegaJaw	メガあご
+Style.TightTank	ピチピチすぎるタンクトップ
+Style.MogTank	黒のMogタンクトップ
+Style.Hawaiian	アロハシャツ
+Style.TrackJacket	レトロなトラックジャケット
+Style.BoxerRobe	ボクサーのガウン
+Style.Headband	汗止めヘッドバンド
+Style.Sweatbands	リストバンド
+Style.DumbbellShades	ダンベルサングラス
+Style.ShakerBackpack	プロテインシェイカーのリュック
+Style.GoldChain	巨大な金のチェーン
+Style.PajamaTop	ケビンの勝負パジャマ
+Style.BronzeMedal	日焼けの銅メダル
+Style.CoachWhistle	ターボのホイッスル
+Style.ReindeerAntlers	トナカイの角と赤い鼻
+Style.SantaSuitTop	Swole Santaのジャケット
+Style.SantaSuitBottom	Swole Santaのパンツ
+Style.TinySocks	Mr. No-Legsの巨大靴下
+Style.RoyalFan	王家の扇
+Style.CosmicEmperorTop	Cosmic Emperorのトップス
+Style.CosmicEmperorBottom	Cosmic Emperorのボトムス
+Style.GoldenTitanTop	Golden Titanのトップス
+Style.GoldenTitanBottom	Golden Titanのボトムス
+Style.NeonPhantomTop	Neon Phantomのトップス
+Style.NeonPhantomBottom	Neon Phantomのボトムス
+Style.GymDragonTop	Gym Dragonのトップス
+Style.GymDragonBottom	Gym Dragonのボトムス
+Style.EternalSunTop	Eternal Sunのトップス
+Style.EternalSunBottom	Eternal Sunのボトムス
+Style.MechaMoggerTop	Mecha-Moggerのトップス
+Style.MechaMoggerBottom	Mecha-Moggerのボトムス
+Style.MarbleStatueTop	Marble Statueのトップス
+Style.MarbleStatueBottom	Marble Statueのボトムス
+Style.InfernalDemonTop	Infernal Demonのトップス
+Style.InfernalDemonBottom	Infernal Demonのボトムス
+Style.PaperCrownTop	紙の王冠のトップス
+Style.PaperCrownBottom	紙の王冠のボトムス
+Boss.Brayan	日焼けのブライアン
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	近所の王
+Boss.PumpGod	パンプの神
+Boss.ElfChief	エルフ長ジングル
+Boss.Reindeer	ムキムキトナカイ、Antlerzilla
+Season.Welcome.Christmas	SWOLE POLEへようこそ！3体のホリデーボスが待っている。
+Season.Closed.Christmas	SWOLE POLEは雪に埋もれている。{time}後にオープン！
+Season.Reward.ElfChief	クリスマスハウス解放！家に雪、イルミネーション、ツリー。
+Season.Reward.Reindeer	トナカイの角と赤い鼻を解放！
+Season.Reward.Santa	サンタ衣装を解放！
+Santa.You	君
+Santa.Intro	Swole Santaが氷の上に飛び出した！攻撃をかわせ！
+Santa.BellHint	金のベルに触れてサンタにダメージ！
+Santa.Goal	🔔 金のベルに触れてサンタにダメージ！
+Santa.BellNew	金のベルだ！走って触れろ！
+Santa.BellTag	⬇ 触れろ！ ⬇
+Santa.Round	ラウンド {round}/{rounds}
+Santa.Enraged	サンタが怒ってきた！攻撃が速くなる！
+Santa.Dizzy	サンタがふらふら：ベルを取れ！
+Santa.Ding	チーン！
+Santa.FinaleTitle	ソリを持ち上げろ！
+Santa.FinaleCall	サンタが息切れ！ソリを持ち上げろ！
+Santa.FinaleRetry	もう一度！もっと高く！
+Santa.FinaleFall	ソリが落ちた！もう一度、もっと速く！
+Santa.Win	サンタを持ち上げた！強い子リスト入りだ！
+Santa.Lose	このラウンドはサンタの勝ち！ホッホッホー！
+Boss.ReadyRink	戦いはスケートリンクで。負けると{cash} Cashと{mog} Mogを失う。
+Boss.Practice	テスト戦（Studio）：失うものも得るものもなし。
+Boss.RinkBusy	誰かがすでにリンクでSwole Santaと戦っている。観戦しよう！
+Minigame.Hint.SleighLift	両側を長押しして持ち上げろ！高い側を離してソリを水平に保て！
+Minigame.Twist.SleighLift.Kick	サンタが蹴ってくる！素早くバランスを取れ！
+SleighLift.HoldBoth	両側を長押しして持ち上げろ！
+SleighLift.Lifting	上がるぞ！水平に保て！
+SleighLift.LetGoLeft	左が高すぎ：左側を離せ！
+SleighLift.LetGoRight	右が高すぎ：右側を離せ！
+SleighLift.LetGo	離せ！
+Creator.Title	キャラクターを作ろう
+Creator.EditTitle	スタイルを変える
+Creator.MirrorHint	これはすべてあとで、家の鏡で無料で変えられる。
+Creator.Tab.Body	体
+Creator.Tab.Skin	肌
+Creator.Tab.Eyes	目
+Creator.Tab.Outfit	衣装
+Creator.Tab.Name	名前
+Creator.Gender.M	男性
+Creator.Gender.F	女性
+Creator.BodyHint	誰もがひょろひょろから始まる。あとはジムにおまかせ。
+Creator.SkinTone	肌の色
+Creator.FunColors	楽しい色
+Creator.HairStyle	髪型
+Creator.HairColor	髪の色
+Creator.BaseHair	クラシック
+Creator.MoreHair	床屋にはもっと髪型があるよ！
+Creator.EyeColor	目の色
+Creator.Expression.Confident	自信満々
+Creator.Expression.Nervous	緊張
+Creator.Expression.Determined	やる気
+Creator.TopColor	トップスの色
+Creator.ShortsColor	短パンの色
+Creator.NickTitle	ニックネーム
+Creator.NamePreview	みんなからこう呼ばれる：
+Creator.Random	ランダム
+Creator.Future	未来の自分を見る
+Creator.Now	現在に戻る
+Creator.FutureCaption	GOD MOGGERになった君... いつの日か。
+Creator.Save	保存
+Creator.Cancel	キャンセル
+Creator.Saved	キマってる！
+Mirror.Prompt	スタイルを変える
+Mirror.NotYours	それは君の鏡じゃないよ、ブロ。
+Nick.Title.TheWall	ザ・ウォール
+Nick.Title.NoDaysOff	休みなし
+Nick.Title.LegDay	脚の日
+Nick.Title.MirrorSelfie	鏡の自撮り
+Nick.Title.PreWorkout	プレワークアウト
+Nick.Title.BeastMode	ビーストモード
+Nick.Title.SixPack	シックスパック
+Nick.Title.ThePump	パンプ
+Nick.Title.TankTop	タンクトップ
+Nick.Title.TheFlex	フレックス
+Nick.Title.RepCounter	レップカウンター
+Nick.Title.IronLung	鋼の肺
+Nick.Title.Noodle	ひょろひょろ
+Nick.Title.WeeklyWarrior	週末戦士
+Nick.Title.NeverSkips	皆勤
+Nick.Title.CalendarCrusher	カレンダー破壊者
+Nick.Title.WristWrecker	手首クラッシャー
+Nick.Title.IronGrip	鋼のグリップ
+Nick.Title.Unmoggable	MOG不可能
+Creator.RewardTitles	限定称号
+Creator.TitleNeedsTrophies	🔒 {title}（🏆 週間トロフィー x{count}）
+Creator.TitleNeedsWins	🔒 {title}（決闘{count}勝）
+Creator.TitleNeedsGod	🔒 {title}（パンプの神を倒す）
+Creator.TitleNeedsMastery	🔒 {title}（{exercise}：{rank}マスタリー）
+Creator.TitleNeeds.MasteryMachine	🔒 {title}（全マシンをレジェンドに）
+Nick.Title.MasteryCurl5	カールの目利き
+Nick.Title.MasteryCurl10	メロンの帝王
+Nick.Title.MasteryPushUp5	床パンチャー
+Nick.Title.MasteryPushUp10	地球プッシャー
+Nick.Title.MasteryBenchPress5	ベンチ男爵
+Nick.Title.MasteryBenchPress10	ベンチ皇帝
+Nick.Title.MasterySquat5	スクワット学者
+Nick.Title.MasterySquat10	大腿四頭筋の巨人
+Nick.Title.MasteryPullUp5	鉄棒ぶら下がり
+Nick.Title.MasteryPullUp10	重力いじめっ子
+Nick.Title.MasteryJumpRope5	縄跳びの魔術師
+Nick.Title.MasteryJumpRope10	ジャンプの帝王
+Nick.Title.MasteryMachine	マスタリーマシン
+Title.Unlocked	新しい称号を解放：{title}！家の鏡で選ぼう。
+Nick.Title.GhostLifter	幽霊リフター
+Nick.Title.StatueBeliever	像の信者
+Nick.Title.SewerGains	下水道の筋肉
+Nick.Title.NeverForget	忘れるな
+Secret.Found	秘密発見
+Secret.FoundTitle	秘密の称号を解放：{title}
+Secret.Progress	見つけた秘密：{found}/{total}
+Secret.GhostLifter.Action	持ち上げる
+Secret.GhostLifter.Line	チュー... いいフォームだ
+Secret.SewerGains.Action	ノック
+Secret.SewerGains.Line	ネズミの日をサボるな！
+Secret.NeverForget.Line	自分がどこから来たか忘れるなよ、ブロ！
+Store.Title	Robuxショップ
+Store.MogTitle	Mogパック：次のボスに近づこう
+Store.CashTitle	Cash宝箱：おしゃれで魅せよう
+Store.BoostTitle	Mogブースト：1レップが2倍に
+Store.TabMog	Mog
+Store.CashPack1	小さな宝箱
+Store.CashPack2	大きな宝箱
+Store.CashPack3	黄金の宝箱
+Store.MogPack1	クイックパンプ
+Store.MogPack2	ビッグパンプ
+Store.MogPack3	ボス級パンプ
+Store.BoostTime	プレイ時間{minutes}分
+Store.BoostNote	タイマーはプレイ中のみ進む。追加購入で時間が延びる。
+Store.BoostActive	x{multiplier} Mog有効：残り{time}
+Store.BoostGot	さらに{minutes}分間x{multiplier} Mog！応援ありがとう！
+Store.OutfitPerks	みんなに見えるユニークなオーラとエフェクト。最大Dripとボス戦で+{bonus}%。
+Store.Owned	所持
+Store.Wearing	装備中
+Store.NotOnSale	まだ販売していません
+Display.View	見る
+Store.MogGot	+{amount} Mog！応援ありがとう！
+Store.CashGot	+{amount} Cash！応援ありがとう！
+Store.BossWin	{boss}が強すぎる？今すぐ勝って次のステージへ！
+Store.NoThanks	いいえ、結構です
+Store.BestValue	一番お得
+Store.Celebrate.Cash	+{amount} CASH！
+Store.Celebrate.Mog	+{amount} MOG！
+Store.Celebrate.Boost	x{multiplier} MOG！
+Store.Celebrate.BoostTime	プレイ時間{minutes}分間、1レップが2倍に！
+Store.Celebrate.Thanks	応援ありがとう、レジェンド！
+Boss.VictoryBought	{boss}をスキップした！
+Tour.Clothes.Title	服屋へようこそ！
+Tour.Clothes.Line	新しい服、新しい筋肉。信じろ、ブロ。
+Tour.Clothes.Mirror	鏡で衣装を試着しよう
+Tour.Barber.Title	床屋へようこそ！
+Tour.Barber.Line	座って、ブロ。君の髪は脚の日をサボってる。
+Tour.Barber.Mirror	髪型、ヒゲ、顔：鏡を選ぼう
+Tour.Furniture.Title	家具屋へようこそ！
+Tour.Furniture.Line	快適な家は休めるブロを作る。休んだブロは育つ！
+Tour.Furniture.FurnitureShop	カウンターで家具を買って、家を飾ろう
+Tour.Grocery.Title	食料品店へようこそ！
+Tour.Grocery.Line	うちのおやつは強力すぎて、筋肉が君に感謝するぞ。
+Tour.Grocery.BoostShop	おやつで数分間Mogの獲得量がアップ
+Duel.Prompt	腕相撲
+Duel.InviteFrom	{name}が腕相撲を挑んできた！負けた方は自分のMogの{percent}%を失う。
+Duel.Accept	受けて立つ！
+Duel.Decline	今はやめとく
+Duel.InviteSent	{name}に腕相撲の挑戦を送った！負けた方は自分のMogの{percent}%を失う。
+Duel.NoAnswer	{name}は返事をしなかった。また今度！
+Duel.Declined	{name}は今は腕相撲をしたくないみたい。
+Duel.Blocked	{name}はさっき断ったばかり。少し休ませてあげよう！
+Duel.Busy	{name}は今忙しい。
+Duel.NotReady	{name}はまだウォームアップ中。先にチュートリアルを終わらせる必要がある！
+Duel.InvitesOff	{name}は決闘の招待をオフにしている。
+Duel.TooFar	{name}に近づいて挑戦しよう！
+Duel.Cooldown	次の招待を送る前にひと息つこう！
+Duel.NoRoom	ここには腕相撲の台を置く場所がない。平らで空いている場所を探そう！
+Duel.BotName	ジムのマネキン
+Duel.Tagline	同じゲージ。同じタイミング。純粋な腕前！
+Duel.Go	押せ！
+Duel.RoundTitle	ラウンド {round} / {rounds}：{name}の腕を倒せ！
+Duel.FinalRound	最終ラウンド！
+Duel.RoundFaster	針は速く、ゾーンは小さく！
+Duel.RoundLost	ラウンド敗北！
+Duel.RoundDraw	引き分け！
+Duel.Knockout	腕が台についた！
+Duel.Result.Won	{name}に勝った！
+Duel.Result.Lost	{name}に負けた！
+Duel.Result.Draw	{name}と引き分け！
+Duel.Forfeit	決闘から離脱した
+Duel.Cancelled	決闘キャンセル
+Duel.Score	ラウンド：{wins} - {theirWins}
+Duel.RewardMog	勝利で+{mog} Mog！
+Duel.LostMog	-{mog} Mog。鍛えてリベンジしよう！
+Duel.Capped	栄光のためだけ：同じプレイヤーとの決闘は1日{count}回を超えると報酬なし。
+Duel.NotValid	報酬なし：カウントされるには最低{hits}回のいい押しが必要。
+Duel.TotalWins	決闘の勝利数：{wins}
+Settings.Duels	決闘の招待
+Settings.Duels.Hint	他のプレイヤーからの腕相撲の挑戦を受け付ける
+Settings.XmasHouse	クリスマスハウス
+Settings.XmasHouse.Hint	家に雪、イルミネーション、ツリー、雪だるま
+Daily.Tab.Today	今日
+Daily.Tab.Week	今週
+Daily.Headline	☀️ 今日 ☀️
+Daily.UpTo	今日は最大 💵 {cash} CASH！
+Daily.ResetsIn	新しいクエストまで{time}
+Daily.Quest.Series	トレーニングを{target}セット完了
+Daily.Quest.PerfectReps	パーフェクトを{target}回
+Daily.Quest.SeriesAt	{exercise}を{target}セット完了
+Daily.Quest.MogEarned	トレーニングで{target} Mog獲得
+Daily.Quest.Helps	街の人を{target}人手伝う
+Daily.Quest.FlawlessHelp	ミスなしで街の人を手伝う
+Daily.Quest.CityEvent	街のイベントに参加
+Daily.Quest.GradeA	{target}セットでAかSを取る
+Daily.Quest.OnFire	1セットで絶好調（最大コンボ）になる
+Daily.Quest.MasteryXp	マスタリーXPを{target}獲得
+Daily.Short.Series	トレーニングセット
+Daily.Short.PerfectReps	パーフェクトレップ
+Daily.Short.SeriesAt	マシンのセット
+Daily.Short.MogEarned	獲得Mog
+Daily.Short.Helps	街の人を手伝う
+Daily.Short.FlawlessHelp	完璧な手伝い
+Daily.Short.CityEvent	街のイベント
+Daily.Short.GradeA	最高評価
+Daily.Short.OnFire	絶好調
+Daily.Short.MasteryXp	マスタリーXP
+Daily.QuestDone	デイリークエスト達成：{quest}！報酬で受け取ろう。
+Daily.Bonus	3つすべて達成：{boost} x{count}を無料で
+Daily.BonusClaim	受け取る
+Daily.Carried	昨日受け取っていないクエスト報酬を追加：+{cash} Cash！
+Daily.CarriedBoost	昨日受け取っていないおやつをストックに追加！
+Calendar.Title	📅 ジムカレンダー
+Calendar.Header	{filled}/{total}マス · {cycle}周目
+Calendar.Hint	いつでも1日{minutes}分プレイすると次のマスが埋まる。休んだ日があってもリセットされない！
+Calendar.Today	今日のマスは埋まった！次のマスは別の日に。
+Calendar.Claim	{count}個受け取る
+Calendar.ClaimOne	受け取る！
+Calendar.Wait	{minutes}分プレイ
+Calendar.Done	またね ✔
+Calendar.DayReady	📅 カレンダーの{day}マス目が準備完了！報酬で受け取ろう。
+Calendar.Played	プレイ日数：{days}
+Reward.Cash	+{cash} CASH！
+Reward.Style	NEW：{item}！
+Reward.FromQuest	デイリークエスト達成！
+Reward.FromBonus	デイリークエストをすべて達成！おやつストックに入っているよ。
+Reward.FromCalendar	カレンダー{day}マス目
+Reward.FromCalendarMany	カレンダー{count}マス！
+Reward.StyleTip	スタイルで装備しよう！
+Style.LoyalStreak	忠実なトレイル
+Style.DevotionGlow	献身の輝き
+Style.CalendarConfetti	カレンダー紙吹雪
+Style.LoyalCrown	忠実な王冠
+Shop.Reward.Calendar7	カレンダー7マス目
+Shop.Reward.Calendar14	カレンダー14マス目
+Shop.Reward.Calendar21	カレンダー21マス目
+Shop.Reward.Calendar30	カレンダー30マス目
+Nick.Title.Calendar30	忠実なリフター
+Nick.Title.Calendar60	鋼の常連
+Nick.Title.Calendar100	ジム家具
+Creator.TitleNeeds.Calendar30	🔒 {title}（30日プレイ）
+Creator.TitleNeeds.Calendar60	🔒 {title}（60日プレイ）
+Creator.TitleNeeds.Calendar100	🔒 {title}（100日プレイ）
+Weekly.Headline	🔥 今週 🔥
+Weekly.UpTo	最大 💵 {cash} CASH！！
+Weekly.Go	行くぞ！ ➜
+Weekly.ResetsIn	新しいチャレンジまで{time}
+Weekly.Claim	受け取る +{cash}
+Weekly.Claimed	受け取り済み ✔
+Weekly.ClaimedCash	週間チャレンジ報酬：+{cash} Cash！
+Weekly.Bonus	3つすべて達成：🏆 週間トロフィー + {cash} Cash
+Weekly.BonusClaim	トロフィーを受け取る
+Weekly.Trophy	🏆 週間トロフィー獲得！+{cash} Cash。トロフィー：{count}
+Weekly.TrophyLate	🏆 先週のトロフィーは君のもの！トロフィー：{count}
+Weekly.ChallengeDone	週間チャレンジ達成：{challenge}！次回ログイン時に受け取ろう。
+Weekly.Carried	先週受け取らなかった報酬：+{cash} Cash！
+Weekly.DayStamped	週間宝箱：日付にチェック！（{count}/7）
+Weekly.ChestHint	1日{minutes}分プレイでマスにチェック。チェック済み：{days}/7
+Weekly.ChestToday	今日はチェック済み！チェック済み：{days}/7
+Weekly.ChestOpen	開ける +{cash}
+Weekly.ChestSunday	日曜日に開く
+Weekly.ChestOpened	開封済み ✔
+Weekly.ChestBurst	+{cash} Cash！
+Weekly.ChestReward	週間宝箱：{days}日間のトレーニングで+{cash} Cash！
+Weekly.Footer	🏆 {trophies}   決闘：{wins}勝 {losses}敗 {draws}分
+Weekly.Challenge.GradeS	{target}セットでSを取る
+Weekly.Challenge.FlawlessHelps	ミスなしで街の人を{target}人手伝う
+Weekly.Challenge.CityEvents	街のイベントに{target}回参加
+Weekly.Challenge.Duels	腕相撲の決闘を{target}回する
+Weekly.Challenge.DuelWins	腕相撲の決闘に{target}回勝つ
+Weekly.Challenge.MogOffs	ボスとのMog-offに{target}回勝つ
+Weekly.Challenge.Spots	他のプレイヤーを{target}レップ補助する
+Weekly.Short.GradeS	S評価
+Weekly.Short.Helps	助けの手
+Weekly.Short.FlawlessHelps	完璧なお手伝い
+Weekly.Short.CityEvents	街のイベント
+Weekly.Short.Duels	腕相撲
+Weekly.Short.DuelWins	腕相撲の勝利
+Weekly.Short.MogOffs	ボスとのMog-off
+Weekly.Short.Spots	補助役
+Ascension.PanelTitle	✦ アセンション {level} ✦
+Ascension.Announce	✨ {name}がアセンション{level}に到達！
+Ascension.Rule.1	ウォームアップ中に柱が倒れてくるようになった！
+Ascension.Rule.2	稲妻が3本から5本に！
+Ascension.Rule.3	パワーリングがラウンド2から登場！
+Ascension.Rule.4	ときどき息つく間もなく2連続で攻撃してくる！
+Ascension.Rule.5	ラウンド3でモザイクタイルが爆発！
+Ascension.Rule.6	嵐の中の安全な円は2つだけ！
+Ascension.Rule.7	シェイクの戦車がウォームアップに乱入！
+Ascension.Rule.8	聖なる円の出現がずっと少なくなる！
+Ascension.Rule.9	槍がもっと速く、コンボももっと多く！
+Ascension.Rule.10	最後のスープレックスが速くなる！
+Ascension.Harder	パンプの神の体力が+{hp}%、攻撃力が{damage}%アップ。
+Ascension.Open	✦ アセンション{level}解放！新ルール：{rule}
+Ascension.NoLoss	負けてもMogはすべて残る。
+Ascension.Loss	負けると{mog} Mogを失う。
+Ascension.Locked	✦ 次：{required} Mogでアセンション{level}（所持 {mog}）。
+Ascension.Max	✦ 最後のアセンションに到達。君は神々を超えた！
+Ascension.Fight	昇天せよ！
+Ascension.FightIntro	アセンション{level}！{rule}
+Ascension.Watching	{name}がアセンション{level}に挑戦中！
+Ascension.VictoryWatch	{name}がアセンション{level}に到達！
+Ascension.Victory	アセンション{level}！
+Ascension.VictoryTitle	新しい称号：{title}
+Ascension.RewardAura	アセンションのオーラが強くなった！
+Ascension.RewardBody	体が大きくなった：サイズ+{percent}%！
+Ascension.RewardNext	次：{mog} Mogでアセンション{level}。
+Ascension.RewardMax	最後のアセンションに到達。伝説級！
+Club.Title	ジムクラブ
+Club.Subtitle	ブロたちとチームを組んで、全サーバーで一緒にパンプしよう！
+Club.SubtitleIn	メンバー全員のレップがクラブの宝箱を満たす！
+Club.CreateHeader	クラブを作る
+Club.NamePlaceholder	クラブ名
+Club.IconLabel	エンブレム
+Club.ColorLabel	色
+Club.CreateButton	作成（{cost} Cash）
+Club.CreateLocked	{stage}に到達するとクラブを作れる。参加はいつでもできる！
+Club.JoinHeader	クラブに参加
+Club.JoinButton	参加
+Club.JoinHint	メンバーにクラブコードを聞こう。
+Club.Members	メンバー {count}/{max}
+Club.Code	コード：{code}
+Club.CodeHint	このコードをフレンドに教えれば、どのサーバーからでも参加できる。
+Club.WeekHeader	今週のクラブ宝箱
+Club.WeekMog	今週 {mog} Mog
+Club.Tier	ランク{tier}の宝箱
+Club.TierNeed	クラブが{mog} Mogに到達
+Club.Claim	{cash} Cashを受け取る
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	受け取り済み ✓
+Club.ResetsIn	新しい宝箱まで{time}
+Club.MembersHeader	メンバー
+Club.Leader	👑 リーダー
+Club.Online	● ここにいる
+Club.Offline	不在
+Club.InviteHeader	このサーバーのプレイヤーを招待
+Club.InviteNone	ここのプレイヤーは全員すでにクラブに入っている。
+Club.FullHint	クラブは満員！
+Club.InviteSentShort	送信済み！
+Club.RankHeader	今週のトップクラブ
+Club.RankEmpty	今週パンプしたクラブはまだない。一番乗りしよう！
+Club.RankMog	{mog} Mog
+Club.Bonus	同じサーバーのクラブメンバーは、チームボーナスでフレンドとして数えられる。
+Club.Leave	クラブを抜ける
+Club.LeaveConfirm	もう一度タップで抜ける
+Club.InviteTitle	{from}から招待が届いた！
+Club.InviteBody	クラブ{name}に参加する？（メンバー {members}/{max}）
+Club.Accept	参加！
+Club.Error	クラブサービスが混雑中。少ししてからもう一度試してね！
+Club.AlreadyIn	すでにクラブに入っている。
+Club.StageLocked	クラブを作るにはもっと高いステージが必要。
+Club.NotEnoughCash	クラブを作るには{cost} Cashが必要！
+Club.NameLength	クラブ名は{min}〜{max}文字にしてね。
+Club.Wait	落ち着け、ブロ！数秒待とう。
+Club.NameRejected	その名前は使えない。別の名前を選ぼう！
+Club.Created	クラブ{name}を作成！コード：{code}
+Club.CodeUnknown	そのコードのクラブはない。
+Club.Full	このクラブは満員（メンバー{max}人）。
+Club.Joined	{name}へようこそ！
+Club.MemberJoined	{name}がクラブに参加した！
+Club.Left	{name}を抜けた。
+Club.MemberLeft	{name}がクラブを抜けた。
+Club.NewOwner	君がクラブのリーダーになった！
+Club.Removed	もう自分のクラブにいない。
+Club.InviteSent	{name}に招待を送った！
+Club.InviteDeclined	{name}が招待を断った。
+Objective.Short.Ascend	昇天：パンプの神と戦う
+Objective.Ascend	アセンション{level}に必要なMogがたまった！コロシアムでパンプの神と再戦しよう。
+Objective.Short.AscendTrain	{mog} Mogに到達：アセンション{level}
+Objective.AscendTrain	{mog} Mogまで鍛えてアセンション{level}を解放し、もう一度パンプの神を倒そう。
+Objective.Short.AscendMax	神々を超えて ✦10
+Objective.AscendMax	最後のアセンションに到達！栄光のためにパンプの神と再戦するか、フレンドの昇天を手伝おう。
+Nick.Title.Ascension1	昇天者
+Nick.Title.Ascension2	雲リフター
+Nick.Title.Ascension3	天空パンパー
+Nick.Title.Ascension4	嵐のフレクサー
+Nick.Title.Ascension5	星のベンチ
+Nick.Title.Ascension6	彗星カール
+Nick.Title.Ascension7	星雲ブロ
+Nick.Title.Ascension8	銀河ゲイナー
+Nick.Title.Ascension9	コズミックMogger
+Nick.Title.Ascension10	神々を超えて
+Creator.TitleNeeds.Ascension1	🔒 {title}（アセンション1に到達）
+Creator.TitleNeeds.Ascension2	🔒 {title}（アセンション2に到達）
+Creator.TitleNeeds.Ascension3	🔒 {title}（アセンション3に到達）
+Creator.TitleNeeds.Ascension4	🔒 {title}（アセンション4に到達）
+Creator.TitleNeeds.Ascension5	🔒 {title}（アセンション5に到達）
+Creator.TitleNeeds.Ascension6	🔒 {title}（アセンション6に到達）
+Creator.TitleNeeds.Ascension7	🔒 {title}（アセンション7に到達）
+Creator.TitleNeeds.Ascension8	🔒 {title}（アセンション8に到達）
+Creator.TitleNeeds.Ascension9	🔒 {title}（アセンション9に到達）
+Creator.TitleNeeds.Ascension10	🔒 {title}（アセンション10に到達）
+Loading.Subtitle	GOD MOGGERになれ 💪🗿
+Loading.Progress	パンプ中... {percent}%
+Loading.Ready	デカくなろうぜ！
+Loading.Reps	{count}レップ
+Loading.Tip.1	ヒント：種目ごとに専用のミニゲームがある。お気に入りを見つけよう！
+Loading.Tip.2	ヒント：パーフェクトはグッドよりずっと多くのMogがもらえる。
+Loading.Tip.3	ヒント：街の人を手伝ってDrip用のCashを稼ごう。
+Loading.Tip.4	ヒント：ボスに勝つには十分なMogが必要。
+Loading.Tip.5	ヒント：家で休むと筋肉ボーナス付きで戻れる。
+Loading.Tip.6	豆知識：ケビンは脚の日をサボったことがない。やったこともないけど。
+Loading.Tip.7	豆知識：公園の像は100%プロテインでできている。
+Loading.Tip.8	ヒント：誰にでも腕相撲を挑もう、勝率はいつも公平だ。
+Loading.Tip.9	ヒント：ジムクラブに入って、週間クラブ宝箱をみんなで開けよう。
+Loading.Tip.10	豆知識：Swole Santaは自分のソリでベンチプレスする。

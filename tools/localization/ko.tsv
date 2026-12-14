@@ -1,0 +1,1127 @@
+# Traductions (ko) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	다음 보스: {boss}
+Hud.BossReady	{boss}와 맞설 준비 완료!
+Hud.MaxStage	당신은 GOD MOGGER
+Hud.ComingSoon	다음 보스: {boss} (곧 등장!)
+Station.Train	운동하기
+Station.Steal	자리 뺏기 ({price} R$)
+Station.Stolen	{name}님이 돈을 내고 당신의 자리를 가져갔어요! Mog는 모두 그대로예요.
+Station.Protected	이 브로는 {seconds}초 동안 보호받고 있어요!
+Exercise.Curl	수박 컬
+Exercise.PushUp	팔굽혀펴기
+Exercise.BenchPress	벤치 프레스
+Exercise.PullUp	턱걸이
+Exercise.JumpRope	줄넘기
+Minigame.Perfect	퍼펙트!
+Minigame.Good	굿
+Minigame.Miss	미스
+Minigame.Streak	{streak}연속
+Minigame.OnFire	불타는 중!
+Minigame.Hint.Alternate	빛나는 손 쪽을 리듬에 맞춰 탭!
+Minigame.Hint.Beats	음표가 선에 닿으면 그쪽을 탭!
+Minigame.Hint.Catch	엄지를 밀어서 장바구니를 받아요!
+Minigame.Hint.Combo	화살표를 순서대로 스와이프, 빠르게!
+Minigame.Hint.Gauge	바늘이 초록색일 때 탭. 금색 = 최대 파워!
+Minigame.Hint.Hammer	망치가 못 바로 위에 있을 때 탭!
+Minigame.Hint.HoldRelease	길게 눌러 밀고, 초록 구역에서 떼세요!
+Minigame.Hint.Lanes	왼쪽이나 오른쪽으로 스와이프해 빈 차선으로!
+Minigame.Hint.Pressure	페달이 위에 있을 때 탭해서 밟아요!
+Minigame.Hint.Reaction	케빈이 가리키는 방향으로 최대한 빠르게 스와이프!
+Minigame.Hint.Ring	링이 원에 닿으면 탭!
+Minigame.Hint.Rope	줄이 발에 오면 탭해서 점프!
+Minigame.Hint.Sequence	관광객의 길을 보고 따라 그려요!
+Minigame.Hint.Spotlight	선크림을 해 쪽으로 밀어요!
+Minigame.Hint.Stack	탭해서 의자를 더미 위에 정확히 떨어뜨려요!
+Minigame.Hint.Steer	좌우로 밀어서 길 위에 있어요!
+Minigame.Hint.Swipe	멜론이 손에 떨어지면 위로 스와이프!
+Minigame.Hint.Tilt	초록 선까지 내려간 다음, 떼서 일어나요!
+Minigame.Hint.Twist	뚜껑을 탭해서 공기를 빼고, 스와이프해서 돌려 열어요!
+Minigame.Hint.Snowball	뒤로 당겼다가 놓아서 엘프를 맞혀요!
+Minigame.Hint.Antlers	손가락을 돌려 당신의 뿔을 상대 뿔에 걸어요!
+Minigame.Hint.Wobble	주먹이 날아오면 그쪽으로 스와이프!
+Minigame.Hint.Trace	초록 점에서 시작해 시간이 끝나기 전에 포즈를 따라 그려요!
+Minigame.Twist.Swipe.Slow	거북이 던지기: 더 높이 날아요, 기다려요!
+Minigame.Twist.Ring.Double	더블 링: 두 번 탭!
+Minigame.Twist.Ring.Red	빨간 링: 탭하지 마세요!
+Minigame.Twist.HoldRelease.Drift	이제 초록 구역이 움직여요!
+Minigame.Twist.Tilt.Pause	정지 스쿼트: 원이 다 찰 때까지 초록에 머물러요!
+Minigame.Twist.Alternate.Both	두 손: 양쪽을 동시에 탭!
+Minigame.Twist.Alternate.Swing	리듬이 바뀌어요, 집중!
+Minigame.Twist.Rope.Fast	빨간 줄: 빨라요!
+Minigame.Twist.Rope.Fake	조심, 줄이 끝에서 느려져요!
+Minigame.Twist.Hold	유지
+Minigame.Twist.Twist.TapFirst	먼저 뚜껑을 탭해서 공기를 빼요!
+Minigame.Twist.Twist.Tight	고집 센 뚜껑: 더 많이 탭!
+Minigame.Twist.Tok	톡!
+Minigame.Twist.Pssht	피식!
+Minigame.Twist.TapCue	탭!
+Minigame.Twist.TwistCue	스와이프!
+Minigame.Twist.Pressure.Leak	새는 타이어: 놓치면 바람이 빠져요!
+Minigame.Twist.Pressure.Big	카고 자전거: 큰 타이어, 더 많이 밟기!
+Minigame.Twist.Pressure.Puff	슈웅!
+Minigame.Twist.Hammer.Bent	휜 못: 두 번 쳐요!
+Minigame.Twist.Hammer.Thumb	아이의 엄지를 치지 마세요!
+Minigame.Twist.Lanes.Double	두 웨이브 연속!
+Minigame.Twist.Catch.Hazard	신발이나 돌은 받지 마세요!
+Minigame.Twist.Catch.Bounce	튀는 과일, 따라가요!
+Minigame.Twist.Reaction.Four	이제 위아래도 가리켜요!
+Minigame.Twist.Reaction.Feint	회색 화살표: 속임수예요, 기다려요!
+Minigame.Twist.Spotlight.Cloud	구름이 해를 가려요, 피하세요!
+Minigame.Twist.Snowball.Gift	선물을 든 엘프는 맞히지 마세요!
+Minigame.Twist.Snowball.Wind	바람! 바람 반대쪽을 겨냥해요!
+Minigame.Twist.Antlers.Push	되밀어요! 뿔을 따라가요!
+Minigame.Twist.Antlers.Double	더블 걸기: 두 각도 연속!
+Minigame.Twist.Beats.Long	긴 음표: 끝까지 유지!
+Minigame.Twist.Wobble.Up	주먹이 위에서도 날아와요!
+Minigame.Twist.Wobble.Double	더블 펀치!
+Minigame.Twist.Trace.Hard	더 어려운 포즈: 번개, 더블 바이셉스, 별!
+Minigame.Twist.Trace.Mirror	뒤집히고 기울어진 포즈, 집중!
+Minigame.Twist.Combo.Long	이제 화살표 다섯 개!
+Minigame.ComboBroken	콤보 끊김!
+Boost.Prompt	부스트 구매
+Boost.Checkout	계산대
+Boost.Title	근육 연료
+Boost.Subtitle	간식은 가방에 들어가요. 원할 때 하나 먹으면: 잠시 동안 Mog 증가.
+Boost.Effect	{minutes}분 동안 x{multiplier} Mog
+Boost.Buy	구매: {price}
+Boost.Locked	{stage} 단계에서 해금.
+Boost.Bought	{boost}: {minutes}분 동안 부스트 활성!
+Boost.BagFull	가방 가득 참
+Boost.Stored	{boost} 가방에 추가 ({count})! 간식을 탭해서 먹어요.
+Boost.StockFull	가방에 {boost}를 더 넣을 수 없어요. 먼저 하나 먹어요!
+Boost.BagTitle	간식 가방
+Boost.BagHint	부스트는 한 번에 하나. 연료를 골라요!
+Boost.BagEmpty	가방이 비었어요. Shake Shack에서 간식을 사요.
+Boost.OneAtATime	{boost}가 아직 효과 중이에요. 부스트는 한 번에 하나!
+Boost.EatBusy	하던 걸 먼저 끝내고 간식 먹어요!
+Boost.Eat	먹기
+Boost.Snacks	🍱 간식 x{count}
+Data.LoadFailed	진행 상황을 불러오지 못했어요. 다시 접속해 주세요!
+Data.SessionEnded	진행 상황이 다른 서버에서 열렸어요. 다시 접속해 주세요!
+Boost.ProteinShake	프로틴 셰이크
+Boost.TurboJuice	터보 케일 주스
+Boost.GiantSteak	말도 안 되게 큰 스테이크
+Boost.GoldenEggs	황금알 아침 식사
+Mentor.Tip.Shop.Boosts	부스트가 대신 운동해 주진 않아요. 하지만 반복 하나하나의 가치를 높여줘요.
+Minigame.ComboStep	{total}단계 중 {step}단계
+Minigame.Control.Choose.Touch	맞는 칸을 탭
+Minigame.Control.Choose.Keyboard	왼쪽 / 위 / 오른쪽으로 선택
+Minigame.Control.Choose.Gamepad	방향 패드로 선택
+Minigame.Control.Flick.Touch	줄이 땅에 닿을 때 짧게 또는 두 번 탭
+Minigame.Control.Flick.Keyboard	왼쪽 = 짧게  •  오른쪽 = 두 번
+Minigame.Control.Flick.Gamepad	방향 패드 왼쪽 = 짧게  •  오른쪽 = 두 번
+Minigame.Control.Aim.Touch	드래그해서 조준하고 놓기
+Minigame.Control.Aim.Keyboard	WASD로 조종, 스페이스로 발사
+Minigame.Control.Aim.Gamepad	왼쪽 스틱으로 조준, A로 발사
+Minigame.Control.Hold.Touch	누르고 있다가 금색 표시에서 떼기
+Minigame.Control.Hold.Keyboard	스페이스를 누르고 있다가 금색 표시에서 떼기
+Minigame.Control.Hold.Gamepad	A를 누르고 있다가 금색 표시에서 떼기
+Minigame.Control.FindPull.Touch	표시된 곳을 눌러서 당기기
+Minigame.Control.FindPull.Keyboard	맞는 방향을 눌러서 당기기
+Minigame.Control.FindPull.Gamepad	방향 패드에서 맞는 방향 누르기
+Minigame.Control.FindHold.Touch	새는 곳을 누르고 금색에서 떼기
+Minigame.Control.FindHold.Keyboard	맞는 방향을 누르고 금색에서 떼기
+Minigame.Control.FindHold.Gamepad	맞는 방향 패드를 누르고 금색에서 떼기
+Minigame.Control.Grip.Touch	맞는 칸을 누르고 금색에서 떼기
+Minigame.Control.Grip.Keyboard	왼쪽 / 위 / 오른쪽을 누르고 금색에서 떼기
+Series.Complete	세트 완료! +{mog} Mog
+Series.Accuracy	정확도 {score}%
+Objective.Short.Boss	{boss}에게 도전!
+Objective.Short.TryExercise	{exercise} 해보기
+Objective.Short.Train	{mog} Mog까지 {exercise}
+Objective.Short.Top	펌프의 신과 재대결
+Cutscene.Skip	건너뛰기
+Cutscene.Intro1	MUSCLE CITY에 오신 걸 환영해요
+Cutscene.Intro2	모두가 어이없을 만큼 근육질인 도시...
+Cutscene.Intro3	...당신만 빼고.
+Cutscene.Intro4	엄마 차고를 떠나 GOD MOGGER가 될 시간이에요.
+Cutscene.BossTitle	야생의 보스가 나타났다
+Cutscene.BossStage	{stage} 단계의 수호자
+Objective.Boss	준비 완료! {boss}에게 도전하세요.
+Objective.TryExercise	새 운동 해금: {exercise} 해보기!
+Objective.Train	{boss}를 위해 {mog} Mog까지 운동하세요 ({exercise}가 가장 많이 줘요).
+Objective.Top	당신은 GOD MOGGER! 영광을 위해 콜로세움에서 펌프의 신과 재대결하세요.
+Series.Record	기록: {record}%
+Series.NewRecord	신기록!
+Mastery.Rank.None	등급 없음
+Mastery.Rank.Silver	실버
+Mastery.Rank.Gold	골드
+Mastery.Rank.Platinum	플래티넘
+Mastery.Rank.Emerald	에메랄드
+Mastery.Rank.Ruby	루비
+Mastery.Rank.Diamond	다이아몬드
+Mastery.Rank.Obsidian	흑요석
+Mastery.Rank.Cosmic	코스믹
+Mastery.Rank.Legend	레전드
+Mastery.Window.Title	숙련도
+Mastery.Window.Subtitle	기구에서 잘 플레이해 숙련하세요. 레벨마다 그 기구에서 Mog를 더 받아요!
+Mastery.Window.Footer	총 숙련도: {levels} / {max} 레벨
+Mastery.Window.Tip	퍼펙트 반복과 S 등급이 숙련도 XP를 가장 많이 줘요.
+Mastery.LevelRank	Lv {level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	아직 보너스 없음
+Mastery.XpMax	최대 레벨
+Mastery.Next	다음: {rank} (+{bonus}% Mog)
+Mastery.Maxed	완전히 숙련함. 존경.
+Mastery.Locked	{boss}를 이겨서 이 기구를 해금하세요
+Mastery.EndBar	{exercise} 숙련도: {rank}
+Mastery.UpTitle	{rank} 숙련도!
+Mastery.UpSubtitle	{exercise}: 이 기구에서 +{bonus}% Mog
+Series.NoGrade	이 세트는 등급 없음
+Series.Continue	계속
+Series.Done	완료
+Series.TooFar	스테이션에서 멀어졌어요.
+Series.Locked	{boss}를 이기면 해금돼요.
+Boss.Challenge	도전
+Boss.Required	필요: {required} Mog (보유 {mog})
+Boss.Drip	당신의 Drip: 점수 +{percent}%
+Boss.Ready	준비 완료. Mog-off에서 지면 {mog} Mog와 {cash} Cash를 잃어요.
+Boss.NotReady	상대가 당신보다 훨씬 강해 보여요. 지면 {mog} Mog와 {cash} Cash를 잃어요.
+Boss.NotReadyFuture	먼저 {boss}를 이기세요! 지금 싸우면 {mog} Mog와 {cash} Cash를 잃어요.
+Boss.Rematch	재미로 하는 재대결. 보상도, 위험도 없어요.
+Boss.ReadyArena	대결은 콜로세움에서 해요. 지면 {mog} Mog를 잃어요.
+Boss.RematchArena	영광을 위한 콜로세움 재대결. 지면 {mog} Mog를 잃어요.
+Boss.ArenaBusy	누군가 이미 펌프의 신과 싸우고 있어요. 가서 구경하고 응원해요!
+Boss.Fight	싸우기!
+Boss.FightAnyway	그래도 싸우기
+Boss.Later	나중에
+Boss.RoundTitle	라운드 {round} / {rounds}: {boss}보다 더 Mog하세요!
+Boss.RoundWon	라운드 {round}: {score} 대 {opponent}. 이번 라운드는 당신 승리!
+Boss.RoundLost	라운드 {round}: {score} 대 {opponent}. 이번 라운드는 상대 승리!
+Boss.Scoreboard	당신 {score}  대  {opponent} {boss}
+Boss.Mogged	눈빛 한 번에 MOG당했어요! {mog} Mog와 {cash} Cash를 잃었어요.
+Boss.Victory	승리! {boss}를 궤도까지 Mog했어요!
+Boss.NewStage	이제 당신은 {stage}!
+Boss.RewardItem	새 스타일 아이템: {item}
+Boss.RematchWon	또 {boss}를 Mog했어요. 레전드.
+Boss.Defeat	이번엔 {boss}의 승리. {mog} Mog와 {cash} Cash를 잃었어요. 운동하고 다시 와요!
+Boss.DefeatRematch	이번엔 {boss}의 승리. 운동하고 다시 와요!
+Boss.Aborted	대결에서 나갔어요.
+Boss.Ok	가자!
+BossLine.Kevin	월요일부터 시작할 거야. 어느 월요일? 언젠가의 월요일.
+BossLine.Brayan	난 태닝 안 해. 난 빛나.
+BossLine.CoachTurbo	넌 최고야, 터보! ...아, 너도 있었구나.
+BossLine.NoLegs	다리는 전설일 뿐. 균형은 삶의 방식.
+BossLine.BlockKing	부채 앞에 무릎 꿇어라. 부채가 곧 왕관이다.
+BossLine.PumpGod	내 콜로세움으로 오너라, 작은 이두근아. 관중은 쇼를 원한다.
+BossLine.ElfChief	하루에 선물 천 개를 포장해. 이두근으로.
+BossLine.Reindeer	내 코는 빛나. 내 뿔은 들어 올려. 네 썰매는 내 거야.
+BossLine.Santa	호호호-잠깐. 네가 힘센 아이 명단에 있을 것 같아?
+Boss.You	당신
+Boss.Go	MOG!
+Boss.RoundBanner	라운드 {round}
+Boss.RoundFaster	더 빠르게. 더 정확하게. 더 사납게.
+Boss.FinalRound	마지막 라운드
+Boss.RoundWonShort	라운드 승리!
+Boss.RoundLostShort	라운드 패배
+Boss.MoggedStamp	MOG당함!
+Menu.Home	집
+Menu.Store	상점
+Menu.Rewards	보상
+Menu.Houses	집들
+Menu.Mastery	숙련도
+Menu.Invite	초대
+Menu.News	소식
+Menu.More	더 보기
+Menu.Less	접기
+MogRush.Subtitle	🌍 전 세계 · 모든 서버 · 운동으로 얻은 MOG
+MogRush.ResetsIn	⏱️ {time} 후 초기화
+MogRush.Empty	아직 아무도 운동하지 않았어요. 첫 번째가 되세요! 💪
+MogRush.LastChampions	지난 러시의 챔피언
+MogRush.Hint	30분마다 모두 0부터 다시 시작
+MogRush.NewRoundFlash	새 러시!
+MogRush.NewRound	⏱️ 새 Mog Rush 시작! 모두 0부터 시작해요.
+MogRush.Champion	🏆 {name}님이 {mog} Mog로 지난 Mog Rush에서 우승했어요!
+MogRush.ToastFirst	🏆 세계 Mog Rush 1위예요!
+MogRush.ToastTop	🌍 세계 Mog Rush {rank}위예요!
+MogWorld.Title	세계 랭킹
+MogWorld.Subtitle	🌍 모든 서버 · 총 MOG · 역대
+MogWorld.Tagline	👑 Roblox에서 가장 강한 Mogger들
+MogWorld.Empty	아직 레전드가 없어요. 첫 번째가 되세요! 💪
+MogWorld.StatusFirst	당신이 세계 1위 Mogger예요! 🗿
+MogWorld.StatusRanked	세계 {rank}위예요. 계속 올라가요!
+MogWorld.StatusOutside	아직 세계 상위 {count}에 들지 못했어요. 계속 운동해요!
+MogWorld.Never	👑 절대 초기화되지 않음 👑
+MogWorld.Hint	모든 서버의 모든 플레이어의 총 Mog
+News.Title	소식 & 보상
+News.Heading	새로운 소식
+News.Line.Codes	🎟️ 코드가 왔어요! MOGLAUNCH를 입력하고 무료 Cash를 받아요.
+News.Line.Badges	🏅 모든 단계와 Mog한 모든 보스에 배지!
+News.Line.Friends	👥 친구와 함께 운동: 서버에 있는 친구 한 명당 +10% Mog (최대 +30%).
+News.Line.GoldenHour	🔥 매주 토요일 18:00 UTC 골든 펌프 아워: 모두 x1.5 Mog!
+News.Line.Away	🥤 셰이커가 당신이 없는 동안 Cash를 벌어요 (최대 8시간).
+Starter.Heading	스타터 팩 (한 번만)
+Starter.Ribbon	한 번만
+Starter.Content	{cash} Cash, {minutes}분 동안 x2 Mog, 그리고 한정 칭호 Day One.
+Starter.Offer	스타터 팩, 한 번만: {cash} Cash, {minutes}분 동안 x2 Mog, 그리고 칭호 Day One!
+Group.Heading	MOG LIFE 그룹 가입
+Group.Content	우리 Roblox 그룹에 가입하고 {amount} Cash와 한정 칭호 Gym Family를 받아요.
+Group.Join	그룹 가입
+Group.Claim	받기
+Codes.Placeholder	코드 입력
+Codes.Redeem	사용
+Rewards.CodeInvalid	존재하지 않거나 만료된 코드예요.
+Rewards.CodeUsed	이미 사용한 코드예요.
+Rewards.CodeCash	코드 사용: +{amount} Cash!
+Rewards.CodeBoost	코드 사용: {minutes}분 동안 x{multiplier} Mog!
+Rewards.TryLater	Roblox가 응답하지 않아요. 잠시 후 다시 시도해요.
+Rewards.GroupJoinFirst	먼저 그룹에 가입한 뒤 보상을 받아요.
+Rewards.GroupThanks	Gym Family에 오신 걸 환영해요! +{amount} Cash
+Group.Welcome	Gym Family에 오신 걸 환영해요! {outfit} 의상과 {amount} Cash를 받았어요!
+Group.OutfitGift	Gym Family 선물: {outfit} 의상은 이제 당신 거예요!
+Group.StatueTitle	GYM FAMILY 가입
+Group.StatueReward	무료 의상: {outfit}
+Group.StatueHow	MOG LIFE 그룹에 가입하고 여기서 받아요!
+Group.StatueClaimed	Gym Family가 되어 줘서 고마워요! 💪
+Group.StatueAction	무료 의상 받기
+Rewards.ReferralThanks	{name}님이 당신 덕분에 첫 세트를 해냈어요: +{amount} Cash!
+Rewards.FriendBadge	👥 친구: +{percent}% Mog
+Rewards.GoldenSoon	🔥 골든 펌프 아워까지 {time}
+Rewards.GoldenActive	🔥 골든 펌프 아워: x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 골든 펌프 아워 시작: 모두 x{multiplier} Mog!
+Away.Text	당신이 없는 동안 셰이커가 일했어요 ({hours}시간): +{amount} Cash!
+Away.TextCapped	당신이 없는 동안 셰이커가 일했어요 (최대 8시간): +{amount} Cash!
+Away.Ok	좋아요!
+Nick.Title.Recruiter	모집관
+Creator.TitleNeeds.DayOne	🔒 {title} (스타터 팩)
+Creator.TitleNeeds.GymFamily	🔒 {title} (그룹 가입)
+Creator.TitleNeeds.Recruiter	🔒 {title} (친구 초대)
+House.Visiting	{name}의 집  ❤ {likes}
+House.Like	❤ 좋아요
+House.Liked	❤ 좋아요 완료!
+House.LookAround	둘러보기…
+House.VisitFirst	좋아요 누르기 전에 조금 둘러봐요!
+House.LikedYours	{name}님이 당신의 집을 좋아해요! +{cash} Cash
+House.YouLiked	{name}의 집에 좋아요를 눌렀어요!
+House.Title	인기 집
+House.TabServer	이 서버
+House.TabGlobal	세계 랭킹
+House.Hint	집을 방문하고 최고의 집에 좋아요를 눌러요. 좋아요는 집주인에게 Cash를 줘요!
+House.RowServer	❤ {likes}  ·  편안함 {comfort}
+House.Visit	방문
+House.VisitLiked	방문 ❤
+House.EmptyServer	아직 여기에 집을 가진 사람이 없어요.
+House.EmptyGlobal	세계 랭킹을 불러오는 중… 곧 다시 확인해요!
+Movement.Run	달리기
+Settings.Title	설정
+Settings.On	켜기
+Settings.Off	끄기
+Settings.Music	음악
+Settings.Music.Hint	배경 음악
+Settings.Sounds	효과음
+Settings.Sounds.Hint	반복, 보상, 징글
+Settings.ScreenFx	화면 효과
+Settings.ScreenFx.Hint	흔들림, 섬광, 보스 필살기
+Settings.OutfitFx	의상 효과
+Settings.OutfitFx.Hint	의상 파티클, 그리고 모두의 트레일과 오라
+Settings.Vibration.Hint	반복할 때마다 휴대폰이나 컨트롤러가 진동
+Settings.CloseUp	근접 카메라
+Settings.CloseUp.Hint	운동 중 캐릭터를 확대
+Settings.Names	플레이어 이름
+Settings.Names.Hint	다른 플레이어 위의 이름
+Settings.Players	다른 플레이어 보기
+Settings.Players.Hint	숨겨서 화면을 가볍게
+Event.GoldenDumbbells.Title	황금 덤벨!
+Event.GoldenDumbbells.Desc	황금 덤벨이 도시 곳곳에서 돌고 있어요. 빛기둥을 따라가요! 하나는 MEGA예요.
+Event.GoldenDumbbells.Got	황금 덤벨! +{cash} Cash
+Event.GoldenDumbbells.GotMega	MEGA 황금 덤벨! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name}님이 MEGA 황금 덤벨을 차지했어요!
+Event.GoldenDumbbells.Left	남은 덤벨: {count}
+Event.FreeShakes.Title	셰이크 비!
+Event.FreeShakes.Desc	프로틴 셰이크가 낙하산을 타고 광장으로 내려와요. 하나 잡아요, 공짜예요!
+Event.FreeShakes.Got	무료 {boost}! 근육이 더 촉촉해졌어요.
+Event.FreeShakes.Already	셰이크는 브로당 하나. 다른 사람 몫도 남겨요!
+Event.FreeShakes.Stronger	더 강한 부스트가 이미 활성 중이에요!
+Event.FreeShakes.Left	남은 셰이크: {count}
+Event.KevinInvasion.Title	케빈 침공!
+Event.KevinInvasion.Desc	케빈들이 광장을 점령했어요! 케빈이 포즈를 잡을 때 MOG를 눌러 날려버려요.
+Event.KevinInvasion.Left	Mog한 케빈: {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 킹 케빈: {count}번 더 Mog
+Event.KevinInvasion.Now	지금!
+Event.KevinInvasion.Early	너무 빨라요!
+Event.KevinInvasion.Far	케빈에게 다가가요!
+Event.KevinInvasion.Hint	포즈를 기다려요...
+Event.KevinInvasion.King	👑 킹 케빈 등장! 다 함께 Mog해요!
+Event.KevinInvasion.KingHit	킹 케빈: {count} 남음!
+Event.KevinInvasion.KingDown	{name}님이 킹 케빈을 Mog했어요!
+Event.KevinInvasion.Victory	킹 케빈 격파! +{cash} Cash
+Event.KevinInvasion.Best	가장 많은 케빈을 Mog했어요 ({count})! 진정한 Kevin Buster.
+Event.KevinInvasion.Escaped	킹 케빈이 도망쳤어요... 다음에 보자, 브로들!
+Creator.TitleNeeds.KevinBuster	🔒 {title} (케빈 침공에서 가장 많은 케빈을 Mog하기)
+Event.RunawayPiano.Title	도망친 피아노!
+Event.RunawayPiano.Desc	피아노에 다리가 나서 도망쳤어요! {count}번 태클해서 멈춰요.
+Event.RunawayPiano.Prompt	태클!
+Event.RunawayPiano.Tackled	{name}님이 피아노를 태클했어요! {count} 남음!
+Event.RunawayPiano.Left	남은 태클: {count}
+Event.RunawayPiano.Got	도망친 피아노를 멈췄어요! +{cash} Cash
+Event.RunawayPiano.Helped	팀워크! 피아노 멈추는 걸 도왔어요. +{cash} Cash
+Event.RunawayPiano.Stopped	{name}님이 도망친 피아노를 멈췄어요!
+Event.RunawayPiano.Tired	피아노가 지쳤어요. 지금 태클해요!
+Event.Ended	이벤트 종료!
+Event.TimeLeft	{seconds}초 남음
+Spot.Prompt	보조
+Spot.Lifter	{name}님이 당신을 보조하고 있어요! +{bonus}% Mog
+Spot.Spotter	{name}님을 보조 중이에요. 기운을 북돋아 줘요!
+Spot.Ended	보조 종료: {name}님을 도와 +{mog} Mog
+Emote.Pose1	더블 바이셉스
+Emote.Pose5	승리
+BossSpecial.Kevin	낮잠 시간!
+BossSpecial.Kevin.Hint	케빈의 게으름은 전염돼요... 깨어 있어요!
+BossSpecial.Brayan	브론즈 광채!
+BossSpecial.Brayan.Hint	태닝을 정면으로 보지 마세요!
+BossSpecial.CoachTurbo	호루라기 훈련!
+BossSpecial.CoachTurbo.Hint	코치가 호루라기를 멈추지 않아요.
+BossSpecial.NoLegs	비틀비틀!
+BossSpecial.NoLegs.Hint	다리 없음, 균형 없음, 자비 없음!
+BossSpecial.BlockKing	왕실의 바람!
+BossSpecial.BlockKing.Hint	왕실의 부채가 모든 걸 날려버려요!
+BossSpecial.PumpGod	MEGA 펌프!
+BossSpecial.PumpGod.Hint	화면까지 펌프 중!
+BossSpecial.Whistle	삐이익!
+BossTaunt.Kevin.Ahead	봤지? 운동은 과대평가됐어. 낮잠 시간.
+BossTaunt.Kevin.Behind	잠깐 잠깐 잠깐, 준비 안 됐어. 다시!
+BossTaunt.Brayan.Ahead	내 광채에 눈이 부셨구나. 흔한 일이야.
+BossTaunt.Brayan.Behind	야! 내 햇빛 가리지 마!
+BossTaunt.CoachTurbo.Ahead	이게 바로 터보 승리지! 나한테는.
+BossTaunt.CoachTurbo.Behind	한 번 더! 잠깐, 아니, 너 말고!
+BossTaunt.NoLegs.Ahead	위에 있어. 내 상체처럼.
+BossTaunt.NoLegs.Behind	나... 균형을 잃고 있어. 말 그대로.
+BossTaunt.BlockKing.Ahead	부채가 인정한다. 간신히.
+BossTaunt.BlockKing.Behind	부채! 더 세게 부쳐! 더 빨리!
+BossSpecial.ElfChief	눈보라!
+BossSpecial.ElfChief.Hint	엘프들이 뭐든 던져요!
+BossTaunt.ElfChief.Ahead	너무 느려! 작업장은 잠들지 않아!
+BossTaunt.ElfChief.Behind	귀에 눈이 들어갔어! 반칙이야!
+BossSpecial.Reindeer	빨간 코 광선!
+BossSpecial.Reindeer.Hint	그의 코가 하늘 전체를 밝혀요!
+BossTaunt.Reindeer.Ahead	난 썰매를 끌고 세계를 돌아. 넌 가벼워.
+BossTaunt.Reindeer.Behind	내 뿔이... 휘고 있어!
+BossSpecial.Santa	호호 버텨!
+BossSpecial.Santa.Hint	유쾌한 거인이 근육을 뽐내요!
+BossTaunt.Santa.Ahead	너한텐 석탄이다, 작은 이두근아!
+BossTaunt.Santa.Behind	내 수염! 쿠키로 갚게 될 거다!
+Npc.Mom	엄마
+Npc.Courier	스트레스받은 배달원
+Npc.Kid	꼬마 이웃
+Npc.Neighbor	이웃
+Npc.MrsDoRe	도레 부인
+Npc.Lifeguard	지친 인명구조원
+Npc.Grocer	덜렁대는 식료품 상인
+Npc.Tourist	길 잃은 관광객
+Npc.VendorClothes	스타일리스트 코코
+Npc.VendorFurniture	인테리어 데이브
+Npc.VendorGrocery	바코드 배리
+Npc.Mentor	수수께끼의 코치
+Mentor.Prompt	듣기
+Mentor.TutorialPrompt	방법 보여줘
+Tutorial.Progress	단계 {step}/{total}
+Tutorial.Marker	여기
+Tutorial.Train.Goal	차고에서 컬 한 세트 하기
+Tutorial.Train.Say	엄마 차고에 있는 Normie라... 완벽하군. 그 수박을 들고 컬을 해라, 젊은이.
+Tutorial.HelpMom.Goal	엄마가 피클 병 여는 걸 돕기
+Tutorial.HelpMom.Say	목적 없는 근육은 아무것도 아니다. 네 엄마에게 병이 있다. 가라.
+Tutorial.TryLook.Goal	이발소에서 새 스타일 시도하기
+Tutorial.TryLook.Say	Cash는 스타일을 위한 것. 이발소에서는 어떤 스타일이든 무료로 입어볼 수 있다. 가 봐라.
+Tutorial.MogKevin.Goal	50 Mog 달성 후 케빈에게 도전하기
+Tutorial.MogKevin.Say	케빈은 6년째 내일부터 시작한다고 한다. 운동하고, 그를 Mog해라.
+Tutorial.Done	케빈을 Mog했구나. GOD MOGGER로 가는 길이 열렸다. 지켜보겠다... 어딘가에서.
+Mentor.StageUp	이제 넌 {stage}다. 네 어깨에는 이제 자기만의 날씨가 있다.
+Mentor.UnlockExercise	새 운동 해금: {exercise}!
+Mentor.UnlockHelp	{npc}님이 지금 당신의 근육이 필요해요. 도와주고 Cash를 받아요.
+Mentor.NextBoss	다음 도전: {boss}. {mog} Mog를 갖고 돌아와라.
+Mentor.Tip.Shop.Clothes	옷이 Mogger를 만들진 않는다. 하지만 도움은 된다. 아이템을 탭해 입어 봐라.
+Mentor.Tip.Shop.Barber	멋진 헤어스타일은 힘 0, 자신감 무한대. 사기 전에 입어 봐라.
+Mentor.Tip.Shop.Furniture	챔피언에겐 그에 걸맞은 홈짐이 필요하다. 여기서 사서 집을 꾸며라.
+Mentor.Tip.Shop.Mirror	거울은 절대 거짓말하지 않는다. 그저 과장할 뿐.
+Mentor.Proverb1	한 현자가 수박으로 컬을 했다. 그리고 먹었다. 균형이다, 젊은이.
+Mentor.Proverb2	근육은 쉴 때 자란다. 그러니 쉬어라. 그리고 들어라. 그리고 더 열심히 쉬어라.
+Mentor.Proverb4	하체 데이를 거르면, 하체 데이도 너를 거른다.
+Mentor.Proverb5	모든 God Mogger도 한때는 꿈과 피클 병을 가진 Normie였다.
+Mentor.Proverb6	물을 마셔라. 무겁게 들어라. 엄마를 도와라.
+Mentor.Proverb7	프로틴은 잠깐이다. 근육은 영원하다.
+Mentor.Proverb8	보스를 Mog하려면, 먼저 자신을 Mog해야 한다.
+Mentor.Proverb9	바벨이 무겁게 느껴진다면, 바벨이 옳다. 바벨의 말을 들어라.
+Mentor.Proverb10	땀은 그저 근육이 기뻐서 흘리는 눈물이다.
+Help.BeachChairs	인명구조원의 의자 쌓기
+Help.Groceries	상인의 장바구니 받기
+Help.Directions	관광객에게 길 알려주기
+HelpLine.BeachChairs	드디어, 내 호루라기에 어울리는 탑이야.
+HelpLine.Groceries	달걀이 하나도 안 깨졌어! 기적이야!
+HelpLine.Directions	왼쪽, 왼쪽, 위... 그냥 네 그림자를 따라갈게.
+Help.Action	돕기
+Help.OpenJar	엄마의 피클 병 열기
+Help.PumpTire	배달원 자전거 타이어에 바람 넣기
+Help.Nails	나무 위 집에 못 박기
+Help.PushCar	이웃의 차 밀기
+Help.Piano	도레 부인의 피아노 옮기기
+HelpLine.OpenJar	저 병이 3년 동안 날 놀렸단다.
+HelpLine.PumpTire	내 배달물이 살았어! 거의 다.
+HelpLine.Nails	최고의. 나무 위 집. 역대.
+HelpLine.PushCar	보통은 시동이 걸려. 보통은.
+HelpLine.Piano	조심해요, 조율해 둔 거예요!
+Help.Thanks	{npc}: 고마워요, 챔피언! +{cash} Cash
+Help.DressCodeBonus	{npc}님이 당신 의상을 좋아해요: 드레스 코드 보너스 +{cash} Cash!
+Help.DripTip	당신의 Drip에 팁: +{cash} Cash!
+Compliment.T0.1	잠옷 멋지네, 브로. 대담한 선택이야.
+Compliment.T0.2	어두운 데서 옷 입었어?
+Compliment.T0.3	근육 먼저, 패션은 나중, 그렇지?
+Compliment.T1.1	오, 누가 쇼핑하고 왔네!
+Compliment.T1.2	오늘 멋져 보여!
+Compliment.T1.3	그 의상 효과가 나기 시작했어!
+Compliment.T2.1	와, 그 Drip 진지한데!
+Compliment.T2.2	이게 바로 스타일이지!
+Compliment.T2.3	같이 사진 찍어도 돼?
+Compliment.T3.1	저게... 패션 레전드야?!
+Compliment.T3.2	네 Drip 때문에 눈부셔!
+Compliment.T3.3	그 의상 옆에 서 있기만 해도 돈 낼게!
+DressCode.Ask	{line} 드레스 코드: {code} = +{percent}% Cash!
+DressCode.Met	{line} {code} 너무 좋아! 당신에게 +{percent}% Cash!
+DressCode.FullSet	완벽한 세트 코디
+DressCode.Hair	스타일리시한 헤어
+DressCode.Beard	수염
+DressCode.Face	얼굴 스타일
+DressCode.Accessory	액세서리
+Help.Complete	작업 완료! +{cash} Cash
+Help.CompleteFlawless	완벽해요! +{cash} Cash
+Help.CompleteNothing	전부 놓쳤어요... 0 Cash
+Help.Cooldown	{npc}님은 휴식이 필요해요. {seconds}초 후에 다시 와요.
+Shop.Mirror	거울
+Shop.Title	스타일 거울
+Shop.Category.Hair	헤어
+Shop.Category.Top	상의
+Shop.Category.Sets	의상
+Shop.Category.Beard	수염
+Shop.Category.Bottom	하의
+Shop.Category.Face	얼굴
+Shop.Category.Trail	트레일
+Shop.Category.Entrance	등장 효과
+Luxury.Desc.Trail	{item}: 빛나는 트레일이 어디든 따라다녀요!
+Luxury.Desc.Aura	{item}: 모두가 볼 수 있는 오라가 당신을 감싸요!
+Luxury.Desc.Entrance	{item}: 결투나 보스전 시작 때 화려한 등장!
+Style.SweatStreak	땀 트레일
+Style.ProteinRibbon	프로틴 리본
+Style.GoldenGains	황금 근육
+Style.RainbowFlex	무지개 플렉스
+Style.SteamyPump	김 나는 펌프
+Style.MuscleSparks	근육 스파크
+Style.FlexFlames	플렉스 불꽃
+Style.CosmicMog	코스믹 Mog
+Style.ConfettiCannon	색종이 대포
+Style.SmokeBomb	연막탄
+Style.ThunderStomp	천둥 발구르기
+Style.GodRays	신성한 빛줄기
+Shop.Confirm	{price}에 구매할까요?
+Shop.PendingPrice	곧 등장
+Shop.BuyRobux	구매: R$ {price}
+Shop.BuyRobuxNoPrice	Robux로 구매
+Shop.PremiumTag	최대 DRIP
+Shop.Equip	착용
+Shop.Equipped	착용 중 ✔
+Shop.BossReward	{boss} 이기기
+Shop.HairColor	머리 & 수염 색
+Shop.HairColorOriginal	자연색
+Shop.TryingOn	입어보는 중: {item}
+Shop.YourLook	당신의 스타일
+Shop.NotEnough	Cash가 부족해요! 도시 사람들을 도와요.
+Shop.Bought	새 스타일: {item}!
+Shop.Store.Clothes	옷 가게
+Shop.Store.Barber	이발소
+Shop.Title.Wardrobe	당신의 옷장
+Shop.WardrobeEmpty	아직 아무것도 없어요. 도시의 가게를 둘러보며 스타일을 찾아요!
+Bus.Prompt	버스 타기
+Bus.Title	어디로 갈까요, 챔피언?
+Bus.Stop.Plaza	시내 광장
+Bus.Stop.Shops	상점가
+Bus.Stop.Gym	헬스장
+Bus.Stop.Park	공원
+Bus.Stop.Arena	보스 아레나
+Bus.Stop.Colosseum	콜로세움
+Colosseum.PortalTo	콜로세움으로 올라가기
+Colosseum.PortalBack	시내로 돌아가기
+Colosseum.PortalName	황금 포털
+PumpGod.Name	펌프의 신
+PumpGod.Roll	구르기
+PumpGod.Intro	빨간 구역을 피해요! 파도를 뛰어넘어요!
+PumpGod.Defeat	펌프의 신이 너무 강했어요... 운동하고 다시 와요!
+PumpGod.Stopped	대결이 끝났어요.
+PumpGod.Watching	{name}님이 펌프의 신과 싸우고 있어요!
+PumpGod.PunchNow	펀치!
+PumpGod.ParryNow	패리!
+PumpGod.GrabNow	잡기
+PumpGod.ThrowNow	던지기!
+PumpGod.HoldNow	유지!
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	숨이 찼어요! 달려가서 FLEX로 공격해요!
+PumpGod.Tip.Beat	버튼이 빛날 때 세 번째 펀치: MOG PUNCH!
+PumpGod.Tip.Javelin	번개 창! 닿을 때 FLEX로 되받아쳐요!
+PumpGod.Tip.Disc	황금 원판이 떨어졌어요! FLEX로 줍고, 다시 FLEX로 던져요!
+PumpGod.Tip.Sacred	신성한 원! 안에 서서 FLEX를 길게 눌러요!
+PumpGod.Victory	승리! 펌프의 신이 하늘로 날아가요!
+PumpGod.VictoryWatch	{name}님이 펌프의 신을 이겼어요!
+PumpGod.DefeatMog	펌프의 신이 너무 강했어요... {mog} Mog를 잃었어요. 운동하고 다시 와요!
+PumpGod.Round1	라운드 1: 신성한 워밍업
+PumpGod.Round2	라운드 2: 열두 과업
+PumpGod.Round3	라운드 3: 분노한 올림포스
+PumpGod.Finale	결승: 올림픽 수플렉스!
+PumpGod.RewardTitle	👑 신을 MOG했어요! 👑
+PumpGod.RewardName	새 칭호: GOD MOGGER
+PumpGod.RewardLaurel	황금 월계관!
+PumpGod.RewardStatue	당신의 황금 동상이 콜로세움에 서 있어요!
+PumpGod.Tip.Leap	당신에게 뛰어들어요! 계속 움직여 원 밖으로 굴러요!
+PumpGod.Tip.Tiles	빛나는 타일에서 벗어나요!
+PumpGod.Tip.Gaze	불타는 시선! 기둥 뒤에 숨어요!
+PumpGod.Tip.Storm	안전한 원으로 들어가요!
+PumpGod.Tip.Finale	링이 만나면 FLEX를 탭: 잡고, 3번 들어 올린 뒤, 꼭대기에서 위로 스와이프!
+PumpGod.SuplexThrow	던지기 ⬆
+PumpGod.SuplexGrab	잡아요!
+PumpGod.SuplexHeave	들어 올려요!
+PumpGod.SuplexWait	버텨요...
+PumpGod.SuplexGrip	무릎을 꿇었어요! 잡아요!
+PumpGod.SuplexLocked	잡았다!
+PumpGod.SuplexStep	들어 올리기 {step}/{steps}!
+PumpGod.SuplexMissed	미스!
+PumpGod.SuplexEarlyShove	너무 빨라요! 밀려났어요!
+PumpGod.SuplexLateShove	너무 늦어요! 밀려났어요!
+PumpGod.SuplexEarlySlip	너무 빨라요! 빠져나가고 있어요!
+PumpGod.SuplexLateSlip	너무 늦어요! 빠져나가고 있어요!
+PumpGod.SuplexAim	꼭대기에서 위로 스와이프!
+PumpGod.SuplexMiss	깔렸어요! 다시 들어 올려요, 더 빠르게!
+PumpGod.SuplexThrown	올림픽 수플렉스!
+PumpGod.Cheer	응원!
+PumpGod.CheerLeft	{left} 남음
+PumpGod.Crowd.Amphora	관중이 셰이크를 던졌어요!
+PumpGod.Crowd.Petals	관중이 꽃잎을 뿌려요! 신이 정신이 팔렸어요!
+PumpGod.Crowd.Chant	관중이 함성을 질러요! 다음 패리가 쉬워져요!
+Statue.Empty	여기에 당신의 동상을?
+Statue.Champion	👑 {name}: GOD MOGGER
+Guard.Kicked	기기에서 요청이 너무 많아요. 다시 접속해 주세요!
+Plot.Free	빈집
+Plot.Owner	{name}의 집
+Furniture.Store	가구점
+Furniture.Title	메가 편안 가구
+Furniture.Hint	여기서 사서 집을 꾸며요.
+Furniture.HomeTitle	꾸미기: {slot}
+Furniture.HomeHint	여기에 놓을 것을 골라요. 다시 탭하면 치워요.
+Furniture.Decorate	꾸미기
+Furniture.Place	배치
+Furniture.Placed	배치됨 ✔
+Furniture.Owned	보유 ✔
+Furniture.AtStore	상점에서
+Furniture.Bought	새 가구: {item}! 집을 꾸미러 가요.
+Furniture.Comfort	편안함: {comfort}. 집에서 쉬면 {minutes}분 동안 +{percent}% Mog.
+Rest.Rested	푹 쉬었어요! 집을 나선 후 {minutes}분 동안 +{percent}% Mog.
+Rest.Badge	휴식 완료 +{percent}% Mog {time}
+Rest.BadgeHome	집에서 휴식: +{percent}% Mog
+Style.Drip	당신의 Drip: 보스전 +{percent}%
+Slot.Sofa	소파
+Slot.Tv	TV
+Slot.Bed	침대
+Slot.Rug	러그
+Slot.Poster	벽
+Slot.Plant	식물
+Slot.Lamp	조명
+Slot.Trophy	트로피 선반
+Furniture.SaggyCouch	꺼진 소파
+Furniture.BenchSofa	벤치 프레스 소파
+Furniture.LeopardSofa	표범 무늬 소파
+Furniture.ThroneSofa	황금 왕좌
+Furniture.TubeTv	오래된 브라운관 TV
+Furniture.GiantScreen	거대한 스크린
+Furniture.Mattress	바닥 매트리스
+Furniture.RaceCarBed	레이싱카 침대
+Furniture.PizzaRug	피자 러그
+Furniture.ZebraRug	얼룩말 러그
+Furniture.GoldRug	왕실 러그
+Furniture.FlexPoster	플렉스 포스터
+Furniture.SunsetPoster	노을 포스터
+Furniture.NeonDumbbell	덤벨 네온사인
+Furniture.Cactus	작은 선인장
+Furniture.ShakerPlant	프로틴 셰이커 화분
+Furniture.LavaLamp	라바 램프
+Furniture.DumbbellLamp	덤벨 램프
+Furniture.BronzeCup	참가 트로피
+Furniture.GoldenDumbbell	황금 덤벨
+Furniture.BicepStatue	대리석 Mogger 흉상
+Style.Banana	거대 바나나 앞머리
+Style.Mullet	비즈니스 멀릿
+Style.Mohawk	핑크 모히칸
+Style.ShinyBald	반짝이는 대머리
+Style.Pompadour	1미터 퐁파두르
+Style.Curly	부스스한 곱슬머리
+Style.LongHair	긴 머리
+Style.Bun	탑 번
+Style.Bob	단발
+Style.LumberBeard	나무꾼 수염
+Style.Goatee	악당 염소수염
+Style.Handlebar	핸들바 콧수염
+Style.ChinStrap	운명의 수염
+Style.FluoShorts	네온 운동 반바지
+Style.VelvetJoggers	벨루어 조거 팬츠
+Style.LeatherPants	삐걱대는 가죽 바지
+Style.FrownBrows	위압적인 눈썹
+Style.SparkleSmile	눈부신 미소
+Style.MegaJaw	메가 턱
+Style.TightTank	너무 꽉 끼는 민소매
+Style.MogTank	검은 Mog 민소매
+Style.Hawaiian	하와이안 셔츠
+Style.TrackJacket	레트로 트랙 재킷
+Style.BoxerRobe	복서 가운
+Style.Headband	땀 머리띠
+Style.Sweatbands	손목 밴드
+Style.DumbbellShades	덤벨 선글라스
+Style.ShakerBackpack	프로틴 셰이커 백팩
+Style.GoldChain	거대한 금 목걸이
+Style.PajamaTop	케빈의 행운의 잠옷
+Style.BronzeMedal	태닝 동메달
+Style.CoachWhistle	터보의 호루라기
+Style.ReindeerAntlers	순록 뿔 & 빨간 코
+Style.SantaSuitTop	Swole Santa 재킷
+Style.SantaSuitBottom	Swole Santa 바지
+Style.TinySocks	Mr. No-Legs의 거대 양말
+Style.RoyalFan	왕실의 부채
+Style.CosmicEmperorTop	Cosmic Emperor 상의
+Style.CosmicEmperorBottom	Cosmic Emperor 하의
+Style.GoldenTitanTop	Golden Titan 상의
+Style.GoldenTitanBottom	Golden Titan 하의
+Style.NeonPhantomTop	Neon Phantom 상의
+Style.NeonPhantomBottom	Neon Phantom 하의
+Style.GymDragonTop	Gym Dragon 상의
+Style.GymDragonBottom	Gym Dragon 하의
+Style.EternalSunTop	Eternal Sun 상의
+Style.EternalSunBottom	Eternal Sun 하의
+Style.MechaMoggerTop	Mecha-Mogger 상의
+Style.MechaMoggerBottom	Mecha-Mogger 하의
+Style.MarbleStatueTop	Marble Statue 상의
+Style.MarbleStatueBottom	Marble Statue 하의
+Style.InfernalDemonTop	Infernal Demon 상의
+Style.InfernalDemonBottom	Infernal Demon 하의
+Style.PaperCrownTop	종이 왕관 상의
+Style.PaperCrownBottom	종이 왕관 하의
+Boss.Brayan	태닝한 브라이언
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	동네의 왕
+Boss.PumpGod	펌프의 신
+Boss.ElfChief	엘프 대장 징글
+Boss.Reindeer	근육질 순록 Antlerzilla
+Season.Welcome.Christmas	SWOLE POLE에 오신 걸 환영해요! 홀리데이 보스 셋이 기다려요.
+Season.Closed.Christmas	SWOLE POLE이 눈에 덮였어요. {time} 후 오픈!
+Season.Reward.ElfChief	크리스마스 하우스 해금! 집에 눈, 조명, 트리.
+Season.Reward.Reindeer	순록 뿔 & 빨간 코 해금!
+Season.Reward.Santa	산타 의상 해금!
+Santa.You	당신
+Santa.Intro	Swole Santa가 빙판 위로 뛰어들었어요! 공격을 피해요!
+Santa.BellHint	황금 종을 만져서 산타에게 피해를 줘요!
+Santa.Goal	🔔 황금 종을 만져서 산타에게 피해를 줘요!
+Santa.BellNew	황금 종이에요! 달려가서 만져요!
+Santa.BellTag	⬇ 만져요! ⬇
+Santa.Round	라운드 {round}/{rounds}
+Santa.Enraged	산타가 화났어요! 공격이 더 빨라져요!
+Santa.Dizzy	산타가 어지러워해요: 종을 잡아요!
+Santa.Ding	딩!
+Santa.FinaleTitle	썰매를 들어요!
+Santa.FinaleCall	산타가 숨이 찼어요! 그의 썰매를 들어요!
+Santa.FinaleRetry	다시! 더 높이!
+Santa.FinaleFall	썰매가 떨어졌어요! 다시, 더 빠르게!
+Santa.Win	산타를 들어 올렸어요! 힘센 아이 명단에 올랐어요!
+Santa.Lose	이번 라운드는 산타 승리! 호호호!
+Boss.ReadyRink	대결은 아이스링크에서 해요. 지면 {cash} Cash와 {mog} Mog를 잃어요.
+Boss.Practice	테스트 대결 (Studio): 잃을 것도 얻을 것도 없어요.
+Boss.RinkBusy	누군가 이미 링크에서 Swole Santa와 싸우고 있어요. 가서 구경해요!
+Minigame.Hint.SleighLift	양쪽을 눌러서 들어요! 높은 쪽을 떼서 썰매를 수평으로!
+Minigame.Twist.SleighLift.Kick	산타가 발버둥쳐요! 빨리 균형을 잡아요!
+SleighLift.HoldBoth	양쪽을 모두 눌러서 들어요!
+SleighLift.Lifting	올라가요! 수평 유지!
+SleighLift.LetGoLeft	왼쪽이 너무 높아요: 왼쪽을 떼요!
+SleighLift.LetGoRight	오른쪽이 너무 높아요: 오른쪽을 떼요!
+SleighLift.LetGo	떼요!
+Creator.Title	캐릭터 만들기
+Creator.EditTitle	스타일 바꾸기
+Creator.MirrorHint	나중에 집의 거울에서 무료로 전부 바꿀 수 있어요.
+Creator.Tab.Body	몸
+Creator.Tab.Skin	피부
+Creator.Tab.Eyes	눈
+Creator.Tab.Outfit	의상
+Creator.Tab.Name	이름
+Creator.Gender.M	남성
+Creator.Gender.F	여성
+Creator.BodyHint	누구나 면발처럼 시작해요. 나머지는 헬스장이 해결해요.
+Creator.SkinTone	피부 톤
+Creator.FunColors	재밌는 색
+Creator.HairStyle	헤어스타일
+Creator.HairColor	머리 색
+Creator.BaseHair	클래식
+Creator.MoreHair	이발소에 더 많은 헤어스타일이 있어요!
+Creator.EyeColor	눈 색
+Creator.Expression.Confident	자신감
+Creator.Expression.Nervous	긴장
+Creator.Expression.Determined	결의
+Creator.TopColor	상의 색
+Creator.ShortsColor	반바지 색
+Creator.NickTitle	별명
+Creator.NamePreview	모두가 당신을 이렇게 불러요:
+Creator.Random	랜덤
+Creator.Future	미래의 나 보기
+Creator.Now	현재로 돌아가기
+Creator.FutureCaption	GOD MOGGER가 된 당신... 언젠가.
+Creator.Save	저장
+Creator.Cancel	취소
+Creator.Saved	멋져요!
+Mirror.Prompt	스타일 바꾸기
+Mirror.NotYours	그건 네 거울이 아니야, 브로.
+Nick.Title.TheWall	더 월
+Nick.Title.NoDaysOff	휴일 없음
+Nick.Title.LegDay	하체 데이
+Nick.Title.MirrorSelfie	거울 셀카
+Nick.Title.PreWorkout	프리워크아웃
+Nick.Title.BeastMode	야수 모드
+Nick.Title.SixPack	식스팩
+Nick.Title.ThePump	펌프
+Nick.Title.TankTop	민소매
+Nick.Title.TheFlex	플렉스
+Nick.Title.RepCounter	반복 카운터
+Nick.Title.IronLung	강철 폐
+Nick.Title.Noodle	면발
+Nick.Title.WeeklyWarrior	주말 전사
+Nick.Title.NeverSkips	절대 안 빠짐
+Nick.Title.CalendarCrusher	달력 파괴자
+Nick.Title.WristWrecker	손목 파괴자
+Nick.Title.IronGrip	강철 악력
+Nick.Title.Unmoggable	Mog 불가
+Creator.RewardTitles	한정 칭호
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 주간 트로피 x{count})
+Creator.TitleNeedsWins	🔒 {title} (결투 {count}승)
+Creator.TitleNeedsGod	🔒 {title} (펌프의 신 이기기)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise}: {rank} 숙련도)
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (모든 기구 레전드)
+Nick.Title.MasteryCurl5	컬 감정가
+Nick.Title.MasteryCurl10	멜론의 군주
+Nick.Title.MasteryPushUp5	바닥 펀처
+Nick.Title.MasteryPushUp10	지구를 미는 자
+Nick.Title.MasteryBenchPress5	벤치 남작
+Nick.Title.MasteryBenchPress10	벤치 황제
+Nick.Title.MasterySquat5	스쿼트 학자
+Nick.Title.MasterySquat10	대퇴사두 타이탄
+Nick.Title.MasteryPullUp5	철봉 매달리기
+Nick.Title.MasteryPullUp10	중력 괴롭히기
+Nick.Title.MasteryJumpRope5	줄넘기 마법사
+Nick.Title.MasteryJumpRope10	점프의 군주
+Nick.Title.MasteryMachine	숙련 머신
+Title.Unlocked	새 칭호 해금: {title}! 집의 거울에서 골라요.
+Nick.Title.GhostLifter	유령 리프터
+Nick.Title.StatueBeliever	동상 신봉자
+Nick.Title.SewerGains	하수구 근육
+Nick.Title.NeverForget	절대 잊지 마
+Secret.Found	비밀 발견
+Secret.FoundTitle	비밀 칭호 해금: {title}
+Secret.Progress	찾은 비밀: {found}/{total}
+Secret.GhostLifter.Action	들기
+Secret.GhostLifter.Line	찍찍... 자세 좋은데
+Secret.SewerGains.Action	노크
+Secret.SewerGains.Line	쥐의 날은 절대 거르지 마!
+Secret.NeverForget.Line	네가 어디서 왔는지 절대 잊지 마, 브로!
+Store.Title	Robux 상점
+Store.MogTitle	Mog 팩: 다음 보스에 더 가까이
+Store.CashTitle	Cash 상자: 멋지게 차려입기
+Store.BoostTitle	Mog 부스트: 반복마다 두 배
+Store.TabMog	Mog
+Store.CashPack1	작은 상자
+Store.CashPack2	큰 상자
+Store.CashPack3	황금 상자
+Store.MogPack1	빠른 펌프
+Store.MogPack2	큰 펌프
+Store.MogPack3	보스급 펌프
+Store.BoostTime	플레이 시간 {minutes}분
+Store.BoostNote	타이머는 플레이 중에만 흘러요. 다시 사면 시간이 추가돼요.
+Store.BoostActive	x{multiplier} Mog 활성: {time} 남음
+Store.BoostGot	{minutes}분 더 x{multiplier} Mog! 응원해 줘서 고마워요!
+Store.OutfitPerks	모두가 보는 독특한 오라와 효과. 최대 Drip과 보스전 +{bonus}%.
+Store.Owned	보유
+Store.Wearing	착용 중
+Store.NotOnSale	아직 판매하지 않아요
+Display.View	보기
+Store.MogGot	+{amount} Mog! 응원해 줘서 고마워요!
+Store.CashGot	+{amount} Cash! 응원해 줘서 고마워요!
+Store.BossWin	{boss}가 너무 강해요? 지금 이기고 다음 단계로!
+Store.NoThanks	괜찮아요
+Store.BestValue	최고 혜택
+Store.Celebrate.Cash	+{amount} CASH!
+Store.Celebrate.Mog	+{amount} MOG!
+Store.Celebrate.Boost	x{multiplier} MOG!
+Store.Celebrate.BoostTime	플레이 시간 {minutes}분 동안 반복마다 두 배!
+Store.Celebrate.Thanks	응원해 줘서 고마워요, 레전드!
+Boss.VictoryBought	{boss}를 건너뛰었어요!
+Tour.Clothes.Title	옷 가게에 오신 걸 환영해요!
+Tour.Clothes.Line	새 옷, 새 근육. 믿어, 브로.
+Tour.Clothes.Mirror	거울에서 의상을 입어봐요
+Tour.Barber.Title	이발소에 오신 걸 환영해요!
+Tour.Barber.Line	앉아, 브로. 네 머리카락이 하체 데이를 거르고 있어.
+Tour.Barber.Mirror	헤어, 수염 & 얼굴: 거울을 골라요
+Tour.Furniture.Title	가구점에 오신 걸 환영해요!
+Tour.Furniture.Line	편안한 집은 푹 쉰 브로를 만들고, 푹 쉰 브로는 자라요!
+Tour.Furniture.FurnitureShop	카운터에서 가구를 사고 집을 꾸며요
+Tour.Grocery.Title	식료품점에 오신 걸 환영해요!
+Tour.Grocery.Line	내 간식은 너무 강력해서 근육이 고마워할 거야.
+Tour.Grocery.BoostShop	간식은 몇 분 동안 Mog 획득량을 늘려줘요
+Duel.Prompt	팔씨름
+Duel.InviteFrom	{name}님이 팔씨름을 신청했어요! 진 사람은 자기 Mog의 {percent}%를 잃어요.
+Duel.Accept	덤벼!
+Duel.Decline	지금은 안 돼
+Duel.InviteSent	{name}님에게 팔씨름 신청을 보냈어요! 진 사람은 자기 Mog의 {percent}%를 잃어요.
+Duel.NoAnswer	{name}님이 답하지 않았어요. 다음에!
+Duel.Declined	{name}님은 지금 팔씨름을 원하지 않아요.
+Duel.Blocked	{name}님이 방금 거절했어요. 잠시 쉬게 해줘요!
+Duel.Busy	{name}님은 지금 바빠요.
+Duel.NotReady	{name}님은 아직 워밍업 중이에요. 튜토리얼을 먼저 끝내야 해요!
+Duel.InvitesOff	{name}님은 결투 초대를 꺼 두었어요.
+Duel.TooFar	{name}님에게 다가가 도전해요!
+Duel.Cooldown	다음 초대를 보내기 전에 숨 좀 돌려요!
+Duel.NoRoom	여기는 팔씨름 테이블을 놓을 자리가 없어요. 평평하고 빈 곳을 찾아요!
+Duel.BotName	헬스장 마네킹
+Duel.Tagline	같은 게이지. 같은 타이밍. 순수 실력!
+Duel.Go	밀어!
+Duel.RoundTitle	라운드 {round} / {rounds}: {name}님의 팔을 넘겨요!
+Duel.FinalRound	마지막 라운드!
+Duel.RoundFaster	바늘은 더 빠르게, 구역은 더 작게!
+Duel.RoundLost	라운드 패배!
+Duel.RoundDraw	무승부!
+Duel.Knockout	팔이 테이블에 닿았어요!
+Duel.Result.Won	{name}님을 이겼어요!
+Duel.Result.Lost	{name}님에게 졌어요!
+Duel.Result.Draw	{name}님과 무승부!
+Duel.Forfeit	결투에서 나갔어요
+Duel.Cancelled	결투 취소됨
+Duel.Score	라운드: {wins} - {theirWins}
+Duel.RewardMog	승리로 +{mog} Mog!
+Duel.LostMog	-{mog} Mog. 운동하고 복수해요!
+Duel.Capped	영광만을 위해: 같은 플레이어와 하루 {count}번 결투 후에는 보상이 없어요.
+Duel.NotValid	보상 없음: 인정받으려면 좋은 밀기를 최소 {hits}번 해야 해요.
+Duel.TotalWins	결투 승리: {wins}
+Settings.Duels	결투 초대
+Settings.Duels.Hint	다른 플레이어가 팔씨름을 신청할 수 있게 허용
+Settings.XmasHouse	크리스마스 하우스
+Settings.XmasHouse.Hint	집에 눈, 조명, 트리 & 눈사람
+Daily.Tab.Today	오늘
+Daily.Tab.Week	이번 주
+Daily.Headline	☀️ 오늘 ☀️
+Daily.UpTo	오늘 최대 💵 {cash} CASH!
+Daily.ResetsIn	새 퀘스트까지 {time}
+Daily.Quest.Series	운동 세트 {target}개 완료
+Daily.Quest.PerfectReps	퍼펙트 반복 {target}번
+Daily.Quest.SeriesAt	{exercise} 세트 {target}개 완료
+Daily.Quest.MogEarned	운동으로 {target} Mog 획득
+Daily.Quest.Helps	주민 {target}명 돕기
+Daily.Quest.FlawlessHelp	한 번도 놓치지 않고 주민 돕기
+Daily.Quest.CityEvent	도시 이벤트 참여
+Daily.Quest.GradeA	{target}세트에서 A 또는 S 받기
+Daily.Quest.OnFire	한 세트에서 불타는 중 (최대 콤보) 달성
+Daily.Quest.MasteryXp	숙련도 XP {target} 획득
+Daily.Short.Series	운동 세트
+Daily.Short.PerfectReps	퍼펙트 반복
+Daily.Short.SeriesAt	기구 세트
+Daily.Short.MogEarned	획득한 Mog
+Daily.Short.Helps	주민 돕기
+Daily.Short.FlawlessHelp	완벽한 도움
+Daily.Short.CityEvent	도시 이벤트
+Daily.Short.GradeA	최고 등급
+Daily.Short.OnFire	불타는 중
+Daily.Short.MasteryXp	숙련도 XP
+Daily.QuestDone	일일 퀘스트 완료: {quest}! 보상에서 받아요.
+Daily.Bonus	3개 모두 완료: 무료 {boost} x{count}
+Daily.BonusClaim	받기
+Daily.Carried	어제 받지 않은 퀘스트 보상이 추가됐어요: +{cash} Cash!
+Daily.CarriedBoost	어제 받지 않은 간식이 보관함에 추가됐어요!
+Calendar.Title	📅 헬스장 달력
+Calendar.Header	{filled}/{total}칸 · {cycle}회차
+Calendar.Hint	아무 날이나 {minutes}분 플레이하면 다음 칸이 채워져요. 하루 빠져도 절대 초기화되지 않아요!
+Calendar.Today	오늘 칸은 채워졌어요! 다음 칸은 다른 날에 와요.
+Calendar.Claim	{count}개 받기
+Calendar.ClaimOne	받기!
+Calendar.Wait	{minutes}분 플레이
+Calendar.Done	또 만나요 ✔
+Calendar.DayReady	📅 달력 {day}번째 칸 준비 완료! 보상에서 받아요.
+Calendar.Played	플레이한 날: {days}
+Reward.Cash	+{cash} CASH!
+Reward.Style	NEW: {item}!
+Reward.FromQuest	일일 퀘스트 완료!
+Reward.FromBonus	일일 퀘스트를 모두 완료했어요! 간식 보관함에 있어요.
+Reward.FromCalendar	달력 {day}번째 칸
+Reward.FromCalendarMany	달력 {count}칸!
+Reward.StyleTip	스타일에서 착용해요!
+Style.LoyalStreak	충성의 트레일
+Style.DevotionGlow	헌신의 빛
+Style.CalendarConfetti	달력 색종이
+Style.LoyalCrown	충성의 왕관
+Shop.Reward.Calendar7	달력 7번째 칸
+Shop.Reward.Calendar14	달력 14번째 칸
+Shop.Reward.Calendar21	달력 21번째 칸
+Shop.Reward.Calendar30	달력 30번째 칸
+Nick.Title.Calendar30	충성스러운 리프터
+Nick.Title.Calendar60	강철 단골
+Nick.Title.Calendar100	헬스장 가구
+Creator.TitleNeeds.Calendar30	🔒 {title} (30일 플레이)
+Creator.TitleNeeds.Calendar60	🔒 {title} (60일 플레이)
+Creator.TitleNeeds.Calendar100	🔒 {title} (100일 플레이)
+Weekly.Headline	🔥 이번 주 🔥
+Weekly.UpTo	최대 💵 {cash} CASH!!
+Weekly.Go	가자! ➜
+Weekly.ResetsIn	새 도전까지 {time}
+Weekly.Claim	받기 +{cash}
+Weekly.Claimed	받음 ✔
+Weekly.ClaimedCash	주간 도전 보상: +{cash} Cash!
+Weekly.Bonus	3개 모두 완료: 🏆 주간 트로피 + {cash} Cash
+Weekly.BonusClaim	트로피 받기
+Weekly.Trophy	🏆 주간 트로피 획득! +{cash} Cash. 트로피: {count}
+Weekly.TrophyLate	🏆 지난주 트로피는 당신 거예요! 트로피: {count}
+Weekly.ChallengeDone	주간 도전 완료: {challenge}! 다음 접속 때 받아요.
+Weekly.Carried	지난주에 받지 않은 보상: +{cash} Cash!
+Weekly.DayStamped	주간 상자: 오늘 체크! ({count}/7)
+Weekly.ChestHint	하루 {minutes}분 플레이로 칸 체크. 체크한 날: {days}/7
+Weekly.ChestToday	오늘 체크 완료! 체크한 날: {days}/7
+Weekly.ChestOpen	열기 +{cash}
+Weekly.ChestSunday	일요일에 열려요
+Weekly.ChestOpened	열림 ✔
+Weekly.ChestBurst	+{cash} Cash!
+Weekly.ChestReward	주간 상자: {days}일의 운동으로 +{cash} Cash!
+Weekly.Footer	🏆 {trophies}   결투: {wins}승 {losses}패 {draws}무
+Weekly.Challenge.GradeS	{target}세트에서 S 받기
+Weekly.Challenge.FlawlessHelps	놓치지 않고 주민 {target}명 돕기
+Weekly.Challenge.CityEvents	도시 이벤트 {target}번 참여
+Weekly.Challenge.Duels	팔씨름 결투 {target}번 하기
+Weekly.Challenge.DuelWins	팔씨름 결투 {target}번 이기기
+Weekly.Challenge.MogOffs	보스와의 Mog-off {target}번 이기기
+Weekly.Challenge.Spots	다른 플레이어를 {target}번 보조
+Weekly.Short.GradeS	S 등급
+Weekly.Short.Helps	도움의 손길
+Weekly.Short.FlawlessHelps	완벽한 도우미
+Weekly.Short.CityEvents	도시 이벤트
+Weekly.Short.Duels	팔씨름
+Weekly.Short.DuelWins	팔씨름 승리
+Weekly.Short.MogOffs	보스 Mog-off
+Weekly.Short.Spots	보조자
+Ascension.PanelTitle	✦ 어센션 {level} ✦
+Ascension.Announce	✨ {name}님이 어센션 {level}에 도달했어요!
+Ascension.Rule.1	이제 워밍업 중에 기둥이 무너져요!
+Ascension.Rule.2	번개가 세 개 대신 다섯 개!
+Ascension.Rule.3	힘의 링이 라운드 2에 등장!
+Ascension.Rule.4	가끔 쉬지 않고 두 공격을 연달아 해요!
+Ascension.Rule.5	라운드 3에서 모자이크 타일이 폭발해요!
+Ascension.Rule.6	폭풍 속 안전한 원이 2개뿐!
+Ascension.Rule.7	셰이크 전차가 워밍업에 난입해요!
+Ascension.Rule.8	신성한 원이 훨씬 드물게 나타나요!
+Ascension.Rule.9	더 빠른 창과 더 많은 콤보!
+Ascension.Rule.10	마지막 수플렉스가 더 빨라요!
+Ascension.Harder	펌프의 신은 체력 +{hp}%, 공격력 {damage}% 증가.
+Ascension.Open	✦ 어센션 {level} 오픈! 새 규칙: {rule}
+Ascension.NoLoss	져도 Mog는 모두 그대로예요.
+Ascension.Loss	지면 {mog} Mog를 잃어요.
+Ascension.Locked	✦ 다음: {required} Mog에서 어센션 {level} (보유 {mog}).
+Ascension.Max	✦ 마지막 어센션에 도달했어요. 당신은 신들을 넘어섰어요!
+Ascension.Fight	승천!
+Ascension.FightIntro	어센션 {level}! {rule}
+Ascension.Watching	{name}님이 어센션 {level}에 도전 중!
+Ascension.VictoryWatch	{name}님이 어센션 {level}에 도달했어요!
+Ascension.Victory	어센션 {level}!
+Ascension.VictoryTitle	새 칭호: {title}
+Ascension.RewardAura	어센션 오라가 더 강해졌어요!
+Ascension.RewardBody	몸이 커졌어요: 크기 +{percent}%!
+Ascension.RewardNext	다음: {mog} Mog에서 어센션 {level}.
+Ascension.RewardMax	마지막 어센션 도달. 전설급!
+Club.Title	헬스 클럽
+Club.Subtitle	브로들과 팀을 짜서 모든 서버에서 함께 펌프해요!
+Club.SubtitleIn	모든 멤버의 모든 반복이 클럽 상자를 채워요!
+Club.CreateHeader	클럽 만들기
+Club.NamePlaceholder	클럽 이름
+Club.IconLabel	엠블럼
+Club.ColorLabel	색
+Club.CreateButton	만들기 ({cost} Cash)
+Club.CreateLocked	{stage}에 도달하면 클럽을 만들 수 있어요. 가입은 지금도 할 수 있어요!
+Club.JoinHeader	클럽 가입
+Club.JoinButton	가입
+Club.JoinHint	멤버에게 클럽 코드를 물어봐요.
+Club.Members	멤버 {count}/{max}
+Club.Code	코드: {code}
+Club.CodeHint	이 코드를 친구에게 주면 어느 서버에서든 가입할 수 있어요.
+Club.WeekHeader	이번 주 클럽 상자
+Club.WeekMog	이번 주 {mog} Mog
+Club.Tier	{tier}단계 상자
+Club.TierNeed	클럽이 {mog} Mog 달성
+Club.Claim	{cash} Cash 받기
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	받음 ✓
+Club.ResetsIn	새 상자까지 {time}
+Club.MembersHeader	멤버
+Club.Leader	👑 리더
+Club.Online	● 여기 있음
+Club.Offline	자리 비움
+Club.InviteHeader	이 서버의 플레이어 초대
+Club.InviteNone	여기 있는 플레이어는 모두 이미 클럽에 있어요.
+Club.FullHint	클럽이 가득 찼어요!
+Club.InviteSentShort	보냈어요!
+Club.RankHeader	이번 주 톱 클럽
+Club.RankEmpty	이번 주에 아직 펌프한 클럽이 없어요. 첫 번째가 되세요!
+Club.RankMog	{mog} Mog
+Club.Bonus	같은 서버의 클럽 멤버는 팀 보너스에서 친구로 계산돼요.
+Club.Leave	클럽 탈퇴
+Club.LeaveConfirm	다시 탭하면 탈퇴
+Club.InviteTitle	{from}님이 초대했어요!
+Club.InviteBody	{name} 클럽에 가입할까요? (멤버 {members}/{max})
+Club.Accept	가입!
+Club.Error	클럽 서비스가 바빠요. 잠시 후 다시 시도해요!
+Club.AlreadyIn	이미 클럽에 있어요.
+Club.StageLocked	클럽을 만들려면 더 높은 단계가 필요해요.
+Club.NotEnoughCash	클럽을 만들려면 {cost} Cash가 필요해요!
+Club.NameLength	클럽 이름은 {min}~{max}자여야 해요.
+Club.Wait	천천히, 브로! 몇 초만 기다려요.
+Club.NameRejected	사용할 수 없는 이름이에요. 다른 이름을 골라요!
+Club.Created	{name} 클럽 생성! 코드: {code}
+Club.CodeUnknown	그 코드의 클럽이 없어요.
+Club.Full	이 클럽은 가득 찼어요 (멤버 {max}명).
+Club.Joined	{name}에 오신 걸 환영해요!
+Club.MemberJoined	{name}님이 클럽에 가입했어요!
+Club.Left	{name}에서 탈퇴했어요.
+Club.MemberLeft	{name}님이 클럽을 떠났어요.
+Club.NewOwner	이제 당신이 클럽 리더예요!
+Club.Removed	더 이상 클럽에 있지 않아요.
+Club.InviteSent	{name}님에게 초대를 보냈어요!
+Club.InviteDeclined	{name}님이 초대를 거절했어요.
+Objective.Short.Ascend	승천: 펌프의 신과 싸우기
+Objective.Ascend	어센션 {level}에 필요한 Mog가 모였어요! 콜로세움에서 펌프의 신과 재대결해요.
+Objective.Short.AscendTrain	{mog} Mog 달성: 어센션 {level}
+Objective.AscendTrain	{mog} Mog까지 운동해 어센션 {level}을 해금하고, 다시 펌프의 신을 이겨요.
+Objective.Short.AscendMax	신들을 넘어서 ✦10
+Objective.AscendMax	마지막 어센션에 도달했어요! 영광을 위해 펌프의 신과 재대결하거나, 친구의 승천을 도와요.
+Nick.Title.Ascension1	승천자
+Nick.Title.Ascension2	구름 리프터
+Nick.Title.Ascension3	하늘 펌퍼
+Nick.Title.Ascension4	폭풍 플렉서
+Nick.Title.Ascension5	별의 벤치
+Nick.Title.Ascension6	혜성 컬
+Nick.Title.Ascension7	성운 브로
+Nick.Title.Ascension8	은하 게이너
+Nick.Title.Ascension9	코스믹 Mogger
+Nick.Title.Ascension10	신들을 넘어서
+Creator.TitleNeeds.Ascension1	🔒 {title} (어센션 1 도달)
+Creator.TitleNeeds.Ascension2	🔒 {title} (어센션 2 도달)
+Creator.TitleNeeds.Ascension3	🔒 {title} (어센션 3 도달)
+Creator.TitleNeeds.Ascension4	🔒 {title} (어센션 4 도달)
+Creator.TitleNeeds.Ascension5	🔒 {title} (어센션 5 도달)
+Creator.TitleNeeds.Ascension6	🔒 {title} (어센션 6 도달)
+Creator.TitleNeeds.Ascension7	🔒 {title} (어센션 7 도달)
+Creator.TitleNeeds.Ascension8	🔒 {title} (어센션 8 도달)
+Creator.TitleNeeds.Ascension9	🔒 {title} (어센션 9 도달)
+Creator.TitleNeeds.Ascension10	🔒 {title} (어센션 10 도달)
+Loading.Subtitle	GOD MOGGER가 되자 💪🗿
+Loading.Progress	펌프 중... {percent}%
+Loading.Ready	커지러 가자!
+Loading.Reps	{count}회 반복
+Loading.Tip.1	팁: 운동마다 고유한 미니게임이 있어요. 가장 좋아하는 걸 찾아요!
+Loading.Tip.2	팁: 퍼펙트 반복은 굿 반복보다 훨씬 많은 Mog를 줘요.
+Loading.Tip.3	팁: 주민을 도와 Drip에 쓸 Cash를 벌어요.
+Loading.Tip.4	팁: 보스를 이기려면 먼저 Mog가 충분해야 해요.
+Loading.Tip.5	팁: 집에서 쉬면 근육 보너스를 갖고 돌아와요.
+Loading.Tip.6	재미있는 사실: 케빈은 하체 데이를 거른 적이 없어요. 한 적도 없지만요.
+Loading.Tip.7	재미있는 사실: 공원의 동상은 100% 프로틴이에요.
+Loading.Tip.8	팁: 누구에게나 팔씨름을 신청해요, 확률은 항상 공정해요.
+Loading.Tip.9	팁: 헬스 클럽에 가입해 주간 클럽 상자를 함께 열어요.
+Loading.Tip.10	재미있는 사실: Swole Santa는 자기 썰매로 벤치 프레스를 해요.
