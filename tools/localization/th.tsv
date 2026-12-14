@@ -1,0 +1,1127 @@
+# Traductions (th) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	บอสถัดไป: {boss}
+Hud.BossReady	พร้อมเจอ {boss} แล้ว!
+Hud.MaxStage	คุณคือ GOD MOGGER
+Hud.ComingSoon	บอสถัดไป: {boss} (เร็ว ๆ นี้!)
+Station.Train	ฝึก
+Station.Steal	แย่งที่ ({price} R$)
+Station.Stolen	{name} จ่ายเงินเพื่อแย่งที่ของคุณ! คุณยังเก็บ Mog ไว้ได้ทั้งหมด
+Station.Protected	บรอคนนี้ได้รับการคุ้มครองอีก {seconds} วินาที!
+Exercise.Curl	เคิร์ลแตงโม
+Exercise.PushUp	วิดพื้น
+Exercise.BenchPress	เบนช์เพรส
+Exercise.PullUp	ดึงข้อ
+Exercise.JumpRope	กระโดดเชือก
+Minigame.Perfect	เพอร์เฟกต์!
+Minigame.Good	ดี
+Minigame.Miss	พลาด
+Minigame.Streak	ติดกัน {streak} ครั้ง
+Minigame.OnFire	ลุกเป็นไฟ!
+Minigame.Hint.Alternate	แตะฝั่งที่มือเรืองแสง ตามจังหวะ!
+Minigame.Hint.Beats	แตะฝั่งของโน้ตเมื่อมันแตะเส้น!
+Minigame.Hint.Catch	เลื่อนนิ้วโป้งเพื่อรับของชำ!
+Minigame.Hint.Combo	ปัดลูกศรตามลำดับ เร็วเข้า!
+Minigame.Hint.Gauge	แตะเมื่อเข็มอยู่ในโซนเขียว ทอง = พลังเต็ม!
+Minigame.Hint.Hammer	แตะเมื่อค้อนอยู่ตรงเหนือตะปู!
+Minigame.Hint.HoldRelease	กดค้างเพื่อดัน ปล่อยในโซนเขียว!
+Minigame.Hint.Lanes	ปัดซ้ายหรือขวาไปเลนที่ว่าง!
+Minigame.Hint.Pressure	แตะเมื่อแป้นอยู่ด้านบนเพื่อเหยียบลง!
+Minigame.Hint.Reaction	ปัดไปทางที่เควินชี้ ให้เร็วที่สุด!
+Minigame.Hint.Ring	แตะเมื่อวงแหวนแตะวงกลม!
+Minigame.Hint.Rope	แตะเพื่อกระโดดเมื่อเชือกมาถึงเท้า!
+Minigame.Hint.Sequence	ดูเส้นทางของนักท่องเที่ยว แล้ววาดตาม!
+Minigame.Hint.Spotlight	เลื่อนครีมกันแดดไปทางดวงอาทิตย์!
+Minigame.Hint.Stack	แตะเพื่อวางเก้าอี้ลงบนกองพอดี!
+Minigame.Hint.Steer	เลื่อนซ้ายขวาเพื่ออยู่บนถนน!
+Minigame.Hint.Swipe	ปัดขึ้นเมื่อแตงตกลงมาในมือ!
+Minigame.Hint.Tilt	ย่อลงถึงเส้นเขียว แล้วปล่อยเพื่อลุกขึ้น!
+Minigame.Hint.Twist	แตะฝาเพื่อปล่อยลม แล้วปัดเพื่อหมุนเปิด!
+Minigame.Hint.Snowball	ดึงกลับ แล้วปล่อยให้โดนเอลฟ์!
+Minigame.Hint.Antlers	หมุนนิ้วเพื่อล็อกเขาของคุณกับเขาของมัน!
+Minigame.Hint.Wobble	ปัดเข้าหากำปั้นเมื่อมันต่อยมา!
+Minigame.Hint.Trace	เริ่มที่จุดเขียวแล้ววาดท่าโพสก่อนหมดเวลา!
+Minigame.Twist.Swipe.Slow	ปาเต่า: ลอยสูงกว่า รอก่อน!
+Minigame.Twist.Ring.Double	วงแหวนคู่: แตะสองครั้ง!
+Minigame.Twist.Ring.Red	วงแหวนแดง: ห้ามแตะ!
+Minigame.Twist.HoldRelease.Drift	ตอนนี้โซนเขียวเคลื่อนที่แล้ว!
+Minigame.Twist.Tilt.Pause	สควอตค้าง: อยู่ในโซนเขียวจนวงกลมเต็ม!
+Minigame.Twist.Alternate.Both	สองมือ: แตะทั้งสองฝั่งพร้อมกัน!
+Minigame.Twist.Alternate.Swing	จังหวะเปลี่ยน ตั้งใจไว้!
+Minigame.Twist.Rope.Fast	เชือกแดง: เร็วมาก!
+Minigame.Twist.Rope.Fake	ระวัง เชือกช้าลงตอนท้าย!
+Minigame.Twist.Hold	ค้างไว้
+Minigame.Twist.Twist.TapFirst	แตะฝาก่อนเพื่อปล่อยลม!
+Minigame.Twist.Twist.Tight	ฝาดื้อ: แตะเพิ่มอีก!
+Minigame.Twist.Tok	ก๊อก!
+Minigame.Twist.Pssht	ฟี่ดด!
+Minigame.Twist.TapCue	แตะ!
+Minigame.Twist.TwistCue	ปัด!
+Minigame.Twist.Pressure.Leak	ยางรั่ว: พลาดแล้วลมออก!
+Minigame.Twist.Pressure.Big	จักรยานบรรทุก: ยางใหญ่ เหยียบมากขึ้น!
+Minigame.Twist.Pressure.Puff	ฟิ้ว!
+Minigame.Twist.Hammer.Bent	ตะปูงอ: ตอกสองครั้ง!
+Minigame.Twist.Hammer.Thumb	อย่าตอกโดนนิ้วโป้งเด็ก!
+Minigame.Twist.Lanes.Double	สองระลอกติดกัน!
+Minigame.Twist.Catch.Hazard	อย่ารับรองเท้าหรือก้อนหิน!
+Minigame.Twist.Catch.Bounce	ผลไม้เด้ง ตามมันไป!
+Minigame.Twist.Reaction.Four	ตอนนี้เขาชี้ขึ้นและลงด้วย!
+Minigame.Twist.Reaction.Feint	ลูกศรสีเทา: เป็นกับดัก รอก่อน!
+Minigame.Twist.Spotlight.Cloud	เมฆบังดวงอาทิตย์ หลบไป!
+Minigame.Twist.Snowball.Gift	อย่ายิงโดนเอลฟ์ที่ถือของขวัญ!
+Minigame.Twist.Snowball.Wind	ลมแรง! เล็งสวนลม!
+Minigame.Twist.Antlers.Push	มันดันกลับ! ตามเขาของมันไป!
+Minigame.Twist.Antlers.Double	ล็อกคู่: สองมุมติดกัน!
+Minigame.Twist.Beats.Long	โน้ตยาว: กดค้างจนจบ!
+Minigame.Twist.Wobble.Up	หมัดมาจากด้านบนด้วย!
+Minigame.Twist.Wobble.Double	หมัดคู่!
+Minigame.Twist.Trace.Hard	ท่าโพสยากขึ้น: สายฟ้า ไบเซ็ปคู่ ดาว!
+Minigame.Twist.Trace.Mirror	ท่าโพสกลับด้านและเอียง ตั้งใจไว้!
+Minigame.Twist.Combo.Long	ตอนนี้มีห้าลูกศร!
+Minigame.ComboBroken	คอมโบขาด!
+Boost.Prompt	ซื้อบูสต์
+Boost.Checkout	แคชเชียร์
+Boost.Title	เชื้อเพลิงสร้างกล้าม
+Boost.Subtitle	ของว่างจะเข้ากระเป๋าของคุณ กินได้ตามใจ: ได้ Mog เพิ่มชั่วคราว
+Boost.Effect	x{multiplier} Mog เป็นเวลา {minutes} นาที
+Boost.Buy	ซื้อ: {price}
+Boost.Locked	ปลดล็อกที่ขั้น {stage}
+Boost.Bought	{boost}: บูสต์ทำงาน {minutes} นาที!
+Boost.BagFull	กระเป๋าเต็ม
+Boost.Stored	เพิ่ม {boost} ลงกระเป๋าแล้ว ({count})! แตะของว่างเพื่อกิน
+Boost.StockFull	กระเป๋าของคุณใส่ {boost} เพิ่มไม่ได้แล้ว กินก่อนสักชิ้น!
+Boost.BagTitle	กระเป๋าของว่าง
+Boost.BagHint	บูสต์ได้ทีละอย่าง เลือกเชื้อเพลิงของคุณ!
+Boost.BagEmpty	กระเป๋าว่างเปล่า ซื้อของว่างที่ Shake Shack
+Boost.OneAtATime	{boost} ยังออกฤทธิ์อยู่ บูสต์ได้ทีละอย่าง!
+Boost.EatBusy	ทำสิ่งที่ทำอยู่ให้เสร็จก่อน แล้วค่อยกินของว่าง!
+Boost.Eat	กิน
+Boost.Snacks	🍱 ของว่าง x{count}
+Data.LoadFailed	โหลดความคืบหน้าของคุณไม่ได้ กรุณาเข้าเกมใหม่!
+Data.SessionEnded	ความคืบหน้าของคุณถูกเปิดในเซิร์ฟเวอร์อื่น กรุณาเข้าเกมใหม่!
+Boost.ProteinShake	โปรตีนเชค
+Boost.TurboJuice	น้ำผักเคลเทอร์โบ
+Boost.GiantSteak	สเต๊กใหญ่เวอร์
+Boost.GoldenEggs	อาหารเช้าไข่ทองคำ
+Mentor.Tip.Shop.Boosts	บูสต์ไม่ได้ฝึกแทนคุณ แต่ทำให้ทุกครั้งที่ยกมีค่ามากขึ้น
+Minigame.ComboStep	ขั้นที่ {step} จาก {total}
+Minigame.Control.Choose.Touch	แตะช่องที่ตรงกัน
+Minigame.Control.Choose.Keyboard	เลือกด้วย ซ้าย / ขึ้น / ขวา
+Minigame.Control.Choose.Gamepad	เลือกด้วยปุ่มทิศทาง
+Minigame.Control.Flick.Touch	แตะสั้นหรือสองครั้งเมื่อเชือกแตะพื้น
+Minigame.Control.Flick.Keyboard	ซ้าย = สั้น  •  ขวา = สองครั้ง
+Minigame.Control.Flick.Gamepad	ปุ่มทิศทางซ้าย = สั้น  •  ขวา = สองครั้ง
+Minigame.Control.Aim.Touch	ลากเพื่อเล็ง แล้วปล่อย
+Minigame.Control.Aim.Keyboard	บังคับด้วย WASD กด Space เพื่อยิง
+Minigame.Control.Aim.Gamepad	เล็งด้วยสติ๊กซ้าย กด A เพื่อยิง
+Minigame.Control.Hold.Touch	กดค้าง ปล่อยที่ขีดทอง
+Minigame.Control.Hold.Keyboard	กด Space ค้าง ปล่อยที่ขีดทอง
+Minigame.Control.Hold.Gamepad	กด A ค้าง ปล่อยที่ขีดทอง
+Minigame.Control.FindPull.Touch	กดจุดที่มีเครื่องหมายค้างไว้เพื่อดึง
+Minigame.Control.FindPull.Keyboard	กดทิศที่ตรงกันค้างไว้เพื่อดึง
+Minigame.Control.FindPull.Gamepad	กดทิศที่ตรงกันบนปุ่มทิศทางค้างไว้
+Minigame.Control.FindHold.Touch	กดจุดที่รั่วค้างไว้ ปล่อยที่ทอง
+Minigame.Control.FindHold.Keyboard	กดทิศที่ตรงกันค้างไว้ ปล่อยที่ทอง
+Minigame.Control.FindHold.Gamepad	กดปุ่มทิศทางที่ตรงกันค้างไว้ ปล่อยที่ทอง
+Minigame.Control.Grip.Touch	กดช่องที่ตรงกันค้างไว้ ปล่อยที่ทอง
+Minigame.Control.Grip.Keyboard	กด ซ้าย / ขึ้น / ขวา ค้างไว้ ปล่อยที่ทอง
+Series.Complete	จบเซต! +{mog} Mog
+Series.Accuracy	ความแม่นยำ {score}%
+Objective.Short.Boss	ท้าดวล {boss}!
+Objective.Short.TryExercise	ลอง {exercise}
+Objective.Short.Train	{exercise} จนถึง {mog} Mog
+Objective.Short.Top	รีแมตช์เทพแห่งพัมพ์
+Cutscene.Skip	ข้าม
+Cutscene.Intro1	ยินดีต้อนรับสู่ MUSCLE CITY
+Cutscene.Intro2	เมืองที่ทุกคนกล้ามใหญ่เวอร์...
+Cutscene.Intro3	...ยกเว้นคุณ
+Cutscene.Intro4	ถึงเวลาออกจากโรงรถของแม่และเป็น GOD MOGGER แล้ว
+Cutscene.BossTitle	บอสป่าปรากฏตัว
+Cutscene.BossStage	ผู้พิทักษ์ขั้น {stage}
+Objective.Boss	คุณพร้อมแล้ว! ท้าดวล {boss}
+Objective.TryExercise	ปลดล็อกท่าฝึกใหม่: ลอง {exercise}!
+Objective.Train	ฝึก ({exercise} ได้มากที่สุด) จนถึง {mog} Mog เพื่อสู้ {boss}
+Objective.Top	คุณคือ GOD MOGGER! รีแมตช์เทพแห่งพัมพ์ที่โคลอสเซียมเพื่อเกียรติยศ
+Series.Record	สถิติ: {record}%
+Series.NewRecord	สถิติใหม่!
+Mastery.Rank.None	ไม่มีแรงก์
+Mastery.Rank.Silver	เงิน
+Mastery.Rank.Gold	ทอง
+Mastery.Rank.Platinum	แพลทินัม
+Mastery.Rank.Emerald	มรกต
+Mastery.Rank.Ruby	ทับทิม
+Mastery.Rank.Diamond	เพชร
+Mastery.Rank.Obsidian	ออบซิเดียน
+Mastery.Rank.Cosmic	คอสมิก
+Mastery.Rank.Legend	ตำนาน
+Mastery.Window.Title	ความเชี่ยวชาญ
+Mastery.Window.Subtitle	เล่นเครื่องให้ดีเพื่อเชี่ยวชาญมัน ทุกเลเวลให้ Mog เพิ่มบนเครื่องนั้น!
+Mastery.Window.Footer	ความเชี่ยวชาญรวม: {levels} / {max} เลเวล
+Mastery.Window.Tip	การยกเพอร์เฟกต์และเกรด S ให้ XP ความเชี่ยวชาญมากที่สุด
+Mastery.LevelRank	Lv {level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	ยังไม่มีโบนัส
+Mastery.XpMax	เลเวลสูงสุด
+Mastery.Next	ถัดไป: {rank} (+{bonus}% Mog)
+Mastery.Maxed	เชี่ยวชาญเต็มที่แล้ว นับถือ
+Mastery.Locked	เอาชนะ {boss} เพื่อปลดล็อกเครื่องนี้
+Mastery.EndBar	ความเชี่ยวชาญ {exercise}: {rank}
+Mastery.UpTitle	ความเชี่ยวชาญ {rank}!
+Mastery.UpSubtitle	{exercise}: +{bonus}% Mog บนเครื่องนี้
+Series.NoGrade	ไม่มีเกรดสำหรับเซตนี้
+Series.Continue	ต่อไป
+Series.Done	เสร็จ
+Series.TooFar	คุณเดินออกห่างจากสถานีแล้ว
+Series.Locked	ปลดล็อกหลังเอาชนะ {boss}
+Boss.Challenge	ท้าดวล
+Boss.Required	ต้องการ: {required} Mog (คุณมี {mog})
+Boss.Drip	Drip ของคุณ: +{percent}% คะแนน
+Boss.Ready	คุณพร้อมแล้ว ถ้าแพ้ Mog-off คุณจะเสีย {mog} Mog และ {cash} Cash
+Boss.NotReady	เขาดูแข็งแกร่งเกินคุณไปมาก ถ้าแพ้ คุณจะเสีย {mog} Mog และ {cash} Cash
+Boss.NotReadyFuture	เอาชนะ {boss} ก่อน! ถ้าสู้ตอนนี้ คุณจะเสีย {mog} Mog และ {cash} Cash
+Boss.Rematch	รีแมตช์เพื่อความสนุก ไม่มีรางวัล ไม่มีความเสี่ยง
+Boss.ReadyArena	การต่อสู้อยู่ที่โคลอสเซียม ถ้าแพ้ คุณจะเสีย {mog} Mog
+Boss.RematchArena	รีแมตช์ที่โคลอสเซียมเพื่อเกียรติยศ ถ้าแพ้ คุณจะเสีย {mog} Mog
+Boss.ArenaBusy	มีคนกำลังสู้กับเทพแห่งพัมพ์อยู่ ไปดูและเชียร์กัน!
+Boss.Fight	สู้!
+Boss.FightAnyway	สู้เลย
+Boss.Later	ภายหลัง
+Boss.RoundTitle	ยก {round} / {rounds}: Mog ให้ชนะ {boss}!
+Boss.RoundWon	ยก {round}: {score} vs {opponent} คุณชนะยกนี้!
+Boss.RoundLost	ยก {round}: {score} vs {opponent} เขาชนะยกนี้!
+Boss.Scoreboard	คุณ {score}  vs  {opponent} {boss}
+Boss.Mogged	โดน MOG ด้วยสายตาเดียว! คุณเสีย {mog} Mog และ {cash} Cash
+Boss.Victory	ชนะ! {boss} โดน mog ลอยไปถึงวงโคจร!
+Boss.NewStage	ตอนนี้คุณคือ {stage}!
+Boss.RewardItem	ไอเทมสไตล์ใหม่: {item}
+Boss.RematchWon	คุณ mog {boss} อีกแล้ว ตำนาน
+Boss.Defeat	ครั้งนี้ {boss} ชนะ คุณเสีย {mog} Mog และ {cash} Cash ฝึกแล้วกลับมาใหม่!
+Boss.DefeatRematch	ครั้งนี้ {boss} ชนะ ฝึกแล้วกลับมาใหม่!
+Boss.Aborted	คุณออกจากการต่อสู้
+Boss.Ok	ลุยเลย!
+BossLine.Kevin	ฉันจะเริ่มวันจันทร์ จันทร์ไหน? สักจันทร์
+BossLine.Brayan	ฉันไม่ได้อาบแดด ฉันเปล่งประกาย
+BossLine.CoachTurbo	นายสุดยอดมาก เทอร์โบ! ...อ้าว นายก็อยู่ด้วยเหรอ
+BossLine.NoLegs	ขาเป็นแค่ตำนาน การทรงตัวคือวิถีชีวิต
+BossLine.BlockKing	คุกเข่าต่อหน้าพัด พัดคือมงกุฎ
+BossLine.PumpGod	มาที่โคลอสเซียมของข้าสิ ไบเซ็ปน้อย ผู้ชมอยากดูโชว์
+BossLine.ElfChief	ฉันห่อของขวัญวันละพันชิ้น ด้วยไบเซ็ป
+BossLine.Reindeer	จมูกฉันเรืองแสง เขาของฉันยกได้ เลื่อนของนายเป็นของฉัน
+BossLine.Santa	โฮ่ โฮ่ โฮ่-เดี๋ยวก่อน คิดว่าอยู่ในรายชื่อคนแข็งแรงเหรอ?
+Boss.You	คุณ
+Boss.Go	MOG!
+Boss.RoundBanner	ยกที่ {round}
+Boss.RoundFaster	เร็วขึ้น แน่นขึ้น โหดขึ้น
+Boss.FinalRound	ยกสุดท้าย
+Boss.RoundWonShort	ชนะยกนี้!
+Boss.RoundLostShort	แพ้ยกนี้
+Boss.MoggedStamp	โดน MOG!
+Menu.Home	บ้าน
+Menu.Store	ร้านค้า
+Menu.Rewards	รางวัล
+Menu.Houses	บ้านต่าง ๆ
+Menu.Mastery	ความเชี่ยวชาญ
+Menu.Invite	ชวน
+Menu.News	ข่าว
+Menu.More	เพิ่มเติม
+Menu.Less	น้อยลง
+MogRush.Subtitle	🌍 ทั่วโลก · ทุกเซิร์ฟเวอร์ · MOG จากการฝึก
+MogRush.ResetsIn	⏱️ รีเซ็ตใน {time}
+MogRush.Empty	ยังไม่มีใครฝึกเลย เป็นคนแรกสิ! 💪
+MogRush.LastChampions	แชมป์รัชที่แล้ว
+MogRush.Hint	ทุกคนเริ่มใหม่จาก 0 ทุก 30 นาที
+MogRush.NewRoundFlash	รัชใหม่!
+MogRush.NewRound	⏱️ Mog Rush ใหม่เริ่มแล้ว! ทุกคนเริ่มจาก 0
+MogRush.Champion	🏆 {name} ชนะ Mog Rush ที่แล้วด้วย {mog} Mog!
+MogRush.ToastFirst	🏆 คุณอันดับ 1 ใน Mog Rush โลก!
+MogRush.ToastTop	🌍 คุณอันดับ {rank} ใน Mog Rush โลก!
+MogWorld.Title	ท็อปโลก
+MogWorld.Subtitle	🌍 ทุกเซิร์ฟเวอร์ · MOG รวม · ตลอดกาล
+MogWorld.Tagline	👑 Mogger ที่แข็งแกร่งที่สุดใน Roblox
+MogWorld.Empty	ยังไม่มีตำนาน เป็นคนแรกสิ! 💪
+MogWorld.StatusFirst	คุณคือ Mogger อันดับ 1 ของโลก! 🗿
+MogWorld.StatusRanked	คุณอันดับ {rank} ของโลก ไต่ต่อไป!
+MogWorld.StatusOutside	ยังไม่ติดท็อป {count} ของโลก ฝึกต่อไป!
+MogWorld.Never	👑 ไม่มีวันรีเซ็ต 👑
+MogWorld.Hint	Mog รวมของผู้เล่นทุกคน ในทุกเซิร์ฟเวอร์
+News.Title	ข่าวและรางวัล
+News.Heading	มีอะไรใหม่
+News.Line.Codes	🎟️ โค้ดมาแล้ว! ลอง MOGLAUNCH รับ Cash ฟรี
+News.Line.Badges	🏅 เหรียญตราสำหรับทุกขั้นและทุกบอสที่คุณ mog!
+News.Line.Friends	👥 ฝึกกับเพื่อน: +10% Mog ต่อเพื่อนหนึ่งคนในเซิร์ฟเวอร์ (สูงสุด +30%)
+News.Line.GoldenHour	🔥 ชั่วโมงพัมพ์ทองคำทุกวันเสาร์ 18:00 UTC: x1.5 Mog ให้ทุกคน!
+News.Line.Away	🥤 เชคเกอร์ของคุณหา Cash ให้ตอนที่คุณไม่อยู่ (สูงสุด 8 ชั่วโมง)
+Starter.Heading	แพ็กเริ่มต้น (ครั้งเดียว)
+Starter.Ribbon	ครั้งเดียวเท่านั้น
+Starter.Content	{cash} Cash, x2 Mog {minutes} นาที และฉายาพิเศษ Day One
+Starter.Offer	แพ็กเริ่มต้น ครั้งเดียวเท่านั้น: {cash} Cash, x2 Mog {minutes} นาที และฉายา Day One!
+Group.Heading	เข้ากลุ่ม MOG LIFE
+Group.Content	เข้ากลุ่ม Roblox ของเรา แล้วรับ {amount} Cash และฉายาพิเศษ Gym Family
+Group.Join	เข้ากลุ่ม
+Group.Claim	รับ
+Codes.Placeholder	ใส่โค้ด
+Codes.Redeem	แลก
+Rewards.CodeInvalid	โค้ดนี้ไม่มีอยู่หรือหมดอายุแล้ว
+Rewards.CodeUsed	คุณใช้โค้ดนี้ไปแล้ว
+Rewards.CodeCash	แลกโค้ดแล้ว: +{amount} Cash!
+Rewards.CodeBoost	แลกโค้ดแล้ว: x{multiplier} Mog {minutes} นาที!
+Rewards.TryLater	Roblox ไม่ตอบสนอง ลองใหม่อีกสักครู่
+Rewards.GroupJoinFirst	เข้ากลุ่มก่อน แล้วค่อยรับรางวัล
+Rewards.GroupThanks	ยินดีต้อนรับสู่ Gym Family! +{amount} Cash
+Group.Welcome	ยินดีต้อนรับสู่ Gym Family! คุณได้ชุด {outfit} และ {amount} Cash!
+Group.OutfitGift	ของขวัญจาก Gym Family: ชุด {outfit} เป็นของคุณแล้ว!
+Group.StatueTitle	เข้าร่วม GYM FAMILY
+Group.StatueReward	ชุดฟรี: {outfit}
+Group.StatueHow	เข้ากลุ่ม MOG LIFE แล้วมารับที่นี่!
+Group.StatueClaimed	ขอบคุณที่เป็นส่วนหนึ่งของ Gym Family! 💪
+Group.StatueAction	รับชุดฟรี
+Rewards.ReferralThanks	{name} ทำเซตแรกสำเร็จเพราะคุณ: +{amount} Cash!
+Rewards.FriendBadge	👥 เพื่อน: +{percent}% Mog
+Rewards.GoldenSoon	🔥 ชั่วโมงพัมพ์ทองคำในอีก {time}
+Rewards.GoldenActive	🔥 ชั่วโมงพัมพ์ทองคำ: x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 ชั่วโมงพัมพ์ทองคำเริ่มแล้ว: x{multiplier} Mog ให้ทุกคน!
+Away.Text	เชคเกอร์ทำงานตอนคุณไม่อยู่ ({hours} ชม.): +{amount} Cash!
+Away.TextCapped	เชคเกอร์ทำงานตอนคุณไม่อยู่ (สูงสุด 8 ชม.): +{amount} Cash!
+Away.Ok	เยี่ยม!
+Nick.Title.Recruiter	นักชวน
+Creator.TitleNeeds.DayOne	🔒 {title} (แพ็กเริ่มต้น)
+Creator.TitleNeeds.GymFamily	🔒 {title} (เข้ากลุ่ม)
+Creator.TitleNeeds.Recruiter	🔒 {title} (ชวนเพื่อน)
+House.Visiting	บ้านของ {name}  ❤ {likes}
+House.Like	❤ ถูกใจ
+House.Liked	❤ ถูกใจแล้ว!
+House.LookAround	ลองเดินดูก่อน…
+House.VisitFirst	เดินดูรอบ ๆ สักหน่อยก่อนกดถูกใจนะ!
+House.LikedYours	{name} ถูกใจบ้านของคุณ! +{cash} Cash
+House.YouLiked	คุณถูกใจบ้านของ {name}!
+House.Title	บ้านยอดนิยม
+House.TabServer	เซิร์ฟเวอร์นี้
+House.TabGlobal	ท็อปโลก
+House.Hint	เยี่ยมชมบ้านและกดถูกใจหลังที่ดีที่สุด ยอดถูกใจให้ Cash แก่เจ้าของ!
+House.RowServer	❤ {likes}  ·  ความสบาย {comfort}
+House.Visit	เยี่ยมชม
+House.VisitLiked	เยี่ยมชม ❤
+House.EmptyServer	ยังไม่มีใครมีบ้านที่นี่
+House.EmptyGlobal	กำลังโหลดอันดับโลก… กลับมาดูใหม่เร็ว ๆ นี้!
+Movement.Run	วิ่ง
+Settings.Title	ตั้งค่า
+Settings.On	เปิด
+Settings.Off	ปิด
+Settings.Music	เพลง
+Settings.Music.Hint	เพลงพื้นหลัง
+Settings.Sounds	เสียงเอฟเฟกต์
+Settings.Sounds.Hint	การยก รางวัล จิงเกิล
+Settings.ScreenFx	เอฟเฟกต์หน้าจอ
+Settings.ScreenFx.Hint	สั่น แฟลช และท่าพิเศษของบอส
+Settings.OutfitFx	เอฟเฟกต์ชุด
+Settings.OutfitFx.Hint	อนุภาคของชุด รวมถึงหางแสงและออร่าของทุกคน
+Settings.Vibration.Hint	โทรศัพท์หรือจอยสั่นทุกครั้งที่ยก
+Settings.CloseUp	กล้องระยะใกล้
+Settings.CloseUp.Hint	ซูมเข้าตัวละครระหว่างฝึก
+Settings.Names	ชื่อผู้เล่น
+Settings.Names.Hint	ชื่อเหนือผู้เล่นคนอื่น
+Settings.Players	แสดงผู้เล่นคนอื่น
+Settings.Players.Hint	ซ่อนไว้เพื่อให้หน้าจอเบาลง
+Event.GoldenDumbbells.Title	ดัมเบลทองคำ!
+Event.GoldenDumbbells.Desc	ดัมเบลทองคำหมุนอยู่ทั่วเมือง ตามลำแสงไป! มีอันหนึ่งเป็น MEGA
+Event.GoldenDumbbells.Got	ดัมเบลทองคำ! +{cash} Cash
+Event.GoldenDumbbells.GotMega	MEGA ดัมเบลทองคำ! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name} คว้า MEGA ดัมเบลทองคำไปแล้ว!
+Event.GoldenDumbbells.Left	ดัมเบลที่เหลือ: {count}
+Event.FreeShakes.Title	ฝนเชคตก!
+Event.FreeShakes.Desc	โปรตีนเชคกำลังร่มชูชีพลงมาที่จัตุรัส คว้ามาหนึ่งแก้ว ฟรี!
+Event.FreeShakes.Got	{boost} ฟรี! กล้ามของคุณฉ่ำขึ้นแล้ว
+Event.FreeShakes.Already	บรอละหนึ่งแก้ว เหลือไว้ให้คนอื่นบ้าง!
+Event.FreeShakes.Stronger	คุณมีบูสต์ที่แรงกว่าทำงานอยู่แล้ว!
+Event.FreeShakes.Left	เชคที่เหลือ: {count}
+Event.KevinInvasion.Title	เควินบุก!
+Event.KevinInvasion.Desc	เหล่าเควินยึดจัตุรัสแล้ว! กด MOG ตอนเควินโพสท่าเพื่อเป่าเขาปลิว
+Event.KevinInvasion.Left	เควินที่โดน mog: {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 ราชาเควิน: เหลืออีก {count} mog
+Event.KevinInvasion.Now	ตอนนี้!
+Event.KevinInvasion.Early	เร็วเกินไป!
+Event.KevinInvasion.Far	เข้าใกล้เควินอีกนิด!
+Event.KevinInvasion.Hint	รอท่าโพส...
+Event.KevinInvasion.King	👑 ราชาเควินมาแล้ว! ช่วยกัน mog เขา!
+Event.KevinInvasion.KingHit	ราชาเควิน: เหลืออีก {count}!
+Event.KevinInvasion.KingDown	{name} mog ราชาเควินได้แล้ว!
+Event.KevinInvasion.Victory	ราชาเควินพ่ายแพ้! +{cash} Cash
+Event.KevinInvasion.Best	คุณ mog เควินได้มากที่สุด ({count})! Kevin Buster ตัวจริง
+Event.KevinInvasion.Escaped	ราชาเควินหนีไปแล้ว... ครั้งหน้านะ บรอ!
+Creator.TitleNeeds.KevinBuster	🔒 {title} (mog เควินให้ได้มากที่สุดในเควินบุก)
+Event.RunawayPiano.Title	เปียโนหนี!
+Event.RunawayPiano.Desc	เปียโนงอกขาแล้ววิ่งหนี! แท็กเกิลมัน {count} ครั้งเพื่อหยุดมัน
+Event.RunawayPiano.Prompt	แท็กเกิล!
+Event.RunawayPiano.Tackled	{name} แท็กเกิลเปียโน! เหลืออีก {count}!
+Event.RunawayPiano.Left	แท็กเกิลที่เหลือ: {count}
+Event.RunawayPiano.Got	คุณหยุดเปียโนหนีได้แล้ว! +{cash} Cash
+Event.RunawayPiano.Helped	ทีมเวิร์ก! คุณช่วยหยุดเปียโนได้ +{cash} Cash
+Event.RunawayPiano.Stopped	{name} หยุดเปียโนหนีได้แล้ว!
+Event.RunawayPiano.Tired	เปียโนหมดแรงแล้ว แท็กเกิลเลย!
+Event.Ended	กิจกรรมจบแล้ว!
+Event.TimeLeft	เหลือ {seconds} วิ
+Spot.Prompt	สปอต
+Spot.Lifter	{name} กำลังสปอตคุณ! +{bonus}% Mog
+Spot.Spotter	คุณกำลังสปอต {name} เชียร์เขา!
+Spot.Ended	จบการสปอต: +{mog} Mog จากการช่วย {name}
+Emote.Pose1	ไบเซ็ปคู่
+Emote.Pose5	ชัยชนะ
+BossSpecial.Kevin	เวลางีบ!
+BossSpecial.Kevin.Hint	ความขี้เกียจของเควินติดต่อได้... ตื่นไว้!
+BossSpecial.Brayan	ประกายบรอนซ์!
+BossSpecial.Brayan.Hint	อย่ามองผิวแทนตรง ๆ!
+BossSpecial.CoachTurbo	ฝึกนกหวีด!
+BossSpecial.CoachTurbo.Hint	โค้ชเป่านกหวีดไม่หยุด
+BossSpecial.NoLegs	โซเซ!
+BossSpecial.NoLegs.Hint	ไม่มีขา ไม่มีการทรงตัว ไม่มีความปรานี!
+BossSpecial.BlockKing	ลมแห่งราชา!
+BossSpecial.BlockKing.Hint	พัดแห่งราชาพัดทุกอย่างปลิว!
+BossSpecial.PumpGod	MEGA PUMP!
+BossSpecial.PumpGod.Hint	แม้แต่หน้าจอยังพัมพ์!
+BossSpecial.Whistle	ปรี๊ด!
+BossTaunt.Kevin.Ahead	เห็นไหม? การฝึกมันเกินจริง เวลางีบ
+BossTaunt.Kevin.Behind	เดี๋ยว เดี๋ยว เดี๋ยว ยังไม่พร้อม อีกที!
+BossTaunt.Brayan.Ahead	นายตาพร่าเพราะประกายของฉัน เป็นเรื่องปกติ
+BossTaunt.Brayan.Behind	เฮ้! นายบังแดดฉันอยู่!
+BossTaunt.CoachTurbo.Ahead	นี่แหละชัยชนะเทอร์โบ! ของฉัน
+BossTaunt.CoachTurbo.Behind	อีกครั้ง! เดี๋ยว ไม่ ไม่ใช่สำหรับนาย!
+BossTaunt.NoLegs.Ahead	อยู่ข้างบนไว้ เหมือนท่อนบนของฉัน
+BossTaunt.NoLegs.Behind	ฉันกำลัง... เสียการทรงตัว ตามตัวอักษรเลย
+BossTaunt.BlockKing.Ahead	พัดเห็นด้วย แบบเฉียดฉิว
+BossTaunt.BlockKing.Behind	พัด! พัดแรงขึ้น! เร็วขึ้น!
+BossSpecial.ElfChief	พายุหิมะ!
+BossSpecial.ElfChief.Hint	เอลฟ์ขว้างทุกอย่าง!
+BossTaunt.ElfChief.Ahead	ช้าเกินไป! โรงงานไม่เคยหลับ!
+BossTaunt.ElfChief.Behind	หิมะเข้าหู! ไม่ยุติธรรม!
+BossSpecial.Reindeer	ลำแสงจมูกแดง!
+BossSpecial.Reindeer.Hint	จมูกของมันส่องสว่างทั้งท้องฟ้า!
+BossTaunt.Reindeer.Ahead	ฉันลากเลื่อนรอบโลก นายเบาหวิว
+BossTaunt.Reindeer.Behind	เขาของฉัน... กำลังงอ!
+BossSpecial.Santa	โฮ่ โฮ่ ค้างไว้!
+BossSpecial.Santa.Hint	ยักษ์ใจดีเบ่งกล้าม!
+BossTaunt.Santa.Ahead	ถ่านหินสำหรับนาย ไบเซ็ปน้อย!
+BossTaunt.Santa.Behind	เคราของข้า! เจ้าต้องชดใช้ด้วยคุกกี้!
+Npc.Mom	แม่
+Npc.Courier	คนส่งของเครียด
+Npc.Kid	เพื่อนบ้านตัวน้อย
+Npc.Neighbor	เพื่อนบ้าน
+Npc.MrsDoRe	คุณนายโด-เร
+Npc.Lifeguard	ไลฟ์การ์ดหมดแรง
+Npc.Grocer	คนขายของชำซุ่มซ่าม
+Npc.Tourist	นักท่องเที่ยวหลงทาง
+Npc.VendorClothes	โคโค่ สไตลิสต์
+Npc.VendorFurniture	เดฟ นักตกแต่ง
+Npc.VendorGrocery	แบร์รี่ บาร์โค้ด
+Npc.Mentor	โค้ชลึกลับ
+Mentor.Prompt	ฟัง
+Mentor.TutorialPrompt	สอนหน่อย
+Tutorial.Progress	ขั้นที่ {step}/{total}
+Tutorial.Marker	ตรงนี้
+Tutorial.Train.Goal	ทำเคิร์ลหนึ่งเซตในโรงรถของคุณ
+Tutorial.Train.Say	Normie ในโรงรถของแม่... สมบูรณ์แบบ หยิบแตงโมพวกนั้นแล้วเคิร์ลซะ เจ้าหนู
+Tutorial.HelpMom.Goal	ช่วยแม่เปิดขวดแตงกวาดอง
+Tutorial.HelpMom.Say	กล้ามไร้ความหมายถ้าไม่มีจุดหมาย แม่ของเจ้ามีขวดอยู่ ไปสิ
+Tutorial.TryLook.Goal	ลองลุคใหม่ที่ร้านตัดผม
+Tutorial.TryLook.Say	Cash มีไว้เพื่อสไตล์ ที่ร้านตัดผมลองได้ทุกลุคฟรี ไปดูสิ
+Tutorial.MogKevin.Goal	ไปให้ถึง 50 Mog แล้วท้าดวลเควิน
+Tutorial.MogKevin.Say	เควินบอกว่าจะเริ่มพรุ่งนี้มาหกปีแล้ว ฝึกแล้ว mog เขาซะ
+Tutorial.Done	เจ้า mog เควินได้แล้ว เส้นทางสู่ GOD MOGGER เปิดแล้ว ข้าจะคอยดู... จากที่ไหนสักแห่ง
+Mentor.StageUp	ตอนนี้เจ้าคือ {stage} ไหล่ของเจ้ามีสภาพอากาศเป็นของตัวเองแล้ว
+Mentor.UnlockExercise	ปลดล็อกท่าฝึกใหม่: {exercise}!
+Mentor.UnlockHelp	{npc} ต้องการกล้ามของคุณตอนนี้ ช่วยเพื่อรับ Cash
+Mentor.NextBoss	ความท้าทายถัดไป: {boss} กลับมาพร้อม {mog} Mog
+Mentor.Tip.Shop.Clothes	เสื้อผ้าไม่ได้ทำให้เป็น mogger แต่ช่วยได้ แตะไอเทมเพื่อลองใส่
+Mentor.Tip.Shop.Barber	ทรงผมเท่ ๆ ให้พลังเป็นศูนย์และความมั่นใจไร้ขีดจำกัด ลองก่อนซื้อ
+Mentor.Tip.Shop.Furniture	แชมป์ต้องมียิมที่บ้านที่สมศักดิ์ศรี ซื้อที่นี่ แล้วไปตกแต่งบ้าน
+Mentor.Tip.Shop.Mirror	กระจกไม่เคยโกหก มันแค่พูดเกินจริง
+Mentor.Proverb1	ปราชญ์คนหนึ่งเคยเคิร์ลแตงโม แล้วก็กินมัน สมดุล เจ้าหนู
+Mentor.Proverb2	กล้ามโตตอนพัก ดังนั้นจงพัก แล้วยก แล้วพักให้หนักกว่าเดิม
+Mentor.Proverb4	ข้ามวันเล่นขา แล้ววันเล่นขาจะข้ามเจ้า
+Mentor.Proverb5	GOD MOGGER ทุกคนเคยเป็น Normie ที่มีความฝันกับขวดแตงกวาดอง
+Mentor.Proverb6	ดื่มน้ำ ยกหนัก ช่วยแม่
+Mentor.Proverb7	โปรตีนเป็นของชั่วคราว กล้ามเป็นของถาวร
+Mentor.Proverb8	จะ mog บอส ต้อง mog ตัวเองก่อน
+Mentor.Proverb9	ถ้าบาร์เบลรู้สึกหนัก บาร์เบลพูดถูก ฟังบาร์เบล
+Mentor.Proverb10	เหงื่อก็แค่กล้ามที่ร้องไห้ด้วยความสุข
+Help.BeachChairs	เรียงเก้าอี้ของไลฟ์การ์ด
+Help.Groceries	รับของชำของคนขาย
+Help.Directions	บอกทางนักท่องเที่ยว
+HelpLine.BeachChairs	ในที่สุด หอคอยที่คู่ควรกับนกหวีดของฉัน
+HelpLine.Groceries	ไข่ไม่แตกสักฟอง! ปาฏิหาริย์!
+HelpLine.Directions	ซ้าย ซ้าย ขึ้น... ฉันเดินตามเงานายดีกว่า
+Help.Action	ช่วย
+Help.OpenJar	เปิดขวดแตงกวาดองของแม่
+Help.PumpTire	สูบลมยางจักรยานของคนส่งของ
+Help.Nails	ตอกตะปูบ้านต้นไม้
+Help.PushCar	เข็นรถของเพื่อนบ้าน
+Help.Piano	ยกเปียโนของคุณนายโด-เร
+HelpLine.OpenJar	ขวดนั้นเยาะเย้ยฉันมาสามปีแล้ว
+HelpLine.PumpTire	ของที่ต้องส่งรอดแล้ว! เกือบหมด
+HelpLine.Nails	บ้าน. ต้นไม้. ที่ดีที่สุด. ตลอดกาล
+HelpLine.PushCar	ปกติมันก็ติดนะ ปกติน่ะ
+HelpLine.Piano	ระวัง ตั้งเสียงไว้แล้ว!
+Help.Thanks	{npc}: ขอบคุณ แชมป์! +{cash} Cash
+Help.DressCodeBonus	{npc} ชอบชุดของคุณ: โบนัสเดรสโค้ด +{cash} Cash!
+Help.DripTip	ทิปสำหรับ drip ของคุณ: +{cash} Cash!
+Compliment.T0.1	ชุดนอนสวยดีนะ บรอ ตัวเลือกกล้าหาญ
+Compliment.T0.2	นายแต่งตัวในที่มืดเหรอ?
+Compliment.T0.3	กล้ามก่อน แฟชั่นทีหลัง ใช่ไหม?
+Compliment.T1.1	โอ้ มีคนไปช้อปปิ้งมา!
+Compliment.T1.2	วันนี้ดูดีนะ!
+Compliment.T1.3	ชุดนั้นเริ่มเวิร์กแล้ว!
+Compliment.T2.1	ว้าว drip นั่นจริงจังมาก!
+Compliment.T2.2	นั่นแหละ ลุคของจริง!
+Compliment.T2.3	ขอถ่ายรูปด้วยได้ไหม?
+Compliment.T3.1	นั่นคือ... ตำนานแฟชั่นเหรอ?!
+Compliment.T3.2	drip ของนายทำฉันตาพร่า!
+Compliment.T3.3	ยอมจ่ายแค่ได้ยืนข้างชุดนั้น!
+DressCode.Ask	{line} เดรสโค้ด: {code} = +{percent}% Cash!
+DressCode.Met	{line} ชอบ {code} มาก! +{percent}% Cash ให้คุณ!
+DressCode.FullSet	ชุดเข้าเซตครบ
+DressCode.Hair	ทรงผมมีสไตล์
+DressCode.Beard	เครา
+DressCode.Face	สไตล์ใบหน้า
+DressCode.Accessory	เครื่องประดับ
+Help.Complete	งานเสร็จ! +{cash} Cash
+Help.CompleteFlawless	ไร้ที่ติ! +{cash} Cash
+Help.CompleteNothing	พลาดทั้งหมด... 0 Cash
+Help.Cooldown	{npc} ต้องพักก่อน กลับมาใน {seconds} วิ
+Shop.Mirror	กระจก
+Shop.Title	กระจกสไตล์
+Shop.Category.Hair	ผม
+Shop.Category.Top	เสื้อ
+Shop.Category.Sets	ชุด
+Shop.Category.Beard	เครา
+Shop.Category.Bottom	กางเกง
+Shop.Category.Face	ใบหน้า
+Shop.Category.Trail	หางแสง
+Shop.Category.Entrance	ท่าเปิดตัว
+Luxury.Desc.Trail	{item}: หางแสงเรืองแสงตามคุณไปทุกที่!
+Luxury.Desc.Aura	{item}: ออร่ารอบตัวคุณที่ทุกคนเห็นได้!
+Luxury.Desc.Entrance	{item}: การเปิดตัวสุดอลังการตอนเริ่มดวลหรือสู้บอส!
+Style.SweatStreak	หางเหงื่อ
+Style.ProteinRibbon	ริบบิ้นโปรตีน
+Style.GoldenGains	กล้ามทองคำ
+Style.RainbowFlex	เฟล็กซ์สายรุ้ง
+Style.SteamyPump	พัมพ์ควันกรุ่น
+Style.MuscleSparks	ประกายกล้าม
+Style.FlexFlames	เปลวไฟเฟล็กซ์
+Style.CosmicMog	Mog คอสมิก
+Style.ConfettiCannon	ปืนใหญ่คอนเฟตตี
+Style.SmokeBomb	ระเบิดควัน
+Style.ThunderStomp	กระทืบสายฟ้า
+Style.GodRays	ลำแสงศักดิ์สิทธิ์
+Shop.Confirm	ยืนยัน {price}?
+Shop.PendingPrice	เร็ว ๆ นี้
+Shop.BuyRobux	ซื้อ: R$ {price}
+Shop.BuyRobuxNoPrice	ซื้อด้วย Robux
+Shop.PremiumTag	DRIP สูงสุด
+Shop.Equip	สวมใส่
+Shop.Equipped	สวมอยู่ ✔
+Shop.BossReward	เอาชนะ {boss}
+Shop.HairColor	สีผมและเครา
+Shop.HairColorOriginal	ธรรมชาติ
+Shop.TryingOn	กำลังลอง: {item}
+Shop.YourLook	ลุคของคุณ
+Shop.NotEnough	Cash ไม่พอ! ช่วยคนในเมืองสิ
+Shop.Bought	ลุคใหม่: {item}!
+Shop.Store.Clothes	ร้านเสื้อผ้า
+Shop.Store.Barber	ร้านตัดผม
+Shop.Title.Wardrobe	ตู้เสื้อผ้าของคุณ
+Shop.WardrobeEmpty	ยังไม่มีอะไรที่นี่ ไปเที่ยวร้านในเมืองเพื่อหาสไตล์!
+Bus.Prompt	ขึ้นรถบัส
+Bus.Title	จะไปไหนดี แชมป์?
+Bus.Stop.Plaza	จัตุรัสเมือง
+Bus.Stop.Shops	ร้านค้า
+Bus.Stop.Gym	ยิม
+Bus.Stop.Park	สวนสาธารณะ
+Bus.Stop.Arena	สนามบอส
+Bus.Stop.Colosseum	โคลอสเซียม
+Colosseum.PortalTo	ขึ้นสู่โคลอสเซียม
+Colosseum.PortalBack	กลับเข้าเมือง
+Colosseum.PortalName	ประตูทองคำ
+PumpGod.Name	เทพแห่งพัมพ์
+PumpGod.Roll	กลิ้ง
+PumpGod.Intro	หลบโซนแดง! กระโดดข้ามคลื่น!
+PumpGod.Defeat	เทพแห่งพัมพ์แข็งแกร่งเกินไป... ฝึกแล้วกลับมาใหม่!
+PumpGod.Stopped	การต่อสู้จบแล้ว
+PumpGod.Watching	{name} กำลังสู้กับเทพแห่งพัมพ์!
+PumpGod.PunchNow	ต่อย!
+PumpGod.ParryNow	ปัดป้อง!
+PumpGod.GrabNow	จับ
+PumpGod.ThrowNow	ขว้าง!
+PumpGod.HoldNow	ค้างไว้!
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	เขาหมดแรงแล้ว! วิ่งไปหาแล้วกด FLEX เพื่อโจมตี!
+PumpGod.Tip.Beat	หมัดที่สามตอนปุ่มเรืองแสง: MOG PUNCH!
+PumpGod.Tip.Javelin	หอกสายฟ้า! กด FLEX ตอนมันมาถึงเพื่อตีกลับ!
+PumpGod.Tip.Disc	แผ่นน้ำหนักทองคำร่วงลงมา! FLEX เพื่อหยิบ FLEX อีกครั้งเพื่อขว้าง!
+PumpGod.Tip.Sacred	วงศักดิ์สิทธิ์! ยืนข้างในแล้วกด FLEX ค้างไว้!
+PumpGod.Victory	ชนะ! เทพแห่งพัมพ์ลอยขึ้นฟ้า!
+PumpGod.VictoryWatch	{name} เอาชนะเทพแห่งพัมพ์ได้!
+PumpGod.DefeatMog	เทพแห่งพัมพ์แข็งแกร่งเกินไป... คุณเสีย {mog} Mog ฝึกแล้วกลับมาใหม่!
+PumpGod.Round1	ยกที่ 1: วอร์มอัปศักดิ์สิทธิ์
+PumpGod.Round2	ยกที่ 2: สิบสองภารกิจ
+PumpGod.Round3	ยกที่ 3: โอลิมปัสโกรธเกรี้ยว
+PumpGod.Finale	รอบชิง: ซูเพล็กซ์โอลิมปิก!
+PumpGod.RewardTitle	👑 คุณ MOG เทพได้แล้ว! 👑
+PumpGod.RewardName	ฉายาใหม่: GOD MOGGER
+PumpGod.RewardLaurel	มงกุฎใบลอเรลทองคำ!
+PumpGod.RewardStatue	รูปปั้นทองคำของคุณตั้งอยู่ในโคลอสเซียม!
+PumpGod.Tip.Leap	เขากระโจนใส่คุณ! เคลื่อนที่ไว้แล้วกลิ้งออกจากวง!
+PumpGod.Tip.Tiles	ออกจากแผ่นกระเบื้องเรืองแสง!
+PumpGod.Tip.Gaze	สายตาแผดเผา! หลบหลังเสา!
+PumpGod.Tip.Storm	เข้าไปในวงปลอดภัย!
+PumpGod.Tip.Finale	แตะ FLEX ตอนวงแหวนมาบรรจบ: จับเขา ยก 3 ครั้ง แล้วปัดขึ้นที่จุดสูงสุด!
+PumpGod.SuplexThrow	ขว้าง ⬆
+PumpGod.SuplexGrab	จับ!
+PumpGod.SuplexHeave	ยกขึ้น!
+PumpGod.SuplexWait	ค้างไว้...
+PumpGod.SuplexGrip	เขาคุกเข่าแล้ว! จับเขาเลย!
+PumpGod.SuplexLocked	ล็อกแล้ว!
+PumpGod.SuplexStep	ยกขึ้น {step}/{steps}!
+PumpGod.SuplexMissed	พลาด!
+PumpGod.SuplexEarlyShove	เร็วเกินไป! เขาผลักคุณออก!
+PumpGod.SuplexLateShove	ช้าเกินไป! เขาผลักคุณออก!
+PumpGod.SuplexEarlySlip	เร็วเกินไป! เขากำลังหลุดมือ!
+PumpGod.SuplexLateSlip	ช้าเกินไป! เขากำลังหลุดมือ!
+PumpGod.SuplexAim	ปัดขึ้นที่จุดสูงสุด!
+PumpGod.SuplexMiss	เขาล้มทับคุณ! ยกใหม่ เร็วขึ้น!
+PumpGod.SuplexThrown	ซูเพล็กซ์โอลิมปิก!
+PumpGod.Cheer	เชียร์!
+PumpGod.CheerLeft	เหลืออีก {left}
+PumpGod.Crowd.Amphora	ผู้ชมโยนเชคมา!
+PumpGod.Crowd.Petals	ผู้ชมโปรยกลีบดอกไม้! เทพเสียสมาธิ!
+PumpGod.Crowd.Chant	ผู้ชมโห่ร้อง! การปัดป้องครั้งต่อไปง่ายขึ้น!
+Statue.Empty	รูปปั้นของคุณที่นี่?
+Statue.Champion	👑 {name}: GOD MOGGER
+Guard.Kicked	อุปกรณ์ของคุณส่งคำขอมากเกินไป กรุณาเข้าเกมใหม่!
+Plot.Free	บ้านว่าง
+Plot.Owner	บ้านของ {name}
+Furniture.Store	ร้านเฟอร์นิเจอร์
+Furniture.Title	เฟอร์นิเจอร์เมกะสบาย
+Furniture.Hint	ซื้อที่นี่ แล้วไปตกแต่งบ้าน
+Furniture.HomeTitle	ตกแต่ง: {slot}
+Furniture.HomeHint	เลือกว่าจะวางอะไรตรงนี้ แตะอีกครั้งเพื่อเอาออก
+Furniture.Decorate	ตกแต่ง
+Furniture.Place	วาง
+Furniture.Placed	วางแล้ว ✔
+Furniture.Owned	ของคุณ ✔
+Furniture.AtStore	ที่ร้าน
+Furniture.Bought	เฟอร์นิเจอร์ใหม่: {item}! ไปตกแต่งบ้านกัน
+Furniture.Comfort	ความสบาย: {comfort} พักผ่อนที่บ้านเพื่อรับ +{percent}% Mog {minutes} นาที
+Rest.Rested	พักเต็มที่แล้ว! +{percent}% Mog {minutes} นาทีหลังออกจากบ้าน
+Rest.Badge	สดชื่น +{percent}% Mog {time}
+Rest.BadgeHome	พักผ่อนที่บ้าน: +{percent}% Mog
+Style.Drip	Drip ของคุณ: +{percent}% เมื่อสู้บอส
+Slot.Sofa	โซฟา
+Slot.Tv	ทีวี
+Slot.Bed	เตียง
+Slot.Rug	พรม
+Slot.Poster	ผนัง
+Slot.Plant	ต้นไม้
+Slot.Lamp	โคมไฟ
+Slot.Trophy	ชั้นวางถ้วยรางวัล
+Furniture.SaggyCouch	โซฟายุบ
+Furniture.BenchSofa	โซฟาเบนช์เพรส
+Furniture.LeopardSofa	โซฟาลายเสือดาว
+Furniture.ThroneSofa	บัลลังก์ทองคำ
+Furniture.TubeTv	ทีวีจอตู้เก่า
+Furniture.GiantScreen	จอยักษ์
+Furniture.Mattress	ฟูกบนพื้น
+Furniture.RaceCarBed	เตียงรถแข่ง
+Furniture.PizzaRug	พรมพิซซ่า
+Furniture.ZebraRug	พรมลายม้าลาย
+Furniture.GoldRug	พรมราชา
+Furniture.FlexPoster	โปสเตอร์เฟล็กซ์
+Furniture.SunsetPoster	โปสเตอร์พระอาทิตย์ตก
+Furniture.NeonDumbbell	ป้ายนีออนดัมเบล
+Furniture.Cactus	กระบองเพชรจิ๋ว
+Furniture.ShakerPlant	ต้นไม้เชคเกอร์โปรตีน
+Furniture.LavaLamp	โคมไฟลาวา
+Furniture.DumbbellLamp	โคมไฟดัมเบล
+Furniture.BronzeCup	ถ้วยรางวัลเข้าร่วม
+Furniture.GoldenDumbbell	ดัมเบลทองคำ
+Furniture.BicepStatue	รูปปั้นครึ่งตัว Mogger หินอ่อน
+Style.Banana	ทรงผมกล้วยยักษ์
+Style.Mullet	ทรงมัลเล็ตสายงาน
+Style.Mohawk	ทรงโมฮอว์กสีชมพู
+Style.ShinyBald	หัวล้านเงาวับ
+Style.Pompadour	ทรงปอมปาดัวร์สูงหนึ่งเมตร
+Style.Curly	ผมหยิกยุ่ง
+Style.LongHair	ผมยาว
+Style.Bun	มวยผมบนหัว
+Style.Bob	ทรงบ็อบ
+Style.LumberBeard	เคราคนตัดไม้
+Style.Goatee	เคราแพะตัวร้าย
+Style.Handlebar	หนวดแฮนด์จักรยาน
+Style.ChinStrap	เคราแห่งโชคชะตา
+Style.FluoShorts	กางเกงขาสั้นยิมนีออน
+Style.VelvetJoggers	กางเกงจ็อกเกอร์กำมะหยี่
+Style.LeatherPants	กางเกงหนังเสียงเอี๊ยด
+Style.FrownBrows	คิ้วน่าเกรงขาม
+Style.SparkleSmile	รอยยิ้มแสบตา
+Style.MegaJaw	กรามเมกะ
+Style.TightTank	เสื้อกล้ามคับเกิน
+Style.MogTank	เสื้อกล้าม Mog สีดำ
+Style.Hawaiian	เสื้อฮาวาย
+Style.TrackJacket	แจ็กเก็ตวอร์มเรโทร
+Style.BoxerRobe	เสื้อคลุมนักมวย
+Style.Headband	ผ้าคาดหัวซับเหงื่อ
+Style.Sweatbands	ผ้ารัดข้อมือ
+Style.DumbbellShades	แว่นกันแดดดัมเบล
+Style.ShakerBackpack	กระเป๋าเป้เชคเกอร์โปรตีน
+Style.GoldChain	สร้อยทองยักษ์
+Style.PajamaTop	ชุดนอนนำโชคของเควิน
+Style.BronzeMedal	เหรียญทองแดงผิวแทน
+Style.CoachWhistle	นกหวีดเทอร์โบ
+Style.ReindeerAntlers	เขากวางเรนเดียร์และจมูกแดง
+Style.SantaSuitTop	แจ็กเก็ต Swole Santa
+Style.SantaSuitBottom	กางเกง Swole Santa
+Style.TinySocks	ถุงเท้ายักษ์ของ Mr. No-Legs
+Style.RoyalFan	พัดแห่งราชา
+Style.CosmicEmperorTop	เสื้อ Cosmic Emperor
+Style.CosmicEmperorBottom	กางเกง Cosmic Emperor
+Style.GoldenTitanTop	เสื้อ Golden Titan
+Style.GoldenTitanBottom	กางเกง Golden Titan
+Style.NeonPhantomTop	เสื้อ Neon Phantom
+Style.NeonPhantomBottom	กางเกง Neon Phantom
+Style.GymDragonTop	เสื้อ Gym Dragon
+Style.GymDragonBottom	กางเกง Gym Dragon
+Style.EternalSunTop	เสื้อ Eternal Sun
+Style.EternalSunBottom	กางเกง Eternal Sun
+Style.MechaMoggerTop	เสื้อ Mecha-Mogger
+Style.MechaMoggerBottom	กางเกง Mecha-Mogger
+Style.MarbleStatueTop	เสื้อ Marble Statue
+Style.MarbleStatueBottom	กางเกง Marble Statue
+Style.InfernalDemonTop	เสื้อ Infernal Demon
+Style.InfernalDemonBottom	กางเกง Infernal Demon
+Style.PaperCrownTop	เสื้อมงกุฎกระดาษ
+Style.PaperCrownBottom	กางเกงมงกุฎกระดาษ
+Boss.Brayan	ไบรอันผิวแทน
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	ราชาแห่งซอย
+Boss.PumpGod	เทพแห่งพัมพ์
+Boss.ElfChief	กระดิ่ง หัวหน้าเอลฟ์
+Boss.Reindeer	Antlerzilla กวางเรนเดียร์กล้ามโต
+Season.Welcome.Christmas	ยินดีต้อนรับสู่ SWOLE POLE! บอสเทศกาลสามตัวรอคุณอยู่
+Season.Closed.Christmas	SWOLE POLE ถูกหิมะปกคลุม เปิดในอีก {time}!
+Season.Reward.ElfChief	ปลดล็อกบ้านคริสต์มาส! หิมะ ไฟประดับ และต้นไม้ที่บ้านของคุณ
+Season.Reward.Reindeer	ปลดล็อกเขากวางเรนเดียร์และจมูกแดงแล้ว!
+Season.Reward.Santa	ปลดล็อกชุดซานต้าแล้ว!
+Santa.You	คุณ
+Santa.Intro	Swole Santa กระโดดลงลานน้ำแข็ง! หลบการโจมตีของเขา!
+Santa.BellHint	แตะระฆังทองคำเพื่อทำดาเมจซานต้า!
+Santa.Goal	🔔 แตะระฆังทองคำเพื่อทำดาเมจซานต้า!
+Santa.BellNew	ระฆังทองคำ! วิ่งไปแตะเลย!
+Santa.BellTag	⬇ แตะ! ⬇
+Santa.Round	ยก {round}/{rounds}
+Santa.Enraged	ซานต้าเริ่มโกรธแล้ว! โจมตีเร็วขึ้น!
+Santa.Dizzy	ซานต้ามึนงง: คว้าระฆังเลย!
+Santa.Ding	กริ๊ง!
+Santa.FinaleTitle	ยกเลื่อน!
+Santa.FinaleCall	ซานต้าหมดแรงแล้ว! ยกเลื่อนของเขาเลย!
+Santa.FinaleRetry	อีก! สูงขึ้น!
+Santa.FinaleFall	เลื่อนตกแล้ว! ลองใหม่ เร็วขึ้น!
+Santa.Win	ยกซานต้าได้แล้ว! คุณอยู่ในรายชื่อคนแข็งแรง!
+Santa.Lose	ยกนี้ซานต้าชนะ! โฮ่ โฮ่ โฮ่!
+Boss.ReadyRink	การต่อสู้อยู่ที่ลานน้ำแข็ง ถ้าแพ้ คุณจะเสีย {cash} Cash และ {mog} Mog
+Boss.Practice	การต่อสู้ทดสอบ (Studio): ไม่มีอะไรเสีย ไม่มีอะไรได้
+Boss.RinkBusy	มีคนกำลังสู้กับ Swole Santa ที่ลานอยู่ ไปดูกัน!
+Minigame.Hint.SleighLift	กดค้างทั้งสองฝั่งเพื่อยก! ปล่อยฝั่งที่สูงกว่าเพื่อให้เลื่อนตรง!
+Minigame.Twist.SleighLift.Kick	ซานต้าเตะ! รีบปรับสมดุล!
+SleighLift.HoldBoth	กดค้างทั้งสองฝั่งเพื่อยก!
+SleighLift.Lifting	ขึ้นแล้ว! รักษาให้ตรง!
+SleighLift.LetGoLeft	ซ้ายสูงเกินไป: ปล่อยฝั่งซ้าย!
+SleighLift.LetGoRight	ขวาสูงเกินไป: ปล่อยฝั่งขวา!
+SleighLift.LetGo	ปล่อย!
+Creator.Title	สร้างตัวละคร
+Creator.EditTitle	เปลี่ยนลุค
+Creator.MirrorHint	คุณเปลี่ยนทั้งหมดนี้ได้ภายหลัง ฟรี ที่กระจกในบ้านของคุณ
+Creator.Tab.Body	ร่างกาย
+Creator.Tab.Skin	ผิว
+Creator.Tab.Eyes	ดวงตา
+Creator.Tab.Outfit	ชุด
+Creator.Tab.Name	ชื่อ
+Creator.Gender.M	ชาย
+Creator.Gender.F	หญิง
+Creator.BodyHint	ทุกคนเริ่มจากผอมเหมือนเส้นบะหมี่ ยิมจัดการที่เหลือเอง
+Creator.SkinTone	สีผิว
+Creator.FunColors	สีสนุก ๆ
+Creator.HairStyle	ทรงผม
+Creator.HairColor	สีผม
+Creator.BaseHair	คลาสสิก
+Creator.MoreHair	ทรงผมเพิ่มเติมที่ร้านตัดผม!
+Creator.EyeColor	สีตา
+Creator.Expression.Confident	มั่นใจ
+Creator.Expression.Nervous	ประหม่า
+Creator.Expression.Determined	มุ่งมั่น
+Creator.TopColor	สีเสื้อ
+Creator.ShortsColor	สีกางเกงขาสั้น
+Creator.NickTitle	ฉายา
+Creator.NamePreview	ทุกคนจะเรียกคุณว่า:
+Creator.Random	สุ่ม
+Creator.Future	ดูตัวฉันในอนาคต
+Creator.Now	กลับสู่ปัจจุบัน
+Creator.FutureCaption	คุณในฐานะ GOD MOGGER... สักวันหนึ่ง
+Creator.Save	บันทึก
+Creator.Cancel	ยกเลิก
+Creator.Saved	ดูดีมาก!
+Mirror.Prompt	เปลี่ยนลุค
+Mirror.NotYours	นั่นไม่ใช่กระจกของนายนะ บรอ
+Nick.Title.TheWall	กำแพง
+Nick.Title.NoDaysOff	ไม่มีวันหยุด
+Nick.Title.LegDay	วันเล่นขา
+Nick.Title.MirrorSelfie	เซลฟี่หน้ากระจก
+Nick.Title.PreWorkout	พรีเวิร์กเอาต์
+Nick.Title.BeastMode	โหมดสัตว์ร้าย
+Nick.Title.SixPack	ซิกซ์แพ็ก
+Nick.Title.ThePump	พัมพ์
+Nick.Title.TankTop	เสื้อกล้าม
+Nick.Title.TheFlex	เฟล็กซ์
+Nick.Title.RepCounter	ตัวนับครั้ง
+Nick.Title.IronLung	ปอดเหล็ก
+Nick.Title.Noodle	เส้นบะหมี่
+Nick.Title.WeeklyWarrior	นักรบรายสัปดาห์
+Nick.Title.NeverSkips	ไม่เคยขาด
+Nick.Title.CalendarCrusher	ผู้ทำลายปฏิทิน
+Nick.Title.WristWrecker	ผู้หักข้อมือ
+Nick.Title.IronGrip	มือเหล็ก
+Nick.Title.Unmoggable	Mog ไม่ได้
+Creator.RewardTitles	ฉายาพิเศษ
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 x{count} ถ้วยรายสัปดาห์)
+Creator.TitleNeedsWins	🔒 {title} (ชนะดวล {count} ครั้ง)
+Creator.TitleNeedsGod	🔒 {title} (เอาชนะเทพแห่งพัมพ์)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise}: ความเชี่ยวชาญ {rank})
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (ทุกเครื่องถึงระดับตำนาน)
+Nick.Title.MasteryCurl5	ผู้รู้แห่งเคิร์ล
+Nick.Title.MasteryCurl10	เจ้าแห่งแตง
+Nick.Title.MasteryPushUp5	นักต่อยพื้น
+Nick.Title.MasteryPushUp10	ผู้ดันโลก
+Nick.Title.MasteryBenchPress5	บารอนแห่งเบนช์
+Nick.Title.MasteryBenchPress10	จักรพรรดิแห่งเบนช์
+Nick.Title.MasterySquat5	นักปราชญ์สควอต
+Nick.Title.MasterySquat10	ไททันต้นขา
+Nick.Title.MasteryPullUp5	ผู้ห้อยบาร์
+Nick.Title.MasteryPullUp10	จอมรังแกแรงโน้มถ่วง
+Nick.Title.MasteryJumpRope5	พ่อมดเชือก
+Nick.Title.MasteryJumpRope10	เจ้าแห่งการกระโดด
+Nick.Title.MasteryMachine	จักรกลความเชี่ยวชาญ
+Title.Unlocked	ปลดล็อกฉายาใหม่: {title}! เลือกได้ที่กระจกในบ้าน
+Nick.Title.GhostLifter	นักยกผี
+Nick.Title.StatueBeliever	ผู้ศรัทธารูปปั้น
+Nick.Title.SewerGains	กล้ามจากท่อระบายน้ำ
+Nick.Title.NeverForget	อย่าลืม
+Secret.Found	พบความลับ
+Secret.FoundTitle	ปลดล็อกฉายาลับ: {title}
+Secret.Progress	ความลับที่พบ: {found}/{total}
+Secret.GhostLifter.Action	ยก
+Secret.GhostLifter.Line	บู้ว... ท่าสวยดี
+Secret.SewerGains.Action	เคาะประตู
+Secret.SewerGains.Line	อย่าข้ามวันหนู!
+Secret.NeverForget.Line	อย่าลืมว่าตัวเองมาจากไหน บรอ!
+Store.Title	ร้าน Robux
+Store.MogTitle	แพ็ก Mog: เข้าใกล้บอสถัดไป
+Store.CashTitle	หีบ Cash: แต่งตัวให้ปัง
+Store.BoostTitle	บูสต์ Mog: ทุกครั้งที่ยกนับสองเท่า
+Store.TabMog	Mog
+Store.CashPack1	หีบเล็ก
+Store.CashPack2	หีบใหญ่
+Store.CashPack3	หีบทองคำ
+Store.MogPack1	พัมพ์ไว
+Store.MogPack2	พัมพ์ใหญ่
+Store.MogPack3	พัมพ์ขนาดบอส
+Store.BoostTime	สำหรับเวลาเล่น {minutes} นาที
+Store.BoostNote	ตัวจับเวลานับเฉพาะตอนที่คุณเล่น ซื้อซ้ำเพื่อเพิ่มเวลา
+Store.BoostActive	x{multiplier} Mog ทำงานอยู่: เหลือ {time}
+Store.BoostGot	x{multiplier} Mog อีก {minutes} นาที! ขอบคุณที่สนับสนุน!
+Store.OutfitPerks	ออร่าและเอฟเฟกต์เฉพาะที่ทุกคนเห็น Drip สูงสุดและ +{bonus}% เมื่อสู้บอส
+Store.Owned	ของคุณ
+Store.Wearing	สวมอยู่
+Store.NotOnSale	ยังไม่วางขาย
+Display.View	ดู
+Store.MogGot	+{amount} Mog! ขอบคุณที่สนับสนุน!
+Store.CashGot	+{amount} Cash! ขอบคุณที่สนับสนุน!
+Store.BossWin	{boss} แข็งแกร่งเกินไป? ชนะเลยตอนนี้แล้วไปขั้นถัดไป!
+Store.NoThanks	ไม่ ขอบคุณ
+Store.BestValue	คุ้มที่สุด
+Store.Celebrate.Cash	+{amount} CASH!
+Store.Celebrate.Mog	+{amount} MOG!
+Store.Celebrate.Boost	x{multiplier} MOG!
+Store.Celebrate.BoostTime	ทุกครั้งที่ยกนับสองเท่าตลอด {minutes} นาทีที่เล่น!
+Store.Celebrate.Thanks	ขอบคุณที่สนับสนุน ตำนาน!
+Boss.VictoryBought	คุณข้าม {boss} แล้ว!
+Tour.Clothes.Title	ยินดีต้อนรับสู่ร้านเสื้อผ้า!
+Tour.Clothes.Line	ชุดใหม่ กล้ามใหม่ เชื่อฉันสิ บรอ
+Tour.Clothes.Mirror	ลองชุดที่กระจก
+Tour.Barber.Title	ยินดีต้อนรับสู่ร้านตัดผม!
+Tour.Barber.Line	นั่งลงสิ บรอ ผมของนายข้ามวันเล่นขาอยู่นะ
+Tour.Barber.Mirror	ทรงผม เครา และใบหน้า: เลือกกระจก
+Tour.Furniture.Title	ยินดีต้อนรับสู่ร้านเฟอร์นิเจอร์!
+Tour.Furniture.Line	บ้านสบายทำให้บรอได้พัก บรอที่ได้พักจะโต!
+Tour.Furniture.FurnitureShop	ซื้อเฟอร์นิเจอร์ที่เคาน์เตอร์ แล้วไปตกแต่งบ้าน
+Tour.Grocery.Title	ยินดีต้อนรับสู่ร้านขายของชำ!
+Tour.Grocery.Line	ของว่างของฉันแรงมากจนกล้ามของคุณจะขอบคุณ
+Tour.Grocery.BoostShop	ของว่างเพิ่ม Mog ที่ได้รับเป็นเวลาไม่กี่นาที
+Duel.Prompt	งัดข้อ
+Duel.InviteFrom	{name} ท้างัดข้อคุณ! คนแพ้เสีย {percent}% ของ Mog ตัวเอง
+Duel.Accept	มาเลย!
+Duel.Decline	ไม่ใช่ตอนนี้
+Duel.InviteSent	ส่งคำท้างัดข้อไปหา {name} แล้ว! คนแพ้เสีย {percent}% ของ Mog ตัวเอง
+Duel.NoAnswer	{name} ไม่ตอบ ไว้คราวหน้านะ!
+Duel.Declined	{name} ยังไม่อยากงัดข้อตอนนี้
+Duel.Blocked	{name} เพิ่งปฏิเสธไป ให้เขาพักก่อน!
+Duel.Busy	{name} กำลังยุ่งอยู่
+Duel.NotReady	{name} ยังวอร์มอัปอยู่ ต้องเล่นบทสอนให้จบก่อน!
+Duel.InvitesOff	{name} ปิดรับคำเชิญดวลไว้
+Duel.TooFar	เข้าใกล้ {name} เพื่อท้าดวล!
+Duel.Cooldown	หายใจก่อนส่งคำเชิญอีกครั้ง!
+Duel.NoRoom	ที่นี่ไม่มีที่วางโต๊ะงัดข้อ หาที่เรียบและว่าง!
+Duel.BotName	หุ่นยิม
+Duel.Tagline	เกจเดียวกัน จังหวะเดียวกัน วัดฝีมือล้วน ๆ!
+Duel.Go	ดัน!
+Duel.RoundTitle	ยก {round} / {rounds}: กดแขนของ {name} ลง!
+Duel.FinalRound	ยกสุดท้าย!
+Duel.RoundFaster	เข็มเร็วขึ้น โซนเล็กลง!
+Duel.RoundLost	แพ้ยกนี้!
+Duel.RoundDraw	เสมอ!
+Duel.Knockout	แขนแนบโต๊ะ!
+Duel.Result.Won	คุณชนะ {name}!
+Duel.Result.Lost	{name} ชนะคุณ!
+Duel.Result.Draw	เสมอกับ {name}!
+Duel.Forfeit	คุณออกจากการดวล
+Duel.Cancelled	ยกเลิกการดวล
+Duel.Score	ยก: {wins} - {theirWins}
+Duel.RewardMog	+{mog} Mog จากการชนะ!
+Duel.LostMog	-{mog} Mog ฝึกแล้วกลับมาแก้แค้น!
+Duel.Capped	เพื่อเกียรติยศเท่านั้น: ไม่มีรางวัลหลังดวล {count} ครั้งต่อวันกับผู้เล่นคนเดิม
+Duel.NotValid	ไม่มีรางวัล: ต้องดันดี ๆ อย่างน้อย {hits} ครั้งถึงจะนับ
+Duel.TotalWins	ดวลที่ชนะ: {wins}
+Settings.Duels	คำเชิญดวล
+Settings.Duels.Hint	ให้ผู้เล่นคนอื่นท้างัดข้อคุณได้
+Settings.XmasHouse	บ้านคริสต์มาส
+Settings.XmasHouse.Hint	หิมะ ไฟประดับ ต้นไม้ และตุ๊กตาหิมะที่บ้านของคุณ
+Daily.Tab.Today	วันนี้
+Daily.Tab.Week	สัปดาห์นี้
+Daily.Headline	☀️ วันนี้ ☀️
+Daily.UpTo	สูงสุด 💵 {cash} CASH วันนี้!
+Daily.ResetsIn	ภารกิจใหม่ในอีก {time}
+Daily.Quest.Series	ทำเซตฝึกให้ครบ {target} เซต
+Daily.Quest.PerfectReps	ยกเพอร์เฟกต์ {target} ครั้ง
+Daily.Quest.SeriesAt	ทำ {exercise} ให้ครบ {target} เซต
+Daily.Quest.MogEarned	ได้ {target} Mog จากการฝึก
+Daily.Quest.Helps	ช่วยชาวเมือง {target} คน
+Daily.Quest.FlawlessHelp	ช่วยชาวเมืองโดยไม่พลาดเลย
+Daily.Quest.CityEvent	เข้าร่วมกิจกรรมในเมือง
+Daily.Quest.GradeA	ได้เกรด A หรือ S ใน {target} เซต
+Daily.Quest.OnFire	ลุกเป็นไฟ (คอมโบสูงสุด) ในหนึ่งเซต
+Daily.Quest.MasteryXp	ได้ XP ความเชี่ยวชาญ {target}
+Daily.Short.Series	เซตฝึก
+Daily.Short.PerfectReps	ยกเพอร์เฟกต์
+Daily.Short.SeriesAt	เซตบนเครื่อง
+Daily.Short.MogEarned	Mog ที่ได้
+Daily.Short.Helps	ช่วยชาวเมือง
+Daily.Short.FlawlessHelp	ช่วยแบบไร้ที่ติ
+Daily.Short.CityEvent	กิจกรรมในเมือง
+Daily.Short.GradeA	เกรดสูงสุด
+Daily.Short.OnFire	ลุกเป็นไฟ
+Daily.Short.MasteryXp	XP ความเชี่ยวชาญ
+Daily.QuestDone	ภารกิจรายวันสำเร็จ: {quest}! รับได้ที่รางวัล
+Daily.Bonus	ทำครบทั้ง 3: {boost} x{count} ฟรี
+Daily.BonusClaim	รับ
+Daily.Carried	เพิ่มรางวัลภารกิจเมื่อวานที่ยังไม่ได้รับแล้ว: +{cash} Cash!
+Daily.CarriedBoost	ของว่างเมื่อวานที่ยังไม่ได้รับเข้าคลังของคุณแล้ว!
+Calendar.Title	📅 ปฏิทินยิม
+Calendar.Header	{filled}/{total} ช่อง · รอบ {cycle}
+Calendar.Hint	เล่น {minutes} นาทีในวันไหนก็ได้เพื่อเติมช่องถัดไป การขาดไปบางวันไม่รีเซ็ตอะไรเลย!
+Calendar.Today	ช่องของวันนี้เต็มแล้ว! กลับมาวันอื่นเพื่อเติมช่องถัดไป
+Calendar.Claim	รับ {count}
+Calendar.ClaimOne	รับ!
+Calendar.Wait	เล่น {minutes} นาที
+Calendar.Done	แล้วเจอกัน ✔
+Calendar.DayReady	📅 ช่องปฏิทินที่ {day} พร้อมแล้ว! รับได้ที่รางวัล
+Calendar.Played	วันที่เล่น: {days}
+Reward.Cash	+{cash} CASH!
+Reward.Style	ใหม่: {item}!
+Reward.FromQuest	ภารกิจรายวันสำเร็จ!
+Reward.FromBonus	ทำภารกิจรายวันครบแล้ว! อยู่ในคลังของว่างของคุณ
+Reward.FromCalendar	ช่องปฏิทินที่ {day}
+Reward.FromCalendarMany	ปฏิทิน {count} ช่อง!
+Reward.StyleTip	สวมใส่ในสไตล์!
+Style.LoyalStreak	หางแสงผู้ภักดี
+Style.DevotionGlow	ประกายแห่งความทุ่มเท
+Style.CalendarConfetti	คอนเฟตตีปฏิทิน
+Style.LoyalCrown	มงกุฎผู้ภักดี
+Shop.Reward.Calendar7	ช่องปฏิทินที่ 7
+Shop.Reward.Calendar14	ช่องปฏิทินที่ 14
+Shop.Reward.Calendar21	ช่องปฏิทินที่ 21
+Shop.Reward.Calendar30	ช่องปฏิทินที่ 30
+Nick.Title.Calendar30	นักยกผู้ภักดี
+Nick.Title.Calendar60	ขาประจำเหล็ก
+Nick.Title.Calendar100	เฟอร์นิเจอร์ยิม
+Creator.TitleNeeds.Calendar30	🔒 {title} (เล่น 30 วัน)
+Creator.TitleNeeds.Calendar60	🔒 {title} (เล่น 60 วัน)
+Creator.TitleNeeds.Calendar100	🔒 {title} (เล่น 100 วัน)
+Weekly.Headline	🔥 สัปดาห์นี้ 🔥
+Weekly.UpTo	สูงสุด 💵 {cash} CASH!!
+Weekly.Go	ลุยเลย! ➜
+Weekly.ResetsIn	ความท้าทายใหม่ในอีก {time}
+Weekly.Claim	รับ +{cash}
+Weekly.Claimed	รับแล้ว ✔
+Weekly.ClaimedCash	รางวัลความท้าทายรายสัปดาห์: +{cash} Cash!
+Weekly.Bonus	ทำครบทั้ง 3: 🏆 ถ้วยรายสัปดาห์ + {cash} Cash
+Weekly.BonusClaim	รับถ้วย
+Weekly.Trophy	🏆 ได้ถ้วยรายสัปดาห์! +{cash} Cash ถ้วย: {count}
+Weekly.TrophyLate	🏆 ถ้วยของสัปดาห์ที่แล้วเป็นของคุณ! ถ้วย: {count}
+Weekly.ChallengeDone	ความท้าทายรายสัปดาห์สำเร็จ: {challenge}! รับได้ตอนเข้าเกมครั้งหน้า
+Weekly.Carried	รางวัลที่คุณยังไม่ได้รับเมื่อสัปดาห์ที่แล้ว: +{cash} Cash!
+Weekly.DayStamped	หีบรายสัปดาห์: ติ๊กวันแล้ว! ({count}/7)
+Weekly.ChestHint	เล่น {minutes} นาทีต่อวันเพื่อติ๊กช่อง วันที่ติ๊กแล้ว: {days}/7
+Weekly.ChestToday	วันนี้ติ๊กแล้ว! วันที่ติ๊กแล้ว: {days}/7
+Weekly.ChestOpen	เปิด +{cash}
+Weekly.ChestSunday	เปิดวันอาทิตย์
+Weekly.ChestOpened	เปิดแล้ว ✔
+Weekly.ChestBurst	+{cash} Cash!
+Weekly.ChestReward	หีบรายสัปดาห์: +{cash} Cash จากการสร้างกล้าม {days} วัน!
+Weekly.Footer	🏆 {trophies}   ดวล: ชนะ {wins} แพ้ {losses} เสมอ {draws}
+Weekly.Challenge.GradeS	ได้เกรด S ใน {target} เซต
+Weekly.Challenge.FlawlessHelps	ช่วยชาวเมือง {target} คนโดยไม่พลาด
+Weekly.Challenge.CityEvents	เข้าร่วมกิจกรรมในเมือง {target} ครั้ง
+Weekly.Challenge.Duels	ดวลงัดข้อ {target} ครั้ง
+Weekly.Challenge.DuelWins	ชนะดวลงัดข้อ {target} ครั้ง
+Weekly.Challenge.MogOffs	ชนะ Mog-off กับบอส {target} ครั้ง
+Weekly.Challenge.Spots	สปอตผู้เล่นอื่น {target} ครั้ง
+Weekly.Short.GradeS	เกรด S
+Weekly.Short.Helps	มือที่ช่วยเหลือ
+Weekly.Short.FlawlessHelps	ผู้ช่วยไร้ที่ติ
+Weekly.Short.CityEvents	กิจกรรมในเมือง
+Weekly.Short.Duels	งัดข้อ
+Weekly.Short.DuelWins	ชนะงัดข้อ
+Weekly.Short.MogOffs	Mog-off กับบอส
+Weekly.Short.Spots	ผู้สปอต
+Ascension.PanelTitle	✦ ASCENSION {level} ✦
+Ascension.Announce	✨ {name} ถึง ASCENSION {level} แล้ว!
+Ascension.Rule.1	ตอนนี้เสาถล่มระหว่างวอร์มอัป!
+Ascension.Rule.2	สายฟ้าห้าลูกแทนที่จะเป็นสาม!
+Ascension.Rule.3	วงแหวนพลังมาในยกที่ 2!
+Ascension.Rule.4	บางครั้งเขาต่อสองท่าโจมตีโดยไม่หยุดหายใจ!
+Ascension.Rule.5	กระเบื้องโมเสกระเบิดในยกที่ 3!
+Ascension.Rule.6	เหลือวงปลอดภัยแค่ 2 วงในพายุ!
+Ascension.Rule.7	รถม้าเชคบุกเข้ามาในวอร์มอัป!
+Ascension.Rule.8	วงศักดิ์สิทธิ์ปรากฏน้อยลงมาก!
+Ascension.Rule.9	หอกเร็วขึ้นและคอมโบมากขึ้น!
+Ascension.Rule.10	ซูเพล็กซ์สุดท้ายเร็วขึ้น!
+Ascension.Harder	เทพแห่งพัมพ์มีพลังชีวิต +{hp}% และตีแรงขึ้น {damage}%
+Ascension.Open	✦ ASCENSION {level} เปิดแล้ว! กฎใหม่: {rule}
+Ascension.NoLoss	ถ้าแพ้ คุณยังเก็บ Mog ไว้ได้ทั้งหมด
+Ascension.Loss	ถ้าแพ้ คุณจะเสีย {mog} Mog
+Ascension.Locked	✦ ถัดไป: ASCENSION {level} ที่ {required} Mog (คุณมี {mog})
+Ascension.Max	✦ คุณถึง ASCENSION สุดท้ายแล้ว คุณอยู่เหนือเหล่าเทพ!
+Ascension.Fight	Ascend!
+Ascension.FightIntro	ASCENSION {level}! {rule}
+Ascension.Watching	{name} กำลังพยายาม ASCENSION {level}!
+Ascension.VictoryWatch	{name} ถึง ASCENSION {level} แล้ว!
+Ascension.Victory	ASCENSION {level}!
+Ascension.VictoryTitle	ฉายาใหม่: {title}
+Ascension.RewardAura	ออร่า Ascension ของคุณแรงขึ้น!
+Ascension.RewardBody	ร่างกายคุณใหญ่ขึ้น: +{percent}% ขนาด!
+Ascension.RewardNext	ถัดไป: ASCENSION {level} ที่ {mog} Mog
+Ascension.RewardMax	ถึง ASCENSION สุดท้ายแล้ว ระดับตำนาน!
+Club.Title	คลับยิม
+Club.Subtitle	รวมทีมกับเหล่าบรอแล้วพัมพ์ด้วยกัน ในทุกเซิร์ฟเวอร์!
+Club.SubtitleIn	ทุกครั้งที่สมาชิกทุกคนยก จะเติมหีบของคลับ!
+Club.CreateHeader	สร้างคลับของคุณ
+Club.NamePlaceholder	ชื่อคลับ
+Club.IconLabel	ตราสัญลักษณ์
+Club.ColorLabel	สี
+Club.CreateButton	สร้าง ({cost} Cash)
+Club.CreateLocked	ไปให้ถึง {stage} เพื่อสร้างคลับ คุณยังเข้าร่วมคลับได้อยู่!
+Club.JoinHeader	เข้าร่วมคลับ
+Club.JoinButton	เข้าร่วม
+Club.JoinHint	ขอโค้ดคลับจากสมาชิก
+Club.Members	สมาชิก {count}/{max}
+Club.Code	โค้ด: {code}
+Club.CodeHint	ให้โค้ดนี้กับเพื่อนเพื่อเข้าร่วมจากเซิร์ฟเวอร์ไหนก็ได้
+Club.WeekHeader	หีบคลับประจำสัปดาห์
+Club.WeekMog	{mog} Mog สัปดาห์นี้
+Club.Tier	หีบระดับ {tier}
+Club.TierNeed	คลับทำได้ {mog} Mog
+Club.Claim	รับ {cash} Cash
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	รับแล้ว ✓
+Club.ResetsIn	หีบใหม่ในอีก {time}
+Club.MembersHeader	สมาชิก
+Club.Leader	👑 หัวหน้า
+Club.Online	● อยู่ที่นี่
+Club.Offline	ไม่อยู่
+Club.InviteHeader	ชวนผู้เล่นจากเซิร์ฟเวอร์นี้
+Club.InviteNone	ผู้เล่นทุกคนที่นี่มีคลับแล้ว
+Club.FullHint	คลับของคุณเต็มแล้ว!
+Club.InviteSentShort	ส่งแล้ว!
+Club.RankHeader	คลับยอดนิยมประจำสัปดาห์
+Club.RankEmpty	ยังไม่มีคลับไหนพัมพ์สัปดาห์นี้ เป็นคลับแรกสิ!
+Club.RankMog	{mog} Mog
+Club.Bonus	สมาชิกคลับในเซิร์ฟเวอร์ของคุณนับเป็นเพื่อนสำหรับโบนัสทีม
+Club.Leave	ออกจากคลับ
+Club.LeaveConfirm	แตะอีกครั้งเพื่อออก
+Club.InviteTitle	{from} ชวนคุณ!
+Club.InviteBody	เข้าร่วมคลับ {name} (สมาชิก {members}/{max})?
+Club.Accept	เข้าร่วม!
+Club.Error	บริการคลับไม่ว่าง ลองใหม่อีกสักครู่!
+Club.AlreadyIn	คุณอยู่ในคลับแล้ว
+Club.StageLocked	คุณต้องมีขั้นที่สูงกว่านี้เพื่อสร้างคลับ
+Club.NotEnoughCash	คุณต้องมี {cost} Cash เพื่อสร้างคลับ!
+Club.NameLength	ชื่อคลับต้องมี {min} ถึง {max} ตัวอักษร
+Club.Wait	ใจเย็น บรอ! รอสักไม่กี่วินาที
+Club.NameRejected	ไม่อนุญาตชื่อนี้ เลือกชื่ออื่น!
+Club.Created	สร้างคลับ {name} แล้ว! โค้ด: {code}
+Club.CodeUnknown	ไม่มีคลับที่ใช้โค้ดนี้
+Club.Full	คลับนี้เต็มแล้ว (สมาชิก {max})
+Club.Joined	ยินดีต้อนรับสู่ {name}!
+Club.MemberJoined	{name} เข้าร่วมคลับแล้ว!
+Club.Left	คุณออกจาก {name} แล้ว
+Club.MemberLeft	{name} ออกจากคลับแล้ว
+Club.NewOwner	ตอนนี้คุณเป็นหัวหน้าคลับแล้ว!
+Club.Removed	คุณไม่ได้อยู่ในคลับของคุณแล้ว
+Club.InviteSent	ส่งคำเชิญไปหา {name} แล้ว!
+Club.InviteDeclined	{name} ปฏิเสธคำเชิญ
+Objective.Short.Ascend	Ascend: สู้กับเทพแห่งพัมพ์
+Objective.Ascend	คุณมี Mog พอสำหรับ ASCENSION {level} แล้ว! รีแมตช์เทพแห่งพัมพ์ที่โคลอสเซียม
+Objective.Short.AscendTrain	ไปให้ถึง {mog} Mog: Ascension {level}
+Objective.AscendTrain	ฝึกให้ถึง {mog} Mog เพื่อปลดล็อก ASCENSION {level} แล้วเอาชนะเทพแห่งพัมพ์อีกครั้ง
+Objective.Short.AscendMax	เหนือเหล่าเทพ ✦10
+Objective.AscendMax	คุณถึง ASCENSION สุดท้ายแล้ว! รีแมตช์เทพแห่งพัมพ์เพื่อเกียรติยศ หรือช่วยเพื่อนไต่ขึ้นมา
+Nick.Title.Ascension1	ผู้ Ascend
+Nick.Title.Ascension2	ผู้ยกเมฆ
+Nick.Title.Ascension3	ผู้พัมพ์ท้องฟ้า
+Nick.Title.Ascension4	นักเฟล็กซ์พายุ
+Nick.Title.Ascension5	เบนช์ดวงดาว
+Nick.Title.Ascension6	เคิร์ลดาวหาง
+Nick.Title.Ascension7	บรอเนบิวลา
+Nick.Title.Ascension8	นักสร้างกล้ามกาแล็กซี
+Nick.Title.Ascension9	Mogger คอสมิก
+Nick.Title.Ascension10	เหนือเหล่าเทพ
+Creator.TitleNeeds.Ascension1	🔒 {title} (ถึง ASCENSION 1)
+Creator.TitleNeeds.Ascension2	🔒 {title} (ถึง ASCENSION 2)
+Creator.TitleNeeds.Ascension3	🔒 {title} (ถึง ASCENSION 3)
+Creator.TitleNeeds.Ascension4	🔒 {title} (ถึง ASCENSION 4)
+Creator.TitleNeeds.Ascension5	🔒 {title} (ถึง ASCENSION 5)
+Creator.TitleNeeds.Ascension6	🔒 {title} (ถึง ASCENSION 6)
+Creator.TitleNeeds.Ascension7	🔒 {title} (ถึง ASCENSION 7)
+Creator.TitleNeeds.Ascension8	🔒 {title} (ถึง ASCENSION 8)
+Creator.TitleNeeds.Ascension9	🔒 {title} (ถึง ASCENSION 9)
+Creator.TitleNeeds.Ascension10	🔒 {title} (ถึง ASCENSION 10)
+Loading.Subtitle	กลายเป็น GOD MOGGER 💪🗿
+Loading.Progress	กำลังพัมพ์... {percent}%
+Loading.Ready	มาตัวใหญ่กันเถอะ!
+Loading.Reps	{count} ครั้ง
+Loading.Tip.1	เคล็ดลับ: ทุกท่าฝึกมีมินิเกมของตัวเอง หาท่าที่ชอบที่สุด!
+Loading.Tip.2	เคล็ดลับ: การยกเพอร์เฟกต์ให้ Mog มากกว่าการยกที่ดีเยอะ
+Loading.Tip.3	เคล็ดลับ: ช่วยชาวเมืองเพื่อรับ Cash ไปแต่งตัว
+Loading.Tip.4	เคล็ดลับ: คุณต้องมี Mog พอก่อนจะ mog ชนะบอสได้
+Loading.Tip.5	เคล็ดลับ: พักที่บ้านเพื่อกลับมาพร้อมโบนัสกล้าม
+Loading.Tip.6	เกร็ดน่ารู้: เควินไม่เคยข้ามวันเล่นขา แต่ก็ไม่เคยเล่นเหมือนกัน
+Loading.Tip.7	เกร็ดน่ารู้: รูปปั้นในสวนเป็นโปรตีน 100%
+Loading.Tip.8	เคล็ดลับ: ท้าใครก็ได้งัดข้อ โอกาสยุติธรรมเสมอ
+Loading.Tip.9	เคล็ดลับ: เข้าคลับยิมเพื่อเปิดหีบคลับรายสัปดาห์ด้วยกัน
+Loading.Tip.10	เกร็ดน่ารู้: Swole Santa เบนช์เพรสเลื่อนของตัวเอง

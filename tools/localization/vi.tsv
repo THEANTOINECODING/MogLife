@@ -1,0 +1,1127 @@
+# Traductions (vi) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	Boss tiếp theo: {boss}
+Hud.BossReady	Sẵn sàng đối đầu {boss}!
+Hud.MaxStage	Bạn là GOD MOGGER
+Hud.ComingSoon	Boss tiếp theo: {boss} (sắp ra mắt!)
+Station.Train	Tập luyện
+Station.Steal	Chiếm chỗ ({price} R$)
+Station.Stolen	{name} đã trả tiền để chiếm chỗ của bạn! Bạn vẫn giữ toàn bộ Mog.
+Station.Protected	Bro này còn được bảo vệ {seconds} giây nữa!
+Exercise.Curl	Cuốn tay với dưa hấu
+Exercise.PushUp	Hít đất
+Exercise.BenchPress	Đẩy ngực
+Exercise.PullUp	Kéo xà
+Exercise.JumpRope	Nhảy dây
+Minigame.Perfect	HOÀN HẢO!
+Minigame.Good	TỐT
+Minigame.Miss	TRƯỢT
+Minigame.Streak	{streak} liên tiếp
+Minigame.OnFire	BÙNG CHÁY!
+Minigame.Hint.Alternate	Chạm vào bên có bàn tay phát sáng, theo nhịp!
+Minigame.Hint.Beats	Chạm vào bên của nốt nhạc khi nó chạm vạch!
+Minigame.Hint.Catch	Trượt ngón cái để bắt đồ tạp hóa!
+Minigame.Hint.Combo	Vuốt các mũi tên theo thứ tự, nhanh lên!
+Minigame.Hint.Gauge	Chạm khi kim ở vùng xanh. Vàng = sức mạnh tối đa!
+Minigame.Hint.Hammer	Chạm khi búa ở ngay trên cây đinh!
+Minigame.Hint.HoldRelease	Giữ để đẩy, thả ra trong vùng xanh!
+Minigame.Hint.Lanes	Vuốt trái hoặc phải để vào làn trống!
+Minigame.Hint.Pressure	Chạm khi bàn đạp ở trên để giẫm xuống!
+Minigame.Hint.Reaction	Vuốt theo hướng Kevin chỉ, nhanh nhất có thể!
+Minigame.Hint.Ring	Chạm khi vòng chạm vào vòng tròn!
+Minigame.Hint.Rope	Chạm để nhảy khi dây đến chân bạn!
+Minigame.Hint.Sequence	Xem đường đi của du khách, rồi vẽ lại!
+Minigame.Hint.Spotlight	Trượt kem chống nắng về phía mặt trời!
+Minigame.Hint.Stack	Chạm để thả ghế đúng lên chồng ghế!
+Minigame.Hint.Steer	Trượt trái phải để đi đúng đường!
+Minigame.Hint.Swipe	Vuốt lên khi quả dưa rơi vào tay bạn!
+Minigame.Hint.Tilt	Hạ xuống vạch xanh, rồi thả ra để đứng lên!
+Minigame.Hint.Twist	Chạm vào nắp để xả hơi, rồi vuốt để vặn mở!
+Minigame.Hint.Snowball	Kéo lại, rồi thả ra để bắn trúng chú lùn!
+Minigame.Hint.Antlers	Xoay ngón tay để móc sừng của bạn vào sừng của nó!
+Minigame.Hint.Wobble	Vuốt về phía nắm đấm khi nó đánh tới!
+Minigame.Hint.Trace	Bắt đầu ở chấm xanh và vẽ theo tư thế trước khi hết giờ!
+Minigame.Twist.Swipe.Slow	Ném rùa: bay cao hơn, chờ đã!
+Minigame.Twist.Ring.Double	Vòng đôi: chạm hai lần!
+Minigame.Twist.Ring.Red	Vòng đỏ: đừng chạm!
+Minigame.Twist.HoldRelease.Drift	Giờ vùng xanh di chuyển!
+Minigame.Twist.Tilt.Pause	Squat dừng: giữ trong vùng xanh đến khi vòng tròn đầy!
+Minigame.Twist.Alternate.Both	Hai tay: chạm cả hai bên cùng lúc!
+Minigame.Twist.Alternate.Swing	Nhịp thay đổi, tập trung nhé!
+Minigame.Twist.Rope.Fast	Dây đỏ: nó nhanh lắm!
+Minigame.Twist.Rope.Fake	Cẩn thận, dây chậm lại ở cuối!
+Minigame.Twist.Hold	GIỮ
+Minigame.Twist.Twist.TapFirst	Chạm vào nắp trước để xả hơi!
+Minigame.Twist.Twist.Tight	Nắp cứng đầu: chạm nhiều hơn!
+Minigame.Twist.Tok	CỐC!
+Minigame.Twist.Pssht	XÌÌÌ!
+Minigame.Twist.TapCue	CHẠM!
+Minigame.Twist.TwistCue	VUỐT!
+Minigame.Twist.Pressure.Leak	Lốp xì: trượt là xì hơi!
+Minigame.Twist.Pressure.Big	Xe đạp chở hàng: lốp to, đạp nhiều hơn!
+Minigame.Twist.Pressure.Puff	VÙÙ!
+Minigame.Twist.Hammer.Bent	Đinh cong: đóng hai lần!
+Minigame.Twist.Hammer.Thumb	Đừng đập vào ngón cái của đứa bé!
+Minigame.Twist.Lanes.Double	Hai đợt liên tiếp!
+Minigame.Twist.Catch.Hazard	Đừng bắt giày hay đá!
+Minigame.Twist.Catch.Bounce	Trái cây nảy, theo dõi nó!
+Minigame.Twist.Reaction.Four	Giờ cậu ấy chỉ cả lên và xuống!
+Minigame.Twist.Reaction.Feint	Mũi tên xám: là bẫy đấy, chờ!
+Minigame.Twist.Spotlight.Cloud	Mây che mặt trời, né chúng ra!
+Minigame.Twist.Snowball.Gift	Đừng bắn trúng chú lùn đang mang quà!
+Minigame.Twist.Snowball.Wind	Có gió! Ngắm ngược chiều gió!
+Minigame.Twist.Antlers.Push	Nó đẩy lại! Theo sừng của nó!
+Minigame.Twist.Antlers.Double	Móc đôi: hai góc liên tiếp!
+Minigame.Twist.Beats.Long	Nốt dài: giữ đến hết!
+Minigame.Twist.Wobble.Up	Cú đấm đến cả từ phía trên!
+Minigame.Twist.Wobble.Double	Đấm đôi!
+Minigame.Twist.Trace.Hard	Tư thế khó hơn: tia chớp, bắp tay đôi, ngôi sao!
+Minigame.Twist.Trace.Mirror	Tư thế lật gương và nghiêng, tập trung nhé!
+Minigame.Twist.Combo.Long	Giờ có năm mũi tên!
+Minigame.ComboBroken	Mất combo!
+Boost.Prompt	Mua boost
+Boost.Checkout	Quầy tính tiền
+Boost.Title	Nhiên liệu cho cơ bắp
+Boost.Subtitle	Đồ ăn vặt sẽ vào túi của bạn. Ăn một món bất cứ lúc nào: thêm Mog trong một lúc.
+Boost.Effect	x{multiplier} Mog trong {minutes} phút
+Boost.Buy	Mua: {price}
+Boost.Locked	Mở khóa ở giai đoạn {stage}.
+Boost.Bought	{boost}: boost hoạt động trong {minutes} phút!
+Boost.BagFull	Túi đã đầy
+Boost.Stored	Đã thêm {boost} vào túi ({count})! Chạm Đồ ăn vặt để ăn.
+Boost.StockFull	Túi của bạn không chứa thêm {boost} được. Ăn một cái trước đã!
+Boost.BagTitle	Túi đồ ăn vặt
+Boost.BagHint	Mỗi lần một boost. Chọn nhiên liệu của bạn!
+Boost.BagEmpty	Túi của bạn trống. Mua đồ ăn vặt ở Shake Shack.
+Boost.OneAtATime	{boost} vẫn đang có hiệu lực. Mỗi lần một boost!
+Boost.EatBusy	Làm xong việc đang làm đã, rồi ăn vặt!
+Boost.Eat	Ăn
+Boost.Snacks	🍱 Đồ ăn vặt x{count}
+Data.LoadFailed	Không tải được tiến trình của bạn. Hãy vào lại!
+Data.SessionEnded	Tiến trình của bạn đã được mở ở máy chủ khác. Hãy vào lại!
+Boost.ProteinShake	Sữa protein
+Boost.TurboJuice	Nước ép cải xoăn turbo
+Boost.GiantSteak	Miếng bít tết khổng lồ vô lý
+Boost.GoldenEggs	Bữa sáng trứng vàng
+Mentor.Tip.Shop.Boosts	Boost không tập thay bạn được. Nhưng nó làm mỗi lần tập có giá trị hơn.
+Minigame.ComboStep	Bước {step} / {total}
+Minigame.Control.Choose.Touch	Chạm vào ô khớp
+Minigame.Control.Choose.Keyboard	Chọn bằng Trái / Lên / Phải
+Minigame.Control.Choose.Gamepad	Chọn bằng D-pad
+Minigame.Control.Flick.Touch	Chạm ngắn hoặc đôi khi dây chạm đất
+Minigame.Control.Flick.Keyboard	Trái = ngắn  •  Phải = đôi
+Minigame.Control.Flick.Gamepad	D-pad trái = ngắn  •  phải = đôi
+Minigame.Control.Aim.Touch	Kéo để ngắm, rồi thả ra
+Minigame.Control.Aim.Keyboard	Lái bằng WASD, Space để bắn
+Minigame.Control.Aim.Gamepad	Ngắm bằng cần trái, A để bắn
+Minigame.Control.Hold.Touch	Giữ, thả ra ở vạch vàng
+Minigame.Control.Hold.Keyboard	Giữ Space, thả ra ở vạch vàng
+Minigame.Control.Hold.Gamepad	Giữ A, thả ra ở vạch vàng
+Minigame.Control.FindPull.Touch	Giữ điểm được đánh dấu để kéo
+Minigame.Control.FindPull.Keyboard	Giữ hướng khớp để kéo
+Minigame.Control.FindPull.Gamepad	Giữ hướng khớp trên D-pad
+Minigame.Control.FindHold.Touch	Giữ chỗ bị rò, thả ra ở vàng
+Minigame.Control.FindHold.Keyboard	Giữ hướng khớp, thả ra ở vàng
+Minigame.Control.FindHold.Gamepad	Giữ D-pad khớp, thả ra ở vàng
+Minigame.Control.Grip.Touch	Giữ ô khớp, thả ra ở vàng
+Minigame.Control.Grip.Keyboard	Giữ Trái / Lên / Phải, thả ra ở vàng
+Series.Complete	Hoàn thành hiệp! +{mog} Mog
+Series.Accuracy	Độ chính xác {score}%
+Objective.Short.Boss	Thách đấu {boss}!
+Objective.Short.TryExercise	Thử {exercise}
+Objective.Short.Train	{exercise} đến {mog} Mog
+Objective.Short.Top	Tái đấu Thần Pump
+Cutscene.Skip	Bỏ qua
+Cutscene.Intro1	Chào mừng đến MUSCLE CITY
+Cutscene.Intro2	Một thành phố nơi ai cũng cơ bắp đến vô lý...
+Cutscene.Intro3	...trừ bạn.
+Cutscene.Intro4	Đã đến lúc rời gara của mẹ và trở thành GOD MOGGER.
+Cutscene.BossTitle	MỘT BOSS HOANG DÃ XUẤT HIỆN
+Cutscene.BossStage	Người gác giai đoạn {stage}
+Objective.Boss	Bạn đã sẵn sàng! Thách đấu {boss}.
+Objective.TryExercise	Bài tập mới đã mở: thử {exercise}!
+Objective.Train	Tập luyện ({exercise} cho nhiều nhất) đến {mog} Mog để đấu {boss}.
+Objective.Top	Bạn là GOD MOGGER! Tái đấu Thần Pump ở Đấu trường vì vinh quang.
+Series.Record	Kỷ lục: {record}%
+Series.NewRecord	KỶ LỤC MỚI!
+Mastery.Rank.None	Chưa xếp hạng
+Mastery.Rank.Silver	Bạc
+Mastery.Rank.Gold	Vàng
+Mastery.Rank.Platinum	Bạch kim
+Mastery.Rank.Emerald	Lục bảo
+Mastery.Rank.Ruby	Hồng ngọc
+Mastery.Rank.Diamond	Kim cương
+Mastery.Rank.Obsidian	Hắc diện thạch
+Mastery.Rank.Cosmic	Vũ trụ
+Mastery.Rank.Legend	HUYỀN THOẠI
+Mastery.Window.Title	THÀNH THẠO
+Mastery.Window.Subtitle	Chơi tốt ở một máy để thành thạo nó. Mỗi cấp cho thêm Mog ở máy đó!
+Mastery.Window.Footer	Tổng thành thạo: {levels} / {max} cấp
+Mastery.Window.Tip	Lần tập hoàn hảo và điểm S cho nhiều XP thành thạo nhất.
+Mastery.LevelRank	Cấp {level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	Chưa có thưởng
+Mastery.XpMax	CẤP TỐI ĐA
+Mastery.Next	Tiếp theo: {rank} (+{bonus}% Mog)
+Mastery.Maxed	Đã thành thạo hoàn toàn. Nể.
+Mastery.Locked	Đánh bại {boss} để mở khóa máy này
+Mastery.EndBar	Thành thạo {exercise}: {rank}
+Mastery.UpTitle	THÀNH THẠO {rank}!
+Mastery.UpSubtitle	{exercise}: +{bonus}% Mog ở máy này
+Series.NoGrade	Không có điểm cho hiệp này
+Series.Continue	Tiếp tục
+Series.Done	Xong
+Series.TooFar	Bạn đã rời khỏi trạm tập.
+Series.Locked	Mở khóa sau khi đánh bại {boss}.
+Boss.Challenge	Thách đấu
+Boss.Required	Yêu cầu: {required} Mog (bạn có {mog})
+Boss.Drip	Drip của bạn: +{percent}% điểm
+Boss.Ready	Bạn đã sẵn sàng. Nếu thua Mog-off, bạn mất {mog} Mog và {cash} Cash.
+Boss.NotReady	Hắn trông mạnh HƠN bạn rất nhiều. Nếu thua, bạn mất {mog} Mog và {cash} Cash.
+Boss.NotReadyFuture	Đánh bại {boss} trước! Nếu đấu bây giờ, bạn mất {mog} Mog và {cash} Cash.
+Boss.Rematch	Tái đấu cho vui. Không thưởng, không rủi ro.
+Boss.ReadyArena	Trận đấu diễn ra ở Đấu trường. Nếu thua, bạn mất {mog} Mog.
+Boss.RematchArena	Tái đấu ở Đấu trường vì vinh quang. Nếu thua, bạn mất {mog} Mog.
+Boss.ArenaBusy	Có người đang đấu Thần Pump rồi. Đi xem và cổ vũ nào!
+Boss.Fight	Chiến!
+Boss.FightAnyway	Vẫn chiến
+Boss.Later	Để sau
+Boss.RoundTitle	Hiệp {round} / {rounds}: Mog hơn {boss}!
+Boss.RoundWon	Hiệp {round}: {score} vs {opponent}. Bạn thắng hiệp này!
+Boss.RoundLost	Hiệp {round}: {score} vs {opponent}. Hắn thắng hiệp này!
+Boss.Scoreboard	Bạn {score}  vs  {opponent} {boss}
+Boss.Mogged	Bị MOG chỉ bằng một ánh nhìn! Bạn mất {mog} Mog và {cash} Cash.
+Boss.Victory	CHIẾN THẮNG! {boss} bị mog bay lên quỹ đạo!
+Boss.NewStage	Giờ bạn là {stage}!
+Boss.RewardItem	Món đồ phong cách mới: {item}
+Boss.RematchWon	Bạn lại mog {boss}. Huyền thoại.
+Boss.Defeat	Lần này {boss} thắng. Bạn mất {mog} Mog và {cash} Cash. Tập luyện rồi quay lại!
+Boss.DefeatRematch	Lần này {boss} thắng. Tập luyện rồi quay lại!
+Boss.Aborted	Bạn đã rời trận đấu.
+Boss.Ok	Lên nào!
+BossLine.Kevin	Thứ Hai tôi bắt đầu. Thứ Hai nào? Một thứ Hai nào đó.
+BossLine.Brayan	Tôi không tắm nắng. Tôi tỏa sáng.
+BossLine.CoachTurbo	BẠN TUYỆT VỜI, TURBO! ...À, bạn cũng ở đây à.
+BossLine.NoLegs	Chân là truyền thuyết. Thăng bằng là lối sống.
+BossLine.BlockKing	Quỳ trước cây quạt. Cây quạt là vương miện.
+BossLine.PumpGod	Đến Đấu trường của ta đi, bắp tay bé nhỏ. Khán giả muốn xem trình diễn.
+BossLine.ElfChief	Tôi gói một nghìn món quà mỗi ngày. Bằng bắp tay.
+BossLine.Reindeer	Mũi tôi phát sáng. Sừng tôi nâng tạ. Xe trượt của bạn là của tôi.
+BossLine.Santa	Hô hô HÔ-KHOAN. Bạn nghĩ mình có tên trong danh sách khỏe à?
+Boss.You	BẠN
+Boss.Go	MOG!
+Boss.RoundBanner	HIỆP {round}
+Boss.RoundFaster	Nhanh hơn. Chặt hơn. Gắt hơn.
+Boss.FinalRound	HIỆP CUỐI
+Boss.RoundWonShort	THẮNG HIỆP!
+Boss.RoundLostShort	THUA HIỆP
+Boss.MoggedStamp	BỊ MOG!
+Menu.Home	Nhà
+Menu.Store	Cửa hàng
+Menu.Rewards	Phần thưởng
+Menu.Houses	Các nhà
+Menu.Mastery	Thành thạo
+Menu.Invite	Mời
+Menu.News	Tin mới
+Menu.More	Thêm
+Menu.Less	Bớt
+MogRush.Subtitle	🌍 THẾ GIỚI · MỌI MÁY CHỦ · MOG TỪ TẬP LUYỆN
+MogRush.ResetsIn	⏱️ Đặt lại sau {time}
+MogRush.Empty	Chưa ai tập cả. Hãy là người đầu tiên! 💪
+MogRush.LastChampions	NHÀ VÔ ĐỊCH RUSH TRƯỚC
+MogRush.Hint	Mọi người bắt đầu lại từ 0 mỗi 30 phút
+MogRush.NewRoundFlash	RUSH MỚI!
+MogRush.NewRound	⏱️ Một Mog Rush mới bắt đầu! Mọi người bắt đầu từ 0.
+MogRush.Champion	🏆 {name} đã thắng Mog Rush trước với {mog} Mog!
+MogRush.ToastFirst	🏆 Bạn đứng #1 Mog Rush thế giới!
+MogRush.ToastTop	🌍 Bạn đứng #{rank} Mog Rush thế giới!
+MogWorld.Title	TOP THẾ GIỚI
+MogWorld.Subtitle	🌍 MỌI MÁY CHỦ · TỔNG MOG · MỌI THỜI ĐẠI
+MogWorld.Tagline	👑 Những Mogger mạnh nhất Roblox
+MogWorld.Empty	Chưa có huyền thoại nào. Hãy là người đầu tiên! 💪
+MogWorld.StatusFirst	Bạn là Mogger #1 thế giới! 🗿
+MogWorld.StatusRanked	Bạn đứng #{rank} thế giới. Tiếp tục leo lên!
+MogWorld.StatusOutside	Chưa vào top {count} thế giới. Tiếp tục tập!
+MogWorld.Never	👑 KHÔNG BAO GIỜ ĐẶT LẠI 👑
+MogWorld.Hint	Tổng Mog của mọi người chơi, trên mọi máy chủ
+News.Title	Tin mới & phần thưởng
+News.Heading	Có gì mới
+News.Line.Codes	🎟️ Đã có mã! Thử MOGLAUNCH để nhận Cash miễn phí.
+News.Line.Badges	🏅 Huy hiệu cho mỗi giai đoạn và mỗi boss bạn mog!
+News.Line.Friends	👥 Tập cùng bạn bè: +10% Mog cho mỗi người bạn trong máy chủ (tối đa +30%).
+News.Line.GoldenHour	🔥 Giờ Pump Vàng mỗi thứ Bảy lúc 18:00 UTC: x1,5 Mog cho mọi người!
+News.Line.Away	🥤 Bình lắc của bạn kiếm Cash khi bạn vắng mặt (tối đa 8 giờ).
+Starter.Heading	Gói khởi đầu (chỉ một lần)
+Starter.Ribbon	CHỈ MỘT LẦN
+Starter.Content	{cash} Cash, x2 Mog trong {minutes} phút và danh hiệu độc quyền Day One.
+Starter.Offer	Gói khởi đầu, chỉ một lần: {cash} Cash, x2 Mog trong {minutes} phút và danh hiệu Day One!
+Group.Heading	Tham gia nhóm MOG LIFE
+Group.Content	Tham gia nhóm Roblox của chúng tôi, rồi nhận {amount} Cash và danh hiệu độc quyền Gym Family.
+Group.Join	Tham gia nhóm
+Group.Claim	Nhận
+Codes.Placeholder	Nhập mã
+Codes.Redeem	Đổi
+Rewards.CodeInvalid	Mã này không tồn tại hoặc đã hết hạn.
+Rewards.CodeUsed	Bạn đã dùng mã này rồi.
+Rewards.CodeCash	Đã đổi mã: +{amount} Cash!
+Rewards.CodeBoost	Đã đổi mã: x{multiplier} Mog trong {minutes} phút!
+Rewards.TryLater	Roblox không phản hồi. Thử lại sau giây lát.
+Rewards.GroupJoinFirst	Tham gia nhóm trước, rồi nhận phần thưởng.
+Rewards.GroupThanks	Chào mừng đến Gym Family! +{amount} Cash
+Group.Welcome	Chào mừng đến Gym Family! Bạn nhận được bộ đồ {outfit} và {amount} Cash!
+Group.OutfitGift	Quà Gym Family: bộ đồ {outfit} giờ là của bạn!
+Group.StatueTitle	THAM GIA GYM FAMILY
+Group.StatueReward	BỘ ĐỒ MIỄN PHÍ: {outfit}
+Group.StatueHow	Tham gia nhóm MOG LIFE, rồi nhận ở đây!
+Group.StatueClaimed	Cảm ơn bạn đã là một phần của Gym Family! 💪
+Group.StatueAction	Nhận bộ đồ miễn phí
+Rewards.ReferralThanks	{name} đã hoàn thành hiệp đầu tiên nhờ bạn: +{amount} Cash!
+Rewards.FriendBadge	👥 Bạn bè: +{percent}% Mog
+Rewards.GoldenSoon	🔥 Giờ Pump Vàng sau {time}
+Rewards.GoldenActive	🔥 Giờ Pump Vàng: x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 Giờ Pump Vàng đã bắt đầu: x{multiplier} Mog cho mọi người!
+Away.Text	Bình lắc đã làm việc khi bạn vắng mặt ({hours} giờ): +{amount} Cash!
+Away.TextCapped	Bình lắc đã làm việc khi bạn vắng mặt (tối đa 8 giờ): +{amount} Cash!
+Away.Ok	Tuyệt!
+Nick.Title.Recruiter	Người tuyển mộ
+Creator.TitleNeeds.DayOne	🔒 {title} (Gói khởi đầu)
+Creator.TitleNeeds.GymFamily	🔒 {title} (tham gia nhóm)
+Creator.TitleNeeds.Recruiter	🔒 {title} (mời một người bạn)
+House.Visiting	Nhà của {name}  ❤ {likes}
+House.Like	❤ Thích
+House.Liked	❤ Đã thích!
+House.LookAround	Nhìn quanh đã…
+House.VisitFirst	Nhìn quanh một chút trước khi thích nhé!
+House.LikedYours	{name} thích nhà của bạn! +{cash} Cash
+House.YouLiked	Bạn đã thích nhà của {name}!
+House.Title	Nhà đẹp nhất
+House.TabServer	Máy chủ này
+House.TabGlobal	Top thế giới
+House.Hint	Ghé thăm các nhà và thích những nhà đẹp nhất. Lượt thích cho chủ nhà Cash!
+House.RowServer	❤ {likes}  ·  Tiện nghi {comfort}
+House.Visit	Ghé thăm
+House.VisitLiked	Ghé thăm ❤
+House.EmptyServer	Chưa ai khác có nhà ở đây.
+House.EmptyGlobal	Bảng xếp hạng thế giới đang tải… Quay lại sau nhé!
+Movement.Run	CHẠY
+Settings.Title	Cài đặt
+Settings.On	Bật
+Settings.Off	Tắt
+Settings.Music	Nhạc
+Settings.Music.Hint	Nhạc nền
+Settings.Sounds	Hiệu ứng âm thanh
+Settings.Sounds.Hint	Lần tập, phần thưởng, nhạc hiệu
+Settings.ScreenFx	Hiệu ứng màn hình
+Settings.ScreenFx.Hint	Rung, lóe sáng và đòn đặc biệt của boss
+Settings.OutfitFx	Hiệu ứng trang phục
+Settings.OutfitFx.Hint	Hạt hiệu ứng trang phục, cùng vệt và hào quang của mọi người
+Settings.Vibration.Hint	Điện thoại hoặc tay cầm rung mỗi lần tập
+Settings.CloseUp	Camera cận cảnh
+Settings.CloseUp.Hint	Phóng to vào nhân vật khi tập
+Settings.Names	Tên người chơi
+Settings.Names.Hint	Tên phía trên người chơi khác
+Settings.Players	Hiện người chơi khác
+Settings.Players.Hint	Ẩn họ để màn hình nhẹ hơn
+Event.GoldenDumbbells.Title	TẠ VÀNG!
+Event.GoldenDumbbells.Desc	Tạ vàng đang xoay khắp thành phố. Đi theo các chùm sáng! Một cái là MEGA.
+Event.GoldenDumbbells.Got	Tạ vàng! +{cash} Cash
+Event.GoldenDumbbells.GotMega	TẠ VÀNG MEGA! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name} đã lấy được tạ vàng MEGA!
+Event.GoldenDumbbells.Left	Tạ còn lại: {count}
+Event.FreeShakes.Title	MƯA SỮA LẮC!
+Event.FreeShakes.Desc	Sữa protein đang nhảy dù xuống quảng trường. Lấy một ly, miễn phí!
+Event.FreeShakes.Got	{boost} miễn phí! Cơ bắp của bạn càng thêm ngon.
+Event.FreeShakes.Already	Mỗi bro một ly. Chừa cho người khác nữa!
+Event.FreeShakes.Stronger	Bạn đã có boost mạnh hơn đang hoạt động!
+Event.FreeShakes.Left	Sữa lắc còn lại: {count}
+Event.KevinInvasion.Title	KEVIN XÂM LĂNG!
+Event.KevinInvasion.Desc	Các Kevin đã chiếm quảng trường! Nhấn MOG khi một Kevin tạo dáng để thổi bay hắn.
+Event.KevinInvasion.Left	Kevin bị mog: {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 Vua Kevin: còn {count} lần mog
+Event.KevinInvasion.Now	NGAY!
+Event.KevinInvasion.Early	SỚM QUÁ!
+Event.KevinInvasion.Far	Lại gần một Kevin!
+Event.KevinInvasion.Hint	Chờ tạo dáng...
+Event.KevinInvasion.King	👑 VUA KEVIN ĐẾN RỒI! Cùng nhau mog hắn!
+Event.KevinInvasion.KingHit	VUA KEVIN: CÒN {count}!
+Event.KevinInvasion.KingDown	{name} đã mog VUA KEVIN!
+Event.KevinInvasion.Victory	Vua Kevin bị hạ! +{cash} Cash
+Event.KevinInvasion.Best	Bạn mog nhiều Kevin nhất ({count})! Một Kevin Buster thực thụ.
+Event.KevinInvasion.Escaped	Vua Kevin chạy mất rồi... Lần sau nhé, các bro!
+Creator.TitleNeeds.KevinBuster	🔒 {title} (mog nhiều Kevin nhất trong một đợt Kevin Xâm Lăng)
+Event.RunawayPiano.Title	ĐÀN PIANO BỎ TRỐN!
+Event.RunawayPiano.Desc	Một cây đàn piano mọc chân và bỏ chạy! Quật ngã nó {count} lần để chặn lại.
+Event.RunawayPiano.Prompt	Quật ngã!
+Event.RunawayPiano.Tackled	{name} đã quật ngã cây đàn! Còn {count}!
+Event.RunawayPiano.Left	Lần quật ngã còn lại: {count}
+Event.RunawayPiano.Got	Bạn đã chặn được đàn piano bỏ trốn! +{cash} Cash
+Event.RunawayPiano.Helped	Tinh thần đồng đội! Bạn đã giúp chặn đàn piano. +{cash} Cash
+Event.RunawayPiano.Stopped	{name} đã chặn được đàn piano bỏ trốn!
+Event.RunawayPiano.Tired	Cây đàn hết hơi rồi. QUẬT NGÃ NGAY!
+Event.Ended	Sự kiện kết thúc!
+Event.TimeLeft	Còn {seconds} giây
+Spot.Prompt	Hỗ trợ
+Spot.Lifter	{name} đang hỗ trợ bạn! +{bonus}% Mog
+Spot.Spotter	Bạn đang hỗ trợ {name}. Cổ vũ đi!
+Spot.Ended	Hết hỗ trợ: +{mog} Mog vì giúp {name}
+Emote.Pose1	Bắp tay đôi
+Emote.Pose5	Chiến thắng
+BossSpecial.Kevin	GIỜ NGỦ TRƯA!
+BossSpecial.Kevin.Hint	Sự lười biếng của Kevin lây lan... tỉnh táo lên!
+BossSpecial.Brayan	ÁNH ĐỒNG CHÓI LÓA!
+BossSpecial.Brayan.Hint	Đừng nhìn thẳng vào làn da rám nắng!
+BossSpecial.CoachTurbo	TẬP CÒI!
+BossSpecial.CoachTurbo.Hint	Huấn luyện viên không ngừng thổi còi.
+BossSpecial.NoLegs	LẢO ĐẢO!
+BossSpecial.NoLegs.Hint	Không chân, không thăng bằng, không khoan nhượng!
+BossSpecial.BlockKing	GIÓ HOÀNG GIA!
+BossSpecial.BlockKing.Hint	Cây quạt hoàng gia thổi bay mọi thứ!
+BossSpecial.PumpGod	MEGA PUMP!
+BossSpecial.PumpGod.Hint	Cả màn hình cũng pump!
+BossSpecial.Whistle	TUÝT!
+BossTaunt.Kevin.Ahead	Thấy chưa? Tập luyện được thổi phồng quá. Giờ ngủ trưa.
+BossTaunt.Kevin.Behind	Khoan khoan khoan, tôi chưa sẵn sàng. Lại nào!
+BossTaunt.Brayan.Ahead	Bạn bị lóa bởi ánh sáng của tôi. Chuyện thường thôi.
+BossTaunt.Brayan.Behind	Này! Bạn đang che nắng của tôi!
+BossTaunt.CoachTurbo.Ahead	ĐÓ MỚI LÀ CHIẾN THẮNG TURBO! Cho tôi.
+BossTaunt.CoachTurbo.Behind	THÊM MỘT LẦN NỮA! Khoan, không, không phải cho BẠN!
+BossTaunt.NoLegs.Ahead	Ở trên cao đi. Như nửa trên của tôi.
+BossTaunt.NoLegs.Behind	Tôi đang... mất thăng bằng. Theo nghĩa đen.
+BossTaunt.BlockKing.Ahead	Cây quạt chấp thuận. Suýt soát.
+BossTaunt.BlockKing.Behind	Quạt! Quạt mạnh lên! NHANH HƠN!
+BossSpecial.ElfChief	BÃO TUYẾT!
+BossSpecial.ElfChief.Hint	Các chú lùn đang ném mọi thứ!
+BossTaunt.ElfChief.Ahead	Chậm quá! Xưởng không bao giờ ngủ!
+BossTaunt.ElfChief.Behind	Tuyết vào tai tôi rồi! Không công bằng!
+BossSpecial.Reindeer	TIA MŨI ĐỎ!
+BossSpecial.Reindeer.Hint	Mũi của nó thắp sáng cả bầu trời!
+BossTaunt.Reindeer.Ahead	Tôi kéo xe trượt vòng quanh thế giới. Bạn nhẹ tênh.
+BossTaunt.Reindeer.Behind	Sừng của tôi... đang cong!
+BossSpecial.Santa	HÔ HÔ GIỮ!
+BossSpecial.Santa.Hint	Gã khổng lồ vui vẻ khoe cơ!
+BossTaunt.Santa.Ahead	Than cho bạn đấy, bắp tay bé nhỏ!
+BossTaunt.Santa.Behind	Râu của ta! Ngươi sẽ trả bằng bánh quy!
+Npc.Mom	Mẹ
+Npc.Courier	Shipper căng thẳng
+Npc.Kid	Hàng xóm nhỏ
+Npc.Neighbor	Hàng xóm
+Npc.MrsDoRe	Bà Do-Re
+Npc.Lifeguard	Nhân viên cứu hộ kiệt sức
+Npc.Grocer	Ông bán tạp hóa vụng về
+Npc.Tourist	Du khách lạc đường
+Npc.VendorClothes	Coco nhà tạo mẫu
+Npc.VendorFurniture	Dave nhà trang trí
+Npc.VendorGrocery	Barry Mã Vạch
+Npc.Mentor	Huấn luyện viên bí ẩn
+Mentor.Prompt	Nghe
+Mentor.TutorialPrompt	Chỉ tôi cách làm
+Tutorial.Progress	Bước {step}/{total}
+Tutorial.Marker	Ở ĐÂY
+Tutorial.Train.Goal	Tập một hiệp cuốn tay trong gara của bạn
+Tutorial.Train.Say	Một Normie trong gara của mẹ... Hoàn hảo. Cầm mấy quả dưa hấu và cuốn tay đi, cậu bé.
+Tutorial.HelpMom.Goal	Giúp mẹ mở hũ dưa chuột muối
+Tutorial.HelpMom.Say	Cơ bắp chẳng là gì nếu không có mục đích. Mẹ bạn có một cái hũ. Đi đi.
+Tutorial.TryLook.Goal	Thử kiểu mới ở tiệm cắt tóc
+Tutorial.TryLook.Say	Cash là để phong cách. Ở tiệm cắt tóc bạn có thể thử mọi kiểu miễn phí. Đi xem đi.
+Tutorial.MogKevin.Goal	Đạt 50 Mog, rồi thách đấu Kevin
+Tutorial.MogKevin.Say	Kevin đã nói mai bắt đầu suốt sáu năm. Tập luyện, rồi mog hắn.
+Tutorial.Done	Bạn đã mog Kevin. Con đường tới GOD MOGGER đã mở. Ta sẽ dõi theo... từ đâu đó.
+Mentor.StageUp	Giờ bạn là {stage}. Vai bạn giờ có thời tiết riêng.
+Mentor.UnlockExercise	Bài tập mới đã mở: {exercise}!
+Mentor.UnlockHelp	{npc} đang cần cơ bắp của bạn. Giúp để nhận Cash.
+Mentor.NextBoss	Thử thách tiếp theo: {boss}. Quay lại với {mog} Mog.
+Mentor.Tip.Shop.Clothes	Quần áo không làm nên mogger. Nhưng có ích. Chạm vào món đồ để thử.
+Mentor.Tip.Shop.Barber	Kiểu tóc đẹp cho sức mạnh bằng 0 và tự tin vô hạn. Thử trước khi mua.
+Mentor.Tip.Shop.Furniture	Nhà vô địch cần một phòng tập tại gia xứng tầm. Mua ở đây, rồi trang trí nhà bạn.
+Mentor.Tip.Shop.Mirror	Gương không bao giờ nói dối. Nó chỉ phóng đại thôi.
+Mentor.Proverb1	Một nhà hiền triết từng cuốn tay với dưa hấu. Rồi ăn nó. Cân bằng, cậu bé.
+Mentor.Proverb2	Cơ bắp lớn khi bạn nghỉ. Vậy hãy nghỉ. Rồi nâng tạ. Rồi nghỉ chăm hơn.
+Mentor.Proverb4	Bỏ ngày tập chân, ngày tập chân sẽ bỏ bạn.
+Mentor.Proverb5	Mọi God Mogger từng là một Normie với ước mơ và một hũ dưa chuột muối.
+Mentor.Proverb6	Uống nước. Nâng nặng. Giúp mẹ.
+Mentor.Proverb7	Protein là tạm thời. Cơ bắp là mãi mãi.
+Mentor.Proverb8	Muốn mog boss, trước hết phải mog chính mình.
+Mentor.Proverb9	Khi thanh tạ thấy nặng, thanh tạ đúng. Hãy lắng nghe thanh tạ.
+Mentor.Proverb10	Mồ hôi chỉ là cơ bắp đang khóc vì hạnh phúc.
+Help.BeachChairs	Xếp ghế cho nhân viên cứu hộ
+Help.Groceries	Bắt đồ tạp hóa cho ông bán hàng
+Help.Directions	Chỉ đường cho du khách
+HelpLine.BeachChairs	Cuối cùng cũng có một ngọn tháp xứng với cây còi của tôi.
+HelpLine.Groceries	Không vỡ quả trứng nào! Phép màu!
+HelpLine.Directions	Trái, trái, lên... Tôi cứ đi theo bóng bạn vậy.
+Help.Action	Giúp
+Help.OpenJar	Mở hũ dưa chuột muối của mẹ
+Help.PumpTire	Bơm lốp xe đạp của shipper
+Help.Nails	Đóng đinh nhà trên cây
+Help.PushCar	Đẩy xe của hàng xóm
+Help.Piano	Khiêng đàn piano của bà Do-Re
+HelpLine.OpenJar	Cái hũ đó đã chế nhạo tôi suốt ba năm.
+HelpLine.PumpTire	Hàng của tôi được cứu rồi! Gần hết.
+HelpLine.Nails	Nhà. Trên cây. Tuyệt nhất. Mọi thời đại.
+HelpLine.PushCar	Thường thì nó nổ máy. Thường thôi.
+HelpLine.Piano	Cẩn thận, nó đã được lên dây!
+Help.Thanks	{npc}: Cảm ơn nhà vô địch! +{cash} Cash
+Help.DressCodeBonus	{npc} mê bộ đồ của bạn: thưởng dress code +{cash} Cash!
+Help.DripTip	Tiền tip cho drip của bạn: +{cash} Cash!
+Compliment.T0.1	Bộ đồ ngủ đẹp đấy, bro. Lựa chọn táo bạo.
+Compliment.T0.2	Bạn mặc đồ trong bóng tối à?
+Compliment.T0.3	Cơ bắp trước, thời trang sau, hả?
+Compliment.T1.1	Ồ, có người vừa đi mua sắm!
+Compliment.T1.2	Hôm nay trông bảnh đấy!
+Compliment.T1.3	Bộ đồ đó bắt đầu có tác dụng rồi!
+Compliment.T2.1	Wow, drip đó nghiêm túc đấy!
+Compliment.T2.2	ĐÓ mới gọi là phong cách!
+Compliment.T2.3	Mình chụp ảnh cùng bạn được không?
+Compliment.T3.1	Đó là... huyền thoại thời trang à?!
+Compliment.T3.2	Drip của bạn làm tôi lóa mắt!
+Compliment.T3.3	Tôi sẵn sàng trả tiền chỉ để đứng gần bộ đồ đó!
+DressCode.Ask	{line} Dress code: {code} = +{percent}% Cash!
+DressCode.Met	{line} Tôi mê {code} lắm! +{percent}% Cash cho bạn!
+DressCode.FullSet	bộ đồ đồng bộ hoàn chỉnh
+DressCode.Hair	kiểu tóc phong cách
+DressCode.Beard	râu
+DressCode.Face	phong cách khuôn mặt
+DressCode.Accessory	phụ kiện
+Help.Complete	Xong việc! +{cash} Cash
+Help.CompleteFlawless	HOÀN HẢO! +{cash} Cash
+Help.CompleteNothing	Bạn trượt hết rồi... 0 Cash
+Help.Cooldown	{npc} cần nghỉ ngơi. Quay lại sau {seconds} giây.
+Shop.Mirror	Gương
+Shop.Title	Gương phong cách
+Shop.Category.Hair	Tóc
+Shop.Category.Top	Áo
+Shop.Category.Sets	Bộ đồ
+Shop.Category.Beard	Râu
+Shop.Category.Bottom	Quần
+Shop.Category.Face	Khuôn mặt
+Shop.Category.Trail	Vệt sáng
+Shop.Category.Entrance	Màn xuất hiện
+Luxury.Desc.Trail	{item}: một vệt phát sáng theo bạn khắp nơi!
+Luxury.Desc.Aura	{item}: hào quang quanh bạn mà ai cũng thấy!
+Luxury.Desc.Entrance	{item}: màn xuất hiện hoành tráng khi bắt đầu đấu tay đôi hoặc đấu boss!
+Style.SweatStreak	Vệt mồ hôi
+Style.ProteinRibbon	Dải băng protein
+Style.GoldenGains	Cơ bắp vàng
+Style.RainbowFlex	Flex cầu vồng
+Style.SteamyPump	Pump bốc khói
+Style.MuscleSparks	Tia lửa cơ bắp
+Style.FlexFlames	Lửa flex
+Style.CosmicMog	Mog vũ trụ
+Style.ConfettiCannon	Pháo giấy
+Style.SmokeBomb	Bom khói
+Style.ThunderStomp	Dậm sấm sét
+Style.GodRays	Tia sáng thần thánh
+Shop.Confirm	Xác nhận {price}?
+Shop.PendingPrice	Sắp ra mắt
+Shop.BuyRobux	Mua: R$ {price}
+Shop.BuyRobuxNoPrice	Mua bằng Robux
+Shop.PremiumTag	DRIP TỐI ĐA
+Shop.Equip	Mặc
+Shop.Equipped	Đang mặc ✔
+Shop.BossReward	Đánh bại {boss}
+Shop.HairColor	Màu tóc & râu
+Shop.HairColorOriginal	Tự nhiên
+Shop.TryingOn	Đang thử: {item}
+Shop.YourLook	Diện mạo của bạn
+Shop.NotEnough	Không đủ Cash! Hãy giúp mọi người trong thành phố.
+Shop.Bought	Diện mạo mới: {item}!
+Shop.Store.Clothes	Cửa hàng quần áo
+Shop.Store.Barber	Tiệm cắt tóc
+Shop.Title.Wardrobe	Tủ đồ của bạn
+Shop.WardrobeEmpty	Ở đây chưa có gì. Ghé các cửa hàng trong thành phố để tìm phong cách!
+Bus.Prompt	Đi xe buýt
+Bus.Title	Đi đâu đây, nhà vô địch?
+Bus.Stop.Plaza	Quảng trường thành phố
+Bus.Stop.Shops	Cửa hàng
+Bus.Stop.Gym	Phòng tập
+Bus.Stop.Park	Công viên
+Bus.Stop.Arena	Đấu trường boss
+Bus.Stop.Colosseum	Đấu trường La Mã
+Colosseum.PortalTo	Lên Đấu trường La Mã
+Colosseum.PortalBack	Về thành phố
+Colosseum.PortalName	Cổng vàng
+PumpGod.Name	THẦN PUMP
+PumpGod.Roll	LĂN
+PumpGod.Intro	Tránh vùng đỏ! Nhảy qua sóng!
+PumpGod.Defeat	Thần Pump quá mạnh... Tập luyện rồi quay lại!
+PumpGod.Stopped	Trận đấu đã kết thúc.
+PumpGod.Watching	{name} đang đấu Thần Pump!
+PumpGod.PunchNow	ĐẤM!
+PumpGod.ParryNow	ĐỠ ĐÒN!
+PumpGod.GrabNow	TÓM
+PumpGod.ThrowNow	NÉM!
+PumpGod.HoldNow	GIỮ!
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	Hắn hết hơi rồi! Chạy tới và FLEX để đánh!
+PumpGod.Tip.Beat	Cú đấm thứ ba khi nút phát sáng: MOG PUNCH!
+PumpGod.Tip.Javelin	Lao sét! FLEX khi nó tới bạn để đánh bật lại!
+PumpGod.Tip.Disc	Một chiếc đĩa tạ vàng rơi xuống! FLEX để nhặt, FLEX lần nữa để ném!
+PumpGod.Tip.Sacred	Vòng tròn thiêng! Đứng trong đó và giữ FLEX!
+PumpGod.Victory	CHIẾN THẮNG! Thần Pump bay lên trời!
+PumpGod.VictoryWatch	{name} đã đánh bại Thần Pump!
+PumpGod.DefeatMog	Thần Pump quá mạnh... Bạn mất {mog} Mog. Tập luyện rồi quay lại!
+PumpGod.Round1	HIỆP 1: KHỞI ĐỘNG THẦN THÁNH
+PumpGod.Round2	HIỆP 2: MƯỜI HAI KỲ CÔNG
+PumpGod.Round3	HIỆP 3: OLYMPUS NỔI GIẬN
+PumpGod.Finale	CHUNG KẾT: CÚ SUPLEX OLYMPIC!
+PumpGod.RewardTitle	👑 BẠN ĐÃ MOG MỘT VỊ THẦN! 👑
+PumpGod.RewardName	Danh hiệu mới: GOD MOGGER
+PumpGod.RewardLaurel	Vòng nguyệt quế vàng!
+PumpGod.RewardStatue	Tượng vàng của bạn đứng ở Đấu trường La Mã!
+PumpGod.Tip.Leap	Hắn nhảy bổ vào bạn! Di chuyển và lăn ra khỏi vòng!
+PumpGod.Tip.Tiles	Rời khỏi các ô gạch phát sáng!
+PumpGod.Tip.Gaze	Ánh nhìn thiêu đốt! Nấp sau cột!
+PumpGod.Tip.Storm	Vào vòng an toàn!
+PumpGod.Tip.Finale	Chạm FLEX khi các vòng gặp nhau: tóm hắn, nâng 3 lần, rồi vuốt LÊN ở đỉnh!
+PumpGod.SuplexThrow	NÉM ⬆
+PumpGod.SuplexGrab	TÓM!
+PumpGod.SuplexHeave	LÊN!
+PumpGod.SuplexWait	GIỮ CHẶT...
+PumpGod.SuplexGrip	Hắn quỳ rồi! TÓM HẮN!
+PumpGod.SuplexLocked	KHÓA CHẶT!
+PumpGod.SuplexStep	LÊN {step}/{steps}!
+PumpGod.SuplexMissed	TRƯỢT!
+PumpGod.SuplexEarlyShove	Sớm quá! Hắn đẩy bạn ra!
+PumpGod.SuplexLateShove	Muộn quá! Hắn đẩy bạn ra!
+PumpGod.SuplexEarlySlip	Sớm quá! Hắn đang tuột khỏi tay!
+PumpGod.SuplexLateSlip	Muộn quá! Hắn đang tuột khỏi tay!
+PumpGod.SuplexAim	VUỐT LÊN Ở ĐỈNH!
+PumpGod.SuplexMiss	Hắn đổ sập lên bạn! Nâng lại, nhanh hơn!
+PumpGod.SuplexThrown	CÚ SUPLEX OLYMPIC!
+PumpGod.Cheer	CỔ VŨ!
+PumpGod.CheerLeft	Còn {left}
+PumpGod.Crowd.Amphora	Khán giả ném một ly sữa lắc!
+PumpGod.Crowd.Petals	Khán giả ném cánh hoa! Vị thần bị phân tâm!
+PumpGod.Crowd.Chant	Khán giả hô vang! Lần đỡ đòn sau dễ hơn!
+Statue.Empty	Tượng của bạn ở đây?
+Statue.Champion	👑 {name}: GOD MOGGER
+Guard.Kicked	Quá nhiều yêu cầu từ thiết bị của bạn. Hãy vào lại!
+Plot.Free	Nhà trống
+Plot.Owner	Nhà của {name}
+Furniture.Store	Cửa hàng nội thất
+Furniture.Title	Nội thất Siêu Êm
+Furniture.Hint	Mua ở đây, rồi trang trí nhà bạn.
+Furniture.HomeTitle	Trang trí: {slot}
+Furniture.HomeHint	Chọn món đặt ở đây. Chạm lần nữa để gỡ.
+Furniture.Decorate	Trang trí
+Furniture.Place	Đặt
+Furniture.Placed	Đã đặt ✔
+Furniture.Owned	Của bạn ✔
+Furniture.AtStore	Ở cửa hàng
+Furniture.Bought	Nội thất mới: {item}! Đi trang trí nhà bạn nào.
+Furniture.Comfort	Tiện nghi: {comfort}. Thư giãn ở nhà để có +{percent}% Mog trong {minutes} phút.
+Rest.Rested	Nghỉ ngơi đầy đủ! +{percent}% Mog trong {minutes} phút sau khi rời nhà.
+Rest.Badge	Sung sức +{percent}% Mog {time}
+Rest.BadgeHome	Nghỉ ở nhà: +{percent}% Mog
+Style.Drip	Drip của bạn: +{percent}% khi đấu boss
+Slot.Sofa	Sofa
+Slot.Tv	TV
+Slot.Bed	Giường
+Slot.Rug	Thảm
+Slot.Poster	Tường
+Slot.Plant	Cây
+Slot.Lamp	Đèn
+Slot.Trophy	Kệ cúp
+Furniture.SaggyCouch	Sofa lún
+Furniture.BenchSofa	Sofa ghế đẩy ngực
+Furniture.LeopardSofa	Sofa da báo
+Furniture.ThroneSofa	Ngai vàng
+Furniture.TubeTv	TV màn ống cũ
+Furniture.GiantScreen	Màn hình khổng lồ
+Furniture.Mattress	Nệm trải sàn
+Furniture.RaceCarBed	Giường xe đua
+Furniture.PizzaRug	Thảm pizza
+Furniture.ZebraRug	Thảm ngựa vằn
+Furniture.GoldRug	Thảm hoàng gia
+Furniture.FlexPoster	Áp phích flex
+Furniture.SunsetPoster	Áp phích hoàng hôn
+Furniture.NeonDumbbell	Biển neon quả tạ
+Furniture.Cactus	Cây xương rồng tí hon
+Furniture.ShakerPlant	Cây bình lắc protein
+Furniture.LavaLamp	Đèn dung nham
+Furniture.DumbbellLamp	Đèn quả tạ
+Furniture.BronzeCup	Cúp tham gia
+Furniture.GoldenDumbbell	Quả tạ vàng
+Furniture.BicepStatue	Tượng bán thân Mogger bằng đá cẩm thạch
+Style.Banana	Mái tóc chuối khổng lồ
+Style.Mullet	Tóc mullet công sở
+Style.Mohawk	Tóc mohawk hồng
+Style.ShinyBald	Đầu trọc bóng loáng
+Style.Pompadour	Tóc pompadour cao một mét
+Style.Curly	Tóc xoăn bù xù
+Style.LongHair	Tóc dài
+Style.Bun	Búi tóc cao
+Style.Bob	Tóc bob
+Style.LumberBeard	Râu tiều phu
+Style.Goatee	Râu dê gian ác
+Style.Handlebar	Ria ghi-đông
+Style.ChinStrap	Râu định mệnh
+Style.FluoShorts	Quần đùi tập neon
+Style.VelvetJoggers	Quần jogger nhung
+Style.LeatherPants	Quần da kêu cót két
+Style.FrownBrows	Lông mày đáng sợ
+Style.SparkleSmile	Nụ cười chói lóa
+Style.MegaJaw	Hàm siêu to
+Style.TightTank	Áo ba lỗ quá chật
+Style.MogTank	Áo ba lỗ Mog đen
+Style.Hawaiian	Áo sơ mi Hawaii
+Style.TrackJacket	Áo khoác thể thao retro
+Style.BoxerRobe	Áo choàng võ sĩ
+Style.Headband	Băng đô thấm mồ hôi
+Style.Sweatbands	Băng cổ tay
+Style.DumbbellShades	Kính râm quả tạ
+Style.ShakerBackpack	Ba lô bình lắc protein
+Style.GoldChain	Dây chuyền vàng khổng lồ
+Style.PajamaTop	Bộ đồ ngủ may mắn của Kevin
+Style.BronzeMedal	Huy chương đồng rám nắng
+Style.CoachWhistle	Còi của Turbo
+Style.ReindeerAntlers	Sừng tuần lộc & mũi đỏ
+Style.SantaSuitTop	Áo khoác Swole Santa
+Style.SantaSuitBottom	Quần Swole Santa
+Style.TinySocks	Tất khổng lồ của Mr. No-Legs
+Style.RoyalFan	Cây quạt hoàng gia
+Style.CosmicEmperorTop	Áo Cosmic Emperor
+Style.CosmicEmperorBottom	Quần Cosmic Emperor
+Style.GoldenTitanTop	Áo Golden Titan
+Style.GoldenTitanBottom	Quần Golden Titan
+Style.NeonPhantomTop	Áo Neon Phantom
+Style.NeonPhantomBottom	Quần Neon Phantom
+Style.GymDragonTop	Áo Gym Dragon
+Style.GymDragonBottom	Quần Gym Dragon
+Style.EternalSunTop	Áo Eternal Sun
+Style.EternalSunBottom	Quần Eternal Sun
+Style.MechaMoggerTop	Áo Mecha-Mogger
+Style.MechaMoggerBottom	Quần Mecha-Mogger
+Style.MarbleStatueTop	Áo Marble Statue
+Style.MarbleStatueBottom	Quần Marble Statue
+Style.InfernalDemonTop	Áo Infernal Demon
+Style.InfernalDemonBottom	Quần Infernal Demon
+Style.PaperCrownTop	Áo Vương Miện Giấy
+Style.PaperCrownBottom	Quần Vương Miện Giấy
+Boss.Brayan	Brayan Rám Nắng
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	Vua Khu Phố
+Boss.PumpGod	Thần Pump
+Boss.ElfChief	Chuông Leng Keng, Trưởng Lùn
+Boss.Reindeer	Antlerzilla, Tuần Lộc Cơ Bắp
+Season.Welcome.Christmas	Chào mừng đến SWOLE POLE! Ba boss mùa lễ hội đang chờ.
+Season.Closed.Christmas	SWOLE POLE bị tuyết phủ kín. Mở cửa sau {time}!
+Season.Reward.ElfChief	Nhà Giáng Sinh đã mở! Tuyết, đèn và cây thông ở nhà bạn.
+Season.Reward.Reindeer	Sừng tuần lộc & mũi đỏ đã mở!
+Season.Reward.Santa	Trang phục ông già Noel đã mở!
+Santa.You	Bạn
+Santa.Intro	Swole Santa nhảy lên sân băng! Né các đòn tấn công của ông!
+Santa.BellHint	Chạm vào chuông vàng để gây sát thương cho ông già Noel!
+Santa.Goal	🔔 Chạm vào chuông vàng để gây sát thương cho ông già Noel!
+Santa.BellNew	Một chiếc chuông vàng! Chạy tới chạm vào!
+Santa.BellTag	⬇ CHẠM! ⬇
+Santa.Round	Hiệp {round}/{rounds}
+Santa.Enraged	Ông già Noel đang nổi giận! Tấn công nhanh hơn!
+Santa.Dizzy	Ông già Noel choáng váng: lấy chuông đi!
+Santa.Ding	LENG KENG!
+Santa.FinaleTitle	Nâng xe trượt!
+Santa.FinaleCall	Ông già Noel hết hơi rồi! NÂNG XE TRƯỢT CỦA ÔNG!
+Santa.FinaleRetry	Nữa! Cao hơn!
+Santa.FinaleFall	Xe trượt rơi rồi! Thử lại, nhanh hơn!
+Santa.Win	ĐÃ NÂNG ÔNG GIÀ NOEL! Bạn có tên trong danh sách khỏe!
+Santa.Lose	Hiệp này ông già Noel thắng! Hô hô hô!
+Boss.ReadyRink	Trận đấu diễn ra ở sân băng. Nếu thua, bạn mất {cash} Cash và {mog} Mog.
+Boss.Practice	Trận thử (Studio): không mất gì, không được gì.
+Boss.RinkBusy	Có người đang đấu Swole Santa ở sân băng rồi. Đi xem nào!
+Minigame.Hint.SleighLift	Giữ cả hai bên để nâng! Thả bên cao hơn để giữ xe trượt cân bằng!
+Minigame.Twist.SleighLift.Kick	Ông già Noel đá! Cân bằng nhanh!
+SleighLift.HoldBoth	Giữ CẢ HAI bên để nâng!
+SleighLift.Lifting	Lên nào! Giữ cân bằng!
+SleighLift.LetGoLeft	Bên trái cao quá: thả bên TRÁI!
+SleighLift.LetGoRight	Bên phải cao quá: thả bên PHẢI!
+SleighLift.LetGo	THẢ!
+Creator.Title	Tạo nhân vật
+Creator.EditTitle	Đổi diện mạo
+Creator.MirrorHint	Bạn có thể đổi tất cả sau này, miễn phí, ở gương trong nhà bạn.
+Creator.Tab.Body	Cơ thể
+Creator.Tab.Skin	Da
+Creator.Tab.Eyes	Mắt
+Creator.Tab.Outfit	Trang phục
+Creator.Tab.Name	Tên
+Creator.Gender.M	Nam
+Creator.Gender.F	Nữ
+Creator.BodyHint	Ai cũng bắt đầu như sợi mì. Phòng tập lo phần còn lại.
+Creator.SkinTone	Tông da
+Creator.FunColors	Màu vui nhộn
+Creator.HairStyle	Kiểu tóc
+Creator.HairColor	Màu tóc
+Creator.BaseHair	Cổ điển
+Creator.MoreHair	Thêm kiểu tóc ở tiệm cắt tóc!
+Creator.EyeColor	Màu mắt
+Creator.Expression.Confident	Tự tin
+Creator.Expression.Nervous	Lo lắng
+Creator.Expression.Determined	Quyết tâm
+Creator.TopColor	Màu áo
+Creator.ShortsColor	Màu quần đùi
+Creator.NickTitle	Biệt danh
+Creator.NamePreview	Mọi người sẽ gọi bạn là:
+Creator.Random	Ngẫu nhiên
+Creator.Future	Xem tôi trong tương lai
+Creator.Now	Về hiện tại
+Creator.FutureCaption	Bạn, khi là GOD MOGGER... một ngày nào đó.
+Creator.Save	Lưu
+Creator.Cancel	Hủy
+Creator.Saved	Trông bạn tuyệt lắm!
+Mirror.Prompt	Đổi diện mạo
+Mirror.NotYours	Đó không phải gương của bạn, bro.
+Nick.Title.TheWall	Bức tường
+Nick.Title.NoDaysOff	Không ngày nghỉ
+Nick.Title.LegDay	Ngày tập chân
+Nick.Title.MirrorSelfie	Selfie trước gương
+Nick.Title.PreWorkout	Trước khi tập
+Nick.Title.BeastMode	Chế độ quái thú
+Nick.Title.SixPack	Cơ bụng sáu múi
+Nick.Title.ThePump	Pump
+Nick.Title.TankTop	Áo ba lỗ
+Nick.Title.TheFlex	Flex
+Nick.Title.RepCounter	Máy đếm lần tập
+Nick.Title.IronLung	Phổi thép
+Nick.Title.Noodle	Sợi mì
+Nick.Title.WeeklyWarrior	Chiến binh hằng tuần
+Nick.Title.NeverSkips	Không bao giờ bỏ buổi
+Nick.Title.CalendarCrusher	Kẻ nghiền lịch
+Nick.Title.WristWrecker	Kẻ bẻ cổ tay
+Nick.Title.IronGrip	Tay kìm thép
+Nick.Title.Unmoggable	Không thể bị mog
+Creator.RewardTitles	Danh hiệu độc quyền
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 x{count} cúp tuần)
+Creator.TitleNeedsWins	🔒 {title} ({count} trận thắng tay đôi)
+Creator.TitleNeedsGod	🔒 {title} (đánh bại Thần Pump)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise}: thành thạo {rank})
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (mọi máy đạt HUYỀN THOẠI)
+Nick.Title.MasteryCurl5	Sành cuốn tay
+Nick.Title.MasteryCurl10	Chúa tể dưa
+Nick.Title.MasteryPushUp5	Kẻ đấm sàn
+Nick.Title.MasteryPushUp10	Kẻ đẩy Trái Đất
+Nick.Title.MasteryBenchPress5	Nam tước ghế đẩy
+Nick.Title.MasteryBenchPress10	Hoàng đế ghế đẩy
+Nick.Title.MasterySquat5	Học giả squat
+Nick.Title.MasterySquat10	Titan đùi trước
+Nick.Title.MasteryPullUp5	Người treo xà
+Nick.Title.MasteryPullUp10	Kẻ bắt nạt trọng lực
+Nick.Title.MasteryJumpRope5	Phù thủy nhảy dây
+Nick.Title.MasteryJumpRope10	Chúa tể nhảy
+Nick.Title.MasteryMachine	Cỗ máy thành thạo
+Title.Unlocked	Danh hiệu mới đã mở: {title}! Chọn nó ở gương trong nhà.
+Nick.Title.GhostLifter	Lực sĩ ma
+Nick.Title.StatueBeliever	Tín đồ của bức tượng
+Nick.Title.SewerGains	Cơ bắp từ cống ngầm
+Nick.Title.NeverForget	Đừng bao giờ quên
+Secret.Found	ĐÃ TÌM THẤY BÍ MẬT
+Secret.FoundTitle	Danh hiệu bí mật đã mở: {title}
+Secret.Progress	Bí mật đã tìm: {found}/{total}
+Secret.GhostLifter.Action	Nâng
+Secret.GhostLifter.Line	huuu... tư thế chuẩn đấy
+Secret.SewerGains.Action	Gõ cửa
+Secret.SewerGains.Line	Đừng bao giờ bỏ ngày của chuột!
+Secret.NeverForget.Line	Đừng bao giờ quên bạn từ đâu đến, bro!
+Store.Title	Cửa hàng Robux
+Store.MogTitle	Gói Mog: tiến gần hơn đến boss tiếp theo
+Store.CashTitle	Rương Cash: ăn diện thật nổi bật
+Store.BoostTitle	Boost Mog: mỗi lần tập tính gấp đôi
+Store.TabMog	Mog
+Store.CashPack1	Rương nhỏ
+Store.CashPack2	Rương lớn
+Store.CashPack3	Rương vàng
+Store.MogPack1	Pump nhanh
+Store.MogPack2	Pump lớn
+Store.MogPack3	Pump cỡ boss
+Store.BoostTime	cho {minutes} phút chơi
+Store.BoostNote	Đồng hồ chỉ chạy khi bạn chơi. Mua lại sẽ cộng thêm thời gian.
+Store.BoostActive	x{multiplier} Mog đang hoạt động: còn {time}
+Store.BoostGot	x{multiplier} Mog thêm {minutes} phút! Cảm ơn bạn đã ủng hộ!
+Store.OutfitPerks	Hào quang và hiệu ứng độc nhất ai cũng thấy. Drip tối đa và +{bonus}% khi đấu boss.
+Store.Owned	Của bạn
+Store.Wearing	Đang mặc
+Store.NotOnSale	Chưa mở bán
+Display.View	Xem
+Store.MogGot	+{amount} Mog! Cảm ơn bạn đã ủng hộ!
+Store.CashGot	+{amount} Cash! Cảm ơn bạn đã ủng hộ!
+Store.BossWin	{boss} quá mạnh? Thắng ngay và lên giai đoạn tiếp theo!
+Store.NoThanks	Không, cảm ơn
+Store.BestValue	GIÁ HỜI NHẤT
+Store.Celebrate.Cash	+{amount} CASH!
+Store.Celebrate.Mog	+{amount} MOG!
+Store.Celebrate.Boost	x{multiplier} MOG!
+Store.Celebrate.BoostTime	Mỗi lần tập tính gấp đôi trong {minutes} phút chơi!
+Store.Celebrate.Thanks	Cảm ơn bạn đã ủng hộ, huyền thoại!
+Boss.VictoryBought	Bạn đã vượt qua {boss}!
+Tour.Clothes.Title	Chào mừng đến cửa hàng quần áo!
+Tour.Clothes.Line	Đồ mới, cơ bắp mới. Tin tôi đi, bro.
+Tour.Clothes.Mirror	Thử trang phục ở các gương
+Tour.Barber.Title	Chào mừng đến tiệm cắt tóc!
+Tour.Barber.Line	Ngồi đi, bro. Tóc bạn đang bỏ ngày tập chân đấy.
+Tour.Barber.Mirror	Kiểu tóc, râu & khuôn mặt: chọn một gương
+Tour.Furniture.Title	Chào mừng đến cửa hàng nội thất!
+Tour.Furniture.Line	Nhà êm thì bro khỏe. Bro khỏe thì lớn nhanh!
+Tour.Furniture.FurnitureShop	Mua nội thất ở quầy, rồi trang trí nhà bạn
+Tour.Grocery.Title	Chào mừng đến tiệm tạp hóa!
+Tour.Grocery.Line	Đồ ăn vặt của tôi mạnh đến mức cơ bắp bạn sẽ cảm ơn bạn.
+Tour.Grocery.BoostShop	Đồ ăn vặt tăng lượng Mog nhận được trong vài phút
+Duel.Prompt	Vật tay
+Duel.InviteFrom	{name} thách bạn vật tay! Người thua mất {percent}% Mog của mình.
+Duel.Accept	Chơi luôn!
+Duel.Decline	Không phải bây giờ
+Duel.InviteSent	Đã gửi lời thách vật tay đến {name}! Người thua mất {percent}% Mog của mình.
+Duel.NoAnswer	{name} không trả lời. Lần sau nhé!
+Duel.Declined	{name} không muốn vật tay lúc này.
+Duel.Blocked	{name} vừa từ chối. Để họ nghỉ chút đã!
+Duel.Busy	{name} đang bận.
+Duel.NotReady	{name} vẫn đang khởi động. Họ cần hoàn thành phần hướng dẫn trước!
+Duel.InvitesOff	{name} đã tắt lời mời đấu tay đôi.
+Duel.TooFar	Lại gần {name} để thách đấu!
+Duel.Cooldown	Lấy hơi trước khi gửi lời mời khác!
+Duel.NoRoom	Không đủ chỗ đặt bàn vật tay ở đây. Tìm chỗ phẳng và trống!
+Duel.BotName	Ma-nơ-canh phòng tập
+Duel.Tagline	Cùng thước đo. Cùng thời điểm. Thuần kỹ năng!
+Duel.Go	ĐẨY!
+Duel.RoundTitle	Hiệp {round} / {rounds}: hạ tay của {name}!
+Duel.FinalRound	HIỆP CUỐI!
+Duel.RoundFaster	Kim nhanh hơn, vùng nhỏ hơn!
+Duel.RoundLost	THUA HIỆP!
+Duel.RoundDraw	HÒA!
+Duel.Knockout	Tay bị ép xuống bàn!
+Duel.Result.Won	Bạn đã thắng {name}!
+Duel.Result.Lost	{name} đã thắng bạn!
+Duel.Result.Draw	Hòa với {name}!
+Duel.Forfeit	Bạn đã rời trận đấu tay đôi
+Duel.Cancelled	Đã hủy trận đấu tay đôi
+Duel.Score	Hiệp: {wins} - {theirWins}
+Duel.RewardMog	+{mog} Mog cho chiến thắng!
+Duel.LostMog	-{mog} Mog. Tập luyện và phục thù!
+Duel.Capped	Chỉ vì vinh quang: hết thưởng sau {count} trận mỗi ngày với cùng một người chơi.
+Duel.NotValid	Không thưởng: đẩy tốt ít nhất {hits} lần để được tính.
+Duel.TotalWins	Trận tay đôi đã thắng: {wins}
+Settings.Duels	Lời mời đấu tay đôi
+Settings.Duels.Hint	Cho phép người chơi khác thách bạn vật tay
+Settings.XmasHouse	Nhà Giáng Sinh
+Settings.XmasHouse.Hint	Tuyết, đèn, cây thông & người tuyết ở nhà bạn
+Daily.Tab.Today	HÔM NAY
+Daily.Tab.Week	TUẦN NÀY
+Daily.Headline	☀️ HÔM NAY ☀️
+Daily.UpTo	TỚI 💵 {cash} CASH HÔM NAY!
+Daily.ResetsIn	Nhiệm vụ mới sau {time}
+Daily.Quest.Series	Hoàn thành {target} hiệp tập
+Daily.Quest.PerfectReps	Thực hiện {target} lần tập HOÀN HẢO
+Daily.Quest.SeriesAt	Hoàn thành {target} hiệp {exercise}
+Daily.Quest.MogEarned	Kiếm {target} Mog từ tập luyện
+Daily.Quest.Helps	Giúp {target} người dân
+Daily.Quest.FlawlessHelp	Giúp một người dân mà không trượt lần nào
+Daily.Quest.CityEvent	Tham gia một sự kiện thành phố
+Daily.Quest.GradeA	Đạt A hoặc S ở {target} hiệp
+Daily.Quest.OnFire	BÙNG CHÁY (combo tối đa) trong một hiệp
+Daily.Quest.MasteryXp	Kiếm {target} XP thành thạo
+Daily.Short.Series	Hiệp tập
+Daily.Short.PerfectReps	Lần tập hoàn hảo
+Daily.Short.SeriesAt	Hiệp trên máy
+Daily.Short.MogEarned	Mog kiếm được
+Daily.Short.Helps	Giúp người dân
+Daily.Short.FlawlessHelp	Giúp hoàn hảo
+Daily.Short.CityEvent	Sự kiện thành phố
+Daily.Short.GradeA	Điểm cao nhất
+Daily.Short.OnFire	BÙNG CHÁY
+Daily.Short.MasteryXp	XP thành thạo
+Daily.QuestDone	Xong nhiệm vụ ngày: {quest}! Nhận ở Phần thưởng.
+Daily.Bonus	Hoàn thành cả 3: miễn phí {boost} x{count}
+Daily.BonusClaim	Nhận
+Daily.Carried	Đã cộng phần thưởng nhiệm vụ hôm qua chưa nhận: +{cash} Cash!
+Daily.CarriedBoost	Đồ ăn vặt hôm qua chưa nhận đã vào kho của bạn!
+Calendar.Title	📅 LỊCH PHÒNG TẬP
+Calendar.Header	{filled}/{total} ô · Vòng {cycle}
+Calendar.Hint	Chơi {minutes} phút vào bất kỳ ngày nào để điền ô tiếp theo. Bỏ ngày không bao giờ đặt lại gì cả!
+Calendar.Today	Ô hôm nay đã điền! Quay lại vào ngày khác để điền ô tiếp.
+Calendar.Claim	NHẬN {count}
+Calendar.ClaimOne	NHẬN!
+Calendar.Wait	Chơi {minutes} phút
+Calendar.Done	Hẹn gặp lại ✔
+Calendar.DayReady	📅 Ô lịch {day} đã sẵn sàng! Nhận ở Phần thưởng.
+Calendar.Played	Số ngày đã chơi: {days}
+Reward.Cash	+{cash} CASH!
+Reward.Style	MỚI: {item}!
+Reward.FromQuest	Hoàn thành nhiệm vụ ngày!
+Reward.FromBonus	Đã xong mọi nhiệm vụ ngày! Phần thưởng nằm trong kho đồ ăn vặt.
+Reward.FromCalendar	Ô lịch {day}
+Reward.FromCalendarMany	{count} ô lịch!
+Reward.StyleTip	Mặc nó trong Phong cách!
+Style.LoyalStreak	Vệt trung thành
+Style.DevotionGlow	Ánh sáng tận tụy
+Style.CalendarConfetti	Pháo giấy lịch
+Style.LoyalCrown	Vương miện trung thành
+Shop.Reward.Calendar7	Ô lịch 7
+Shop.Reward.Calendar14	Ô lịch 14
+Shop.Reward.Calendar21	Ô lịch 21
+Shop.Reward.Calendar30	Ô lịch 30
+Nick.Title.Calendar30	Lực sĩ trung thành
+Nick.Title.Calendar60	Khách quen thép
+Nick.Title.Calendar100	Nội thất phòng tập
+Creator.TitleNeeds.Calendar30	🔒 {title} (chơi 30 ngày)
+Creator.TitleNeeds.Calendar60	🔒 {title} (chơi 60 ngày)
+Creator.TitleNeeds.Calendar100	🔒 {title} (chơi 100 ngày)
+Weekly.Headline	🔥 TUẦN NÀY 🔥
+Weekly.UpTo	TỚI 💵 {cash} CASH!!
+Weekly.Go	LÊN NÀO! ➜
+Weekly.ResetsIn	Thử thách mới sau {time}
+Weekly.Claim	NHẬN +{cash}
+Weekly.Claimed	Đã nhận ✔
+Weekly.ClaimedCash	Thưởng thử thách tuần: +{cash} Cash!
+Weekly.Bonus	Hoàn thành cả 3: 🏆 cúp tuần + {cash} Cash
+Weekly.BonusClaim	Nhận cúp
+Weekly.Trophy	🏆 Đã giành cúp tuần! +{cash} Cash. Số cúp: {count}
+Weekly.TrophyLate	🏆 Cúp tuần trước là của bạn! Số cúp: {count}
+Weekly.ChallengeDone	Xong thử thách tuần: {challenge}! Nhận vào lần vào game tới.
+Weekly.Carried	Phần thưởng bạn chưa nhận tuần trước: +{cash} Cash!
+Weekly.DayStamped	Rương tuần: đã đánh dấu ngày! ({count}/7)
+Weekly.ChestHint	Chơi {minutes} phút mỗi ngày để đánh dấu một ô. Ngày đã đánh dấu: {days}/7
+Weekly.ChestToday	Hôm nay đã đánh dấu! Ngày đã đánh dấu: {days}/7
+Weekly.ChestOpen	Mở +{cash}
+Weekly.ChestSunday	Mở vào Chủ nhật
+Weekly.ChestOpened	Đã mở ✔
+Weekly.ChestBurst	+{cash} Cash!
+Weekly.ChestReward	Rương tuần: +{cash} Cash cho {days} ngày tập luyện!
+Weekly.Footer	🏆 {trophies}   Tay đôi: {wins}T {losses}B {draws}H
+Weekly.Challenge.GradeS	Đạt S ở {target} hiệp
+Weekly.Challenge.FlawlessHelps	Giúp {target} người dân không trượt lần nào
+Weekly.Challenge.CityEvents	Tham gia {target} sự kiện thành phố
+Weekly.Challenge.Duels	Chơi {target} trận vật tay
+Weekly.Challenge.DuelWins	Thắng {target} trận vật tay
+Weekly.Challenge.MogOffs	Thắng {target} Mog-off với boss
+Weekly.Challenge.Spots	Hỗ trợ người chơi khác {target} lần tập
+Weekly.Short.GradeS	Điểm S
+Weekly.Short.Helps	Bàn tay giúp đỡ
+Weekly.Short.FlawlessHelps	Người giúp hoàn hảo
+Weekly.Short.CityEvents	Sự kiện thành phố
+Weekly.Short.Duels	Vật tay
+Weekly.Short.DuelWins	Trận vật tay thắng
+Weekly.Short.MogOffs	Mog-off với boss
+Weekly.Short.Spots	Người hỗ trợ
+Ascension.PanelTitle	✦ THĂNG THIÊN {level} ✦
+Ascension.Announce	✨ {name} đã đạt THĂNG THIÊN {level}!
+Ascension.Rule.1	Giờ các cột đổ xuống trong lúc khởi động!
+Ascension.Rule.2	Năm tia sét thay vì ba!
+Ascension.Rule.3	Vòng sức mạnh xuất hiện ở hiệp 2!
+Ascension.Rule.4	Đôi khi hắn nối hai đòn liền không nghỉ!
+Ascension.Rule.5	Gạch khảm phát nổ ở hiệp 3!
+Ascension.Rule.6	Chỉ còn 2 vòng an toàn trong cơn bão!
+Ascension.Rule.7	Cỗ xe sữa lắc lao vào màn khởi động!
+Ascension.Rule.8	Vòng tròn thiêng xuất hiện ít hơn nhiều!
+Ascension.Rule.9	Lao nhanh hơn và combo nhiều hơn!
+Ascension.Rule.10	Cú suplex cuối nhanh hơn!
+Ascension.Harder	Thần Pump có thêm +{hp}% máu và đánh mạnh hơn {damage}%.
+Ascension.Open	✦ THĂNG THIÊN {level} đã mở! Luật mới: {rule}
+Ascension.NoLoss	Nếu thua, bạn vẫn giữ toàn bộ Mog.
+Ascension.Loss	Nếu thua, bạn mất {mog} Mog.
+Ascension.Locked	✦ Tiếp theo: THĂNG THIÊN {level} ở {required} Mog (bạn có {mog}).
+Ascension.Max	✦ Bạn đã đạt THĂNG THIÊN cuối cùng. Bạn vượt trên các vị thần!
+Ascension.Fight	Thăng thiên!
+Ascension.FightIntro	THĂNG THIÊN {level}! {rule}
+Ascension.Watching	{name} đang thử THĂNG THIÊN {level}!
+Ascension.VictoryWatch	{name} đã đạt THĂNG THIÊN {level}!
+Ascension.Victory	THĂNG THIÊN {level}!
+Ascension.VictoryTitle	Danh hiệu mới: {title}
+Ascension.RewardAura	Hào quang Thăng Thiên của bạn mạnh hơn!
+Ascension.RewardBody	Cơ thể bạn lớn lên: +{percent}% kích thước!
+Ascension.RewardNext	Tiếp theo: THĂNG THIÊN {level} ở {mog} Mog.
+Ascension.RewardMax	Đã đạt THĂNG THIÊN cuối cùng. Huyền thoại!
+Club.Title	CÂU LẠC BỘ GYM
+Club.Subtitle	Lập đội với các bro và cùng pump, trên mọi máy chủ!
+Club.SubtitleIn	Mỗi lần tập của mỗi thành viên đều làm đầy rương câu lạc bộ!
+Club.CreateHeader	Lập câu lạc bộ
+Club.NamePlaceholder	Tên câu lạc bộ
+Club.IconLabel	Huy hiệu
+Club.ColorLabel	Màu
+Club.CreateButton	Lập ({cost} Cash)
+Club.CreateLocked	Đạt {stage} để lập câu lạc bộ. Bạn vẫn có thể tham gia một câu lạc bộ!
+Club.JoinHeader	Tham gia câu lạc bộ
+Club.JoinButton	Tham gia
+Club.JoinHint	Hỏi một thành viên mã câu lạc bộ.
+Club.Members	{count}/{max} thành viên
+Club.Code	Mã: {code}
+Club.CodeHint	Đưa mã này cho bạn bè để họ tham gia từ bất kỳ máy chủ nào.
+Club.WeekHeader	Rương câu lạc bộ tuần này
+Club.WeekMog	{mog} Mog tuần này
+Club.Tier	Rương cấp {tier}
+Club.TierNeed	Câu lạc bộ đạt {mog} Mog
+Club.Claim	Nhận {cash} Cash
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	Đã nhận ✓
+Club.ResetsIn	Rương mới sau {time}
+Club.MembersHeader	Thành viên
+Club.Leader	👑 Trưởng nhóm
+Club.Online	● Ở đây
+Club.Offline	Vắng mặt
+Club.InviteHeader	Mời người chơi từ máy chủ này
+Club.InviteNone	Mọi người chơi ở đây đều đã có câu lạc bộ.
+Club.FullHint	Câu lạc bộ của bạn đã đầy!
+Club.InviteSentShort	Đã gửi!
+Club.RankHeader	Câu lạc bộ hàng đầu tuần này
+Club.RankEmpty	Chưa câu lạc bộ nào pump tuần này. Hãy là người đầu tiên!
+Club.RankMog	{mog} Mog
+Club.Bonus	Thành viên câu lạc bộ trong máy chủ của bạn được tính là bạn bè cho thưởng đội.
+Club.Leave	Rời câu lạc bộ
+Club.LeaveConfirm	Chạm lần nữa để rời
+Club.InviteTitle	{from} mời bạn!
+Club.InviteBody	Tham gia câu lạc bộ {name} ({members}/{max} thành viên)?
+Club.Accept	Tham gia!
+Club.Error	Dịch vụ câu lạc bộ đang bận. Thử lại sau giây lát!
+Club.AlreadyIn	Bạn đã ở trong một câu lạc bộ.
+Club.StageLocked	Bạn cần giai đoạn cao hơn để lập câu lạc bộ.
+Club.NotEnoughCash	Bạn cần {cost} Cash để lập câu lạc bộ!
+Club.NameLength	Tên câu lạc bộ phải từ {min} đến {max} ký tự.
+Club.Wait	Từ từ thôi, bro! Chờ vài giây.
+Club.NameRejected	Tên này không được phép. Chọn tên khác!
+Club.Created	Đã lập câu lạc bộ {name}! Mã: {code}
+Club.CodeUnknown	Không có câu lạc bộ nào có mã đó.
+Club.Full	Câu lạc bộ này đã đầy ({max} thành viên).
+Club.Joined	Chào mừng đến {name}!
+Club.MemberJoined	{name} đã tham gia câu lạc bộ!
+Club.Left	Bạn đã rời {name}.
+Club.MemberLeft	{name} đã rời câu lạc bộ.
+Club.NewOwner	Giờ bạn là trưởng câu lạc bộ!
+Club.Removed	Bạn không còn ở câu lạc bộ của mình.
+Club.InviteSent	Đã gửi lời mời đến {name}!
+Club.InviteDeclined	{name} đã từ chối lời mời.
+Objective.Short.Ascend	Thăng thiên: đấu Thần Pump
+Objective.Ascend	Bạn đủ Mog cho THĂNG THIÊN {level}! Tái đấu Thần Pump ở Đấu trường La Mã.
+Objective.Short.AscendTrain	Đạt {mog} Mog: Thăng thiên {level}
+Objective.AscendTrain	Tập đến {mog} Mog để mở THĂNG THIÊN {level}, rồi đánh bại Thần Pump lần nữa.
+Objective.Short.AscendMax	Vượt trên các vị thần ✦10
+Objective.AscendMax	Bạn đã đạt THĂNG THIÊN cuối cùng! Tái đấu Thần Pump vì vinh quang, hoặc giúp bạn bè leo lên.
+Nick.Title.Ascension1	Đã thăng thiên
+Nick.Title.Ascension2	Kẻ nâng mây
+Nick.Title.Ascension3	Kẻ pump bầu trời
+Nick.Title.Ascension4	Kẻ flex bão tố
+Nick.Title.Ascension5	Ghế đẩy tinh tú
+Nick.Title.Ascension6	Cuốn tay sao chổi
+Nick.Title.Ascension7	Bro tinh vân
+Nick.Title.Ascension8	Kẻ tăng cơ thiên hà
+Nick.Title.Ascension9	Mogger vũ trụ
+Nick.Title.Ascension10	Vượt trên các vị thần
+Creator.TitleNeeds.Ascension1	🔒 {title} (đạt THĂNG THIÊN 1)
+Creator.TitleNeeds.Ascension2	🔒 {title} (đạt THĂNG THIÊN 2)
+Creator.TitleNeeds.Ascension3	🔒 {title} (đạt THĂNG THIÊN 3)
+Creator.TitleNeeds.Ascension4	🔒 {title} (đạt THĂNG THIÊN 4)
+Creator.TitleNeeds.Ascension5	🔒 {title} (đạt THĂNG THIÊN 5)
+Creator.TitleNeeds.Ascension6	🔒 {title} (đạt THĂNG THIÊN 6)
+Creator.TitleNeeds.Ascension7	🔒 {title} (đạt THĂNG THIÊN 7)
+Creator.TitleNeeds.Ascension8	🔒 {title} (đạt THĂNG THIÊN 8)
+Creator.TitleNeeds.Ascension9	🔒 {title} (đạt THĂNG THIÊN 9)
+Creator.TitleNeeds.Ascension10	🔒 {title} (đạt THĂNG THIÊN 10)
+Loading.Subtitle	trở thành GOD MOGGER 💪🗿
+Loading.Progress	Đang pump... {percent}%
+Loading.Ready	CÙNG TO CON NÀO!
+Loading.Reps	{count} LẦN TẬP
+Loading.Tip.1	Mẹo: mỗi bài tập có mini-game riêng. Tìm bài bạn thích nhất!
+Loading.Tip.2	Mẹo: lần tập HOÀN HẢO cho nhiều Mog hơn hẳn lần tập tốt.
+Loading.Tip.3	Mẹo: giúp người dân để kiếm Cash cho drip của bạn.
+Loading.Tip.4	Mẹo: bạn cần đủ Mog trước khi có thể mog hơn một boss.
+Loading.Tip.5	Mẹo: nghỉ ở nhà để quay lại với thưởng tăng cơ.
+Loading.Tip.6	Sự thật: Kevin chưa bao giờ bỏ ngày tập chân. Nhưng cũng chưa bao giờ tập.
+Loading.Tip.7	Sự thật: bức tượng trong công viên là 100% protein.
+Loading.Tip.8	Mẹo: thách bất kỳ ai vật tay, cơ hội luôn công bằng.
+Loading.Tip.9	Mẹo: tham gia câu lạc bộ gym để cùng mở rương câu lạc bộ hằng tuần.
+Loading.Tip.10	Sự thật: Swole Santa đẩy ngực bằng chính chiếc xe trượt của mình.
