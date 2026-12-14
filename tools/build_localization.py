@@ -27,6 +27,28 @@ LANGS = ["fr", "es", "pt", "de", "it", "ru", "pl", "tr", "id", "vi", "th", "ja",
 # Clés gardées en anglais partout (noms propres)
 KEEP = re.compile(r"^(Nick\.First\.|StyleSet\.|Stage\.|Loading\.Title$|Nick\.Title\.GodMogger$)")
 
+# Hauts et bas des ensembles de tenues (« Circuit Ace Top ») : le nom de l'ensemble reste en anglais, seul « haut » /
+# « bas » est traduit, avec ces modèles
+PIECE = re.compile(r"^Style\.(\w+?)(Top|Bottom)$")
+PIECE_FORMAT = {
+    "fr": ("Haut {set}", "Bas {set}"),
+    "es": ("Parte de arriba {set}", "Parte de abajo {set}"),
+    "pt": ("Parte de cima {set}", "Parte de baixo {set}"),
+    "de": ("{set}-Oberteil", "{set}-Hose"),
+    "it": ("Parte sopra {set}", "Parte sotto {set}"),
+    "ru": ("Верх {set}", "Низ {set}"),
+    "pl": ("Góra {set}", "Dół {set}"),
+    "tr": ("{set} Üst", "{set} Alt"),
+    "id": ("Atasan {set}", "Bawahan {set}"),
+    "vi": ("Áo {set}", "Quần {set}"),
+    "th": ("เสื้อ {set}", "กางเกง {set}"),
+    "ja": ("{set} トップス", "{set} ボトムス"),
+    "ko": ("{set} 상의", "{set} 하의"),
+    "zh-hans": ("{set} 上衣", "{set} 下装"),
+    "zh-hant": ("{set} 上衣", "{set} 下著"),
+    "ar": ("قطعة علوية {set}", "قطعة سفلية {set}"),
+}
+
 
 def load_texts():
     source = open(TEXTS, encoding="utf-8").read()
@@ -57,6 +79,7 @@ def placeholders(text):
 def main():
     texts = load_texts()
     keys = {k for k, _ in texts}
+    by_key = dict(texts)
     tables = {lang: load_lang(lang) for lang in LANGS}
     # Traduction d'une phrase source, quelle que soit la clé qui la porte
     by_source = {lang: {} for lang in LANGS}
@@ -70,11 +93,18 @@ def main():
             continue
         seen.add(src)
         row = {"Key": key, "Context": "", "Example": "", "Source": src}
+        piece = PIECE.match(key)
+        set_name = by_key.get(f"StyleSet.{piece.group(1)}") if piece else None
         for lang in LANGS:
             if KEEP.match(key):
                 value = src
             else:
                 value = by_source[lang].get(src, "")
+            if not value and set_name:
+                value = PIECE_FORMAT[lang][0 if piece.group(2) == "Top" else 1].format(set=set_name)
+            # Nom propre laissé tel quel en français : pareil dans les autres langues
+            if not value and by_source["fr"].get(src) == src:
+                value = src
             if value and placeholders(value) != placeholders(src):
                 problems.append(f"{lang}:{key}")
             if not value:
