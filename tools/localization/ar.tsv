@@ -1,0 +1,1127 @@
+# Traductions (ar) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	الزعيم التالي: {boss}
+Hud.BossReady	جاهز لمواجهة {boss}!
+Hud.MaxStage	أنت GOD MOGGER
+Hud.ComingSoon	الزعيم التالي: {boss} (قريبًا!)
+Station.Train	تمرّن
+Station.Steal	خذ المكان ({price} R$)
+Station.Stolen	{name} دفع ليأخذ مكانك! تحتفظ بكل الـ Mog الخاص بك.
+Station.Protected	هذا البرو محمي لمدة {seconds} ثانية أخرى!
+Exercise.Curl	تمرين البطيخ للذراع
+Exercise.PushUp	الضغط
+Exercise.BenchPress	ضغط البنش
+Exercise.PullUp	العقلة
+Exercise.JumpRope	نط الحبل
+Minigame.Perfect	مثالي!
+Minigame.Good	جيد
+Minigame.Miss	فاتك
+Minigame.Streak	{streak} على التوالي
+Minigame.OnFire	مشتعل!
+Minigame.Hint.Alternate	انقر على جهة اليد المضيئة مع الإيقاع!
+Minigame.Hint.Beats	انقر على جهة النغمة عندما تلمس الخط!
+Minigame.Hint.Catch	حرّك إبهامك لالتقاط المشتريات!
+Minigame.Hint.Combo	اسحب الأسهم بالترتيب، بسرعة!
+Minigame.Hint.Gauge	انقر عندما يكون المؤشر في الأخضر. الذهبي = قوة كاملة!
+Minigame.Hint.Hammer	انقر عندما تكون المطرقة فوق المسمار تمامًا!
+Minigame.Hint.HoldRelease	اضغط مطولًا للدفع، وأفلت في المنطقة الخضراء!
+Minigame.Hint.Lanes	اسحب يسارًا أو يمينًا إلى المسار الفارغ!
+Minigame.Hint.Pressure	انقر عندما تكون الدواسة في الأعلى لتدوسها!
+Minigame.Hint.Reaction	اسحب حيث يشير كيفن، بأسرع ما يمكن!
+Minigame.Hint.Ring	انقر عندما تلمس الحلقة الدائرة!
+Minigame.Hint.Rope	انقر لتقفز عندما يصل الحبل إلى قدميك!
+Minigame.Hint.Sequence	شاهد طريق السائح، ثم ارسمه!
+Minigame.Hint.Spotlight	حرّك واقي الشمس نحو الشمس!
+Minigame.Hint.Stack	انقر لتُسقط الكرسي فوق الكومة تمامًا!
+Minigame.Hint.Steer	حرّك يسارًا ويمينًا لتبقى على الطريق!
+Minigame.Hint.Swipe	اسحب للأعلى عندما يسقط البطيخ الأصفر في يديك!
+Minigame.Hint.Tilt	انزل حتى الخط الأخضر، ثم أفلت لتقف!
+Minigame.Hint.Twist	انقر على الغطاء لإخراج الهواء، ثم اسحب لفتحه!
+Minigame.Hint.Snowball	اسحب للخلف، ثم أفلت لتصيب القزم!
+Minigame.Hint.Antlers	أدر إصبعك لتشبك قرونك بقرونه!
+Minigame.Hint.Wobble	اسحب نحو القبضة عندما تضربك!
+Minigame.Hint.Trace	ابدأ من النقطة الخضراء وارسم الوضعية قبل انتهاء الوقت!
+Minigame.Twist.Swipe.Slow	رمية السلحفاة: تطير أعلى، انتظر!
+Minigame.Twist.Ring.Double	حلقة مزدوجة: انقر مرتين!
+Minigame.Twist.Ring.Red	حلقة حمراء: لا تنقر!
+Minigame.Twist.HoldRelease.Drift	الآن المنطقة الخضراء تتحرك!
+Minigame.Twist.Tilt.Pause	سكوات مع توقف: ابقَ في الأخضر حتى تمتلئ الدائرة!
+Minigame.Twist.Alternate.Both	اليدان: انقر على الجهتين معًا!
+Minigame.Twist.Alternate.Swing	الإيقاع يتغير، ركّز!
+Minigame.Twist.Rope.Fast	حبل أحمر: إنه سريع!
+Minigame.Twist.Rope.Fake	انتبه، الحبل يبطئ في النهاية!
+Minigame.Twist.Hold	اثبت
+Minigame.Twist.Twist.TapFirst	انقر على الغطاء أولًا لإخراج الهواء!
+Minigame.Twist.Twist.Tight	غطاء عنيد: انقر أكثر!
+Minigame.Twist.Tok	طق!
+Minigame.Twist.Pssht	بسسس!
+Minigame.Twist.TapCue	انقر!
+Minigame.Twist.TwistCue	اسحب!
+Minigame.Twist.Pressure.Leak	إطار مثقوب: الخطأ يُخرج الهواء!
+Minigame.Twist.Pressure.Big	دراجة شحن: إطار كبير، دوسات أكثر!
+Minigame.Twist.Pressure.Puff	ووش!
+Minigame.Twist.Hammer.Bent	مسمار أعوج: اضربه مرتين!
+Minigame.Twist.Hammer.Thumb	لا تضرب إبهام الطفل!
+Minigame.Twist.Lanes.Double	موجتان متتاليتان!
+Minigame.Twist.Catch.Hazard	لا تلتقط الأحذية أو الحجارة!
+Minigame.Twist.Catch.Bounce	فاكهة تقفز، تابعها!
+Minigame.Twist.Reaction.Four	الآن يشير للأعلى وللأسفل أيضًا!
+Minigame.Twist.Reaction.Feint	سهم رمادي: إنه خدعة، انتظر!
+Minigame.Twist.Spotlight.Cloud	الغيوم تحجب الشمس، تفادَها!
+Minigame.Twist.Snowball.Gift	لا تصب القزم الذي يحمل هدية!
+Minigame.Twist.Snowball.Wind	رياح! صوّب عكس الريح!
+Minigame.Twist.Antlers.Push	إنه يدفع للخلف! تابع قرونه!
+Minigame.Twist.Antlers.Double	شبكة مزدوجة: زاويتان متتاليتان!
+Minigame.Twist.Beats.Long	نغمة طويلة: اثبت حتى النهاية!
+Minigame.Twist.Wobble.Up	اللكمات تأتي من الأعلى أيضًا!
+Minigame.Twist.Wobble.Double	لكمة مزدوجة!
+Minigame.Twist.Trace.Hard	وضعيات أصعب: برق، بايسبس مزدوج، نجمة!
+Minigame.Twist.Trace.Mirror	وضعيات معكوسة ومائلة، ركّز!
+Minigame.Twist.Combo.Long	الآن خمسة أسهم!
+Minigame.ComboBroken	انقطع الكومبو!
+Boost.Prompt	اشترِ معزّزًا
+Boost.Checkout	الكاشير
+Boost.Title	وقود العضلات
+Boost.Subtitle	الوجبات الخفيفة تذهب إلى حقيبتك. كُل واحدة متى شئت: Mog أكثر لفترة.
+Boost.Effect	x{multiplier} Mog لمدة {minutes} د
+Boost.Buy	شراء: {price}
+Boost.Locked	يُفتح في المرحلة {stage}.
+Boost.Bought	{boost}: المعزّز فعّال لمدة {minutes} د!
+Boost.BagFull	الحقيبة ممتلئة
+Boost.Stored	أُضيف {boost} إلى الحقيبة ({count})! انقر على الوجبات الخفيفة لتأكله.
+Boost.StockFull	حقيبتك لا تتسع لمزيد من {boost}. كُل واحدًا أولًا!
+Boost.BagTitle	حقيبة الوجبات الخفيفة
+Boost.BagHint	معزّز واحد في كل مرة. اختر وقودك!
+Boost.BagEmpty	حقيبتك فارغة. اشترِ وجبات خفيفة من Shake Shack.
+Boost.OneAtATime	{boost} ما زال يعمل. معزّز واحد في كل مرة!
+Boost.EatBusy	أنهِ ما تفعله أولًا، ثم تناول وجبتك!
+Boost.Eat	كُل
+Boost.Snacks	🍱 وجبات خفيفة x{count}
+Data.LoadFailed	لم نتمكن من تحميل تقدمك. انضم مجددًا من فضلك!
+Data.SessionEnded	فُتح تقدمك على خادم آخر. انضم مجددًا من فضلك!
+Boost.ProteinShake	مخفوق بروتين
+Boost.TurboJuice	عصير كرنب تيربو
+Boost.GiantSteak	شريحة لحم ضخمة بشكل سخيف
+Boost.GoldenEggs	فطور البيضة الذهبية
+Mentor.Tip.Shop.Boosts	المعزّز لن يتمرن عنك. لكنه يجعل كل تكرار يُحسب أكثر.
+Minigame.ComboStep	الخطوة {step} من {total}
+Minigame.Control.Choose.Touch	انقر على الخانة المطابقة
+Minigame.Control.Choose.Keyboard	اختر بـ يسار / أعلى / يمين
+Minigame.Control.Choose.Gamepad	اختر بأزرار الاتجاه
+Minigame.Control.Flick.Touch	انقر قصيرًا أو مرتين عندما يضرب الحبل الأرض
+Minigame.Control.Flick.Keyboard	يسار = قصير  •  يمين = مزدوج
+Minigame.Control.Flick.Gamepad	اتجاه يسار = قصير  •  يمين = مزدوج
+Minigame.Control.Aim.Touch	اسحب لتصوّب، ثم أفلت
+Minigame.Control.Aim.Keyboard	وجّه بـ WASD، والمسافة للإطلاق
+Minigame.Control.Aim.Gamepad	صوّب بالعصا اليسرى، وA للإطلاق
+Minigame.Control.Hold.Touch	اضغط مطولًا، وأفلت عند العلامة الذهبية
+Minigame.Control.Hold.Keyboard	اضغط المسافة مطولًا، وأفلت عند العلامة الذهبية
+Minigame.Control.Hold.Gamepad	اضغط A مطولًا، وأفلت عند العلامة الذهبية
+Minigame.Control.FindPull.Touch	اضغط مطولًا على المكان المحدد للسحب
+Minigame.Control.FindPull.Keyboard	اضغط مطولًا على الاتجاه المطابق للسحب
+Minigame.Control.FindPull.Gamepad	اضغط مطولًا على الاتجاه المطابق في أزرار الاتجاه
+Minigame.Control.FindHold.Touch	اضغط مطولًا على مكان التسريب، وأفلت عند الذهبي
+Minigame.Control.FindHold.Keyboard	اضغط مطولًا على الاتجاه المطابق، وأفلت عند الذهبي
+Minigame.Control.FindHold.Gamepad	اضغط مطولًا على زر الاتجاه المطابق، وأفلت عند الذهبي
+Minigame.Control.Grip.Touch	اضغط مطولًا على الخانة المطابقة، وأفلت عند الذهبي
+Minigame.Control.Grip.Keyboard	اضغط مطولًا يسار / أعلى / يمين، وأفلت عند الذهبي
+Series.Complete	اكتملت المجموعة! +{mog} Mog
+Series.Accuracy	الدقة {score}%
+Objective.Short.Boss	تحدَّ {boss}!
+Objective.Short.TryExercise	جرّب {exercise}
+Objective.Short.Train	{exercise} حتى {mog} Mog
+Objective.Short.Top	إعادة النزال مع إله البامب
+Cutscene.Skip	تخطَّ
+Cutscene.Intro1	أهلًا بك في MUSCLE CITY
+Cutscene.Intro2	مدينة الجميع فيها مفتولو العضلات بشكل سخيف...
+Cutscene.Intro3	...إلا أنت.
+Cutscene.Intro4	حان وقت مغادرة مرآب أمك لتصبح GOD MOGGER.
+Cutscene.BossTitle	ظهر زعيم بري
+Cutscene.BossStage	حارس المرحلة {stage}
+Objective.Boss	أنت جاهز! تحدَّ {boss}.
+Objective.TryExercise	تمرين جديد مفتوح: جرّب {exercise}!
+Objective.Train	تمرّن ({exercise} يعطي أكثر) حتى {mog} Mog لمواجهة {boss}.
+Objective.Top	أنت GOD MOGGER! أعد النزال مع إله البامب في الكولوسيوم من أجل المجد.
+Series.Record	الرقم القياسي: {record}%
+Series.NewRecord	رقم قياسي جديد!
+Mastery.Rank.None	بلا رتبة
+Mastery.Rank.Silver	فضي
+Mastery.Rank.Gold	ذهبي
+Mastery.Rank.Platinum	بلاتيني
+Mastery.Rank.Emerald	زمردي
+Mastery.Rank.Ruby	ياقوتي
+Mastery.Rank.Diamond	ماسي
+Mastery.Rank.Obsidian	أوبسيديان
+Mastery.Rank.Cosmic	كوني
+Mastery.Rank.Legend	أسطورة
+Mastery.Window.Title	الإتقان
+Mastery.Window.Subtitle	العب جيدًا على جهاز لتتقنه. كل مستوى يعطي Mog أكثر على ذلك الجهاز!
+Mastery.Window.Footer	الإتقان الكلي: {levels} / {max} مستوى
+Mastery.Window.Tip	التكرارات المثالية وتقييمات S تعطي أكثر خبرة إتقان.
+Mastery.LevelRank	مستوى {level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	لا مكافأة بعد
+Mastery.XpMax	أقصى مستوى
+Mastery.Next	التالي: {rank} (+{bonus}% Mog)
+Mastery.Maxed	متقن بالكامل. احترام.
+Mastery.Locked	اهزم {boss} لفتح هذا الجهاز
+Mastery.EndBar	إتقان {exercise}: {rank}
+Mastery.UpTitle	إتقان {rank}!
+Mastery.UpSubtitle	{exercise}: +{bonus}% Mog على هذا الجهاز
+Series.NoGrade	لا تقييم لهذه المجموعة
+Series.Continue	متابعة
+Series.Done	تم
+Series.TooFar	ابتعدت عن المحطة.
+Series.Locked	يُفتح بعد هزيمة {boss}.
+Boss.Challenge	تحدَّ
+Boss.Required	المطلوب: {required} Mog (لديك {mog})
+Boss.Drip	الـ Drip الخاص بك: +{percent}% نقاط
+Boss.Ready	أنت جاهز. إذا خسرت الـ Mog-off، تفقد {mog} Mog و{cash} Cash.
+Boss.NotReady	يبدو أقوى منك بكثير. إذا خسرت، تفقد {mog} Mog و{cash} Cash.
+Boss.NotReadyFuture	اهزم {boss} أولًا! إذا قاتلت الآن، تفقد {mog} Mog و{cash} Cash.
+Boss.Rematch	إعادة نزال للمتعة. بلا جائزة، بلا مخاطرة.
+Boss.ReadyArena	النزال في الكولوسيوم. إذا خسرت، تفقد {mog} Mog.
+Boss.RematchArena	إعادة نزال في الكولوسيوم من أجل المجد. إذا خسرت، تفقد {mog} Mog.
+Boss.ArenaBusy	هناك من يقاتل إله البامب الآن. اذهب وشاهد وشجّع!
+Boss.Fight	قاتل!
+Boss.FightAnyway	قاتل على أي حال
+Boss.Later	لاحقًا
+Boss.RoundTitle	الجولة {round} / {rounds}: تفوّق بالـ Mog على {boss}!
+Boss.RoundWon	الجولة {round}: {score} مقابل {opponent}. فزت بها!
+Boss.RoundLost	الجولة {round}: {score} مقابل {opponent}. فاز بها هو!
+Boss.Scoreboard	أنت {score}  مقابل  {opponent} {boss}
+Boss.Mogged	تم MOG عليك بنظرة واحدة! خسرت {mog} Mog و{cash} Cash.
+Boss.Victory	نصر! تم MOG على {boss} حتى المدار!
+Boss.NewStage	أنت الآن {stage}!
+Boss.RewardItem	عنصر أناقة جديد: {item}
+Boss.RematchWon	تفوّقت على {boss} مجددًا. أسطورة.
+Boss.Defeat	فاز {boss} هذه المرة. خسرت {mog} Mog و{cash} Cash. تمرّن وعد!
+Boss.DefeatRematch	فاز {boss} هذه المرة. تمرّن وعد!
+Boss.Aborted	غادرت النزال.
+Boss.Ok	هيا بنا!
+BossLine.Kevin	سأبدأ يوم الاثنين. أي اثنين؟ اثنين ما.
+BossLine.Brayan	أنا لا أتشمّس. أنا أتألّق.
+BossLine.CoachTurbo	أنت مذهل يا تيربو! ...آه، أنت هنا أيضًا.
+BossLine.NoLegs	الأرجل خرافة. التوازن أسلوب حياة.
+BossLine.BlockKing	اركع أمام المروحة. المروحة هي التاج.
+BossLine.PumpGod	تعالَ إلى الكولوسيوم الخاص بي أيها البايسبس الصغير. الجمهور يريد عرضًا.
+BossLine.ElfChief	أغلّف ألف هدية في اليوم. بعضلات ذراعي.
+BossLine.Reindeer	أنفي يتوهّج. قروني ترفع. مزلجتك صارت لي.
+BossLine.Santa	هو هو هو-مهلًا. أتظن أنك في قائمة الأقوياء؟
+Boss.You	أنت
+Boss.Go	MOG!
+Boss.RoundBanner	الجولة {round}
+Boss.RoundFaster	أسرع. أدق. أشرس.
+Boss.FinalRound	الجولة الأخيرة
+Boss.RoundWonShort	فزت بالجولة!
+Boss.RoundLostShort	خسرت الجولة
+Boss.MoggedStamp	تم MOG عليك!
+Menu.Home	المنزل
+Menu.Store	المتجر
+Menu.Rewards	الجوائز
+Menu.Houses	المنازل
+Menu.Mastery	الإتقان
+Menu.Invite	دعوة
+Menu.News	الأخبار
+Menu.More	المزيد
+Menu.Less	أقل
+MogRush.Subtitle	🌍 العالم · كل الخوادم · MOG من التمارين
+MogRush.ResetsIn	⏱️ يُعاد الضبط بعد {time}
+MogRush.Empty	لم يتمرن أحد بعد. كن الأول! 💪
+MogRush.LastChampions	أبطال الاندفاع الأخير
+MogRush.Hint	الجميع يبدأ من 0 كل 30 دقيقة
+MogRush.NewRoundFlash	اندفاع جديد!
+MogRush.NewRound	⏱️ بدأ Mog Rush جديد! الجميع يبدأ من 0.
+MogRush.Champion	🏆 فاز {name} بآخر Mog Rush بـ {mog} Mog!
+MogRush.ToastFirst	🏆 أنت رقم 1 في Mog Rush العالمي!
+MogRush.ToastTop	🌍 أنت رقم {rank} في Mog Rush العالمي!
+MogWorld.Title	الأفضل عالميًا
+MogWorld.Subtitle	🌍 كل الخوادم · مجموع MOG · كل الأوقات
+MogWorld.Tagline	👑 أقوى الـ Mogger في Roblox
+MogWorld.Empty	لا أساطير بعد. كن الأول! 💪
+MogWorld.StatusFirst	أنت الـ Mogger رقم 1 في العالم! 🗿
+MogWorld.StatusRanked	أنت رقم {rank} في العالم. واصل الصعود!
+MogWorld.StatusOutside	لست في أفضل {count} عالميًا بعد. واصل التمرن!
+MogWorld.Never	👑 لا يُعاد ضبطه أبدًا 👑
+MogWorld.Hint	مجموع Mog كل لاعب، على كل خادم
+News.Title	الأخبار والجوائز
+News.Heading	ما الجديد
+News.Line.Codes	🎟️ وصلت الأكواد! جرّب MOGLAUNCH لتحصل على Cash مجاني.
+News.Line.Badges	🏅 شارات لكل مرحلة ولكل زعيم تتفوق عليه!
+News.Line.Friends	👥 تمرّن مع الأصدقاء: +10% Mog لكل صديق في خادمك (حتى +30%).
+News.Line.GoldenHour	🔥 ساعة البامب الذهبية كل سبت الساعة 18:00 UTC: x1.5 Mog للجميع!
+News.Line.Away	🥤 الشيكر الخاص بك يكسب Cash أثناء غيابك (حتى 8 ساعات).
+Starter.Heading	حزمة البداية (مرة واحدة)
+Starter.Ribbon	مرة واحدة فقط
+Starter.Content	{cash} Cash، وx2 Mog لمدة {minutes} دقيقة، واللقب الحصري Day One.
+Starter.Offer	حزمة البداية، مرة واحدة فقط: {cash} Cash، وx2 Mog لمدة {minutes} دقيقة، واللقب Day One!
+Group.Heading	انضم إلى مجموعة MOG LIFE
+Group.Content	انضم إلى مجموعتنا على Roblox، ثم استلم {amount} Cash واللقب الحصري Gym Family.
+Group.Join	انضم إلى المجموعة
+Group.Claim	استلم
+Codes.Placeholder	أدخل كودًا
+Codes.Redeem	استبدل
+Rewards.CodeInvalid	هذا الكود غير موجود أو انتهت صلاحيته.
+Rewards.CodeUsed	استخدمت هذا الكود من قبل.
+Rewards.CodeCash	تم استبدال الكود: +{amount} Cash!
+Rewards.CodeBoost	تم استبدال الكود: x{multiplier} Mog لمدة {minutes} دقيقة!
+Rewards.TryLater	Roblox لا يستجيب. حاول مجددًا بعد قليل.
+Rewards.GroupJoinFirst	انضم إلى المجموعة أولًا، ثم استلم جائزتك.
+Rewards.GroupThanks	أهلًا بك في Gym Family! +{amount} Cash
+Group.Welcome	أهلًا بك في Gym Family! حصلت على زي {outfit} و{amount} Cash!
+Group.OutfitGift	هدية من Gym Family: زي {outfit} صار لك!
+Group.StatueTitle	انضم إلى GYM FAMILY
+Group.StatueReward	زي مجاني: {outfit}
+Group.StatueHow	انضم إلى مجموعة MOG LIFE، ثم استلمه هنا!
+Group.StatueClaimed	شكرًا لكونك جزءًا من Gym Family! 💪
+Group.StatueAction	استلم الزي المجاني
+Rewards.ReferralThanks	أنهى {name} أول مجموعة له بفضلك: +{amount} Cash!
+Rewards.FriendBadge	👥 الأصدقاء: +{percent}% Mog
+Rewards.GoldenSoon	🔥 ساعة البامب الذهبية بعد {time}
+Rewards.GoldenActive	🔥 ساعة البامب الذهبية: x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 بدأت ساعة البامب الذهبية: x{multiplier} Mog للجميع!
+Away.Text	عمل الشيكر أثناء غيابك ({hours} س): +{amount} Cash!
+Away.TextCapped	عمل الشيكر أثناء غيابك (حتى 8 س): +{amount} Cash!
+Away.Ok	رائع!
+Nick.Title.Recruiter	المجنِّد
+Creator.TitleNeeds.DayOne	🔒 {title} (حزمة البداية)
+Creator.TitleNeeds.GymFamily	🔒 {title} (انضم إلى المجموعة)
+Creator.TitleNeeds.Recruiter	🔒 {title} (ادعُ صديقًا)
+House.Visiting	منزل {name}  ❤ {likes}
+House.Like	❤ إعجاب
+House.Liked	❤ أعجبك!
+House.LookAround	تجوّل قليلًا…
+House.VisitFirst	تجوّل قليلًا قبل أن تعجب بالمنزل!
+House.LikedYours	أعجب {name} بمنزلك! +{cash} Cash
+House.YouLiked	أعجبك منزل {name}!
+House.Title	أفضل المنازل
+House.TabServer	هذا الخادم
+House.TabGlobal	الأفضل عالميًا
+House.Hint	زُر المنازل وأعجب بالأفضل. الإعجابات تعطي صاحب المنزل Cash!
+House.RowServer	❤ {likes}  ·  الراحة {comfort}
+House.Visit	زيارة
+House.VisitLiked	زيارة ❤
+House.EmptyServer	لا أحد غيرك يملك منزلًا هنا بعد.
+House.EmptyGlobal	يتم تحميل الترتيب العالمي… عد قريبًا!
+Movement.Run	اركض
+Settings.Title	الإعدادات
+Settings.On	تشغيل
+Settings.Off	إيقاف
+Settings.Music	الموسيقى
+Settings.Music.Hint	موسيقى الخلفية
+Settings.Sounds	المؤثرات الصوتية
+Settings.Sounds.Hint	التكرارات، الجوائز، النغمات
+Settings.ScreenFx	مؤثرات الشاشة
+Settings.ScreenFx.Hint	الاهتزاز، الوميض، وحركات الزعماء الخاصة
+Settings.OutfitFx	مؤثرات الأزياء
+Settings.OutfitFx.Hint	جزيئات الأزياء، وأيضًا مسارات وهالات الجميع
+Settings.Vibration.Hint	يهتز هاتفك أو يد التحكم مع كل تكرار
+Settings.CloseUp	كاميرا قريبة
+Settings.CloseUp.Hint	تكبير على شخصيتك أثناء التمرن
+Settings.Names	أسماء اللاعبين
+Settings.Names.Hint	الأسماء فوق اللاعبين الآخرين
+Settings.Players	إظهار اللاعبين الآخرين
+Settings.Players.Hint	أخفِهم لشاشة أخف
+Event.GoldenDumbbells.Title	دمبلز ذهبية!
+Event.GoldenDumbbells.Desc	دمبلز ذهبية تدور في أنحاء المدينة. اتبع أشعة الضوء! واحد منها MEGA.
+Event.GoldenDumbbells.Got	دمبل ذهبي! +{cash} Cash
+Event.GoldenDumbbells.GotMega	دمبل ذهبي MEGA! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	أخذ {name} الدمبل الذهبي MEGA!
+Event.GoldenDumbbells.Left	الدمبلز المتبقية: {count}
+Event.FreeShakes.Title	مطر المخفوقات!
+Event.FreeShakes.Desc	مخفوقات بروتين تهبط بالمظلات على الساحة. خذ واحدًا، إنه مجاني!
+Event.FreeShakes.Got	{boost} مجاني! صارت عضلاتك أشهى.
+Event.FreeShakes.Already	مخفوق واحد لكل برو. اترك للآخرين!
+Event.FreeShakes.Stronger	لديك معزّز أقوى فعّال بالفعل!
+Event.FreeShakes.Left	المخفوقات المتبقية: {count}
+Event.KevinInvasion.Title	غزو الكيفنات!
+Event.KevinInvasion.Desc	احتل الكيفنات الساحة! اضغط MOG عندما يتخذ كيفن وضعية لتطيّره.
+Event.KevinInvasion.Left	الكيفنات المهزومة: {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 الملك كيفن: باقي {count} ضربة MOG
+Event.KevinInvasion.Now	الآن!
+Event.KevinInvasion.Early	مبكر جدًا!
+Event.KevinInvasion.Far	اقترب من كيفن!
+Event.KevinInvasion.Hint	انتظر الوضعية...
+Event.KevinInvasion.King	👑 الملك كيفن هنا! تفوّقوا عليه معًا!
+Event.KevinInvasion.KingHit	الملك كيفن: باقي {count}!
+Event.KevinInvasion.KingDown	تفوّق {name} على الملك كيفن!
+Event.KevinInvasion.Victory	هُزم الملك كيفن! +{cash} Cash
+Event.KevinInvasion.Best	تفوّقت على أكبر عدد من الكيفنات ({count})! Kevin Buster حقيقي.
+Event.KevinInvasion.Escaped	هرب الملك كيفن... في المرة القادمة يا شباب!
+Creator.TitleNeeds.KevinBuster	🔒 {title} (تفوّق على أكبر عدد من الكيفنات في غزو الكيفنات)
+Event.RunawayPiano.Title	بيانو هارب!
+Event.RunawayPiano.Desc	نبتت للبيانو أرجل وهرب! اطرحه أرضًا {count} مرات لإيقافه.
+Event.RunawayPiano.Prompt	اطرحه!
+Event.RunawayPiano.Tackled	طرح {name} البيانو! باقي {count}!
+Event.RunawayPiano.Left	الطرحات المتبقية: {count}
+Event.RunawayPiano.Got	أوقفت البيانو الهارب! +{cash} Cash
+Event.RunawayPiano.Helped	عمل جماعي! ساعدت في إيقاف البيانو. +{cash} Cash
+Event.RunawayPiano.Stopped	أوقف {name} البيانو الهارب!
+Event.RunawayPiano.Tired	البيانو منقطع الأنفاس. اطرحه الآن!
+Event.Ended	انتهت الفعالية!
+Event.TimeLeft	باقي {seconds} ث
+Spot.Prompt	ساند
+Spot.Lifter	{name} يساندك! +{bonus}% Mog
+Spot.Spotter	أنت تساند {name}. شجّعه!
+Spot.Ended	انتهت المساندة: +{mog} Mog لمساعدة {name}
+Emote.Pose1	بايسبس مزدوج
+Emote.Pose5	نصر
+BossSpecial.Kevin	وقت القيلولة!
+BossSpecial.Kevin.Hint	كسل كيفن مُعدٍ... ابقَ مستيقظًا!
+BossSpecial.Brayan	وهج برونزي!
+BossSpecial.Brayan.Hint	لا تنظر مباشرة إلى السُّمرة!
+BossSpecial.CoachTurbo	تدريب الصافرة!
+BossSpecial.CoachTurbo.Hint	المدرب لا يتوقف عن الصفير.
+BossSpecial.NoLegs	ترنّح!
+BossSpecial.NoLegs.Hint	بلا أرجل، بلا توازن، بلا رحمة!
+BossSpecial.BlockKing	الريح الملكية!
+BossSpecial.BlockKing.Hint	المروحة الملكية تكنس كل شيء!
+BossSpecial.PumpGod	MEGA بامب!
+BossSpecial.PumpGod.Hint	حتى الشاشة تنتفخ!
+BossSpecial.Whistle	بييييب!
+BossTaunt.Kevin.Ahead	أرأيت؟ التمرين مبالغ فيه. وقت القيلولة.
+BossTaunt.Kevin.Behind	انتظر انتظر انتظر، لم أكن جاهزًا. مرة أخرى!
+BossTaunt.Brayan.Ahead	أعماك توهّجي. يحدث هذا.
+BossTaunt.Brayan.Behind	هيه! أنت تحجب عني الشمس!
+BossTaunt.CoachTurbo.Ahead	هذا هو فوز التيربو! لي أنا.
+BossTaunt.CoachTurbo.Behind	تكرار آخر! مهلًا، لا، ليس لك!
+BossTaunt.NoLegs.Ahead	ابقَ في الأعلى. مثل نصفي العلوي.
+BossTaunt.NoLegs.Behind	أنا... أفقد توازني. حرفيًا.
+BossTaunt.BlockKing.Ahead	المروحة توافق. بالكاد.
+BossTaunt.BlockKing.Behind	المروحة! هوّي أقوى! أسرع!
+BossSpecial.ElfChief	عاصفة ثلجية!
+BossSpecial.ElfChief.Hint	الأقزام يرمون كل شيء!
+BossTaunt.ElfChief.Ahead	بطيء جدًا! الورشة لا تنام أبدًا!
+BossTaunt.ElfChief.Behind	ثلج في أذنيّ! هذا غير عادل!
+BossSpecial.Reindeer	شعاع الأنف الأحمر!
+BossSpecial.Reindeer.Hint	أنفه يضيء السماء كلها!
+BossTaunt.Reindeer.Ahead	أجرّ مزلجة حول العالم. أنت خفيف.
+BossTaunt.Reindeer.Behind	قروني... تنحني!
+BossSpecial.Santa	هو هو اثبت!
+BossSpecial.Santa.Hint	العملاق المرح يستعرض عضلاته!
+BossTaunt.Santa.Ahead	فحم لك أيها البايسبس الصغير!
+BossTaunt.Santa.Behind	لحيتي! ستدفع ثمنها كعكًا!
+Npc.Mom	أمي
+Npc.Courier	عامل توصيل متوتر
+Npc.Kid	الجار الصغير
+Npc.Neighbor	الجار
+Npc.MrsDoRe	السيدة دو-ري
+Npc.Lifeguard	منقذ منهك
+Npc.Grocer	البقّال الأخرق
+Npc.Tourist	السائح التائه
+Npc.VendorClothes	كوكو مصممة الأزياء
+Npc.VendorFurniture	ديف مصمم الديكور
+Npc.VendorGrocery	باري باركود
+Npc.Mentor	المدرب الغامض
+Mentor.Prompt	استمع
+Mentor.TutorialPrompt	أرني كيف
+Tutorial.Progress	الخطوة {step}/{total}
+Tutorial.Marker	هنا
+Tutorial.Train.Goal	قم بمجموعة تمارين ذراع في مرآبك
+Tutorial.Train.Say	Normie في مرآب أمه... ممتاز. خذ هذا البطيخ وتمرّن، يا فتى.
+Tutorial.HelpMom.Goal	ساعد أمك في فتح مرطبان المخلل
+Tutorial.HelpMom.Say	العضلات لا شيء بلا هدف. أمك لديها مرطبان. اذهب.
+Tutorial.TryLook.Goal	جرّب مظهرًا جديدًا عند الحلاق
+Tutorial.TryLook.Say	الـ Cash للأناقة. عند الحلاق تجرّب أي مظهر مجانًا. اذهب وانظر.
+Tutorial.MogKevin.Goal	اجمع 50 Mog، ثم تحدَّ كيفن
+Tutorial.MogKevin.Say	كيفن يقول إنه سيبدأ غدًا منذ ست سنوات. تمرّن، ثم تفوّق عليه.
+Tutorial.Done	تفوّقت على كيفن. الطريق إلى GOD MOGGER مفتوح. سأراقبك... من مكان ما.
+Mentor.StageUp	أنت الآن {stage}. صار لكتفيك طقس خاص بهما.
+Mentor.UnlockExercise	تمرين جديد مفتوح: {exercise}!
+Mentor.UnlockHelp	{npc} يحتاج عضلاتك الآن. ساعده مقابل Cash.
+Mentor.NextBoss	التحدي التالي: {boss}. عد ومعك {mog} Mog.
+Mentor.Tip.Shop.Clothes	الملابس لا تصنع الـ Mogger. لكنها تساعد. انقر على قطعة لتجربها.
+Mentor.Tip.Shop.Barber	قصة شعر رائعة تعطي صفر قوة وثقة لا نهائية. جرّب قبل أن تشتري.
+Mentor.Tip.Shop.Furniture	البطل يحتاج صالة منزلية تليق به. اشترِ هنا، ثم زيّن منزلك.
+Mentor.Tip.Shop.Mirror	المرآة لا تكذب أبدًا. هي فقط تبالغ.
+Mentor.Proverb1	حكيم ما تمرّن مرة بالبطيخ. ثم أكله. التوازن يا فتى.
+Mentor.Proverb2	العضلات تنمو وأنت ترتاح. فارتَح. ثم ارفع. ثم ارتَح بجدية أكبر.
+Mentor.Proverb4	إذا تخطيت يوم الأرجل، سيتخطاك يوم الأرجل.
+Mentor.Proverb5	كل God Mogger كان يومًا Normie يملك حلمًا ومرطبان مخلل.
+Mentor.Proverb6	اشرب الماء. ارفع الثقيل. ساعد أمك.
+Mentor.Proverb7	البروتين مؤقت. العضلات للأبد.
+Mentor.Proverb8	لتتفوّق على الزعيم، عليك أن تتفوّق على نفسك أولًا.
+Mentor.Proverb9	عندما يبدو البار ثقيلًا، فالبار محق. استمع إلى البار.
+Mentor.Proverb10	العرق ليس إلا عضلاتك تبكي من الفرح.
+Help.BeachChairs	رصّ كراسي المنقذ
+Help.Groceries	التقط مشتريات البقّال
+Help.Directions	دلّ السائح على الطريق
+HelpLine.BeachChairs	أخيرًا، برج يليق بصافرتي.
+HelpLine.Groceries	ولا بيضة مكسورة! معجزة!
+HelpLine.Directions	يسار، يسار، أعلى... سأتبع ظلك وحسب.
+Help.Action	ساعد
+Help.OpenJar	افتح مرطبان مخلل أمك
+Help.PumpTire	انفخ إطار دراجة عامل التوصيل
+Help.Nails	ادقّ مسامير بيت الشجرة
+Help.PushCar	ادفع سيارة الجار
+Help.Piano	انقل بيانو السيدة دو-ري
+HelpLine.OpenJar	ذلك المرطبان يسخر مني منذ ثلاث سنوات.
+HelpLine.PumpTire	نجت طلبياتي! معظمها.
+HelpLine.Nails	أفضل. بيت شجرة. على الإطلاق.
+HelpLine.PushCar	عادة تشتغل. عادة.
+HelpLine.Piano	بحذر، إنه مضبوط النغمات!
+Help.Thanks	{npc}: شكرًا يا بطل! +{cash} Cash
+Help.DressCodeBonus	{npc} أعجبه زيّك: مكافأة قواعد اللباس +{cash} Cash!
+Help.DripTip	بقشيش على الـ Drip الخاص بك: +{cash} Cash!
+Compliment.T0.1	بيجامة جميلة يا برو. اختيار جريء.
+Compliment.T0.2	هل ارتديت ملابسك في الظلام؟
+Compliment.T0.3	العضلات أولًا والموضة لاحقًا، صح؟
+Compliment.T1.1	أوه، أحدهم ذهب للتسوق!
+Compliment.T1.2	تبدو أنيقًا اليوم!
+Compliment.T1.3	هذا الزي بدأ يؤدي مفعوله!
+Compliment.T2.1	واو، هذا الـ Drip جدي!
+Compliment.T2.2	هذا هو المظهر الحقيقي!
+Compliment.T2.3	هل أستطيع التقاط صورة معك؟
+Compliment.T3.1	هل هذه... أسطورة موضة؟!
+Compliment.T3.2	الـ Drip الخاص بك يعميني!
+Compliment.T3.3	سأدفع فقط لأقف بجانب هذا الزي!
+DressCode.Ask	{line} قواعد اللباس: {code} = +{percent}% Cash!
+DressCode.Met	{line} أحب {code}! +{percent}% Cash لك!
+DressCode.FullSet	طقم متناسق كامل
+DressCode.Hair	قصة شعر أنيقة
+DressCode.Beard	لحية
+DressCode.Face	ستايل الوجه
+DressCode.Accessory	إكسسوار
+Help.Complete	تمت المهمة! +{cash} Cash
+Help.CompleteFlawless	بلا أخطاء! +{cash} Cash
+Help.CompleteNothing	فاتك كل شيء... 0 Cash
+Help.Cooldown	{npc} يحتاج استراحة. عد بعد {seconds} ث.
+Shop.Mirror	مرآة
+Shop.Title	مرآة الأناقة
+Shop.Category.Hair	الشعر
+Shop.Category.Top	القطع العلوية
+Shop.Category.Sets	الأزياء
+Shop.Category.Beard	اللحى
+Shop.Category.Bottom	القطع السفلية
+Shop.Category.Face	الوجه
+Shop.Category.Trail	المسارات
+Shop.Category.Entrance	الدخولات
+Luxury.Desc.Trail	{item}: مسار متوهج يتبعك في كل مكان!
+Luxury.Desc.Aura	{item}: هالة حولك يراها الجميع!
+Luxury.Desc.Entrance	{item}: دخول مهيب عند بدء مبارزة أو نزال زعيم!
+Style.SweatStreak	مسار العرق
+Style.ProteinRibbon	شريط البروتين
+Style.GoldenGains	عضلات ذهبية
+Style.RainbowFlex	استعراض قوس قزح
+Style.SteamyPump	بامب يتصاعد بخاره
+Style.MuscleSparks	شرارات العضلات
+Style.FlexFlames	لهب الاستعراض
+Style.CosmicMog	Mog كوني
+Style.ConfettiCannon	مدفع القصاصات
+Style.SmokeBomb	قنبلة دخان
+Style.ThunderStomp	دوسة الرعد
+Style.GodRays	أشعة إلهية
+Shop.Confirm	تأكيد {price}؟
+Shop.PendingPrice	قريبًا
+Shop.BuyRobux	شراء: R$ {price}
+Shop.BuyRobuxNoPrice	اشترِ بـ Robux
+Shop.PremiumTag	أقصى DRIP
+Shop.Equip	ارتدِ
+Shop.Equipped	مرتدى ✔
+Shop.BossReward	اهزم {boss}
+Shop.HairColor	لون الشعر واللحية
+Shop.HairColorOriginal	طبيعي
+Shop.TryingOn	تجرّب الآن: {item}
+Shop.YourLook	مظهرك
+Shop.NotEnough	لا يكفي الـ Cash! ساعد الناس في المدينة.
+Shop.Bought	مظهر جديد: {item}!
+Shop.Store.Clothes	متجر الملابس
+Shop.Store.Barber	الحلاق
+Shop.Title.Wardrobe	خزانة ملابسك
+Shop.WardrobeEmpty	لا شيء هنا بعد. زُر المتاجر في المدينة لتجد أناقتك!
+Bus.Prompt	اركب الحافلة
+Bus.Title	إلى أين يا بطل؟
+Bus.Stop.Plaza	ساحة المدينة
+Bus.Stop.Shops	المتاجر
+Bus.Stop.Gym	الصالة الرياضية
+Bus.Stop.Park	الحديقة
+Bus.Stop.Arena	حلبة الزعماء
+Bus.Stop.Colosseum	الكولوسيوم
+Colosseum.PortalTo	اصعد إلى الكولوسيوم
+Colosseum.PortalBack	العودة إلى المدينة
+Colosseum.PortalName	البوابة الذهبية
+PumpGod.Name	إله البامب
+PumpGod.Roll	تدحرج
+PumpGod.Intro	تفادَ المناطق الحمراء! اقفز فوق الموجات!
+PumpGod.Defeat	كان إله البامب قويًا جدًا... تمرّن وعد!
+PumpGod.Stopped	انتهى النزال.
+PumpGod.Watching	{name} يقاتل إله البامب!
+PumpGod.PunchNow	لكمة!
+PumpGod.ParryNow	صدّ!
+PumpGod.GrabNow	امسك
+PumpGod.ThrowNow	ارمِ!
+PumpGod.HoldNow	اثبت!
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	إنه منقطع الأنفاس! اركض إليه واضغط FLEX لتضرب!
+PumpGod.Tip.Beat	اللكمة الثالثة عندما يتوهج الزر: MOG PUNCH!
+PumpGod.Tip.Javelin	رمح البرق! اضغط FLEX عندما يصلك لترده!
+PumpGod.Tip.Disc	سقط قرص ذهبي! FLEX لالتقاطه، وFLEX مرة أخرى لرميه!
+PumpGod.Tip.Sacred	الدائرة المقدسة! قف داخلها واضغط FLEX مطولًا!
+PumpGod.Victory	نصر! إله البامب يطير إلى السماء!
+PumpGod.VictoryWatch	هزم {name} إله البامب!
+PumpGod.DefeatMog	كان إله البامب قويًا جدًا... خسرت {mog} Mog. تمرّن وعد!
+PumpGod.Round1	الجولة 1: الإحماء الإلهي
+PumpGod.Round2	الجولة 2: المهام الاثنتا عشرة
+PumpGod.Round3	الجولة 3: غضب الأولمب
+PumpGod.Finale	النهائي: السوبلكس الأولمبي!
+PumpGod.RewardTitle	👑 تفوّقت على إله! 👑
+PumpGod.RewardName	لقب جديد: GOD MOGGER
+PumpGod.RewardLaurel	إكليل غار ذهبي!
+PumpGod.RewardStatue	تمثالك الذهبي قائم في الكولوسيوم!
+PumpGod.Tip.Leap	إنه يقفز عليك! استمر بالحركة وتدحرج خارج الدائرة!
+PumpGod.Tip.Tiles	ابتعد عن البلاطات المتوهجة!
+PumpGod.Tip.Gaze	نظرة حارقة! اختبئ خلف عمود!
+PumpGod.Tip.Storm	ادخل دائرة آمنة!
+PumpGod.Tip.Finale	انقر FLEX عندما تلتقي الحلقات: امسكه، ارفعه 3 مرات، ثم اسحب للأعلى في القمة!
+PumpGod.SuplexThrow	ارمِ ⬆
+PumpGod.SuplexGrab	امسكه!
+PumpGod.SuplexHeave	ارفع!
+PumpGod.SuplexWait	اصمد...
+PumpGod.SuplexGrip	إنه على ركبتيه! امسكه!
+PumpGod.SuplexLocked	أُحكم الإمساك!
+PumpGod.SuplexStep	ارفع {step}/{steps}!
+PumpGod.SuplexMissed	فاتك!
+PumpGod.SuplexEarlyShove	مبكر جدًا! دفعك بعيدًا!
+PumpGod.SuplexLateShove	متأخر جدًا! دفعك بعيدًا!
+PumpGod.SuplexEarlySlip	مبكر جدًا! إنه ينزلق!
+PumpGod.SuplexLateSlip	متأخر جدًا! إنه ينزلق!
+PumpGod.SuplexAim	اسحب للأعلى في القمة!
+PumpGod.SuplexMiss	انهار فوقك! ارفعه مجددًا، أسرع!
+PumpGod.SuplexThrown	السوبلكس الأولمبي!
+PumpGod.Cheer	شجّع!
+PumpGod.CheerLeft	باقي {left}
+PumpGod.Crowd.Amphora	الجمهور يرمي مخفوقًا!
+PumpGod.Crowd.Petals	الجمهور يرمي بتلات! الإله مشتت!
+PumpGod.Crowd.Chant	الجمهور يهتف! الصد التالي أسهل!
+Statue.Empty	تمثالك هنا؟
+Statue.Champion	👑 {name}: GOD MOGGER
+Guard.Kicked	طلبات كثيرة جدًا من جهازك. انضم مجددًا من فضلك!
+Plot.Free	منزل شاغر
+Plot.Owner	منزل {name}
+Furniture.Store	متجر الأثاث
+Furniture.Title	أثاث ميغا مريح
+Furniture.Hint	اشترِ هنا، ثم زيّن منزلك.
+Furniture.HomeTitle	تزيين: {slot}
+Furniture.HomeHint	اختر ما يوضع هنا. انقر مجددًا لإزالته.
+Furniture.Decorate	زيّن
+Furniture.Place	ضع
+Furniture.Placed	موضوع ✔
+Furniture.Owned	ملكك ✔
+Furniture.AtStore	في المتجر
+Furniture.Bought	أثاث جديد: {item}! اذهب لتزيين منزلك.
+Furniture.Comfort	الراحة: {comfort}. استرخِ في المنزل لتحصل على +{percent}% Mog لمدة {minutes} د.
+Rest.Rested	ارتحت جيدًا! +{percent}% Mog لمدة {minutes} د بعد مغادرة المنزل.
+Rest.Badge	مرتاح +{percent}% Mog {time}
+Rest.BadgeHome	الراحة في المنزل: +{percent}% Mog
+Style.Drip	الـ Drip الخاص بك: +{percent}% ضد الزعماء
+Slot.Sofa	أريكة
+Slot.Tv	تلفاز
+Slot.Bed	سرير
+Slot.Rug	سجادة
+Slot.Poster	جدار
+Slot.Plant	نبتة
+Slot.Lamp	مصباح
+Slot.Trophy	رف الكؤوس
+Furniture.SaggyCouch	أريكة غائرة
+Furniture.BenchSofa	أريكة بنش
+Furniture.LeopardSofa	أريكة بنقشة النمر
+Furniture.ThroneSofa	عرش ذهبي
+Furniture.TubeTv	تلفاز قديم بشاشة أنبوبية
+Furniture.GiantScreen	شاشة عملاقة
+Furniture.Mattress	فرشة على الأرض
+Furniture.RaceCarBed	سرير سيارة سباق
+Furniture.PizzaRug	سجادة بيتزا
+Furniture.ZebraRug	سجادة بنقشة الحمار الوحشي
+Furniture.GoldRug	سجادة ملكية
+Furniture.FlexPoster	ملصق استعراض
+Furniture.SunsetPoster	ملصق غروب
+Furniture.NeonDumbbell	لافتة نيون دمبل
+Furniture.Cactus	صبّار صغير جدًا
+Furniture.ShakerPlant	نبتة شيكر البروتين
+Furniture.LavaLamp	مصباح الحمم
+Furniture.DumbbellLamp	مصباح دمبل
+Furniture.BronzeCup	كأس المشاركة
+Furniture.GoldenDumbbell	دمبل ذهبي
+Furniture.BicepStatue	تمثال نصفي رخامي للـ Mogger
+Style.Banana	تسريحة موزة عملاقة
+Style.Mullet	مَلِت رجال الأعمال
+Style.Mohawk	موهوك وردي
+Style.ShinyBald	صلعة لامعة
+Style.Pompadour	بومبادور بطول متر
+Style.Curly	تجعيدات منكوشة
+Style.LongHair	شعر طويل
+Style.Bun	كعكة علوية
+Style.Bob	قصة بوب
+Style.LumberBeard	لحية الحطّاب
+Style.Goatee	سكسوكة شريرة
+Style.Handlebar	شارب المقود
+Style.ChinStrap	لحية القدر
+Style.FluoShorts	شورت رياضي نيون
+Style.VelvetJoggers	بنطال جوغر مخملي
+Style.LeatherPants	بنطال جلد يصرّ
+Style.FrownBrows	حواجب مخيفة
+Style.SparkleSmile	ابتسامة مبهرة
+Style.MegaJaw	فك ميغا
+Style.TightTank	قميص بلا أكمام ضيق جدًا
+Style.MogTank	قميص Mog أسود بلا أكمام
+Style.Hawaiian	قميص هاواي
+Style.TrackJacket	سترة رياضية كلاسيكية
+Style.BoxerRobe	رداء الملاكم
+Style.Headband	عصابة رأس للعرق
+Style.Sweatbands	أساور معصم
+Style.DumbbellShades	نظارة شمس دمبل
+Style.ShakerBackpack	حقيبة ظهر شيكر البروتين
+Style.GoldChain	سلسلة ذهبية عملاقة
+Style.PajamaTop	بيجامة كيفن المحظوظة
+Style.BronzeMedal	ميدالية برونزية للسُّمرة
+Style.CoachWhistle	صافرة تيربو
+Style.ReindeerAntlers	قرون الرنة والأنف الأحمر
+Style.SantaSuitTop	سترة Swole Santa
+Style.SantaSuitBottom	بنطال Swole Santa
+Style.TinySocks	جوارب Mr. No-Legs العملاقة
+Style.RoyalFan	المروحة الملكية
+Style.CosmicEmperorTop	قطعة Cosmic Emperor العلوية
+Style.CosmicEmperorBottom	قطعة Cosmic Emperor السفلية
+Style.GoldenTitanTop	قطعة Golden Titan العلوية
+Style.GoldenTitanBottom	قطعة Golden Titan السفلية
+Style.NeonPhantomTop	قطعة Neon Phantom العلوية
+Style.NeonPhantomBottom	قطعة Neon Phantom السفلية
+Style.GymDragonTop	قطعة Gym Dragon العلوية
+Style.GymDragonBottom	قطعة Gym Dragon السفلية
+Style.EternalSunTop	قطعة Eternal Sun العلوية
+Style.EternalSunBottom	قطعة Eternal Sun السفلية
+Style.MechaMoggerTop	قطعة Mecha-Mogger العلوية
+Style.MechaMoggerBottom	قطعة Mecha-Mogger السفلية
+Style.MarbleStatueTop	قطعة Marble Statue العلوية
+Style.MarbleStatueBottom	قطعة Marble Statue السفلية
+Style.InfernalDemonTop	قطعة Infernal Demon العلوية
+Style.InfernalDemonBottom	قطعة Infernal Demon السفلية
+Style.PaperCrownTop	قطعة التاج الورقي العلوية
+Style.PaperCrownBottom	قطعة التاج الورقي السفلية
+Boss.Brayan	برايان الأسمر
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	ملك الحي
+Boss.PumpGod	إله البامب
+Boss.ElfChief	جلجل، كبير الأقزام
+Boss.Reindeer	Antlerzilla، الرنة المفتولة
+Season.Welcome.Christmas	أهلًا بك في SWOLE POLE! ثلاثة زعماء للعطلة بانتظارك.
+Season.Closed.Christmas	SWOLE POLE مغطى بالثلج. يفتح بعد {time}!
+Season.Reward.ElfChief	فُتح منزل الكريسماس! ثلج وأضواء وشجرة عند منزلك.
+Season.Reward.Reindeer	فُتحت قرون الرنة والأنف الأحمر!
+Season.Reward.Santa	فُتح زي سانتا!
+Santa.You	أنت
+Santa.Intro	Swole Santa يقفز على الجليد! تفادَ هجماته!
+Santa.BellHint	المس الأجراس الذهبية لتؤذي سانتا!
+Santa.Goal	🔔 المس الأجراس الذهبية لتؤذي سانتا!
+Santa.BellNew	جرس ذهبي! اركض والمسه!
+Santa.BellTag	⬇ المس! ⬇
+Santa.Round	الجولة {round}/{rounds}
+Santa.Enraged	سانتا يغضب! هجمات أسرع!
+Santa.Dizzy	سانتا مترنّح: خذ الجرس!
+Santa.Ding	دينغ!
+Santa.FinaleTitle	ارفع المزلجة!
+Santa.FinaleCall	سانتا منقطع الأنفاس! ارفع مزلجته!
+Santa.FinaleRetry	مجددًا! أعلى!
+Santa.FinaleFall	سقطت المزلجة! حاول مجددًا، أسرع!
+Santa.Win	رفعت سانتا! أنت في قائمة الأقوياء!
+Santa.Lose	سانتا يفوز بهذه! هو هو هو!
+Boss.ReadyRink	النزال على حلبة الجليد. إذا خسرت، تفقد {cash} Cash و{mog} Mog.
+Boss.Practice	نزال تجريبي (Studio): لا شيء تخسره، لا شيء تربحه.
+Boss.RinkBusy	هناك من يقاتل Swole Santa على الحلبة الآن. اذهب وشاهد!
+Minigame.Hint.SleighLift	اضغط الجهتين لترفع! أفلت الجهة الأعلى لتبقى المزلجة مستوية!
+Minigame.Twist.SleighLift.Kick	سانتا يركل! وازن بسرعة!
+SleighLift.HoldBoth	اضغط الجهتين كلتيهما لترفع!
+SleighLift.Lifting	للأعلى! أبقها مستوية!
+SleighLift.LetGoLeft	اليسار مرتفع جدًا: أفلت الجهة اليسرى!
+SleighLift.LetGoRight	اليمين مرتفع جدًا: أفلت الجهة اليمنى!
+SleighLift.LetGo	أفلت!
+Creator.Title	أنشئ شخصيتك
+Creator.EditTitle	غيّر مظهرك
+Creator.MirrorHint	يمكنك تغيير كل هذا لاحقًا مجانًا، عند المرآة في منزلك.
+Creator.Tab.Body	الجسم
+Creator.Tab.Skin	البشرة
+Creator.Tab.Eyes	العينان
+Creator.Tab.Outfit	الزي
+Creator.Tab.Name	الاسم
+Creator.Gender.M	ذكر
+Creator.Gender.F	أنثى
+Creator.BodyHint	الجميع يبدأ نحيلًا كالمعكرونة. والصالة تتكفل بالباقي.
+Creator.SkinTone	لون البشرة
+Creator.FunColors	ألوان مرحة
+Creator.HairStyle	قصة الشعر
+Creator.HairColor	لون الشعر
+Creator.BaseHair	كلاسيكي
+Creator.MoreHair	قصّات أكثر عند الحلاق!
+Creator.EyeColor	لون العينين
+Creator.Expression.Confident	واثق
+Creator.Expression.Nervous	متوتر
+Creator.Expression.Determined	مصمّم
+Creator.TopColor	لون القطعة العلوية
+Creator.ShortsColor	لون الشورت
+Creator.NickTitle	اللقب
+Creator.NamePreview	سيناديك الجميع:
+Creator.Random	عشوائي
+Creator.Future	شاهد نفسي في المستقبل
+Creator.Now	العودة إلى الحاضر
+Creator.FutureCaption	أنت، كـ GOD MOGGER... يومًا ما.
+Creator.Save	حفظ
+Creator.Cancel	إلغاء
+Creator.Saved	تبدو رائعًا!
+Mirror.Prompt	غيّر المظهر
+Mirror.NotYours	هذه ليست مرآتك يا برو.
+Nick.Title.TheWall	الجدار
+Nick.Title.NoDaysOff	بلا أيام راحة
+Nick.Title.LegDay	يوم الأرجل
+Nick.Title.MirrorSelfie	سيلفي المرآة
+Nick.Title.PreWorkout	ما قبل التمرين
+Nick.Title.BeastMode	وضع الوحش
+Nick.Title.SixPack	عضلات البطن الست
+Nick.Title.ThePump	البامب
+Nick.Title.TankTop	قميص بلا أكمام
+Nick.Title.TheFlex	الاستعراض
+Nick.Title.RepCounter	عدّاد التكرارات
+Nick.Title.IronLung	رئة فولاذية
+Nick.Title.Noodle	المعكرونة
+Nick.Title.WeeklyWarrior	محارب الأسبوع
+Nick.Title.NeverSkips	لا يتغيّب أبدًا
+Nick.Title.CalendarCrusher	محطّم التقويم
+Nick.Title.WristWrecker	كاسر المعاصم
+Nick.Title.IronGrip	قبضة فولاذية
+Nick.Title.Unmoggable	لا يُتفوّق عليه
+Creator.RewardTitles	ألقاب حصرية
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 x{count} كؤوس أسبوعية)
+Creator.TitleNeedsWins	🔒 {title} ({count} انتصارات في المبارزات)
+Creator.TitleNeedsGod	🔒 {title} (اهزم إله البامب)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise}: إتقان {rank})
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (كل الأجهزة في مستوى أسطورة)
+Nick.Title.MasteryCurl5	خبير تمارين الذراع
+Nick.Title.MasteryCurl10	سيد البطيخ
+Nick.Title.MasteryPushUp5	لاكم الأرض
+Nick.Title.MasteryPushUp10	دافع الأرض
+Nick.Title.MasteryBenchPress5	بارون البنش
+Nick.Title.MasteryBenchPress10	إمبراطور البنش
+Nick.Title.MasterySquat5	عالِم السكوات
+Nick.Title.MasterySquat10	عملاق الفخذين
+Nick.Title.MasteryPullUp5	المتعلّق بالعقلة
+Nick.Title.MasteryPullUp10	متنمّر الجاذبية
+Nick.Title.MasteryJumpRope5	ساحر الحبل
+Nick.Title.MasteryJumpRope10	سيد القفز
+Nick.Title.MasteryMachine	آلة الإتقان
+Title.Unlocked	لقب جديد مفتوح: {title}! اختره عند المرآة في منزلك.
+Nick.Title.GhostLifter	الرافع الشبح
+Nick.Title.StatueBeliever	مؤمن بالتمثال
+Nick.Title.SewerGains	عضلات المجاري
+Nick.Title.NeverForget	لا تنسَ أبدًا
+Secret.Found	تم العثور على سر
+Secret.FoundTitle	لقب سري مفتوح: {title}
+Secret.Progress	الأسرار المكتشفة: {found}/{total}
+Secret.GhostLifter.Action	ارفع
+Secret.GhostLifter.Line	سكويك... أداء جيد
+Secret.SewerGains.Action	اطرق
+Secret.SewerGains.Line	لا تتخطَّ يوم الفأر أبدًا!
+Secret.NeverForget.Line	لا تنسَ أبدًا من أين أتيت يا برو!
+Store.Title	متجر Robux
+Store.MogTitle	حزم Mog: اقترب من الزعيم التالي
+Store.CashTitle	صناديق Cash: البس لتبهر
+Store.BoostTitle	معزّزات Mog: كل تكرار يُحسب مضاعفًا
+Store.TabMog	Mog
+Store.CashPack1	صندوق صغير
+Store.CashPack2	صندوق كبير
+Store.CashPack3	صندوق ذهبي
+Store.MogPack1	بامب سريع
+Store.MogPack2	بامب كبير
+Store.MogPack3	بامب بحجم الزعيم
+Store.BoostTime	لمدة {minutes} دقيقة من اللعب
+Store.BoostNote	المؤقت يعمل فقط أثناء اللعب. الشراء مجددًا يضيف وقتًا.
+Store.BoostActive	x{multiplier} Mog فعّال: باقي {time}
+Store.BoostGot	x{multiplier} Mog لمدة {minutes} دقيقة إضافية! شكرًا لدعمك!
+Store.OutfitPerks	هالة ومؤثرات فريدة يراها الجميع. أقصى Drip و+{bonus}% ضد الزعماء.
+Store.Owned	ملكك
+Store.Wearing	مرتدى
+Store.NotOnSale	غير معروض للبيع بعد
+Display.View	عرض
+Store.MogGot	+{amount} Mog! شكرًا لدعمك!
+Store.CashGot	+{amount} Cash! شكرًا لدعمك!
+Store.BossWin	{boss} قوي جدًا؟ افز الآن وانتقل إلى المرحلة التالية!
+Store.NoThanks	لا، شكرًا
+Store.BestValue	أفضل صفقة
+Store.Celebrate.Cash	+{amount} CASH!
+Store.Celebrate.Mog	+{amount} MOG!
+Store.Celebrate.Boost	x{multiplier} MOG!
+Store.Celebrate.BoostTime	كل تكرار يُحسب مضاعفًا لمدة {minutes} دقيقة من اللعب!
+Store.Celebrate.Thanks	شكرًا لدعمك يا أسطورة!
+Boss.VictoryBought	تخطيت {boss}!
+Tour.Clothes.Title	أهلًا بك في متجر الملابس!
+Tour.Clothes.Line	ملابس جديدة، عضلات جديدة. ثق بي يا برو.
+Tour.Clothes.Mirror	جرّب الأزياء عند المرايا
+Tour.Barber.Title	أهلًا بك عند الحلاق!
+Tour.Barber.Line	اجلس يا برو. شعرك يتخطى يوم الأرجل.
+Tour.Barber.Mirror	قصّات، لحى ووجوه: اختر مرآة
+Tour.Furniture.Title	أهلًا بك في متجر الأثاث!
+Tour.Furniture.Line	المنزل المريح يصنع برو مرتاحًا. والبرو المرتاح ينمو!
+Tour.Furniture.FurnitureShop	اشترِ الأثاث من الكاونتر، ثم زيّن منزلك
+Tour.Grocery.Title	أهلًا بك في البقالة!
+Tour.Grocery.Line	وجباتي الخفيفة قوية لدرجة أن عضلاتك ستشكرك.
+Tour.Grocery.BoostShop	الوجبات الخفيفة تزيد مكاسب Mog لبضع دقائق
+Duel.Prompt	مصارعة الذراع
+Duel.InviteFrom	{name} يتحداك في مصارعة الذراع! الخاسر يفقد {percent}% من الـ Mog الخاص به.
+Duel.Accept	هات ما عندك!
+Duel.Decline	ليس الآن
+Duel.InviteSent	أُرسل تحدي مصارعة الذراع إلى {name}! الخاسر يفقد {percent}% من الـ Mog الخاص به.
+Duel.NoAnswer	لم يرد {name}. ربما في المرة القادمة!
+Duel.Declined	{name} لا يريد مصارعة الذراع الآن.
+Duel.Blocked	رفض {name} قبل قليل. امنحه استراحة!
+Duel.Busy	{name} مشغول الآن.
+Duel.NotReady	{name} ما زال يُحمّي. عليه إنهاء الدرس التعليمي أولًا!
+Duel.InvitesOff	أوقف {name} دعوات المبارزة.
+Duel.TooFar	اقترب من {name} لتتحداه!
+Duel.Cooldown	التقط أنفاسك قبل إرسال دعوة أخرى!
+Duel.NoRoom	لا مكان لطاولة مصارعة الذراع هنا. ابحث عن مكان مستوٍ وفارغ!
+Duel.BotName	مانيكان الصالة
+Duel.Tagline	نفس المقياس. نفس التوقيت. مهارة خالصة!
+Duel.Go	ادفع!
+Duel.RoundTitle	الجولة {round} / {rounds}: أسقط ذراع {name}!
+Duel.FinalRound	الجولة الأخيرة!
+Duel.RoundFaster	مؤشر أسرع، منطقة أصغر!
+Duel.RoundLost	خسرت الجولة!
+Duel.RoundDraw	تعادل!
+Duel.Knockout	الذراع على الطاولة!
+Duel.Result.Won	هزمت {name}!
+Duel.Result.Lost	هزمك {name}!
+Duel.Result.Draw	تعادل مع {name}!
+Duel.Forfeit	غادرت المبارزة
+Duel.Cancelled	أُلغيت المبارزة
+Duel.Score	الجولات: {wins} - {theirWins}
+Duel.RewardMog	+{mog} Mog للفوز!
+Duel.LostMog	-{mog} Mog. تمرّن وخذ ثأرك!
+Duel.Capped	من أجل المجد فقط: تتوقف الجوائز بعد {count} مبارزات يوميًا مع اللاعب نفسه.
+Duel.NotValid	بلا جائزة: قم بـ {hits} دفعات جيدة على الأقل لتُحتسب.
+Duel.TotalWins	المبارزات المكسوبة: {wins}
+Settings.Duels	دعوات المبارزة
+Settings.Duels.Hint	اسمح للاعبين الآخرين بتحديك في مصارعة الذراع
+Settings.XmasHouse	منزل الكريسماس
+Settings.XmasHouse.Hint	ثلج وأضواء وشجرة ورجل ثلج عند منزلك
+Daily.Tab.Today	اليوم
+Daily.Tab.Week	هذا الأسبوع
+Daily.Headline	☀️ اليوم ☀️
+Daily.UpTo	حتى 💵 {cash} CASH اليوم!
+Daily.ResetsIn	مهام جديدة بعد {time}
+Daily.Quest.Series	أكمل {target} مجموعات تمرين
+Daily.Quest.PerfectReps	قم بـ {target} تكرارات مثالية
+Daily.Quest.SeriesAt	أكمل {target} مجموعات {exercise}
+Daily.Quest.MogEarned	اكسب {target} Mog من التمرين
+Daily.Quest.Helps	ساعد {target} من سكان البلدة
+Daily.Quest.FlawlessHelp	ساعد أحد السكان دون أي خطأ
+Daily.Quest.CityEvent	شارك في فعالية بالمدينة
+Daily.Quest.GradeA	احصل على A أو S في {target} مجموعات
+Daily.Quest.OnFire	اشتعل (أقصى كومبو) في مجموعة
+Daily.Quest.MasteryXp	اكسب {target} من خبرة الإتقان
+Daily.Short.Series	مجموعات التمرين
+Daily.Short.PerfectReps	تكرارات مثالية
+Daily.Short.SeriesAt	مجموعات الأجهزة
+Daily.Short.MogEarned	Mog المكتسب
+Daily.Short.Helps	مساعدة السكان
+Daily.Short.FlawlessHelp	مساعدة بلا أخطاء
+Daily.Short.CityEvent	فعالية المدينة
+Daily.Short.GradeA	أعلى التقييمات
+Daily.Short.OnFire	مشتعل
+Daily.Short.MasteryXp	خبرة الإتقان
+Daily.QuestDone	أُنجزت المهمة اليومية: {quest}! استلمها في الجوائز.
+Daily.Bonus	أكمل الثلاث: {boost} x{count} مجانًا
+Daily.BonusClaim	خذ
+Daily.Carried	أُضيفت جوائز مهام الأمس غير المستلمة: +{cash} Cash!
+Daily.CarriedBoost	أُضيفت وجبة الأمس غير المستلمة إلى مخزونك!
+Calendar.Title	📅 تقويم الصالة
+Calendar.Header	{filled}/{total} خانات · الجولة {cycle}
+Calendar.Hint	العب {minutes} د في أي يوم لتملأ الخانة التالية. تفويت الأيام لا يعيد ضبط أي شيء أبدًا!
+Calendar.Today	خانة اليوم ممتلئة! عد في يوم آخر للخانة التالية.
+Calendar.Claim	استلم {count}
+Calendar.ClaimOne	استلم!
+Calendar.Wait	العب {minutes} د
+Calendar.Done	أراك لاحقًا ✔
+Calendar.DayReady	📅 خانة التقويم {day} جاهزة! استلمها في الجوائز.
+Calendar.Played	الأيام الملعوبة: {days}
+Reward.Cash	+{cash} CASH!
+Reward.Style	جديد: {item}!
+Reward.FromQuest	اكتملت المهمة اليومية!
+Reward.FromBonus	أُنجزت كل المهام اليومية! الجائزة في مخزون وجباتك الخفيفة.
+Reward.FromCalendar	خانة التقويم {day}
+Reward.FromCalendarMany	{count} خانات في التقويم!
+Reward.StyleTip	ارتدِه من قسم الأناقة!
+Style.LoyalStreak	مسار الوفاء
+Style.DevotionGlow	وهج الإخلاص
+Style.CalendarConfetti	قصاصات التقويم
+Style.LoyalCrown	تاج الوفاء
+Shop.Reward.Calendar7	خانة التقويم 7
+Shop.Reward.Calendar14	خانة التقويم 14
+Shop.Reward.Calendar21	خانة التقويم 21
+Shop.Reward.Calendar30	خانة التقويم 30
+Nick.Title.Calendar30	الرافع الوفي
+Nick.Title.Calendar60	الزبون الفولاذي
+Nick.Title.Calendar100	أثاث الصالة
+Creator.TitleNeeds.Calendar30	🔒 {title} (العب 30 يومًا)
+Creator.TitleNeeds.Calendar60	🔒 {title} (العب 60 يومًا)
+Creator.TitleNeeds.Calendar100	🔒 {title} (العب 100 يوم)
+Weekly.Headline	🔥 هذا الأسبوع 🔥
+Weekly.UpTo	حتى 💵 {cash} CASH!!
+Weekly.Go	هيا بنا! ➜
+Weekly.ResetsIn	تحديات جديدة بعد {time}
+Weekly.Claim	استلم +{cash}
+Weekly.Claimed	تم الاستلام ✔
+Weekly.ClaimedCash	جائزة التحدي الأسبوعي: +{cash} Cash!
+Weekly.Bonus	أكمل الثلاث: 🏆 كأس أسبوعي + {cash} Cash
+Weekly.BonusClaim	خذ الكأس
+Weekly.Trophy	🏆 ربحت الكأس الأسبوعي! +{cash} Cash. الكؤوس: {count}
+Weekly.TrophyLate	🏆 كأس الأسبوع الماضي لك! الكؤوس: {count}
+Weekly.ChallengeDone	أُنجز التحدي الأسبوعي: {challenge}! استلمه عند دخولك القادم.
+Weekly.Carried	جوائز لم تستلمها الأسبوع الماضي: +{cash} Cash!
+Weekly.DayStamped	الصندوق الأسبوعي: تم تسجيل اليوم! ({count}/7)
+Weekly.ChestHint	العب {minutes} د يوميًا لتسجّل خانة. الأيام المسجلة: {days}/7
+Weekly.ChestToday	تم تسجيل اليوم! الأيام المسجلة: {days}/7
+Weekly.ChestOpen	افتح +{cash}
+Weekly.ChestSunday	يُفتح يوم الأحد
+Weekly.ChestOpened	مفتوح ✔
+Weekly.ChestBurst	+{cash} Cash!
+Weekly.ChestReward	الصندوق الأسبوعي: +{cash} Cash مقابل {days} أيام من التمرين!
+Weekly.Footer	🏆 {trophies}   المبارزات: {wins}ف {losses}خ {draws}ت
+Weekly.Challenge.GradeS	احصل على S في {target} مجموعات
+Weekly.Challenge.FlawlessHelps	ساعد {target} من السكان دون خطأ
+Weekly.Challenge.CityEvents	شارك في {target} فعاليات بالمدينة
+Weekly.Challenge.Duels	العب {target} مبارزات مصارعة ذراع
+Weekly.Challenge.DuelWins	افز في {target} مبارزات مصارعة ذراع
+Weekly.Challenge.MogOffs	افز في {target} Mog-off ضد الزعماء
+Weekly.Challenge.Spots	ساند لاعبين آخرين لـ {target} تكرارات
+Weekly.Short.GradeS	تقييمات S
+Weekly.Short.Helps	يد العون
+Weekly.Short.FlawlessHelps	مساعد بلا أخطاء
+Weekly.Short.CityEvents	فعاليات المدينة
+Weekly.Short.Duels	مصارعة الذراع
+Weekly.Short.DuelWins	انتصارات مصارعة الذراع
+Weekly.Short.MogOffs	Mog-off الزعماء
+Weekly.Short.Spots	المساند
+Ascension.PanelTitle	✦ الارتقاء {level} ✦
+Ascension.Announce	✨ وصل {name} إلى الارتقاء {level}!
+Ascension.Rule.1	الآن تسقط الأعمدة أثناء الإحماء!
+Ascension.Rule.2	خمس صواعق بدلًا من ثلاث!
+Ascension.Rule.3	حلقات القوة تأتي في الجولة 2!
+Ascension.Rule.4	أحيانًا يربط هجومين دون أن يلتقط أنفاسه!
+Ascension.Rule.5	بلاطات الفسيفساء تنفجر في الجولة 3!
+Ascension.Rule.6	بقيت دائرتان آمنتان فقط في العاصفة!
+Ascension.Rule.7	عربة المخفوقات تقتحم الإحماء!
+Ascension.Rule.8	الدائرة المقدسة تظهر أقل بكثير!
+Ascension.Rule.9	رماح أسرع وكومبو أكثر!
+Ascension.Rule.10	السوبلكس الأخير أسرع!
+Ascension.Harder	لدى إله البامب +{hp}% من الصحة ويضرب أقوى بنسبة {damage}%.
+Ascension.Open	✦ الارتقاء {level} مفتوح! قاعدة جديدة: {rule}
+Ascension.NoLoss	إذا خسرت، تحتفظ بكل الـ Mog الخاص بك.
+Ascension.Loss	إذا خسرت، تفقد {mog} Mog.
+Ascension.Locked	✦ التالي: الارتقاء {level} عند {required} Mog (لديك {mog}).
+Ascension.Max	✦ وصلت إلى آخر ارتقاء. أنت فوق الآلهة!
+Ascension.Fight	ارتقِ!
+Ascension.FightIntro	الارتقاء {level}! {rule}
+Ascension.Watching	{name} يحاول الارتقاء {level}!
+Ascension.VictoryWatch	وصل {name} إلى الارتقاء {level}!
+Ascension.Victory	الارتقاء {level}!
+Ascension.VictoryTitle	لقب جديد: {title}
+Ascension.RewardAura	هالة الارتقاء الخاصة بك تزداد قوة!
+Ascension.RewardBody	جسمك يكبر: +{percent}% في الحجم!
+Ascension.RewardNext	التالي: الارتقاء {level} عند {mog} Mog.
+Ascension.RewardMax	تم الوصول إلى آخر ارتقاء. أسطوري!
+Club.Title	نادي الصالة
+Club.Subtitle	كوّن فريقًا مع أصحابك وانفخوا العضلات معًا، على كل الخوادم!
+Club.SubtitleIn	كل تكرار من كل عضو يملأ صندوق النادي!
+Club.CreateHeader	أنشئ ناديك
+Club.NamePlaceholder	اسم النادي
+Club.IconLabel	الشعار
+Club.ColorLabel	اللون
+Club.CreateButton	أنشئ ({cost} Cash)
+Club.CreateLocked	اوصل إلى {stage} لتنشئ ناديًا. ما زال بإمكانك الانضمام إلى نادٍ!
+Club.JoinHeader	انضم إلى نادٍ
+Club.JoinButton	انضم
+Club.JoinHint	اطلب كود النادي من أحد الأعضاء.
+Club.Members	{count}/{max} أعضاء
+Club.Code	الكود: {code}
+Club.CodeHint	أعطِ هذا الكود لصديق لينضم من أي خادم.
+Club.WeekHeader	صندوق النادي لهذا الأسبوع
+Club.WeekMog	{mog} Mog هذا الأسبوع
+Club.Tier	صندوق المستوى {tier}
+Club.TierNeed	يصل النادي إلى {mog} Mog
+Club.Claim	استلم {cash} Cash
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	تم الاستلام ✓
+Club.ResetsIn	صندوق جديد بعد {time}
+Club.MembersHeader	الأعضاء
+Club.Leader	👑 القائد
+Club.Online	● هنا
+Club.Offline	غائب
+Club.InviteHeader	ادعُ لاعبين من هذا الخادم
+Club.InviteNone	كل اللاعبين هنا في نوادٍ بالفعل.
+Club.FullHint	ناديك ممتلئ!
+Club.InviteSentShort	أُرسلت!
+Club.RankHeader	أفضل نوادي الأسبوع
+Club.RankEmpty	لم يتمرن أي نادٍ هذا الأسبوع بعد. كونوا الأوائل!
+Club.RankMog	{mog} Mog
+Club.Bonus	أعضاء النادي في خادمك يُحسبون أصدقاء لمكافأة الفريق.
+Club.Leave	غادر النادي
+Club.LeaveConfirm	انقر مجددًا للمغادرة
+Club.InviteTitle	{from} يدعوك!
+Club.InviteBody	الانضمام إلى نادي {name} ({members}/{max} أعضاء)؟
+Club.Accept	انضم!
+Club.Error	خدمة النوادي مشغولة. حاول مجددًا بعد قليل!
+Club.AlreadyIn	أنت في نادٍ بالفعل.
+Club.StageLocked	تحتاج مرحلة أعلى لتنشئ ناديًا.
+Club.NotEnoughCash	تحتاج {cost} Cash لتنشئ ناديًا!
+Club.NameLength	يجب أن يكون اسم النادي من {min} إلى {max} حرفًا.
+Club.Wait	على مهلك يا برو! انتظر بضع ثوانٍ.
+Club.NameRejected	هذا الاسم غير مسموح. اختر اسمًا آخر!
+Club.Created	تم إنشاء نادي {name}! الكود: {code}
+Club.CodeUnknown	لا يوجد نادٍ بهذا الكود.
+Club.Full	هذا النادي ممتلئ ({max} أعضاء).
+Club.Joined	أهلًا بك في {name}!
+Club.MemberJoined	انضم {name} إلى النادي!
+Club.Left	غادرت {name}.
+Club.MemberLeft	غادر {name} النادي.
+Club.NewOwner	أنت الآن قائد النادي!
+Club.Removed	لم تعد في ناديك.
+Club.InviteSent	أُرسلت الدعوة إلى {name}!
+Club.InviteDeclined	رفض {name} الدعوة.
+Objective.Short.Ascend	ارتقِ: قاتل إله البامب
+Objective.Ascend	لديك ما يكفي من Mog للارتقاء {level}! أعد النزال مع إله البامب في الكولوسيوم.
+Objective.Short.AscendTrain	اوصل إلى {mog} Mog: الارتقاء {level}
+Objective.AscendTrain	تمرّن حتى {mog} Mog لتفتح الارتقاء {level}، ثم اهزم إله البامب مجددًا.
+Objective.Short.AscendMax	فوق الآلهة ✦10
+Objective.AscendMax	وصلت إلى آخر ارتقاء! أعد النزال مع إله البامب من أجل المجد، أو ساعد صديقًا على الصعود.
+Nick.Title.Ascension1	المرتقي
+Nick.Title.Ascension2	رافع السحب
+Nick.Title.Ascension3	نافخ السماء
+Nick.Title.Ascension4	مستعرض العاصفة
+Nick.Title.Ascension5	بنش النجوم
+Nick.Title.Ascension6	تمرين المذنّب
+Nick.Title.Ascension7	برو السديم
+Nick.Title.Ascension8	بنّاء المجرة
+Nick.Title.Ascension9	Mogger كوني
+Nick.Title.Ascension10	فوق الآلهة
+Creator.TitleNeeds.Ascension1	🔒 {title} (اوصل إلى الارتقاء 1)
+Creator.TitleNeeds.Ascension2	🔒 {title} (اوصل إلى الارتقاء 2)
+Creator.TitleNeeds.Ascension3	🔒 {title} (اوصل إلى الارتقاء 3)
+Creator.TitleNeeds.Ascension4	🔒 {title} (اوصل إلى الارتقاء 4)
+Creator.TitleNeeds.Ascension5	🔒 {title} (اوصل إلى الارتقاء 5)
+Creator.TitleNeeds.Ascension6	🔒 {title} (اوصل إلى الارتقاء 6)
+Creator.TitleNeeds.Ascension7	🔒 {title} (اوصل إلى الارتقاء 7)
+Creator.TitleNeeds.Ascension8	🔒 {title} (اوصل إلى الارتقاء 8)
+Creator.TitleNeeds.Ascension9	🔒 {title} (اوصل إلى الارتقاء 9)
+Creator.TitleNeeds.Ascension10	🔒 {title} (اوصل إلى الارتقاء 10)
+Loading.Subtitle	كن GOD MOGGER 💪🗿
+Loading.Progress	جارٍ النفخ... {percent}%
+Loading.Ready	هيا نكبر!
+Loading.Reps	{count} تكرارات
+Loading.Tip.1	نصيحة: لكل تمرين لعبته المصغرة الخاصة. اعثر على المفضلة لديك!
+Loading.Tip.2	نصيحة: التكرارات المثالية تعطي Mog أكثر بكثير من الجيدة.
+Loading.Tip.3	نصيحة: ساعد السكان لتكسب Cash من أجل الـ Drip الخاص بك.
+Loading.Tip.4	نصيحة: تحتاج ما يكفي من Mog قبل أن تتفوّق على زعيم.
+Loading.Tip.5	نصيحة: ارتَح في المنزل لتعود بمكافأة عضلات.
+Loading.Tip.6	معلومة: كيفن لم يتخطَّ يوم الأرجل أبدًا. لكنه لم يتمرنه أبدًا أيضًا.
+Loading.Tip.7	معلومة: التمثال في الحديقة مصنوع من البروتين بنسبة 100%.
+Loading.Tip.8	نصيحة: تحدَّ أي أحد في مصارعة الذراع، الفرص عادلة دائمًا.
+Loading.Tip.9	نصيحة: انضم إلى نادي صالة لتفتحوا صندوق النادي الأسبوعي معًا.
+Loading.Tip.10	معلومة: Swole Santa يرفع مزلجته الخاصة في تمرين البنش.

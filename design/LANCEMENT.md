@@ -104,10 +104,15 @@ Les badges sont donnés d'après la sauvegarde : un joueur qui a déjà battu un
 
 **Ensuite** : donner la liste « nom → Badge ID » à Claude, qui la colle dans `src/shared/Config/Badges.luau`, ou la coller soi-même (les `0` à remplacer). Republier (étape 1 puis étape 2).
 
-## Étape 7 — Traduction française (5 min)
+## Étape 7 — Traductions (10 min)
 
-Configure → **Localization** → **Upload CSV** → `assets/localization/MogLife_fr.csv`.
-Cocher **Use translated content** pour le français. Les autres langues passent par la traduction automatique de Roblox : laisser l'option *Automatic translation* activée.
+Tous les textes du jeu sont traduits à la main dans 16 langues : français, espagnol, portugais, allemand, italien, russe, polonais, turc, indonésien, vietnamien, thaï, japonais, coréen, chinois simplifié, chinois traditionnel, arabe. Chaque joueur voit le jeu dans la langue de son compte Roblox ; les autres langues restent en anglais.
+
+1. Creator Hub → le jeu → **Localization** → **Upload CSV** → `assets/localization/MogLife_localization.csv` (un seul fichier, toutes les langues).
+2. Dans **Settings** de la Localization, ajouter les 16 langues ci-dessus si Roblox ne les a pas ajoutées, et cocher **Use translated content** pour chacune.
+3. Republier la place.
+
+Après un changement de texte dans `Texts.luau` : ajouter la traduction dans `tools/localization/<langue>.tsv`, puis lancer `py -3 tools/build_localization.py` (il signale toute phrase sans traduction) et téléverser à nouveau le CSV.
 
 ## Étape 8 — Vérifier les achats Robux (5 min)
 
