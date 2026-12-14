@@ -1530,6 +1530,32 @@ local STRINGS: { [string]: string } = {
 
 local Texts = {}
 
+-- Traduction (localisation Roblox, table téléversée depuis assets/localization/) : Roblox traduit tout seul les
+-- textes affichés tels quels, mais pas une phrase dont les {emplacements} sont déjà remplis (« You lose 50 Cash! »
+-- ne correspond à aucune source). Côté client, on traduit donc le modèle (« You lose {amount} Cash! ») dans la
+-- langue du joueur AVANT d'y mettre les valeurs. Côté serveur, ou tant que le traducteur n'est pas prêt : anglais.
+local translator: Translator? = nil
+local RunService = game:GetService("RunService")
+if RunService:IsClient() then
+	task.spawn(function()
+		local player = game:GetService("Players").LocalPlayer
+		local ok, result = pcall(function()
+			return game:GetService("LocalizationService"):GetTranslatorForPlayerAsync(player)
+		end)
+		if ok then
+			translator = result
+		end
+	end)
+end
+
+local function translate(text: string): string
+	if not translator then
+		return text
+	end
+	local ok, result = pcall(translator.Translate, translator, game, text)
+	return if ok and typeof(result) == "string" and result ~= "" then result else text
+end
+
 -- Le texte existe-t-il ? (ex. compter les répliques numérotées d'un PNJ)
 function Texts.Has(key: string): boolean
 	return STRINGS[key] ~= nil
@@ -1541,6 +1567,8 @@ function Texts.Get(key: string, args: { [string]: any }?): string
 		warn(`[Texts] Missing key: {key}`)
 		return key
 	end
+	-- Toujours traduit, même sans emplacement : un nom d'objet glissé dans une autre phrase doit l'être aussi
+	text = translate(text)
 	if args then
 		text = string.gsub(text, "{(%w+)}", function(name)
 			local value = args[name]
