@@ -1,0 +1,1127 @@
+# Traductions (id) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	Boss berikutnya: {boss}
+Hud.BossReady	Siap menghadapi {boss}!
+Hud.MaxStage	Kamu seorang GOD MOGGER
+Hud.ComingSoon	Boss berikutnya: {boss} (segera hadir!)
+Station.Train	Latihan
+Station.Steal	Ambil tempat ({price} R$)
+Station.Stolen	{name} membayar untuk mengambil tempatmu! Semua Mog-mu tetap milikmu.
+Station.Protected	Bro ini dilindungi {seconds} detik lagi!
+Exercise.Curl	Curl semangka
+Exercise.PushUp	Push-up
+Exercise.BenchPress	Bench press
+Exercise.PullUp	Pull-up
+Exercise.JumpRope	Lompat tali
+Minigame.Perfect	SEMPURNA!
+Minigame.Good	BAGUS
+Minigame.Miss	MELESET
+Minigame.Streak	{streak} beruntun
+Minigame.OnFire	MEMBARA!
+Minigame.Hint.Alternate	Ketuk sisi tangan yang menyala, ikuti irama!
+Minigame.Hint.Beats	Ketuk sisi not saat menyentuh garis!
+Minigame.Hint.Catch	Geser jempolmu untuk menangkap belanjaan!
+Minigame.Hint.Combo	Geser panah sesuai urutan, cepat!
+Minigame.Hint.Gauge	Ketuk saat jarum di hijau. Emas = tenaga penuh!
+Minigame.Hint.Hammer	Ketuk saat palu tepat di atas paku!
+Minigame.Hint.HoldRelease	Tahan untuk mendorong, lepas di zona hijau!
+Minigame.Hint.Lanes	Geser kiri atau kanan untuk ke jalur yang kosong!
+Minigame.Hint.Pressure	Ketuk saat pedal di atas untuk menginjaknya!
+Minigame.Hint.Reaction	Geser ke arah yang ditunjuk Kevin, secepat mungkin!
+Minigame.Hint.Ring	Ketuk saat cincin menyentuh lingkaran!
+Minigame.Hint.Rope	Ketuk untuk melompat saat tali sampai di kakimu!
+Minigame.Hint.Sequence	Lihat rute si turis, lalu gambar ulang!
+Minigame.Hint.Spotlight	Geser tabir surya ke arah matahari!
+Minigame.Hint.Stack	Ketuk untuk menjatuhkan kursi tepat di atas tumpukan!
+Minigame.Hint.Steer	Geser kiri dan kanan agar tetap di jalan!
+Minigame.Hint.Swipe	Geser ke atas saat melon jatuh ke tanganmu!
+Minigame.Hint.Tilt	Turun sampai garis hijau, lalu lepas untuk berdiri!
+Minigame.Hint.Twist	Ketuk tutupnya untuk membuang udara, lalu geser untuk memutarnya!
+Minigame.Hint.Snowball	Tarik ke belakang, lalu lepas untuk mengenai peri!
+Minigame.Hint.Antlers	Putar jarimu untuk mengunci tandukmu dengan tanduknya!
+Minigame.Hint.Wobble	Geser ke arah tinju saat ia memukul!
+Minigame.Hint.Trace	Mulai dari titik hijau dan jiplak posenya sebelum waktu habis!
+Minigame.Twist.Swipe.Slow	Lemparan kura-kura: terbang lebih tinggi, tunggu!
+Minigame.Twist.Ring.Double	Cincin ganda: ketuk dua kali!
+Minigame.Twist.Ring.Red	Cincin merah: jangan ketuk!
+Minigame.Twist.HoldRelease.Drift	Sekarang zona hijau bergerak!
+Minigame.Twist.Tilt.Pause	Squat jeda: tetap di hijau sampai lingkaran penuh!
+Minigame.Twist.Alternate.Both	Dua tangan: ketuk kedua sisi bersamaan!
+Minigame.Twist.Alternate.Swing	Iramanya berubah, tetap waspada!
+Minigame.Twist.Rope.Fast	Tali merah: cepat!
+Minigame.Twist.Rope.Fake	Hati-hati, tali melambat di akhir!
+Minigame.Twist.Hold	TAHAN
+Minigame.Twist.Twist.TapFirst	Ketuk tutupnya dulu untuk membuang udara!
+Minigame.Twist.Twist.Tight	Tutup bandel: ketuk lebih banyak!
+Minigame.Twist.Tok	TOK!
+Minigame.Twist.Pssht	PSSST!
+Minigame.Twist.TapCue	KETUK!
+Minigame.Twist.TwistCue	GESER!
+Minigame.Twist.Pressure.Leak	Ban bocor: meleset membuang udara!
+Minigame.Twist.Pressure.Big	Sepeda kargo: ban besar, lebih banyak injakan!
+Minigame.Twist.Pressure.Puff	WUUSH!
+Minigame.Twist.Hammer.Bent	Paku bengkok: pukul dua kali!
+Minigame.Twist.Hammer.Thumb	Jangan pukul jempol si anak!
+Minigame.Twist.Lanes.Double	Dua gelombang beruntun!
+Minigame.Twist.Catch.Hazard	Jangan tangkap sepatu atau batu!
+Minigame.Twist.Catch.Bounce	Buah memantul, ikuti!
+Minigame.Twist.Reaction.Four	Sekarang dia juga menunjuk atas dan bawah!
+Minigame.Twist.Reaction.Feint	Panah abu-abu: itu tipuan, tunggu!
+Minigame.Twist.Spotlight.Cloud	Awan menutupi matahari, hindari!
+Minigame.Twist.Snowball.Gift	Jangan kenai peri yang membawa hadiah!
+Minigame.Twist.Snowball.Wind	Angin! Bidik melawan angin!
+Minigame.Twist.Antlers.Push	Dia mendorong balik! Ikuti tanduknya!
+Minigame.Twist.Antlers.Double	Kunci ganda: dua sudut beruntun!
+Minigame.Twist.Beats.Long	Not panjang: tahan sampai akhir!
+Minigame.Twist.Wobble.Up	Pukulan juga datang dari atas!
+Minigame.Twist.Wobble.Double	Pukulan ganda!
+Minigame.Twist.Trace.Hard	Pose lebih sulit: petir, biseps ganda, bintang!
+Minigame.Twist.Trace.Mirror	Pose cermin dan miring, tetap waspada!
+Minigame.Twist.Combo.Long	Sekarang lima panah!
+Minigame.ComboBroken	Kombo putus!
+Boost.Prompt	Beli boost
+Boost.Checkout	Kasir
+Boost.Title	Bahan bakar gains
+Boost.Subtitle	Camilan masuk ke tasmu. Makan satu kapan saja: lebih banyak Mog untuk sementara.
+Boost.Effect	x{multiplier} Mog selama {minutes} mnt
+Boost.Buy	Beli: {price}
+Boost.Locked	Terbuka di tahap {stage}.
+Boost.Bought	{boost}: boost aktif selama {minutes} mnt!
+Boost.BagFull	Tas penuh
+Boost.Stored	{boost} masuk ke tas ({count})! Ketuk Camilan untuk memakannya.
+Boost.StockFull	Tasmu tidak muat {boost} lagi. Makan satu dulu!
+Boost.BagTitle	Tas camilan
+Boost.BagHint	Satu boost dalam satu waktu. Pilih bahan bakarmu!
+Boost.BagEmpty	Tasmu kosong. Beli camilan di Shake Shack.
+Boost.OneAtATime	{boost} masih bekerja. Satu boost dalam satu waktu!
+Boost.EatBusy	Selesaikan yang sedang kamu lakukan, lalu ngemil!
+Boost.Eat	Makan
+Boost.Snacks	🍱 Camilan x{count}
+Data.LoadFailed	Kami tidak bisa memuat progresmu. Silakan bergabung lagi!
+Data.SessionEnded	Progresmu dibuka di server lain. Silakan bergabung lagi!
+Boost.ProteinShake	Protein shake
+Boost.TurboJuice	Jus kale turbo
+Boost.GiantSteak	Steak super raksasa
+Boost.GoldenEggs	Sarapan telur emas
+Mentor.Tip.Shop.Boosts	Boost tidak akan berlatih untukmu. Tapi membuat setiap repetisi lebih berarti.
+Minigame.ComboStep	Langkah {step} dari {total}
+Minigame.Control.Choose.Touch	Ketuk kotak yang cocok
+Minigame.Control.Choose.Keyboard	Pilih dengan Kiri / Atas / Kanan
+Minigame.Control.Choose.Gamepad	Pilih dengan D-pad
+Minigame.Control.Flick.Touch	Ketuk pendek atau ganda saat tali menyentuh tanah
+Minigame.Control.Flick.Keyboard	Kiri = pendek  •  Kanan = ganda
+Minigame.Control.Flick.Gamepad	D-pad kiri = pendek  •  kanan = ganda
+Minigame.Control.Aim.Touch	Seret untuk membidik, lalu lepas
+Minigame.Control.Aim.Keyboard	Arahkan dengan WASD, Spasi untuk menembak
+Minigame.Control.Aim.Gamepad	Bidik dengan stik kiri, A untuk menembak
+Minigame.Control.Hold.Touch	Tahan, lepas di tanda emas
+Minigame.Control.Hold.Keyboard	Tahan Spasi, lepas di tanda emas
+Minigame.Control.Hold.Gamepad	Tahan A, lepas di tanda emas
+Minigame.Control.FindPull.Touch	Tahan titik yang ditandai untuk menarik
+Minigame.Control.FindPull.Keyboard	Tahan arah yang cocok untuk menarik
+Minigame.Control.FindPull.Gamepad	Tahan arah yang cocok di D-pad
+Minigame.Control.FindHold.Touch	Tahan titik yang bocor, lepas di emas
+Minigame.Control.FindHold.Keyboard	Tahan arah yang cocok, lepas di emas
+Minigame.Control.FindHold.Gamepad	Tahan D-pad yang cocok, lepas di emas
+Minigame.Control.Grip.Touch	Tahan kotak yang cocok, lepas di emas
+Minigame.Control.Grip.Keyboard	Tahan Kiri / Atas / Kanan, lepas di emas
+Series.Complete	Set selesai! +{mog} Mog
+Series.Accuracy	Akurasi {score}%
+Objective.Short.Boss	Tantang {boss}!
+Objective.Short.TryExercise	Coba {exercise}
+Objective.Short.Train	{exercise} sampai {mog} Mog
+Objective.Short.Top	Tanding ulang melawan Dewa Pump
+Cutscene.Skip	Lewati
+Cutscene.Intro1	Selamat datang di MUSCLE CITY
+Cutscene.Intro2	Kota di mana semua orang berotot secara konyol...
+Cutscene.Intro3	...kecuali kamu.
+Cutscene.Intro4	Saatnya keluar dari garasi ibumu dan menjadi GOD MOGGER.
+Cutscene.BossTitle	BOSS LIAR MUNCUL
+Cutscene.BossStage	Penjaga tahap {stage}
+Objective.Boss	Kamu siap! Tantang {boss}.
+Objective.TryExercise	Latihan baru terbuka: coba {exercise}!
+Objective.Train	Berlatih ({exercise} paling banyak) sampai {mog} Mog untuk {boss}.
+Objective.Top	Kamu seorang GOD MOGGER! Tanding ulang Dewa Pump di Colosseum demi kejayaan.
+Series.Record	Rekor: {record}%
+Series.NewRecord	REKOR BARU!
+Mastery.Rank.None	Tanpa peringkat
+Mastery.Rank.Silver	Perak
+Mastery.Rank.Gold	Emas
+Mastery.Rank.Platinum	Platinum
+Mastery.Rank.Emerald	Zamrud
+Mastery.Rank.Ruby	Rubi
+Mastery.Rank.Diamond	Berlian
+Mastery.Rank.Obsidian	Obsidian
+Mastery.Rank.Cosmic	Kosmik
+Mastery.Rank.Legend	LEGENDA
+Mastery.Window.Title	PENGUASAAN
+Mastery.Window.Subtitle	Main bagus di sebuah mesin untuk menguasainya. Setiap level memberi lebih banyak Mog di mesin itu!
+Mastery.Window.Footer	Total penguasaan: {levels} / {max} level
+Mastery.Window.Tip	Repetisi sempurna dan nilai S memberi XP penguasaan paling banyak.
+Mastery.LevelRank	Lv {level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	Belum ada bonus
+Mastery.XpMax	LEVEL MAKS
+Mastery.Next	Berikutnya: {rank} (+{bonus}% Mog)
+Mastery.Maxed	Sudah dikuasai penuh. Hormat.
+Mastery.Locked	Kalahkan {boss} untuk membuka mesin ini
+Mastery.EndBar	Penguasaan {exercise}: {rank}
+Mastery.UpTitle	PENGUASAAN {rank}!
+Mastery.UpSubtitle	{exercise}: +{bonus}% Mog di mesin ini
+Series.NoGrade	Tidak ada nilai untuk set ini
+Series.Continue	Lanjut
+Series.Done	Selesai
+Series.TooFar	Kamu menjauh dari stasiun.
+Series.Locked	Terbuka setelah mengalahkan {boss}.
+Boss.Challenge	Tantang
+Boss.Required	Dibutuhkan: {required} Mog (kamu punya {mog})
+Boss.Drip	Drip-mu: +{percent}% skor
+Boss.Ready	Kamu siap. Jika kalah dalam Mog-off, kamu kehilangan {mog} Mog dan {cash} Cash.
+Boss.NotReady	Dia terlihat JAUH terlalu kuat untukmu. Jika kalah, kamu kehilangan {mog} Mog dan {cash} Cash.
+Boss.NotReadyFuture	Kalahkan {boss} dulu! Jika bertarung sekarang, kamu kehilangan {mog} Mog dan {cash} Cash.
+Boss.Rematch	Tanding ulang untuk bersenang-senang. Tanpa hadiah, tanpa risiko.
+Boss.ReadyArena	Pertarungan di Colosseum. Jika kalah, kamu kehilangan {mog} Mog.
+Boss.RematchArena	Tanding ulang di Colosseum demi kejayaan. Jika kalah, kamu kehilangan {mog} Mog.
+Boss.ArenaBusy	Seseorang sudah melawan Dewa Pump. Ayo tonton dan bersorak!
+Boss.Fight	Bertarung!
+Boss.FightAnyway	Tetap bertarung
+Boss.Later	Nanti
+Boss.RoundTitle	Ronde {round} / {rounds}: kalahkan Mog {boss}!
+Boss.RoundWon	Ronde {round}: {score} vs {opponent}. Kamu menang ronde ini!
+Boss.RoundLost	Ronde {round}: {score} vs {opponent}. Dia menang ronde ini!
+Boss.Scoreboard	Kamu {score}  vs  {opponent} {boss}
+Boss.Mogged	DI-MOG dengan satu tatapan! Kamu kehilangan {mog} Mog dan {cash} Cash.
+Boss.Victory	MENANG! {boss} di-mog sampai ke orbit!
+Boss.NewStage	Sekarang kamu seorang {stage}!
+Boss.RewardItem	Item gaya baru: {item}
+Boss.RematchWon	Kamu me-mog {boss} lagi. Legenda.
+Boss.Defeat	{boss} menang kali ini. Kamu kehilangan {mog} Mog dan {cash} Cash. Berlatih dan kembali!
+Boss.DefeatRematch	{boss} menang kali ini. Berlatih dan kembali!
+Boss.Aborted	Kamu meninggalkan pertarungan.
+Boss.Ok	Ayo!
+BossLine.Kevin	Aku mulai Senin. Senin yang mana? Suatu Senin.
+BossLine.Brayan	Aku tidak berjemur. Aku bersinar.
+BossLine.CoachTurbo	KAMU LUAR BIASA, TURBO! ...Oh, kamu juga di sini.
+BossLine.NoLegs	Kaki itu mitos. Keseimbangan itu gaya hidup.
+BossLine.BlockKing	Berlututlah di depan kipas. Kipas adalah mahkota.
+BossLine.PumpGod	Datanglah ke Colosseum-ku, biseps kecil. Penonton ingin pertunjukan.
+BossLine.ElfChief	Aku membungkus seribu hadiah sehari. Dengan biseps.
+BossLine.Reindeer	Hidungku bersinar. Tandukku mengangkat. Kereta luncurmu milikku.
+BossLine.Santa	Ho ho HO-TUNGGU. Kamu pikir kamu ada di daftar kuat?
+Boss.You	KAMU
+Boss.Go	MOG!
+Boss.RoundBanner	RONDE {round}
+Boss.RoundFaster	Lebih cepat. Lebih ketat. Lebih ganas.
+Boss.FinalRound	RONDE TERAKHIR
+Boss.RoundWonShort	RONDE MENANG!
+Boss.RoundLostShort	RONDE KALAH
+Boss.MoggedStamp	DI-MOG!
+Menu.Home	Rumah
+Menu.Store	Toko
+Menu.Rewards	Hadiah
+Menu.Houses	Rumah-rumah
+Menu.Mastery	Penguasaan
+Menu.Invite	Undang
+Menu.News	Berita
+Menu.More	Lainnya
+Menu.Less	Sedikit
+MogRush.Subtitle	🌍 DUNIA · SEMUA SERVER · MOG DARI LATIHAN
+MogRush.ResetsIn	⏱️ Reset dalam {time}
+MogRush.Empty	Belum ada yang berlatih. Jadilah yang pertama! 💪
+MogRush.LastChampions	JUARA RUSH TERAKHIR
+MogRush.Hint	Semua mulai dari 0 setiap 30 menit
+MogRush.NewRoundFlash	RUSH BARU!
+MogRush.NewRound	⏱️ Mog Rush baru dimulai! Semua mulai dari 0.
+MogRush.Champion	🏆 {name} memenangkan Mog Rush terakhir dengan {mog} Mog!
+MogRush.ToastFirst	🏆 Kamu #1 di Mog Rush dunia!
+MogRush.ToastTop	🌍 Kamu #{rank} di Mog Rush dunia!
+MogWorld.Title	TOP DUNIA
+MogWorld.Subtitle	🌍 SEMUA SERVER · TOTAL MOG · SEPANJANG MASA
+MogWorld.Tagline	👑 Mogger terkuat di Roblox
+MogWorld.Empty	Belum ada legenda. Jadilah yang pertama! 💪
+MogWorld.StatusFirst	Kamu Mogger #1 di dunia! 🗿
+MogWorld.StatusRanked	Kamu #{rank} di dunia. Terus naik!
+MogWorld.StatusOutside	Belum masuk top {count} dunia. Terus berlatih!
+MogWorld.Never	👑 TIDAK PERNAH DIRESET 👑
+MogWorld.Hint	Total Mog setiap pemain, di setiap server
+News.Title	Berita & hadiah
+News.Heading	Apa yang baru
+News.Line.Codes	🎟️ Kode sudah hadir! Coba MOGLAUNCH untuk Cash gratis.
+News.Line.Badges	🏅 Lencana untuk setiap tahap dan setiap boss yang kamu mog!
+News.Line.Friends	👥 Berlatih bersama teman: +10% Mog per teman di servermu (hingga +30%).
+News.Line.GoldenHour	🔥 Jam Pump Emas setiap Sabtu pukul 18:00 UTC: x1,5 Mog untuk semua!
+News.Line.Away	🥤 Shaker-mu menghasilkan Cash saat kamu pergi (hingga 8 jam).
+Starter.Heading	Paket pemula (sekali saja)
+Starter.Ribbon	SEKALI SAJA
+Starter.Content	{cash} Cash, x2 Mog selama {minutes} menit, dan gelar eksklusif Day One.
+Starter.Offer	Paket pemula, sekali saja: {cash} Cash, x2 Mog selama {minutes} menit, dan gelar Day One!
+Group.Heading	Gabung grup MOG LIFE
+Group.Content	Gabung grup Roblox kami, lalu klaim {amount} Cash dan gelar eksklusif Gym Family.
+Group.Join	Gabung grup
+Group.Claim	Klaim
+Codes.Placeholder	Masukkan kode
+Codes.Redeem	Tukar
+Rewards.CodeInvalid	Kode ini tidak ada atau sudah kedaluwarsa.
+Rewards.CodeUsed	Kamu sudah memakai kode ini.
+Rewards.CodeCash	Kode ditukar: +{amount} Cash!
+Rewards.CodeBoost	Kode ditukar: x{multiplier} Mog selama {minutes} menit!
+Rewards.TryLater	Roblox tidak merespons. Coba lagi sebentar lagi.
+Rewards.GroupJoinFirst	Gabung grup dulu, lalu klaim hadiahmu.
+Rewards.GroupThanks	Selamat datang di Gym Family! +{amount} Cash
+Group.Welcome	Selamat datang di Gym Family! Kamu mendapat outfit {outfit} dan {amount} Cash!
+Group.OutfitGift	Hadiah Gym Family: outfit {outfit} sekarang milikmu!
+Group.StatueTitle	GABUNG GYM FAMILY
+Group.StatueReward	OUTFIT GRATIS: {outfit}
+Group.StatueHow	Gabung grup MOG LIFE, lalu klaim di sini!
+Group.StatueClaimed	Terima kasih sudah menjadi bagian Gym Family! 💪
+Group.StatueAction	Klaim outfit gratis
+Rewards.ReferralThanks	{name} menyelesaikan set pertamanya berkat kamu: +{amount} Cash!
+Rewards.FriendBadge	👥 Teman: +{percent}% Mog
+Rewards.GoldenSoon	🔥 Jam Pump Emas dalam {time}
+Rewards.GoldenActive	🔥 Jam Pump Emas: x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 Jam Pump Emas dimulai: x{multiplier} Mog untuk semua!
+Away.Text	Shaker-mu bekerja saat kamu pergi ({hours} jam): +{amount} Cash!
+Away.TextCapped	Shaker-mu bekerja saat kamu pergi (maks. 8 jam): +{amount} Cash!
+Away.Ok	Mantap!
+Nick.Title.Recruiter	Perekrut
+Creator.TitleNeeds.DayOne	🔒 {title} (Paket pemula)
+Creator.TitleNeeds.GymFamily	🔒 {title} (gabung grup)
+Creator.TitleNeeds.Recruiter	🔒 {title} (undang teman)
+House.Visiting	Rumah {name}  ❤ {likes}
+House.Like	❤ Suka
+House.Liked	❤ Disukai!
+House.LookAround	Lihat-lihat dulu…
+House.VisitFirst	Lihat-lihat sebentar sebelum menyukai!
+House.LikedYours	{name} menyukai rumahmu! +{cash} Cash
+House.YouLiked	Kamu menyukai rumah {name}!
+House.Title	Rumah terbaik
+House.TabServer	Server ini
+House.TabGlobal	Top dunia
+House.Hint	Kunjungi rumah dan sukai yang terbaik. Suka memberi Cash ke pemiliknya!
+House.RowServer	❤ {likes}  ·  Kenyamanan {comfort}
+House.Visit	Kunjungi
+House.VisitLiked	Kunjungi ❤
+House.EmptyServer	Belum ada orang lain yang punya rumah di sini.
+House.EmptyGlobal	Peringkat dunia sedang dimuat… Cek lagi sebentar lagi!
+Movement.Run	LARI
+Settings.Title	Pengaturan
+Settings.On	Nyala
+Settings.Off	Mati
+Settings.Music	Musik
+Settings.Music.Hint	Musik latar
+Settings.Sounds	Efek suara
+Settings.Sounds.Hint	Repetisi, hadiah, jingle
+Settings.ScreenFx	Efek layar
+Settings.ScreenFx.Hint	Guncangan, kilatan, dan serangan spesial boss
+Settings.OutfitFx	Efek outfit
+Settings.OutfitFx.Hint	Partikel outfit, plus jejak dan aura semua orang
+Settings.Vibration.Hint	Ponsel atau kontrolermu bergetar setiap repetisi
+Settings.CloseUp	Kamera dekat
+Settings.CloseUp.Hint	Zoom ke karaktermu saat berlatih
+Settings.Names	Nama pemain
+Settings.Names.Hint	Nama di atas pemain lain
+Settings.Players	Tampilkan pemain lain
+Settings.Players.Hint	Sembunyikan untuk layar yang lebih ringan
+Event.GoldenDumbbells.Title	DUMBEL EMAS!
+Event.GoldenDumbbells.Desc	Dumbel emas berputar di seluruh kota. Ikuti sorotan cahaya! Salah satunya MEGA.
+Event.GoldenDumbbells.Got	Dumbel emas! +{cash} Cash
+Event.GoldenDumbbells.GotMega	MEGA DUMBEL EMAS! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name} mengambil MEGA dumbel emas!
+Event.GoldenDumbbells.Left	Dumbel tersisa: {count}
+Event.FreeShakes.Title	HUJAN SHAKE!
+Event.FreeShakes.Desc	Protein shake turun dengan parasut ke alun-alun. Ambil satu, gratis!
+Event.FreeShakes.Got	{boost} gratis! Gains-mu makin mantap.
+Event.FreeShakes.Already	Satu shake per bro. Sisakan untuk yang lain!
+Event.FreeShakes.Stronger	Kamu sudah punya boost yang lebih kuat!
+Event.FreeShakes.Left	Shake tersisa: {count}
+Event.KevinInvasion.Title	INVASI KEVIN!
+Event.KevinInvasion.Desc	Para Kevin menguasai alun-alun! Tekan MOG saat Kevin berpose untuk menerbangkannya.
+Event.KevinInvasion.Left	Kevin di-mog: {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 Raja Kevin: {count} mog lagi
+Event.KevinInvasion.Now	SEKARANG!
+Event.KevinInvasion.Early	TERLALU CEPAT!
+Event.KevinInvasion.Far	Dekati seorang Kevin!
+Event.KevinInvasion.Hint	Tunggu posenya...
+Event.KevinInvasion.King	👑 RAJA KEVIN DATANG! Mog dia bersama-sama!
+Event.KevinInvasion.KingHit	RAJA KEVIN: {count} LAGI!
+Event.KevinInvasion.KingDown	{name} me-mog RAJA KEVIN!
+Event.KevinInvasion.Victory	Raja Kevin dikalahkan! +{cash} Cash
+Event.KevinInvasion.Best	Kamu me-mog Kevin paling banyak ({count})! Kevin Buster sejati.
+Event.KevinInvasion.Escaped	Raja Kevin kabur... Lain kali, bro!
+Creator.TitleNeeds.KevinBuster	🔒 {title} (mog Kevin paling banyak dalam Invasi Kevin)
+Event.RunawayPiano.Title	PIANO KABUR!
+Event.RunawayPiano.Desc	Sebuah piano tumbuh kaki dan kabur! Jegal {count} kali untuk menghentikannya.
+Event.RunawayPiano.Prompt	Jegal!
+Event.RunawayPiano.Tackled	{name} menjegal piano! {count} lagi!
+Event.RunawayPiano.Left	Jegalan tersisa: {count}
+Event.RunawayPiano.Got	Kamu menghentikan piano yang kabur! +{cash} Cash
+Event.RunawayPiano.Helped	Kerja tim! Kamu membantu menghentikan piano. +{cash} Cash
+Event.RunawayPiano.Stopped	{name} menghentikan piano yang kabur!
+Event.RunawayPiano.Tired	Pianonya kehabisan napas. JEGAL SEKARANG!
+Event.Ended	Acara selesai!
+Event.TimeLeft	{seconds} dtk lagi
+Spot.Prompt	Spot
+Spot.Lifter	{name} men-spot kamu! +{bonus}% Mog
+Spot.Spotter	Kamu men-spot {name}. Semangati!
+Spot.Ended	Spot selesai: +{mog} Mog karena membantu {name}
+Emote.Pose1	Biseps ganda
+Emote.Pose5	Kemenangan
+BossSpecial.Kevin	WAKTUNYA TIDUR SIANG!
+BossSpecial.Kevin.Hint	Kemalasan Kevin itu menular... tetap terjaga!
+BossSpecial.Brayan	KILAU PERUNGGU!
+BossSpecial.Brayan.Hint	Jangan menatap langsung kulit cokelatnya!
+BossSpecial.CoachTurbo	LATIHAN PELUIT!
+BossSpecial.CoachTurbo.Hint	Pelatihnya tidak berhenti meniup peluit.
+BossSpecial.NoLegs	GOYANG!
+BossSpecial.NoLegs.Hint	Tanpa kaki, tanpa keseimbangan, tanpa ampun!
+BossSpecial.BlockKing	ANGIN KERAJAAN!
+BossSpecial.BlockKing.Hint	Kipas kerajaan menyapu semuanya!
+BossSpecial.PumpGod	MEGA PUMP!
+BossSpecial.PumpGod.Hint	Bahkan layarnya ikut pump!
+BossSpecial.Whistle	PRIIIT!
+BossTaunt.Kevin.Ahead	Lihat? Latihan itu berlebihan. Waktunya tidur siang.
+BossTaunt.Kevin.Behind	Tunggu tunggu tunggu, aku belum siap. Lagi!
+BossTaunt.Brayan.Ahead	Kamu silau oleh kilauku. Itu biasa.
+BossTaunt.Brayan.Behind	Hei! Kamu menghalangi matahariku!
+BossTaunt.CoachTurbo.Ahead	INILAH KEMENANGAN TURBO! Untukku.
+BossTaunt.CoachTurbo.Behind	SATU REPETISI LAGI! Tunggu, bukan, bukan untuk KAMU!
+BossTaunt.NoLegs.Ahead	Tetap di atas. Seperti bagian atas tubuhku.
+BossTaunt.NoLegs.Behind	Aku... kehilangan keseimbangan. Secara harfiah.
+BossTaunt.BlockKing.Ahead	Kipas setuju. Nyaris.
+BossTaunt.BlockKing.Behind	Kipas! Kipasi lebih kencang! LEBIH CEPAT!
+BossSpecial.ElfChief	BADAI SALJU!
+BossSpecial.ElfChief.Hint	Para peri melempar segalanya!
+BossTaunt.ElfChief.Ahead	Terlalu lambat! Bengkel tidak pernah tidur!
+BossTaunt.ElfChief.Behind	Salju di telingaku! Tidak adil!
+BossSpecial.Reindeer	SINAR HIDUNG MERAH!
+BossSpecial.Reindeer.Hint	Hidungnya menerangi seluruh langit!
+BossTaunt.Reindeer.Ahead	Aku menarik kereta luncur keliling dunia. Kamu ringan.
+BossTaunt.Reindeer.Behind	Tandukku... melengkung!
+BossSpecial.Santa	HO HO TAHAN!
+BossSpecial.Santa.Hint	Raksasa ceria pamer otot!
+BossTaunt.Santa.Ahead	Batu bara untukmu, biseps kecil!
+BossTaunt.Santa.Behind	Jenggotku! Kamu bayar ini dengan kue!
+Npc.Mom	Ibu
+Npc.Courier	Kurir stres
+Npc.Kid	Tetangga kecil
+Npc.Neighbor	Tetangga
+Npc.MrsDoRe	Bu Do-Re
+Npc.Lifeguard	Penjaga pantai kelelahan
+Npc.Grocer	Pedagang ceroboh
+Npc.Tourist	Turis tersesat
+Npc.VendorClothes	Coco si Penata Gaya
+Npc.VendorFurniture	Dave si Dekorator
+Npc.VendorGrocery	Barry Barcode
+Npc.Mentor	Pelatih Misterius
+Mentor.Prompt	Dengarkan
+Mentor.TutorialPrompt	Tunjukkan caranya
+Tutorial.Progress	Langkah {step}/{total}
+Tutorial.Marker	DI SINI
+Tutorial.Train.Goal	Lakukan satu set curl di garasimu
+Tutorial.Train.Say	Seorang Normie di garasi ibunya... Sempurna. Ambil semangka itu dan curl, anak muda.
+Tutorial.HelpMom.Goal	Bantu Ibu membuka toples acar
+Tutorial.HelpMom.Say	Otot tidak ada artinya tanpa tujuan. Ibumu punya toples. Pergilah.
+Tutorial.TryLook.Goal	Coba gaya baru di tukang cukur
+Tutorial.TryLook.Say	Cash itu untuk gaya. Di tukang cukur kamu bisa coba gaya apa pun gratis. Coba lihat.
+Tutorial.MogKevin.Goal	Capai 50 Mog, lalu tantang Kevin
+Tutorial.MogKevin.Say	Kevin sudah bilang mulai besok selama enam tahun. Berlatih, lalu mog dia.
+Tutorial.Done	Kamu me-mog Kevin. Jalan menuju GOD MOGGER terbuka. Aku akan mengawasi... dari suatu tempat.
+Mentor.StageUp	Sekarang kamu seorang {stage}. Bahumu sekarang punya cuaca sendiri.
+Mentor.UnlockExercise	Latihan baru terbuka: {exercise}!
+Mentor.UnlockHelp	{npc} butuh ototmu sekarang. Bantu demi Cash.
+Mentor.NextBoss	Tantangan berikutnya: {boss}. Kembali dengan {mog} Mog.
+Mentor.Tip.Shop.Clothes	Pakaian tidak membuat seorang mogger. Tapi membantu. Ketuk item untuk mencobanya.
+Mentor.Tip.Shop.Barber	Potongan rambut keren memberi nol kekuatan dan percaya diri tanpa batas. Coba sebelum beli.
+Mentor.Tip.Shop.Furniture	Seorang juara butuh gym rumahan yang layak. Beli di sini, lalu dekorasi rumahmu.
+Mentor.Tip.Shop.Mirror	Cermin tidak pernah berbohong. Hanya melebih-lebihkan.
+Mentor.Proverb1	Seorang bijak pernah curl semangka. Lalu memakannya. Keseimbangan, anak muda.
+Mentor.Proverb2	Otot tumbuh saat kamu istirahat. Jadi istirahatlah. Lalu angkat. Lalu istirahat lebih keras.
+Mentor.Proverb4	Lewatkan hari kaki, dan hari kaki akan melewatkanmu.
+Mentor.Proverb5	Setiap God Mogger dulunya Normie dengan mimpi dan toples acar.
+Mentor.Proverb6	Minum air. Angkat berat. Bantu ibumu.
+Mentor.Proverb7	Protein itu sementara. Gains itu selamanya.
+Mentor.Proverb8	Untuk me-mog boss, kamu harus me-mog dirimu dulu.
+Mentor.Proverb9	Saat barbel terasa berat, barbel itu benar. Dengarkan barbelnya.
+Mentor.Proverb10	Keringat hanyalah ototmu yang menangis bahagia.
+Help.BeachChairs	Tumpuk kursi penjaga pantai
+Help.Groceries	Tangkap belanjaan si pedagang
+Help.Directions	Tunjukkan jalan ke turis
+HelpLine.BeachChairs	Akhirnya, menara yang layak untuk peluitku.
+HelpLine.Groceries	Tidak ada satu telur pun yang pecah! Keajaiban!
+HelpLine.Directions	Kiri, kiri, atas... Aku ikuti bayanganmu saja.
+Help.Action	Bantu
+Help.OpenJar	Buka toples acar Ibu
+Help.PumpTire	Pompa ban sepeda kurir
+Help.Nails	Paku rumah pohon
+Help.PushCar	Dorong mobil tetangga
+Help.Piano	Angkut piano Bu Do-Re
+HelpLine.OpenJar	Toples itu sudah mengejekku selama tiga tahun.
+HelpLine.PumpTire	Kirimanku selamat! Sebagian besar.
+HelpLine.Nails	Rumah. Pohon. Terbaik. Sepanjang masa.
+HelpLine.PushCar	Biasanya mau nyala. Biasanya.
+HelpLine.Piano	Hati-hati, sudah disetel!
+Help.Thanks	{npc}: Terima kasih, juara! +{cash} Cash
+Help.DressCodeBonus	{npc} suka outfitmu: bonus dress code +{cash} Cash!
+Help.DripTip	Tip untuk drip-mu: +{cash} Cash!
+Compliment.T0.1	Piyama yang bagus, bro. Pilihan berani.
+Compliment.T0.2	Kamu berpakaian dalam gelap?
+Compliment.T0.3	Otot dulu, fashion belakangan, ya?
+Compliment.T1.1	Ooh, ada yang habis belanja!
+Compliment.T1.2	Kamu kelihatan keren hari ini!
+Compliment.T1.3	Outfit itu mulai berhasil!
+Compliment.T2.1	Wow, drip itu serius!
+Compliment.T2.2	ITU baru namanya gaya!
+Compliment.T2.3	Boleh foto bareng kamu?
+Compliment.T3.1	Itu... legenda fashion?!
+Compliment.T3.2	Drip-mu menyilaukanku!
+Compliment.T3.3	Aku rela bayar cuma untuk berdiri di dekat outfit itu!
+DressCode.Ask	{line} Dress code: {code} = +{percent}% Cash!
+DressCode.Met	{line} Aku suka {code}! +{percent}% Cash untukmu!
+DressCode.FullSet	set serasi lengkap
+DressCode.Hair	potongan rambut bergaya
+DressCode.Beard	jenggot
+DressCode.Face	gaya wajah
+DressCode.Accessory	aksesori
+Help.Complete	Tugas selesai! +{cash} Cash
+Help.CompleteFlawless	SEMPURNA! +{cash} Cash
+Help.CompleteNothing	Kamu meleset semua... 0 Cash
+Help.Cooldown	{npc} perlu istirahat. Kembali dalam {seconds} dtk.
+Shop.Mirror	Cermin
+Shop.Title	Cermin gaya
+Shop.Category.Hair	Rambut
+Shop.Category.Top	Atasan
+Shop.Category.Sets	Outfit
+Shop.Category.Beard	Jenggot
+Shop.Category.Bottom	Bawahan
+Shop.Category.Face	Wajah
+Shop.Category.Trail	Jejak
+Shop.Category.Entrance	Pintu masuk
+Luxury.Desc.Trail	{item}: jejak bercahaya mengikutimu ke mana-mana!
+Luxury.Desc.Aura	{item}: aura di sekitarmu yang bisa dilihat semua orang!
+Luxury.Desc.Entrance	{item}: kemunculan megah saat duel atau pertarungan boss dimulai!
+Style.SweatStreak	Jejak keringat
+Style.ProteinRibbon	Pita protein
+Style.GoldenGains	Gains emas
+Style.RainbowFlex	Flex pelangi
+Style.SteamyPump	Pump berasap
+Style.MuscleSparks	Percikan otot
+Style.FlexFlames	Api flex
+Style.CosmicMog	Mog kosmik
+Style.ConfettiCannon	Meriam konfeti
+Style.SmokeBomb	Bom asap
+Style.ThunderStomp	Hentakan guntur
+Style.GodRays	Sinar ilahi
+Shop.Confirm	Konfirmasi {price}?
+Shop.PendingPrice	Segera hadir
+Shop.BuyRobux	Beli: R$ {price}
+Shop.BuyRobuxNoPrice	Beli dengan Robux
+Shop.PremiumTag	DRIP MAKS
+Shop.Equip	Pakai
+Shop.Equipped	Dipakai ✔
+Shop.BossReward	Kalahkan {boss}
+Shop.HairColor	Warna rambut & jenggot
+Shop.HairColorOriginal	Alami
+Shop.TryingOn	Mencoba: {item}
+Shop.YourLook	Gayamu
+Shop.NotEnough	Cash tidak cukup! Bantu orang-orang di kota.
+Shop.Bought	Gaya baru: {item}!
+Shop.Store.Clothes	Toko pakaian
+Shop.Store.Barber	Tukang cukur
+Shop.Title.Wardrobe	Lemarimu
+Shop.WardrobeEmpty	Belum ada apa-apa di sini. Kunjungi toko-toko di kota untuk mencari gaya!
+Bus.Prompt	Naik bus
+Bus.Title	Mau ke mana, juara?
+Bus.Stop.Plaza	Alun-alun kota
+Bus.Stop.Shops	Toko
+Bus.Stop.Gym	Gym
+Bus.Stop.Park	Taman
+Bus.Stop.Arena	Arena boss
+Bus.Stop.Colosseum	Colosseum
+Colosseum.PortalTo	Naik ke Colosseum
+Colosseum.PortalBack	Kembali ke kota
+Colosseum.PortalName	Portal emas
+PumpGod.Name	DEWA PUMP
+PumpGod.Roll	GULING
+PumpGod.Intro	Hindari zona merah! Lompati gelombang!
+PumpGod.Defeat	Dewa Pump terlalu kuat... Berlatih dan kembali!
+PumpGod.Stopped	Pertarungan selesai.
+PumpGod.Watching	{name} sedang melawan Dewa Pump!
+PumpGod.PunchNow	PUKUL!
+PumpGod.ParryNow	TANGKIS!
+PumpGod.GrabNow	CENGKERAM
+PumpGod.ThrowNow	LEMPAR!
+PumpGod.HoldNow	TAHAN!
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	Dia kehabisan napas! Lari ke dia dan FLEX untuk memukul!
+PumpGod.Tip.Beat	Pukulan ketiga saat tombol menyala: MOG PUNCH!
+PumpGod.Tip.Javelin	Lembing petir! FLEX saat sampai padamu untuk membalikkannya!
+PumpGod.Tip.Disc	Piringan emas jatuh! FLEX untuk mengambilnya, FLEX lagi untuk melempar!
+PumpGod.Tip.Sacred	Lingkaran suci! Berdiri di dalamnya dan tahan FLEX!
+PumpGod.Victory	MENANG! Dewa Pump terbang ke langit!
+PumpGod.VictoryWatch	{name} mengalahkan Dewa Pump!
+PumpGod.DefeatMog	Dewa Pump terlalu kuat... Kamu kehilangan {mog} Mog. Berlatih dan kembali!
+PumpGod.Round1	RONDE 1: PEMANASAN ILAHI
+PumpGod.Round2	RONDE 2: DUA BELAS TUGAS
+PumpGod.Round3	RONDE 3: OLYMPUS MURKA
+PumpGod.Finale	FINAL: SUPLEX OLIMPIK!
+PumpGod.RewardTitle	👑 KAMU ME-MOG SEORANG DEWA! 👑
+PumpGod.RewardName	Gelar baru: GOD MOGGER
+PumpGod.RewardLaurel	Mahkota daun salam emas!
+PumpGod.RewardStatue	Patung emasmu berdiri di Colosseum!
+PumpGod.Tip.Leap	Dia melompat ke arahmu! Terus bergerak dan berguling keluar lingkaran!
+PumpGod.Tip.Tiles	Keluar dari ubin yang menyala!
+PumpGod.Tip.Gaze	Tatapan membara! Sembunyi di balik pilar!
+PumpGod.Tip.Storm	Masuk ke lingkaran aman!
+PumpGod.Tip.Finale	Ketuk FLEX saat cincin bertemu: cengkeram dia, angkat 3 kali, lalu geser ke ATAS di puncak!
+PumpGod.SuplexThrow	LEMPAR ⬆
+PumpGod.SuplexGrab	CENGKERAM!
+PumpGod.SuplexHeave	ANGKAT!
+PumpGod.SuplexWait	TAHAN...
+PumpGod.SuplexGrip	Dia berlutut! CENGKERAM DIA!
+PumpGod.SuplexLocked	TERKUNCI!
+PumpGod.SuplexStep	ANGKAT {step}/{steps}!
+PumpGod.SuplexMissed	MELESET!
+PumpGod.SuplexEarlyShove	Terlalu cepat! Dia mendorongmu!
+PumpGod.SuplexLateShove	Terlalu lambat! Dia mendorongmu!
+PumpGod.SuplexEarlySlip	Terlalu cepat! Dia terlepas!
+PumpGod.SuplexLateSlip	Terlalu lambat! Dia terlepas!
+PumpGod.SuplexAim	GESER KE ATAS DI PUNCAK!
+PumpGod.SuplexMiss	Dia jatuh menimpamu! Angkat lagi, lebih cepat!
+PumpGod.SuplexThrown	SUPLEX OLIMPIK!
+PumpGod.Cheer	SORAK!
+PumpGod.CheerLeft	{left} lagi
+PumpGod.Crowd.Amphora	Penonton melempar shake!
+PumpGod.Crowd.Petals	Penonton melempar kelopak bunga! Sang dewa terganggu!
+PumpGod.Crowd.Chant	Penonton bersorak! Tangkisan berikutnya lebih mudah!
+Statue.Empty	Patungmu di sini?
+Statue.Champion	👑 {name}: GOD MOGGER
+Guard.Kicked	Terlalu banyak permintaan dari perangkatmu. Silakan bergabung lagi!
+Plot.Free	Rumah kosong
+Plot.Owner	Rumah {name}
+Furniture.Store	Toko mebel
+Furniture.Title	Mebel Mega Nyaman
+Furniture.Hint	Beli di sini, lalu dekorasi rumahmu.
+Furniture.HomeTitle	Dekorasi: {slot}
+Furniture.HomeHint	Pilih apa yang ditaruh di sini. Ketuk lagi untuk melepas.
+Furniture.Decorate	Dekorasi
+Furniture.Place	Taruh
+Furniture.Placed	Ditaruh ✔
+Furniture.Owned	Milikmu ✔
+Furniture.AtStore	Di toko
+Furniture.Bought	Mebel baru: {item}! Ayo dekorasi rumahmu.
+Furniture.Comfort	Kenyamanan: {comfort}. Santai di rumah untuk +{percent}% Mog selama {minutes} mnt.
+Rest.Rested	Cukup istirahat! +{percent}% Mog selama {minutes} mnt setelah keluar rumah.
+Rest.Badge	Segar +{percent}% Mog {time}
+Rest.BadgeHome	Istirahat di rumah: +{percent}% Mog
+Style.Drip	Drip-mu: +{percent}% melawan boss
+Slot.Sofa	Sofa
+Slot.Tv	TV
+Slot.Bed	Kasur
+Slot.Rug	Karpet
+Slot.Poster	Dinding
+Slot.Plant	Tanaman
+Slot.Lamp	Lampu
+Slot.Trophy	Rak trofi
+Furniture.SaggyCouch	Sofa melesak
+Furniture.BenchSofa	Sofa bench press
+Furniture.LeopardSofa	Sofa motif macan tutul
+Furniture.ThroneSofa	Takhta emas
+Furniture.TubeTv	TV tabung jadul
+Furniture.GiantScreen	Layar raksasa
+Furniture.Mattress	Kasur di lantai
+Furniture.RaceCarBed	Kasur mobil balap
+Furniture.PizzaRug	Karpet pizza
+Furniture.ZebraRug	Karpet zebra
+Furniture.GoldRug	Karpet kerajaan
+Furniture.FlexPoster	Poster flex
+Furniture.SunsetPoster	Poster matahari terbenam
+Furniture.NeonDumbbell	Papan neon dumbel
+Furniture.Cactus	Kaktus mungil
+Furniture.ShakerPlant	Tanaman shaker protein
+Furniture.LavaLamp	Lampu lava
+Furniture.DumbbellLamp	Lampu dumbel
+Furniture.BronzeCup	Piala partisipasi
+Furniture.GoldenDumbbell	Dumbel emas
+Furniture.BicepStatue	Patung dada marmer Mogger
+Style.Banana	Jambul pisang raksasa
+Style.Mullet	Mullet kantoran
+Style.Mohawk	Mohawk pink
+Style.ShinyBald	Botak mengilap
+Style.Pompadour	Pompadour satu meter
+Style.Curly	Rambut keriting acak
+Style.LongHair	Rambut panjang
+Style.Bun	Cepol atas
+Style.Bob	Bob
+Style.LumberBeard	Jenggot penebang kayu
+Style.Goatee	Janggut kambing jahat
+Style.Handlebar	Kumis setang
+Style.ChinStrap	Jenggot takdir
+Style.FluoShorts	Celana pendek gym neon
+Style.VelvetJoggers	Jogger beludru
+Style.LeatherPants	Celana kulit berderit
+Style.FrownBrows	Alis mengintimidasi
+Style.SparkleSmile	Senyum menyilaukan
+Style.MegaJaw	Mega rahang
+Style.TightTank	Singlet kesempitan
+Style.MogTank	Singlet Mog hitam
+Style.Hawaiian	Kemeja Hawaii
+Style.TrackJacket	Jaket olahraga retro
+Style.BoxerRobe	Jubah petinju
+Style.Headband	Ikat kepala keringat
+Style.Sweatbands	Gelang keringat
+Style.DumbbellShades	Kacamata dumbel
+Style.ShakerBackpack	Tas punggung shaker protein
+Style.GoldChain	Kalung emas raksasa
+Style.PajamaTop	Piyama keberuntungan Kevin
+Style.BronzeMedal	Medali perunggu kulit cokelat
+Style.CoachWhistle	Peluit Turbo
+Style.ReindeerAntlers	Tanduk rusa & hidung merah
+Style.SantaSuitTop	Jaket Swole Santa
+Style.SantaSuitBottom	Celana Swole Santa
+Style.TinySocks	Kaus kaki raksasa Mr. No-Legs
+Style.RoyalFan	Kipas kerajaan
+Style.CosmicEmperorTop	Atasan Cosmic Emperor
+Style.CosmicEmperorBottom	Bawahan Cosmic Emperor
+Style.GoldenTitanTop	Atasan Golden Titan
+Style.GoldenTitanBottom	Bawahan Golden Titan
+Style.NeonPhantomTop	Atasan Neon Phantom
+Style.NeonPhantomBottom	Bawahan Neon Phantom
+Style.GymDragonTop	Atasan Gym Dragon
+Style.GymDragonBottom	Bawahan Gym Dragon
+Style.EternalSunTop	Atasan Eternal Sun
+Style.EternalSunBottom	Bawahan Eternal Sun
+Style.MechaMoggerTop	Atasan Mecha-Mogger
+Style.MechaMoggerBottom	Bawahan Mecha-Mogger
+Style.MarbleStatueTop	Atasan Marble Statue
+Style.MarbleStatueBottom	Bawahan Marble Statue
+Style.InfernalDemonTop	Atasan Infernal Demon
+Style.InfernalDemonBottom	Bawahan Infernal Demon
+Style.PaperCrownTop	Atasan Mahkota Kertas
+Style.PaperCrownBottom	Bawahan Mahkota Kertas
+Boss.Brayan	Brayan si Cokelat
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	Raja Kompleks
+Boss.PumpGod	Dewa Pump
+Boss.ElfChief	Lonceng, Kepala Peri
+Boss.Reindeer	Antlerzilla, Rusa Kekar
+Season.Welcome.Christmas	Selamat datang di SWOLE POLE! Tiga boss liburan menunggu.
+Season.Closed.Christmas	SWOLE POLE tertutup salju. Buka dalam {time}!
+Season.Reward.ElfChief	Rumah Natal terbuka! Salju, lampu, dan pohon di rumahmu.
+Season.Reward.Reindeer	Tanduk rusa & hidung merah terbuka!
+Season.Reward.Santa	Kostum Sinterklas terbuka!
+Santa.You	Kamu
+Santa.Intro	Swole Santa melompat ke atas es! Hindari serangannya!
+Santa.BellHint	Sentuh lonceng emas untuk melukai Sinterklas!
+Santa.Goal	🔔 Sentuh lonceng emas untuk melukai Sinterklas!
+Santa.BellNew	Lonceng emas! Lari dan sentuh!
+Santa.BellTag	⬇ SENTUH! ⬇
+Santa.Round	Ronde {round}/{rounds}
+Santa.Enraged	Sinterklas mulai marah! Serangan lebih cepat!
+Santa.Dizzy	Sinterklas pusing: ambil loncengnya!
+Santa.Ding	TING!
+Santa.FinaleTitle	Angkat kereta luncurnya!
+Santa.FinaleCall	Sinterklas kehabisan napas! ANGKAT KERETA LUNCURNYA!
+Santa.FinaleRetry	Lagi! Lebih tinggi!
+Santa.FinaleFall	Kereta luncurnya jatuh! Coba lagi, lebih cepat!
+Santa.Win	SINTERKLAS TERANGKAT! Kamu masuk daftar kuat!
+Santa.Lose	Sinterklas menang kali ini! Ho ho ho!
+Boss.ReadyRink	Pertarungan di arena es. Jika kalah, kamu kehilangan {cash} Cash dan {mog} Mog.
+Boss.Practice	Pertarungan uji (Studio): tidak ada yang hilang, tidak ada yang didapat.
+Boss.RinkBusy	Seseorang sudah melawan Swole Santa di arena es. Ayo tonton!
+Minigame.Hint.SleighLift	Tahan kedua sisi untuk mengangkat! Lepas sisi yang lebih tinggi agar kereta tetap rata!
+Minigame.Twist.SleighLift.Kick	Sinterklas menendang! Seimbangkan dengan cepat!
+SleighLift.HoldBoth	Tahan KEDUA sisi untuk mengangkat!
+SleighLift.Lifting	Naik! Jaga tetap rata!
+SleighLift.LetGoLeft	Kiri terlalu tinggi: lepas sisi KIRI!
+SleighLift.LetGoRight	Kanan terlalu tinggi: lepas sisi KANAN!
+SleighLift.LetGo	LEPAS!
+Creator.Title	Buat karaktermu
+Creator.EditTitle	Ubah gayamu
+Creator.MirrorHint	Kamu bisa mengubah semua ini nanti, gratis, di cermin rumahmu.
+Creator.Tab.Body	Tubuh
+Creator.Tab.Skin	Kulit
+Creator.Tab.Eyes	Mata
+Creator.Tab.Outfit	Outfit
+Creator.Tab.Name	Nama
+Creator.Gender.M	Pria
+Creator.Gender.F	Wanita
+Creator.BodyHint	Semua orang mulai sebagai mi. Gym yang mengurus sisanya.
+Creator.SkinTone	Warna kulit
+Creator.FunColors	Warna seru
+Creator.HairStyle	Potongan rambut
+Creator.HairColor	Warna rambut
+Creator.BaseHair	Klasik
+Creator.MoreHair	Potongan lain di tukang cukur!
+Creator.EyeColor	Warna mata
+Creator.Expression.Confident	Percaya diri
+Creator.Expression.Nervous	Gugup
+Creator.Expression.Determined	Bertekad
+Creator.TopColor	Warna atasan
+Creator.ShortsColor	Warna celana pendek
+Creator.NickTitle	Julukan
+Creator.NamePreview	Semua orang akan memanggilmu:
+Creator.Random	Acak
+Creator.Future	Lihat diriku di masa depan
+Creator.Now	Kembali ke sekarang
+Creator.FutureCaption	Kamu, sebagai GOD MOGGER... suatu hari nanti.
+Creator.Save	Simpan
+Creator.Cancel	Batal
+Creator.Saved	Kamu kelihatan keren!
+Mirror.Prompt	Ganti gaya
+Mirror.NotYours	Itu bukan cerminmu, bro.
+Nick.Title.TheWall	Tembok
+Nick.Title.NoDaysOff	Tanpa hari libur
+Nick.Title.LegDay	Hari kaki
+Nick.Title.MirrorSelfie	Selfie cermin
+Nick.Title.PreWorkout	Pra-latihan
+Nick.Title.BeastMode	Mode buas
+Nick.Title.SixPack	Perut kotak-kotak
+Nick.Title.ThePump	Pump
+Nick.Title.TankTop	Singlet
+Nick.Title.TheFlex	Flex
+Nick.Title.RepCounter	Penghitung repetisi
+Nick.Title.IronLung	Paru-paru baja
+Nick.Title.Noodle	Mi
+Nick.Title.WeeklyWarrior	Pejuang mingguan
+Nick.Title.NeverSkips	Tak pernah bolos
+Nick.Title.CalendarCrusher	Penghancur kalender
+Nick.Title.WristWrecker	Pematah pergelangan
+Nick.Title.IronGrip	Genggaman baja
+Nick.Title.Unmoggable	Tak bisa di-mog
+Creator.RewardTitles	Gelar eksklusif
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 x{count} trofi mingguan)
+Creator.TitleNeedsWins	🔒 {title} ({count} kemenangan duel)
+Creator.TitleNeedsGod	🔒 {title} (kalahkan Dewa Pump)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise}: penguasaan {rank})
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (semua mesin di LEGENDA)
+Nick.Title.MasteryCurl5	Ahli curl
+Nick.Title.MasteryCurl10	Penguasa melon
+Nick.Title.MasteryPushUp5	Peninju lantai
+Nick.Title.MasteryPushUp10	Pendorong Bumi
+Nick.Title.MasteryBenchPress5	Baron bench
+Nick.Title.MasteryBenchPress10	Kaisar bench
+Nick.Title.MasterySquat5	Cendekiawan squat
+Nick.Title.MasterySquat10	Titan paha
+Nick.Title.MasteryPullUp5	Penggantung bar
+Nick.Title.MasteryPullUp10	Perundung gravitasi
+Nick.Title.MasteryJumpRope5	Penyihir tali
+Nick.Title.MasteryJumpRope10	Raja lompat
+Nick.Title.MasteryMachine	Mesin penguasaan
+Title.Unlocked	Gelar baru terbuka: {title}! Pilih di cermin rumahmu.
+Nick.Title.GhostLifter	Pengangkat hantu
+Nick.Title.StatueBeliever	Pemuja patung
+Nick.Title.SewerGains	Gains selokan
+Nick.Title.NeverForget	Jangan pernah lupa
+Secret.Found	RAHASIA DITEMUKAN
+Secret.FoundTitle	Gelar rahasia terbuka: {title}
+Secret.Progress	Rahasia ditemukan: {found}/{total}
+Secret.GhostLifter.Action	Angkat
+Secret.GhostLifter.Line	buuu... teknik bagus
+Secret.SewerGains.Action	Ketuk pintu
+Secret.SewerGains.Line	Jangan pernah lewatkan hari tikus!
+Secret.NeverForget.Line	Jangan pernah lupa asalmu, bro!
+Store.Title	Toko Robux
+Store.MogTitle	Paket Mog: makin dekat ke boss berikutnya
+Store.CashTitle	Peti Cash: berpakaian untuk memukau
+Store.BoostTitle	Boost Mog: setiap repetisi dihitung dua kali
+Store.TabMog	Mog
+Store.CashPack1	Peti kecil
+Store.CashPack2	Peti besar
+Store.CashPack3	Peti emas
+Store.MogPack1	Pump cepat
+Store.MogPack2	Pump besar
+Store.MogPack3	Pump ukuran boss
+Store.BoostTime	untuk {minutes} menit bermain
+Store.BoostNote	Timer hanya berjalan saat kamu bermain. Membeli lagi menambah waktu.
+Store.BoostActive	x{multiplier} Mog aktif: sisa {time}
+Store.BoostGot	x{multiplier} Mog selama {minutes} menit lagi! Terima kasih atas dukunganmu!
+Store.OutfitPerks	Aura dan efek unik yang dilihat semua orang. Drip maks dan +{bonus}% melawan boss.
+Store.Owned	Milikmu
+Store.Wearing	Dipakai
+Store.NotOnSale	Belum dijual
+Display.View	Lihat
+Store.MogGot	+{amount} Mog! Terima kasih atas dukunganmu!
+Store.CashGot	+{amount} Cash! Terima kasih atas dukunganmu!
+Store.BossWin	{boss} terlalu kuat? Menang sekarang dan lanjut ke tahap berikutnya!
+Store.NoThanks	Tidak, terima kasih
+Store.BestValue	PENAWARAN TERBAIK
+Store.Celebrate.Cash	+{amount} CASH!
+Store.Celebrate.Mog	+{amount} MOG!
+Store.Celebrate.Boost	x{multiplier} MOG!
+Store.Celebrate.BoostTime	Setiap repetisi dihitung dua kali selama {minutes} menit bermain!
+Store.Celebrate.Thanks	Terima kasih atas dukunganmu, legenda!
+Boss.VictoryBought	Kamu melewati {boss}!
+Tour.Clothes.Title	Selamat datang di toko pakaian!
+Tour.Clothes.Line	Baju baru, gains baru. Percayalah, bro.
+Tour.Clothes.Mirror	Coba outfit di cermin
+Tour.Barber.Title	Selamat datang di tukang cukur!
+Tour.Barber.Line	Duduk, bro. Rambutmu melewatkan hari kaki.
+Tour.Barber.Mirror	Potongan rambut, jenggot & wajah: pilih cermin
+Tour.Furniture.Title	Selamat datang di toko mebel!
+Tour.Furniture.Line	Rumah nyaman berarti bro yang segar. Bro yang segar tumbuh!
+Tour.Furniture.FurnitureShop	Beli mebel di meja kasir, lalu dekorasi rumahmu
+Tour.Grocery.Title	Selamat datang di toko kelontong!
+Tour.Grocery.Line	Camilanku sangat kuat sampai ototmu akan berterima kasih.
+Tour.Grocery.BoostShop	Camilan meningkatkan perolehan Mog selama beberapa menit
+Duel.Prompt	Panco
+Duel.InviteFrom	{name} menantangmu panco! Yang kalah kehilangan {percent}% Mog-nya.
+Duel.Accept	Ayo!
+Duel.Decline	Jangan sekarang
+Duel.InviteSent	Tantangan panco dikirim ke {name}! Yang kalah kehilangan {percent}% Mog-nya.
+Duel.NoAnswer	{name} tidak menjawab. Mungkin lain kali!
+Duel.Declined	{name} sedang tidak mau panco.
+Duel.Blocked	{name} baru saja menolak. Beri dia waktu!
+Duel.Busy	{name} sedang sibuk.
+Duel.NotReady	{name} masih pemanasan. Dia harus menyelesaikan tutorial dulu!
+Duel.InvitesOff	{name} menonaktifkan undangan duel.
+Duel.TooFar	Dekati {name} untuk menantangnya!
+Duel.Cooldown	Tarik napas dulu sebelum mengirim undangan lagi!
+Duel.NoRoom	Tidak ada ruang untuk meja panco di sini. Cari tempat datar yang kosong!
+Duel.BotName	Manekin gym
+Duel.Tagline	Pengukur yang sama. Waktu yang sama. Murni skill!
+Duel.Go	DORONG!
+Duel.RoundTitle	Ronde {round} / {rounds}: jatuhkan lengan {name}!
+Duel.FinalRound	RONDE TERAKHIR!
+Duel.RoundFaster	Jarum lebih cepat, zona lebih kecil!
+Duel.RoundLost	RONDE KALAH!
+Duel.RoundDraw	SERI!
+Duel.Knockout	Lengan menempel di meja!
+Duel.Result.Won	Kamu mengalahkan {name}!
+Duel.Result.Lost	{name} mengalahkanmu!
+Duel.Result.Draw	Seri dengan {name}!
+Duel.Forfeit	Kamu meninggalkan duel
+Duel.Cancelled	Duel dibatalkan
+Duel.Score	Ronde: {wins} - {theirWins}
+Duel.RewardMog	+{mog} Mog untuk kemenangan!
+Duel.LostMog	-{mog} Mog. Berlatih dan balas dendam!
+Duel.Capped	Hanya demi kejayaan: hadiah berhenti setelah {count} duel per hari dengan pemain yang sama.
+Duel.NotValid	Tanpa hadiah: lakukan setidaknya {hits} dorongan bagus agar dihitung.
+Duel.TotalWins	Duel dimenangkan: {wins}
+Settings.Duels	Undangan duel
+Settings.Duels.Hint	Izinkan pemain lain menantangmu panco
+Settings.XmasHouse	Rumah Natal
+Settings.XmasHouse.Hint	Salju, lampu, pohon & manusia salju di rumahmu
+Daily.Tab.Today	HARI INI
+Daily.Tab.Week	MINGGU INI
+Daily.Headline	☀️ HARI INI ☀️
+Daily.UpTo	HINGGA 💵 {cash} CASH HARI INI!
+Daily.ResetsIn	Misi baru dalam {time}
+Daily.Quest.Series	Selesaikan {target} set latihan
+Daily.Quest.PerfectReps	Lakukan {target} repetisi SEMPURNA
+Daily.Quest.SeriesAt	Selesaikan {target} set {exercise}
+Daily.Quest.MogEarned	Dapatkan {target} Mog dari latihan
+Daily.Quest.Helps	Bantu {target} warga kota
+Daily.Quest.FlawlessHelp	Bantu warga tanpa satu pun meleset
+Daily.Quest.CityEvent	Ikuti acara kota
+Daily.Quest.GradeA	Dapat A atau S di {target} set
+Daily.Quest.OnFire	Jadi MEMBARA (kombo maks) dalam satu set
+Daily.Quest.MasteryXp	Dapatkan {target} XP penguasaan
+Daily.Short.Series	Set latihan
+Daily.Short.PerfectReps	Repetisi sempurna
+Daily.Short.SeriesAt	Set mesin
+Daily.Short.MogEarned	Mog didapat
+Daily.Short.Helps	Membantu warga
+Daily.Short.FlawlessHelp	Bantuan sempurna
+Daily.Short.CityEvent	Acara kota
+Daily.Short.GradeA	Nilai terbaik
+Daily.Short.OnFire	MEMBARA
+Daily.Short.MasteryXp	XP penguasaan
+Daily.QuestDone	Misi harian selesai: {quest}! Klaim di Hadiah.
+Daily.Bonus	Selesaikan ketiganya: {boost} x{count} gratis
+Daily.BonusClaim	Ambil
+Daily.Carried	Hadiah misi kemarin yang belum diklaim ditambahkan: +{cash} Cash!
+Daily.CarriedBoost	Camilan kemarin yang belum diklaim masuk ke persediaanmu!
+Calendar.Title	📅 KALENDER GYM
+Calendar.Header	{filled}/{total} kotak · Putaran {cycle}
+Calendar.Hint	Main {minutes} mnt di hari apa pun untuk mengisi kotak berikutnya. Melewatkan hari tidak pernah mereset apa pun!
+Calendar.Today	Kotak hari ini sudah terisi! Kembali di hari lain untuk kotak berikutnya.
+Calendar.Claim	KLAIM {count}
+Calendar.ClaimOne	KLAIM!
+Calendar.Wait	Main {minutes} mnt
+Calendar.Done	Sampai jumpa ✔
+Calendar.DayReady	📅 Kotak kalender {day} siap! Klaim di Hadiah.
+Calendar.Played	Hari bermain: {days}
+Reward.Cash	+{cash} CASH!
+Reward.Style	BARU: {item}!
+Reward.FromQuest	Misi harian selesai!
+Reward.FromBonus	Semua misi harian selesai! Ada di persediaan camilanmu.
+Reward.FromCalendar	Kotak kalender {day}
+Reward.FromCalendarMany	{count} kotak kalender!
+Reward.StyleTip	Pakai di Gaya!
+Style.LoyalStreak	Jejak setia
+Style.DevotionGlow	Kilau pengabdian
+Style.CalendarConfetti	Konfeti kalender
+Style.LoyalCrown	Mahkota setia
+Shop.Reward.Calendar7	Kotak kalender 7
+Shop.Reward.Calendar14	Kotak kalender 14
+Shop.Reward.Calendar21	Kotak kalender 21
+Shop.Reward.Calendar30	Kotak kalender 30
+Nick.Title.Calendar30	Pengangkat setia
+Nick.Title.Calendar60	Langganan baja
+Nick.Title.Calendar100	Mebel gym
+Creator.TitleNeeds.Calendar30	🔒 {title} (main 30 hari)
+Creator.TitleNeeds.Calendar60	🔒 {title} (main 60 hari)
+Creator.TitleNeeds.Calendar100	🔒 {title} (main 100 hari)
+Weekly.Headline	🔥 MINGGU INI 🔥
+Weekly.UpTo	HINGGA 💵 {cash} CASH!!
+Weekly.Go	AYO! ➜
+Weekly.ResetsIn	Tantangan baru dalam {time}
+Weekly.Claim	KLAIM +{cash}
+Weekly.Claimed	Diklaim ✔
+Weekly.ClaimedCash	Hadiah tantangan mingguan: +{cash} Cash!
+Weekly.Bonus	Selesaikan ketiganya: 🏆 trofi mingguan + {cash} Cash
+Weekly.BonusClaim	Ambil trofi
+Weekly.Trophy	🏆 Trofi mingguan didapat! +{cash} Cash. Trofi: {count}
+Weekly.TrophyLate	🏆 Trofi minggu lalu milikmu! Trofi: {count}
+Weekly.ChallengeDone	Tantangan mingguan selesai: {challenge}! Klaim saat kamu masuk lagi.
+Weekly.Carried	Hadiah yang belum kamu klaim minggu lalu: +{cash} Cash!
+Weekly.DayStamped	Peti mingguan: hari dicentang! ({count}/7)
+Weekly.ChestHint	Main {minutes} mnt sehari untuk mencentang kotak. Hari dicentang: {days}/7
+Weekly.ChestToday	Hari ini sudah dicentang! Hari dicentang: {days}/7
+Weekly.ChestOpen	Buka +{cash}
+Weekly.ChestSunday	Terbuka hari Minggu
+Weekly.ChestOpened	Dibuka ✔
+Weekly.ChestBurst	+{cash} Cash!
+Weekly.ChestReward	Peti mingguan: +{cash} Cash untuk {days} hari gains!
+Weekly.Footer	🏆 {trophies}   Duel: {wins}M {losses}K {draws}S
+Weekly.Challenge.GradeS	Dapat S di {target} set
+Weekly.Challenge.FlawlessHelps	Bantu {target} warga tanpa meleset
+Weekly.Challenge.CityEvents	Ikuti {target} acara kota
+Weekly.Challenge.Duels	Main {target} duel panco
+Weekly.Challenge.DuelWins	Menangkan {target} duel panco
+Weekly.Challenge.MogOffs	Menangkan {target} Mog-off melawan boss
+Weekly.Challenge.Spots	Spot pemain lain selama {target} repetisi
+Weekly.Short.GradeS	Nilai S
+Weekly.Short.Helps	Uluran tangan
+Weekly.Short.FlawlessHelps	Penolong sempurna
+Weekly.Short.CityEvents	Acara kota
+Weekly.Short.Duels	Panco
+Weekly.Short.DuelWins	Kemenangan panco
+Weekly.Short.MogOffs	Mog-off boss
+Weekly.Short.Spots	Spotter
+Ascension.PanelTitle	✦ ASCENSION {level} ✦
+Ascension.Announce	✨ {name} mencapai ASCENSION {level}!
+Ascension.Rule.1	Sekarang pilar runtuh saat pemanasan!
+Ascension.Rule.2	Lima petir, bukan tiga!
+Ascension.Rule.3	Cincin kekuatan datang di ronde 2!
+Ascension.Rule.4	Kadang dia merangkai dua serangan tanpa jeda!
+Ascension.Rule.5	Ubin mosaik meledak di ronde 3!
+Ascension.Rule.6	Hanya tersisa 2 lingkaran aman dalam badai!
+Ascension.Rule.7	Kereta shake menerobos pemanasan!
+Ascension.Rule.8	Lingkaran suci jauh lebih jarang muncul!
+Ascension.Rule.9	Lembing lebih cepat dan lebih banyak kombo!
+Ascension.Rule.10	Suplex terakhir lebih cepat!
+Ascension.Harder	Dewa Pump punya +{hp}% nyawa dan memukul {damage}% lebih keras.
+Ascension.Open	✦ ASCENSION {level} terbuka! Aturan baru: {rule}
+Ascension.NoLoss	Jika kalah, semua Mog-mu tetap milikmu.
+Ascension.Loss	Jika kalah, kamu kehilangan {mog} Mog.
+Ascension.Locked	✦ Berikutnya: ASCENSION {level} di {required} Mog (kamu punya {mog}).
+Ascension.Max	✦ Kamu mencapai ASCENSION terakhir. Kamu melampaui para dewa!
+Ascension.Fight	Naik!
+Ascension.FightIntro	ASCENSION {level}! {rule}
+Ascension.Watching	{name} mencoba ASCENSION {level}!
+Ascension.VictoryWatch	{name} mencapai ASCENSION {level}!
+Ascension.Victory	ASCENSION {level}!
+Ascension.VictoryTitle	Gelar baru: {title}
+Ascension.RewardAura	Aura Ascension-mu makin kuat!
+Ascension.RewardBody	Tubuhmu tumbuh: +{percent}% ukuran!
+Ascension.RewardNext	Berikutnya: ASCENSION {level} di {mog} Mog.
+Ascension.RewardMax	ASCENSION terakhir tercapai. Legendaris!
+Club.Title	KLUB GYM
+Club.Subtitle	Bentuk tim dengan bro-mu dan pump bersama, di semua server!
+Club.SubtitleIn	Setiap repetisi dari setiap anggota mengisi peti klub!
+Club.CreateHeader	Buat klubmu
+Club.NamePlaceholder	Nama klub
+Club.IconLabel	Lambang
+Club.ColorLabel	Warna
+Club.CreateButton	Buat ({cost} Cash)
+Club.CreateLocked	Capai {stage} untuk membuat klub. Kamu tetap bisa bergabung ke klub!
+Club.JoinHeader	Gabung klub
+Club.JoinButton	Gabung
+Club.JoinHint	Minta kode klub ke salah satu anggota.
+Club.Members	{count}/{max} anggota
+Club.Code	Kode: {code}
+Club.CodeHint	Beri kode ini ke teman agar dia bisa bergabung dari server mana pun.
+Club.WeekHeader	Peti klub minggu ini
+Club.WeekMog	{mog} Mog minggu ini
+Club.Tier	Peti tingkat {tier}
+Club.TierNeed	Klub mencapai {mog} Mog
+Club.Claim	Klaim {cash} Cash
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	Diklaim ✓
+Club.ResetsIn	Peti baru dalam {time}
+Club.MembersHeader	Anggota
+Club.Leader	👑 Ketua
+Club.Online	● Di sini
+Club.Offline	Pergi
+Club.InviteHeader	Undang pemain dari server ini
+Club.InviteNone	Semua pemain di sini sudah punya klub.
+Club.FullHint	Klubmu penuh!
+Club.InviteSentShort	Terkirim!
+Club.RankHeader	Klub teratas minggu ini
+Club.RankEmpty	Belum ada klub yang pump minggu ini. Jadilah yang pertama!
+Club.RankMog	{mog} Mog
+Club.Bonus	Anggota klub di servermu dihitung sebagai teman untuk bonus tim.
+Club.Leave	Keluar dari klub
+Club.LeaveConfirm	Ketuk lagi untuk keluar
+Club.InviteTitle	{from} mengundangmu!
+Club.InviteBody	Gabung klub {name} ({members}/{max} anggota)?
+Club.Accept	Gabung!
+Club.Error	Layanan klub sedang sibuk. Coba lagi sebentar lagi!
+Club.AlreadyIn	Kamu sudah punya klub.
+Club.StageLocked	Kamu butuh tahap lebih tinggi untuk membuat klub.
+Club.NotEnoughCash	Kamu butuh {cost} Cash untuk membuat klub!
+Club.NameLength	Nama klub harus {min} sampai {max} karakter.
+Club.Wait	Pelan-pelan, bro! Tunggu beberapa detik.
+Club.NameRejected	Nama itu tidak diizinkan. Pilih yang lain!
+Club.Created	Klub {name} dibuat! Kode: {code}
+Club.CodeUnknown	Tidak ada klub dengan kode itu.
+Club.Full	Klub ini penuh ({max} anggota).
+Club.Joined	Selamat datang di {name}!
+Club.MemberJoined	{name} bergabung ke klub!
+Club.Left	Kamu keluar dari {name}.
+Club.MemberLeft	{name} keluar dari klub.
+Club.NewOwner	Sekarang kamu ketua klub!
+Club.Removed	Kamu tidak lagi di klubmu.
+Club.InviteSent	Undangan dikirim ke {name}!
+Club.InviteDeclined	{name} menolak undangan.
+Objective.Short.Ascend	Naik: lawan Dewa Pump
+Objective.Ascend	Mog-mu cukup untuk ASCENSION {level}! Tanding ulang Dewa Pump di Colosseum.
+Objective.Short.AscendTrain	Capai {mog} Mog: Ascension {level}
+Objective.AscendTrain	Berlatih sampai {mog} Mog untuk membuka ASCENSION {level}, lalu kalahkan Dewa Pump lagi.
+Objective.Short.AscendMax	Melampaui para dewa ✦10
+Objective.AscendMax	Kamu mencapai ASCENSION terakhir! Tanding ulang Dewa Pump demi kejayaan, atau bantu teman naik.
+Nick.Title.Ascension1	Yang Naik
+Nick.Title.Ascension2	Pengangkat awan
+Nick.Title.Ascension3	Pemompa langit
+Nick.Title.Ascension4	Flexer badai
+Nick.Title.Ascension5	Bench bintang
+Nick.Title.Ascension6	Curl komet
+Nick.Title.Ascension7	Bro nebula
+Nick.Title.Ascension8	Gainer galaksi
+Nick.Title.Ascension9	Mogger kosmik
+Nick.Title.Ascension10	Melampaui para dewa
+Creator.TitleNeeds.Ascension1	🔒 {title} (capai ASCENSION 1)
+Creator.TitleNeeds.Ascension2	🔒 {title} (capai ASCENSION 2)
+Creator.TitleNeeds.Ascension3	🔒 {title} (capai ASCENSION 3)
+Creator.TitleNeeds.Ascension4	🔒 {title} (capai ASCENSION 4)
+Creator.TitleNeeds.Ascension5	🔒 {title} (capai ASCENSION 5)
+Creator.TitleNeeds.Ascension6	🔒 {title} (capai ASCENSION 6)
+Creator.TitleNeeds.Ascension7	🔒 {title} (capai ASCENSION 7)
+Creator.TitleNeeds.Ascension8	🔒 {title} (capai ASCENSION 8)
+Creator.TitleNeeds.Ascension9	🔒 {title} (capai ASCENSION 9)
+Creator.TitleNeeds.Ascension10	🔒 {title} (capai ASCENSION 10)
+Loading.Subtitle	jadilah GOD MOGGER 💪🗿
+Loading.Progress	Memompa... {percent}%
+Loading.Ready	AYO JADI BESAR!
+Loading.Reps	{count} REPETISI
+Loading.Tip.1	Tips: setiap latihan punya mini-game sendiri. Temukan favoritmu!
+Loading.Tip.2	Tips: repetisi SEMPURNA memberi jauh lebih banyak Mog daripada yang bagus.
+Loading.Tip.3	Tips: bantu warga kota untuk mendapat Cash untuk drip-mu.
+Loading.Tip.4	Tips: kamu butuh cukup Mog sebelum bisa mengalahkan boss.
+Loading.Tip.5	Tips: istirahat di rumah untuk kembali dengan bonus gains.
+Loading.Tip.6	Fakta: Kevin tidak pernah melewatkan hari kaki. Tapi juga tidak pernah melakukannya.
+Loading.Tip.7	Fakta: patung di taman itu 100% protein.
+Loading.Tip.8	Tips: tantang siapa saja panco, peluangnya selalu adil.
+Loading.Tip.9	Tips: gabung klub gym untuk membuka peti klub mingguan bersama.
+Loading.Tip.10	Fakta: Swole Santa bench press kereta luncurnya sendiri.

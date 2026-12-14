@@ -1,0 +1,1127 @@
+# Traductions (tr) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	Sıradaki boss: {boss}
+Hud.BossReady	{boss} ile yüzleşmeye hazırsın!
+Hud.MaxStage	Sen bir GOD MOGGER'sın
+Hud.ComingSoon	Sıradaki boss: {boss} (yakında!)
+Station.Train	Antrenman
+Station.Steal	Yerini al ({price} R$)
+Station.Stolen	{name} senin yerini almak için ödeme yaptı! Tüm Mog'un sende kalıyor.
+Station.Protected	Bu kanka {seconds} saniye daha korunuyor!
+Exercise.Curl	Karpuzla biceps
+Exercise.PushUp	Şınav
+Exercise.BenchPress	Bench press
+Exercise.PullUp	Barfiks
+Exercise.JumpRope	İp atlama
+Minigame.Perfect	MÜKEMMEL!
+Minigame.Good	İYİ
+Minigame.Miss	KAÇTI
+Minigame.Streak	Üst üste {streak}
+Minigame.OnFire	ATEŞ GİBİ!
+Minigame.Hint.Alternate	Parlayan elin tarafına ritimle dokun!
+Minigame.Hint.Beats	Nota çizgiye değince onun tarafına dokun!
+Minigame.Hint.Catch	Market eşyalarını yakalamak için başparmağını kaydır!
+Minigame.Hint.Combo	Okları sırayla kaydır, hızlı!
+Minigame.Hint.Gauge	İbre yeşildeyken dokun. Altın = tam güç!
+Minigame.Hint.Hammer	Çekiç tam çivinin üstündeyken dokun!
+Minigame.Hint.HoldRelease	İtmek için basılı tut, yeşil bölgede bırak!
+Minigame.Hint.Lanes	Boş şeride geçmek için sola veya sağa kaydır!
+Minigame.Hint.Pressure	Pedal yukarıdayken basmak için dokun!
+Minigame.Hint.Reaction	Kevin nereyi gösterirse oraya kaydır, olabildiğince hızlı!
+Minigame.Hint.Ring	Halka çembere değince dokun!
+Minigame.Hint.Rope	İp ayaklarına gelince zıplamak için dokun!
+Minigame.Hint.Sequence	Turistin yolunu izle, sonra onu çiz!
+Minigame.Hint.Spotlight	Güneş kremini güneşe doğru kaydır!
+Minigame.Hint.Stack	Şezlongu tam yığının üstüne bırakmak için dokun!
+Minigame.Hint.Steer	Yolda kalmak için sola ve sağa kaydır!
+Minigame.Hint.Swipe	Kavun ellerine düşünce yukarı kaydır!
+Minigame.Hint.Tilt	Yeşil çizgiye kadar in, sonra kalkmak için bırak!
+Minigame.Hint.Twist	Havayı boşaltmak için kapağa dokun, sonra açmak için kaydır!
+Minigame.Hint.Snowball	Elfi vurmak için geri çek ve bırak!
+Minigame.Hint.Antlers	Boynuzlarını onunkilere kenetlemek için parmağını döndür!
+Minigame.Hint.Wobble	Yumruk sana gelince ona doğru kaydır!
+Minigame.Hint.Trace	Yeşil noktadan başla ve süre bitmeden pozu çiz!
+Minigame.Twist.Swipe.Slow	Kaplumbağa atışı: daha yükseğe uçar, bekle!
+Minigame.Twist.Ring.Double	Çift halka: iki kez dokun!
+Minigame.Twist.Ring.Red	Kırmızı halka: dokunma!
+Minigame.Twist.HoldRelease.Drift	Artık yeşil bölge hareket ediyor!
+Minigame.Twist.Tilt.Pause	Duraklamalı squat: çember dolana kadar yeşilde kal!
+Minigame.Twist.Alternate.Both	İki el: iki tarafa aynı anda dokun!
+Minigame.Twist.Alternate.Swing	Ritim değişiyor, dikkatli ol!
+Minigame.Twist.Rope.Fast	Kırmızı ip: hızlı geliyor!
+Minigame.Twist.Rope.Fake	Dikkat, ip sonunda yavaşlıyor!
+Minigame.Twist.Hold	TUT
+Minigame.Twist.Twist.TapFirst	Önce havayı boşaltmak için kapağa dokun!
+Minigame.Twist.Twist.Tight	İnatçı kapak: daha çok dokun!
+Minigame.Twist.Tok	TOK!
+Minigame.Twist.Pssht	PSSST!
+Minigame.Twist.TapCue	DOKUN!
+Minigame.Twist.TwistCue	KAYDIR!
+Minigame.Twist.Pressure.Leak	Sızdıran lastik: ıskalarsan hava kaçar!
+Minigame.Twist.Pressure.Big	Kargo bisikleti: büyük lastik, daha çok basış!
+Minigame.Twist.Pressure.Puff	FUŞŞ!
+Minigame.Twist.Hammer.Bent	Eğri çivi: iki kez vur!
+Minigame.Twist.Hammer.Thumb	Çocuğun başparmağına vurma!
+Minigame.Twist.Lanes.Double	Üst üste iki dalga!
+Minigame.Twist.Catch.Hazard	Ayakkabı ve taş yakalama!
+Minigame.Twist.Catch.Bounce	Zıplayan meyve, takip et!
+Minigame.Twist.Reaction.Four	Artık yukarı ve aşağı da gösteriyor!
+Minigame.Twist.Reaction.Feint	Gri ok: bu bir tuzak, bekle!
+Minigame.Twist.Spotlight.Cloud	Bulutlar güneşi kapatıyor, onlardan kaç!
+Minigame.Twist.Snowball.Gift	Hediye taşıyan elfe vurma!
+Minigame.Twist.Snowball.Wind	Rüzgâr! Rüzgâra karşı nişan al!
+Minigame.Twist.Antlers.Push	Geri itiyor! Boynuzlarını takip et!
+Minigame.Twist.Antlers.Double	Çift kilit: üst üste iki açı!
+Minigame.Twist.Beats.Long	Uzun nota: sonuna kadar tut!
+Minigame.Twist.Wobble.Up	Yumruklar yukarıdan da geliyor!
+Minigame.Twist.Wobble.Double	Çift yumruk!
+Minigame.Twist.Trace.Hard	Daha zor pozlar: şimşek, çift biceps, yıldız!
+Minigame.Twist.Trace.Mirror	Aynalanmış ve eğik pozlar, dikkatli ol!
+Minigame.Twist.Combo.Long	Artık beş ok!
+Minigame.ComboBroken	Kombo bozuldu!
+Boost.Prompt	Takviye al
+Boost.Checkout	Kasa
+Boost.Title	Gelişim yakıtı
+Boost.Subtitle	Atıştırmalıklar çantana girer. İstediğin zaman birini ye: bir süre daha fazla Mog.
+Boost.Effect	{minutes} dk boyunca x{multiplier} Mog
+Boost.Buy	Satın al: {price}
+Boost.Locked	{stage} aşamasında açılır.
+Boost.Bought	{boost}: takviye {minutes} dk aktif!
+Boost.BagFull	Çanta dolu
+Boost.Stored	{boost} çantaya eklendi ({count})! Yemek için Atıştırmalık'a dokun.
+Boost.StockFull	Çantana daha fazla {boost} sığmaz. Önce birini ye!
+Boost.BagTitle	Atıştırmalık çantası
+Boost.BagHint	Aynı anda tek takviye. Yakıtını seç!
+Boost.BagEmpty	Çantan boş. Shake Shack'ten atıştırmalık al.
+Boost.OneAtATime	{boost} hâlâ etkili. Aynı anda tek takviye!
+Boost.EatBusy	Önce yaptığın işi bitir, sonra atıştır!
+Boost.Eat	Ye
+Boost.Snacks	🍱 Atıştırmalık x{count}
+Data.LoadFailed	İlerlemeni yükleyemedik. Lütfen tekrar katıl!
+Data.SessionEnded	İlerlemen başka bir sunucuda açıldı. Lütfen tekrar katıl!
+Boost.ProteinShake	Protein shake
+Boost.TurboJuice	Turbo kara lahana suyu
+Boost.GiantSteak	Saçma derecede dev biftek
+Boost.GoldenEggs	Altın yumurta kahvaltısı
+Mentor.Tip.Shop.Boosts	Takviye senin yerine antrenman yapmaz. Ama her tekrarı daha değerli yapar.
+Minigame.ComboStep	Adım {step} / {total}
+Minigame.Control.Choose.Touch	Eşleşen kareye dokun
+Minigame.Control.Choose.Keyboard	Sol / Yukarı / Sağ ile seç
+Minigame.Control.Choose.Gamepad	Yön tuşlarıyla seç
+Minigame.Control.Flick.Touch	İp yere değince kısa veya çift dokun
+Minigame.Control.Flick.Keyboard	Sol = kısa  •  Sağ = çift
+Minigame.Control.Flick.Gamepad	Yön sol = kısa  •  sağ = çift
+Minigame.Control.Aim.Touch	Nişan almak için sürükle, sonra bırak
+Minigame.Control.Aim.Keyboard	WASD ile yönlendir, ateş için Boşluk
+Minigame.Control.Aim.Gamepad	Sol çubukla nişan al, ateş için A
+Minigame.Control.Hold.Touch	Basılı tut, altın işarette bırak
+Minigame.Control.Hold.Keyboard	Boşluk'u basılı tut, altın işarette bırak
+Minigame.Control.Hold.Gamepad	A'yı basılı tut, altın işarette bırak
+Minigame.Control.FindPull.Touch	Çekmek için işaretli yeri basılı tut
+Minigame.Control.FindPull.Keyboard	Çekmek için eşleşen yönü basılı tut
+Minigame.Control.FindPull.Gamepad	Yön tuşlarında eşleşen yönü basılı tut
+Minigame.Control.FindHold.Touch	Sızan yeri basılı tut, altında bırak
+Minigame.Control.FindHold.Keyboard	Eşleşen yönü basılı tut, altında bırak
+Minigame.Control.FindHold.Gamepad	Eşleşen yön tuşunu basılı tut, altında bırak
+Minigame.Control.Grip.Touch	Eşleşen kareyi basılı tut, altında bırak
+Minigame.Control.Grip.Keyboard	Sol / Yukarı / Sağ'ı basılı tut, altında bırak
+Series.Complete	Set tamamlandı! +{mog} Mog
+Series.Accuracy	İsabet %{score}
+Objective.Short.Boss	{boss} ile kapış!
+Objective.Short.TryExercise	{exercise} dene
+Objective.Short.Train	{mog} Mog'a kadar {exercise}
+Objective.Short.Top	Pump Tanrısı'yla rövanş
+Cutscene.Skip	Geç
+Cutscene.Intro1	MUSCLE CITY'ye hoş geldin
+Cutscene.Intro2	Herkesin saçma derecede kaslı olduğu bir şehir...
+Cutscene.Intro3	...senin dışında.
+Cutscene.Intro4	Annenin garajından çıkıp GOD MOGGER olma zamanı.
+Cutscene.BossTitle	VAHŞİ BİR BOSS BELİRDİ
+Cutscene.BossStage	{stage} aşamasının bekçisi
+Objective.Boss	Hazırsın! {boss} ile kapış.
+Objective.TryExercise	Yeni egzersiz açıldı: {exercise} dene!
+Objective.Train	{boss} için {mog} Mog'a kadar antrenman yap (en çok {exercise} verir).
+Objective.Top	Sen bir GOD MOGGER'sın! Şan için Kolezyum'da Pump Tanrısı'yla rövanş yap.
+Series.Record	Rekor: %{record}
+Series.NewRecord	YENİ REKOR!
+Mastery.Rank.None	Rütbesiz
+Mastery.Rank.Silver	Gümüş
+Mastery.Rank.Gold	Altın
+Mastery.Rank.Platinum	Platin
+Mastery.Rank.Emerald	Zümrüt
+Mastery.Rank.Ruby	Yakut
+Mastery.Rank.Diamond	Elmas
+Mastery.Rank.Obsidian	Obsidyen
+Mastery.Rank.Cosmic	Kozmik
+Mastery.Rank.Legend	EFSANE
+Mastery.Window.Title	USTALIK
+Mastery.Window.Subtitle	Bir makinede ustalaşmak için iyi oyna. Her seviye o makinede daha fazla Mog verir!
+Mastery.Window.Footer	Toplam ustalık: {levels} / {max} seviye
+Mastery.Window.Tip	Mükemmel tekrarlar ve S notları en çok ustalık XP'si verir.
+Mastery.LevelRank	Sv {level} · {rank}
+Mastery.Bonus	+%{bonus} Mog
+Mastery.NoBonus	Henüz bonus yok
+Mastery.XpMax	MAKS. SEVİYE
+Mastery.Next	Sıradaki: {rank} (+%{bonus} Mog)
+Mastery.Maxed	Tamamen ustalaşıldı. Saygılar.
+Mastery.Locked	Bu makineyi açmak için {boss}'u yen
+Mastery.EndBar	{exercise} ustalığı: {rank}
+Mastery.UpTitle	{rank} USTALIĞI!
+Mastery.UpSubtitle	{exercise}: bu makinede +%{bonus} Mog
+Series.NoGrade	Bu set için not yok
+Series.Continue	Devam
+Series.Done	Tamam
+Series.TooFar	İstasyondan uzaklaştın.
+Series.Locked	{boss} yenilince açılır.
+Boss.Challenge	Kapış
+Boss.Required	Gereken: {required} Mog (sende {mog} var)
+Boss.Drip	Drip'in: +%{percent} puan
+Boss.Ready	Hazırsın. Mog-off'u kaybedersen {mog} Mog ve {cash} Cash kaybedersin.
+Boss.NotReady	Senin için ÇOK güçlü görünüyor. Kaybedersen {mog} Mog ve {cash} Cash kaybedersin.
+Boss.NotReadyFuture	Önce {boss}'u yen! Şimdi savaşırsan {mog} Mog ve {cash} Cash kaybedersin.
+Boss.Rematch	Eğlencesine rövanş. Ödül yok, risk yok.
+Boss.ReadyArena	Kapışma Kolezyum'da. Kaybedersen {mog} Mog kaybedersin.
+Boss.RematchArena	Şan için Kolezyum'da rövanş. Kaybedersen {mog} Mog kaybedersin.
+Boss.ArenaBusy	Biri zaten Pump Tanrısı'yla savaşıyor. Git izle ve tezahürat yap!
+Boss.Fight	Savaş!
+Boss.FightAnyway	Yine de savaş
+Boss.Later	Sonra
+Boss.RoundTitle	Raunt {round} / {rounds}: {boss}'u mogla!
+Boss.RoundWon	Raunt {round}: {score} - {opponent}. Bu raunt senin!
+Boss.RoundLost	Raunt {round}: {score} - {opponent}. Bu raunt onun!
+Boss.Scoreboard	Sen {score}  -  {opponent} {boss}
+Boss.Mogged	Tek bakışla MOGLANDIN! {mog} Mog ve {cash} Cash kaybettin.
+Boss.Victory	ZAFER! {boss} yörüngeye moglandı!
+Boss.NewStage	Artık bir {stage}'sın!
+Boss.RewardItem	Yeni stil eşyası: {item}
+Boss.RematchWon	{boss}'u yine mogladın. Efsane.
+Boss.Defeat	Bu sefer {boss} kazandı. {mog} Mog ve {cash} Cash kaybettin. Antrenman yap ve geri dön!
+Boss.DefeatRematch	Bu sefer {boss} kazandı. Antrenman yap ve geri dön!
+Boss.Aborted	Kapışmadan ayrıldın.
+Boss.Ok	Hadi bakalım!
+BossLine.Kevin	Pazartesi başlarım. Hangi pazartesi? Bir pazartesi.
+BossLine.Brayan	Ben bronzlaşmam. Ben parlarım.
+BossLine.CoachTurbo	HARİKASIN, TURBO! ...Ah, sen de mi buradasın.
+BossLine.NoLegs	Bacak bir efsane. Denge bir yaşam tarzı.
+BossLine.BlockKing	Yelpazenin önünde diz çök. Yelpaze tacın ta kendisi.
+BossLine.PumpGod	Kolezyum'uma gel, küçük biceps. Kalabalık şov istiyor.
+BossLine.ElfChief	Günde bin hediye paketlerim. Biceps'imle.
+BossLine.Reindeer	Burnum parlar. Boynuzlarım kaldırır. Kızağın artık benim.
+BossLine.Santa	Ho ho HOP. Güçlüler listesinde olduğunu mu sanıyorsun?
+Boss.You	SEN
+Boss.Go	MOG!
+Boss.RoundBanner	RAUNT {round}
+Boss.RoundFaster	Daha hızlı. Daha sıkı. Daha acımasız.
+Boss.FinalRound	SON RAUNT
+Boss.RoundWonShort	RAUNT KAZANILDI!
+Boss.RoundLostShort	RAUNT KAYBEDİLDİ
+Boss.MoggedStamp	MOGLANDIN!
+Menu.Home	Ev
+Menu.Store	Mağaza
+Menu.Rewards	Ödüller
+Menu.Houses	Evler
+Menu.Mastery	Ustalık
+Menu.Invite	Davet et
+Menu.News	Yenilikler
+Menu.More	Daha fazla
+Menu.Less	Daha az
+MogRush.Subtitle	🌍 DÜNYA · TÜM SUNUCULAR · ANTRENMAN MOG'U
+MogRush.ResetsIn	⏱️ {time} sonra sıfırlanır
+MogRush.Empty	Henüz kimse antrenman yapmadı. İlk sen ol! 💪
+MogRush.LastChampions	SON RUSH'IN ŞAMPİYONLARI
+MogRush.Hint	Herkes her 30 dakikada 0'dan başlar
+MogRush.NewRoundFlash	YENİ RUSH!
+MogRush.NewRound	⏱️ Yeni bir Mog Rush başlıyor! Herkes 0'dan başlıyor.
+MogRush.Champion	🏆 {name} son Mog Rush'ı {mog} Mog ile kazandı!
+MogRush.ToastFirst	🏆 Dünya Mog Rush'ında 1 numarasın!
+MogRush.ToastTop	🌍 Dünya Mog Rush'ında {rank}. sıradasın!
+MogWorld.Title	DÜNYA ZİRVESİ
+MogWorld.Subtitle	🌍 TÜM SUNUCULAR · TOPLAM MOG · TÜM ZAMANLAR
+MogWorld.Tagline	👑 Roblox'un en güçlü Mogger'ları
+MogWorld.Empty	Henüz efsane yok. İlk sen ol! 💪
+MogWorld.StatusFirst	Dünyanın 1 numaralı Mogger'ısın! 🗿
+MogWorld.StatusRanked	Dünyada {rank}. sıradasın. Tırmanmaya devam!
+MogWorld.StatusOutside	Henüz dünya ilk {count} listesinde değilsin. Antrenmana devam!
+MogWorld.Never	👑 ASLA SIFIRLANMAZ 👑
+MogWorld.Hint	Her sunucudaki her oyuncunun toplam Mog'u
+News.Title	Yenilikler ve ödüller
+News.Heading	Neler yeni
+News.Line.Codes	🎟️ Kodlar geldi! Bedava Cash için MOGLAUNCH'u dene.
+News.Line.Badges	🏅 Her aşama ve mogladığın her boss için rozetler!
+News.Line.Friends	👥 Arkadaşlarınla antrenman yap: sunucundaki her arkadaş için +%10 Mog (en fazla +%30).
+News.Line.GoldenHour	🔥 Her cumartesi 18:00 UTC'de Altın Pump Saati: herkese x1,5 Mog!
+News.Line.Away	🥤 Shaker'ın sen yokken Cash kazandırır (8 saate kadar).
+Starter.Heading	Başlangıç paketi (tek seferlik)
+Starter.Ribbon	TEK SEFERLİK
+Starter.Content	{cash} Cash, {minutes} dakika x2 Mog ve özel Day One unvanı.
+Starter.Offer	Başlangıç paketi, tek seferlik: {cash} Cash, {minutes} dakika x2 Mog ve Day One unvanı!
+Group.Heading	MOG LIFE grubuna katıl
+Group.Content	Roblox grubumuza katıl, sonra {amount} Cash ve özel Gym Family unvanını al.
+Group.Join	Gruba katıl
+Group.Claim	Al
+Codes.Placeholder	Kod gir
+Codes.Redeem	Kullan
+Rewards.CodeInvalid	Bu kod yok ya da süresi dolmuş.
+Rewards.CodeUsed	Bu kodu zaten kullandın.
+Rewards.CodeCash	Kod kullanıldı: +{amount} Cash!
+Rewards.CodeBoost	Kod kullanıldı: {minutes} dakika x{multiplier} Mog!
+Rewards.TryLater	Roblox yanıt vermiyor. Birazdan tekrar dene.
+Rewards.GroupJoinFirst	Önce gruba katıl, sonra ödülünü al.
+Rewards.GroupThanks	Gym Family'ye hoş geldin! +{amount} Cash
+Group.Welcome	Gym Family'ye hoş geldin! {outfit} kıyafetini ve {amount} Cash'i aldın!
+Group.OutfitGift	Gym Family hediyesi: {outfit} kıyafeti artık senin!
+Group.StatueTitle	GYM FAMILY'YE KATIL
+Group.StatueReward	BEDAVA KIYAFET: {outfit}
+Group.StatueHow	MOG LIFE grubuna katıl, sonra burada al!
+Group.StatueClaimed	Gym Family'nin parçası olduğun için teşekkürler! 💪
+Group.StatueAction	Bedava kıyafeti al
+Rewards.ReferralThanks	{name} senin sayende ilk setini yaptı: +{amount} Cash!
+Rewards.FriendBadge	👥 Arkadaşlar: +%{percent} Mog
+Rewards.GoldenSoon	🔥 Altın Pump Saati {time} sonra
+Rewards.GoldenActive	🔥 Altın Pump Saati: x{multiplier} Mog ({time})
+Rewards.GoldenStarted	🔥 Altın Pump Saati başladı: herkese x{multiplier} Mog!
+Away.Text	Sen yokken shaker'ın çalıştı ({hours} sa): +{amount} Cash!
+Away.TextCapped	Sen yokken shaker'ın çalıştı (maks. 8 sa): +{amount} Cash!
+Away.Ok	Süper!
+Nick.Title.Recruiter	Davetçi
+Creator.TitleNeeds.DayOne	🔒 {title} (Başlangıç paketi)
+Creator.TitleNeeds.GymFamily	🔒 {title} (gruba katıl)
+Creator.TitleNeeds.Recruiter	🔒 {title} (bir arkadaş davet et)
+House.Visiting	{name} evi  ❤ {likes}
+House.Like	❤ Beğen
+House.Liked	❤ Beğenildi!
+House.LookAround	Etrafa bak…
+House.VisitFirst	Beğenmeden önce etrafa biraz bak!
+House.LikedYours	{name} evini beğendi! +{cash} Cash
+House.YouLiked	{name} evini beğendin!
+House.Title	En iyi evler
+House.TabServer	Bu sunucu
+House.TabGlobal	Dünya zirvesi
+House.Hint	Evleri ziyaret et ve en iyilerini beğen. Beğeniler ev sahibine Cash kazandırır!
+House.RowServer	❤ {likes}  ·  Konfor {comfort}
+House.Visit	Ziyaret et
+House.VisitLiked	Ziyaret et ❤
+House.EmptyServer	Burada henüz başka kimsenin evi yok.
+House.EmptyGlobal	Dünya sıralaması yükleniyor… Birazdan tekrar bak!
+Movement.Run	KOŞ
+Settings.Title	Ayarlar
+Settings.On	Açık
+Settings.Off	Kapalı
+Settings.Music	Müzik
+Settings.Music.Hint	Arka plan müziği
+Settings.Sounds	Ses efektleri
+Settings.Sounds.Hint	Tekrarlar, ödüller, jingle'lar
+Settings.ScreenFx	Ekran efektleri
+Settings.ScreenFx.Hint	Sarsıntılar, flaşlar ve boss özel hareketleri
+Settings.OutfitFx	Kıyafet efektleri
+Settings.OutfitFx.Hint	Kıyafet parçacıkları, ayrıca herkesin izleri ve auraları
+Settings.Vibration.Hint	Telefonun veya kumandan her tekrarda titrer
+Settings.CloseUp	Yakın kamera
+Settings.CloseUp.Hint	Antrenman sırasında karaktere yakınlaştır
+Settings.Names	Oyuncu adları
+Settings.Names.Hint	Diğer oyuncuların üstündeki adlar
+Settings.Players	Diğer oyuncuları göster
+Settings.Players.Hint	Daha hafif bir ekran için onları gizle
+Event.GoldenDumbbells.Title	ALTIN DAMBILLAR!
+Event.GoldenDumbbells.Desc	Şehrin her yerinde altın dambıllar dönüyor. Işık huzmelerini takip et! Biri MEGA.
+Event.GoldenDumbbells.Got	Altın dambıl! +{cash} Cash
+Event.GoldenDumbbells.GotMega	MEGA ALTIN DAMBIL! +{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name} MEGA altın dambılı kaptı!
+Event.GoldenDumbbells.Left	Kalan dambıl: {count}
+Event.FreeShakes.Title	SHAKE YAĞMURU!
+Event.FreeShakes.Desc	Protein shake'ler meydana paraşütle iniyor. Bir tane kap, bedava!
+Event.FreeShakes.Got	Bedava {boost}! Kazanımların daha da sulandı.
+Event.FreeShakes.Already	Kanka başına bir shake. Başkalarına da bırak!
+Event.FreeShakes.Stronger	Zaten daha güçlü bir takviyen aktif!
+Event.FreeShakes.Left	Kalan shake: {count}
+Event.KevinInvasion.Title	KEVIN İSTİLASI!
+Event.KevinInvasion.Desc	Kevin'ler meydanı istila etti! Bir Kevin poz verirken onu uçurmak için MOG'a bas.
+Event.KevinInvasion.Left	Moglanan Kevin: {count}/{goal}
+Event.KevinInvasion.KingLeft	👑 Kral Kevin: {count} mog kaldı
+Event.KevinInvasion.Now	ŞİMDİ!
+Event.KevinInvasion.Early	ÇOK ERKEN!
+Event.KevinInvasion.Far	Bir Kevin'e yaklaş!
+Event.KevinInvasion.Hint	Pozu bekle...
+Event.KevinInvasion.King	👑 KRAL KEVIN GELDİ! Hep birlikte moglayın!
+Event.KevinInvasion.KingHit	KRAL KEVIN: {count} KALDI!
+Event.KevinInvasion.KingDown	{name} KRAL KEVIN'İ mogladı!
+Event.KevinInvasion.Victory	Kral Kevin yenildi! +{cash} Cash
+Event.KevinInvasion.Best	En çok Kevin'i sen mogladın ({count})! Gerçek bir Kevin Buster.
+Event.KevinInvasion.Escaped	Kral Kevin kaçtı... Bir dahaki sefere, kankalar!
+Creator.TitleNeeds.KevinBuster	🔒 {title} (bir Kevin İstilası'nda en çok Kevin'i mogla)
+Event.RunawayPiano.Title	KAÇAK PİYANO!
+Event.RunawayPiano.Desc	Bir piyanonun bacakları çıktı ve kaçtı! Durdurmak için onu {count} kez yere ser.
+Event.RunawayPiano.Prompt	Yere ser!
+Event.RunawayPiano.Tackled	{name} piyanoyu yere serdi! {count} kaldı!
+Event.RunawayPiano.Left	Kalan yere serme: {count}
+Event.RunawayPiano.Got	Kaçak piyanoyu durdurdun! +{cash} Cash
+Event.RunawayPiano.Helped	Takım işi! Piyanoyu durdurmaya yardım ettin. +{cash} Cash
+Event.RunawayPiano.Stopped	{name} kaçak piyanoyu durdurdu!
+Event.RunawayPiano.Tired	Piyanonun nefesi kesildi. ŞİMDİ YERE SER!
+Event.Ended	Etkinlik bitti!
+Event.TimeLeft	{seconds} sn kaldı
+Spot.Prompt	Spot ol
+Spot.Lifter	{name} sana spot oluyor! +%{bonus} Mog
+Spot.Spotter	{name} için spot oluyorsun. Gaz ver!
+Spot.Ended	Spot bitti: {name}'e yardım için +{mog} Mog
+Emote.Pose1	Çift biceps
+Emote.Pose5	Zafer
+BossSpecial.Kevin	ŞEKERLEME VAKTİ!
+BossSpecial.Kevin.Hint	Kevin'in tembelliği bulaşıcı... uyanık kal!
+BossSpecial.Brayan	BRONZ PARILTI!
+BossSpecial.Brayan.Hint	Bronzluğa doğrudan bakma!
+BossSpecial.CoachTurbo	DÜDÜK TALİMİ!
+BossSpecial.CoachTurbo.Hint	Koç düdüğü bırakmıyor.
+BossSpecial.NoLegs	SALLANMA!
+BossSpecial.NoLegs.Hint	Bacak yok, denge yok, merhamet yok!
+BossSpecial.BlockKing	KRALİYET RÜZGÂRI!
+BossSpecial.BlockKing.Hint	Kraliyet yelpazesi her şeyi süpürüyor!
+BossSpecial.PumpGod	MEGA PUMP!
+BossSpecial.PumpGod.Hint	Ekran bile pump oluyor!
+BossSpecial.Whistle	FIIIT!
+BossTaunt.Kevin.Ahead	Gördün mü? Antrenman abartılıyor. Şekerleme vakti.
+BossTaunt.Kevin.Behind	Dur dur dur, hazır değildim. Tekrar!
+BossTaunt.Brayan.Ahead	Parıltım gözünü aldı. Olur böyle şeyler.
+BossTaunt.Brayan.Behind	Hey! Güneşimi kapatıyorsun!
+BossTaunt.CoachTurbo.Ahead	İŞTE BU TURBO BİR ZAFER! Benim için.
+BossTaunt.CoachTurbo.Behind	BİR TEKRAR DAHA! Dur, hayır, SENİN için değil!
+BossTaunt.NoLegs.Ahead	Yukarıda kal. Üst yarım gibi.
+BossTaunt.NoLegs.Behind	Dengemi... kaybediyorum. Gerçekten.
+BossTaunt.BlockKing.Ahead	Yelpaze onaylıyor. Zar zor.
+BossTaunt.BlockKing.Behind	Yelpaze! Yelpazeyi salla! DAHA HIZLI!
+BossSpecial.ElfChief	KAR FIRTINASI!
+BossSpecial.ElfChief.Hint	Elfler her şeyi fırlatıyor!
+BossTaunt.ElfChief.Ahead	Çok yavaş! Atölye asla uyumaz!
+BossTaunt.ElfChief.Behind	Kulaklarımda kar var! Haksızlık!
+BossSpecial.Reindeer	KIRMIZI BURUN IŞINI!
+BossSpecial.Reindeer.Hint	Burnu bütün gökyüzünü aydınlatıyor!
+BossTaunt.Reindeer.Ahead	Dünyanın etrafında kızak çekiyorum. Sen hafifsin.
+BossTaunt.Reindeer.Behind	Boynuzlarım... bükülüyor!
+BossSpecial.Santa	HO HO TUT!
+BossSpecial.Santa.Hint	Neşeli dev kaslarını gösteriyor!
+BossTaunt.Santa.Ahead	Sana kömür, küçük biceps!
+BossTaunt.Santa.Behind	Sakalım! Bunu kurabiyeyle ödeyeceksin!
+Npc.Mom	Anne
+Npc.Courier	Stresli kurye
+Npc.Kid	Küçük komşu
+Npc.Neighbor	Komşu
+Npc.MrsDoRe	Bayan Do-Re
+Npc.Lifeguard	Bitkin cankurtaran
+Npc.Grocer	Sakar manav
+Npc.Tourist	Kayıp turist
+Npc.VendorClothes	Stilist Coco
+Npc.VendorFurniture	Dekoratör Dave
+Npc.VendorGrocery	Barkod Barry
+Npc.Mentor	Gizemli Koç
+Mentor.Prompt	Dinle
+Mentor.TutorialPrompt	Bana göster
+Tutorial.Progress	Adım {step}/{total}
+Tutorial.Marker	BURASI
+Tutorial.Train.Goal	Garajında bir set biceps yap
+Tutorial.Train.Say	Annesinin garajında bir Normie... Mükemmel. O karpuzları al ve çalış, genç.
+Tutorial.HelpMom.Goal	Annene turşu kavanozunu açmasında yardım et
+Tutorial.HelpMom.Say	Amaçsız kas hiçbir şeydir. Annenin bir kavanozu var. Git.
+Tutorial.TryLook.Goal	Berberde yeni bir görünüm dene
+Tutorial.TryLook.Say	Cash stil içindir. Berberde her görünümü bedava deneyebilirsin. Git bir bak.
+Tutorial.MogKevin.Goal	50 Mog'a ulaş, sonra Kevin'le kapış
+Tutorial.MogKevin.Say	Kevin altı yıldır yarın başlıyor. Antrenman yap, sonra onu mogla.
+Tutorial.Done	Kevin'i mogladın. GOD MOGGER yolu açık. Seni izleyeceğim... bir yerlerden.
+Mentor.StageUp	Artık bir {stage}'sın. Omuzlarının artık kendi havası var.
+Mentor.UnlockExercise	Yeni egzersiz açıldı: {exercise}!
+Mentor.UnlockHelp	{npc} şimdi kaslarına ihtiyaç duyuyor. Cash için yardım et.
+Mentor.NextBoss	Sıradaki meydan okuma: {boss}. {mog} Mog ile geri dön.
+Mentor.Tip.Shop.Clothes	Mogger'ı kıyafet yapmaz. Ama yardımcı olur. Denemek için bir eşyaya dokun.
+Mentor.Tip.Shop.Barber	Harika bir saç kesimi sıfır güç ve sonsuz özgüven verir. Almadan önce dene.
+Mentor.Tip.Shop.Furniture	Bir şampiyona yakışır bir ev spor salonu gerek. Burada al, sonra evini döşe.
+Mentor.Tip.Shop.Mirror	Ayna asla yalan söylemez. Sadece abartır.
+Mentor.Proverb1	Bir bilge bir keresinde karpuzla biceps yapmış. Sonra yemiş. Denge, genç.
+Mentor.Proverb2	Kaslar dinlenirken büyür. Yani dinlen. Sonra kaldır. Sonra daha sıkı dinlen.
+Mentor.Proverb4	Bacak gününü atlarsan, bacak günü de seni atlar.
+Mentor.Proverb5	Her God Mogger bir zamanlar hayali ve bir turşu kavanozu olan bir Normie'ydi.
+Mentor.Proverb6	Su iç. Ağır kaldır. Annene yardım et.
+Mentor.Proverb7	Protein geçicidir. Kazanımlar kalıcıdır.
+Mentor.Proverb8	Boss'u moglamak için önce kendini moglamalısın.
+Mentor.Proverb9	Halter ağır geliyorsa, halter haklıdır. Haltere kulak ver.
+Mentor.Proverb10	Ter, kaslarının mutluluktan ağlamasıdır.
+Help.BeachChairs	Cankurtaranın şezlonglarını üst üste diz
+Help.Groceries	Manavın alışverişini yakala
+Help.Directions	Turiste yolu göster
+HelpLine.BeachChairs	Sonunda düdüğüme layık bir kule.
+HelpLine.Groceries	Tek bir yumurta bile kırılmadı! Mucize!
+HelpLine.Directions	Sol, sol, yukarı... En iyisi gölgeni takip edeyim.
+Help.Action	Yardım et
+Help.OpenJar	Annenin turşu kavanozunu aç
+Help.PumpTire	Kuryenin bisiklet lastiğini şişir
+Help.Nails	Ağaç evin çivilerini çak
+Help.PushCar	Komşunun arabasını it
+Help.Piano	Bayan Do-Re'nin piyanosunu taşı
+HelpLine.OpenJar	O kavanoz üç yıldır benimle alay ediyor.
+HelpLine.PumpTire	Teslimatlarım kurtuldu! Çoğu.
+HelpLine.Nails	Dünyanın. En iyi. Ağaç evi.
+HelpLine.PushCar	Genelde çalışır. Genelde.
+HelpLine.Piano	Dikkat, akordu yapıldı!
+Help.Thanks	{npc}: Sağ ol şampiyon! +{cash} Cash
+Help.DressCodeBonus	{npc} kıyafetine bayıldı: kıyafet kuralı bonusu +{cash} Cash!
+Help.DripTip	Drip'in için bahşiş: +{cash} Cash!
+Compliment.T0.1	Güzel pijama, kanka. Cesur seçim.
+Compliment.T0.2	Karanlıkta mı giyindin?
+Compliment.T0.3	Önce kaslar, moda sonra, öyle mi?
+Compliment.T1.1	Ooo, biri alışverişe çıkmış!
+Compliment.T1.2	Bugün çok şıksın!
+Compliment.T1.3	O kıyafet işe yaramaya başlıyor!
+Compliment.T2.1	Vay, o drip ciddi!
+Compliment.T2.2	İŞTE buna görünüm denir!
+Compliment.T2.3	Seninle fotoğraf çekilebilir miyim?
+Compliment.T3.1	O bir... moda efsanesi mi?!
+Compliment.T3.2	Drip'in gözümü alıyor!
+Compliment.T3.3	Sadece o kıyafetin yanında durmak için para verirdim!
+DressCode.Ask	{line} Kıyafet kuralı: {code} = +%{percent} Cash!
+DressCode.Met	{line} {code} bayıldım! Sana +%{percent} Cash!
+DressCode.FullSet	tam uyumlu takım
+DressCode.Hair	şık saç kesimi
+DressCode.Beard	sakal
+DressCode.Face	yüz stili
+DressCode.Accessory	aksesuar
+Help.Complete	İş tamam! +{cash} Cash
+Help.CompleteFlawless	KUSURSUZ! +{cash} Cash
+Help.CompleteNothing	Hepsini kaçırdın... 0 Cash
+Help.Cooldown	{npc} mola vermeli. {seconds} sn sonra gel.
+Shop.Mirror	Ayna
+Shop.Title	Stil aynası
+Shop.Category.Hair	Saç
+Shop.Category.Top	Üstler
+Shop.Category.Sets	Kıyafetler
+Shop.Category.Beard	Sakallar
+Shop.Category.Bottom	Altlar
+Shop.Category.Face	Yüz
+Shop.Category.Trail	İzler
+Shop.Category.Entrance	Girişler
+Luxury.Desc.Trail	{item}: parlayan bir iz seni her yere takip eder!
+Luxury.Desc.Aura	{item}: etrafında herkesin gördüğü bir aura!
+Luxury.Desc.Entrance	{item}: düello veya boss kapışması başlarken görkemli bir giriş!
+Style.SweatStreak	Ter izi
+Style.ProteinRibbon	Protein kurdelesi
+Style.GoldenGains	Altın kazanımlar
+Style.RainbowFlex	Gökkuşağı flex
+Style.SteamyPump	Buharlı pump
+Style.MuscleSparks	Kas kıvılcımları
+Style.FlexFlames	Flex alevleri
+Style.CosmicMog	Kozmik Mog
+Style.ConfettiCannon	Konfeti topu
+Style.SmokeBomb	Sis bombası
+Style.ThunderStomp	Gök gürültüsü tepişi
+Style.GodRays	İlahi ışınlar
+Shop.Confirm	{price} onaylansın mı?
+Shop.PendingPrice	Yakında
+Shop.BuyRobux	Satın al: R$ {price}
+Shop.BuyRobuxNoPrice	Robux ile al
+Shop.PremiumTag	MAKS. DRIP
+Shop.Equip	Giy
+Shop.Equipped	Giyildi ✔
+Shop.BossReward	{boss}'u yen
+Shop.HairColor	Saç ve sakal rengi
+Shop.HairColorOriginal	Doğal
+Shop.TryingOn	Deniyorsun: {item}
+Shop.YourLook	Görünümün
+Shop.NotEnough	Yetersiz Cash! Şehirdeki insanlara yardım et.
+Shop.Bought	Yeni görünüm: {item}!
+Shop.Store.Clothes	Giyim mağazası
+Shop.Store.Barber	Berber
+Shop.Title.Wardrobe	Gardırobun
+Shop.WardrobeEmpty	Burada henüz bir şey yok. Stil bulmak için şehirdeki mağazaları gez!
+Bus.Prompt	Otobüse bin
+Bus.Title	Nereye, şampiyon?
+Bus.Stop.Plaza	Şehir meydanı
+Bus.Stop.Shops	Mağazalar
+Bus.Stop.Gym	Spor salonu
+Bus.Stop.Park	Park
+Bus.Stop.Arena	Boss arenası
+Bus.Stop.Colosseum	Kolezyum
+Colosseum.PortalTo	Kolezyum'a yüksel
+Colosseum.PortalBack	Şehre dön
+Colosseum.PortalName	Altın portal
+PumpGod.Name	PUMP TANRISI
+PumpGod.Roll	YUVARLAN
+PumpGod.Intro	Kırmızı bölgelerden kaç! Dalgaların üstünden atla!
+PumpGod.Defeat	Pump Tanrısı çok güçlüydü... Antrenman yap ve geri dön!
+PumpGod.Stopped	Kapışma bitti.
+PumpGod.Watching	{name} Pump Tanrısı'yla savaşıyor!
+PumpGod.PunchNow	YUMRUK!
+PumpGod.ParryNow	SAVUŞTURMA!
+PumpGod.GrabNow	YAKALA
+PumpGod.ThrowNow	FIRLAT!
+PumpGod.HoldNow	TUT!
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	Nefesi kesildi! Ona koş ve vurmak için FLEX yap!
+PumpGod.Tip.Beat	Düğme parlarken üçüncü yumruk: MOG PUNCH!
+PumpGod.Tip.Javelin	Şimşek mızrağı! Sana ulaşınca geri göndermek için FLEX yap!
+PumpGod.Tip.Disc	Altın bir plaka düştü! Yakalamak için FLEX, fırlatmak için tekrar FLEX!
+PumpGod.Tip.Sacred	Kutsal çember! İçinde dur ve FLEX'i basılı tut!
+PumpGod.Victory	ZAFER! Pump Tanrısı gökyüzüne uçuyor!
+PumpGod.VictoryWatch	{name} Pump Tanrısı'nı yendi!
+PumpGod.DefeatMog	Pump Tanrısı çok güçlüydü... {mog} Mog kaybettin. Antrenman yap ve geri dön!
+PumpGod.Round1	RAUNT 1: İLAHİ ISINMA
+PumpGod.Round2	RAUNT 2: ON İKİ GÖREV
+PumpGod.Round3	RAUNT 3: OLİMPOS ÖFKELİ
+PumpGod.Finale	FİNAL: OLİMPİK SUPLEKS!
+PumpGod.RewardTitle	👑 BİR TANRIYI MOGLADIN! 👑
+PumpGod.RewardName	Yeni unvan: GOD MOGGER
+PumpGod.RewardLaurel	Altın defne tacı!
+PumpGod.RewardStatue	Altın heykelin Kolezyum'da duruyor!
+PumpGod.Tip.Leap	Üstüne atlıyor! Hareket et ve çemberden yuvarlan!
+PumpGod.Tip.Tiles	Parlayan karolardan çık!
+PumpGod.Tip.Gaze	Yakıcı bakış! Bir sütunun arkasına saklan!
+PumpGod.Tip.Storm	Güvenli bir çembere gir!
+PumpGod.Tip.Finale	Halkalar buluşunca FLEX'e dokun: onu yakala, 3 kez kaldır, sonra tepede YUKARI kaydır!
+PumpGod.SuplexThrow	FIRLAT ⬆
+PumpGod.SuplexGrab	YAKALA!
+PumpGod.SuplexHeave	YUKARI!
+PumpGod.SuplexWait	DAYAN...
+PumpGod.SuplexGrip	Dizlerinin üstünde! ONU YAKALA!
+PumpGod.SuplexLocked	KİLİTLENDİ!
+PumpGod.SuplexStep	YUKARI {step}/{steps}!
+PumpGod.SuplexMissed	KAÇTI!
+PumpGod.SuplexEarlyShove	Çok erken! Seni itti!
+PumpGod.SuplexLateShove	Çok geç! Seni itti!
+PumpGod.SuplexEarlySlip	Çok erken! Elinden kayıyor!
+PumpGod.SuplexLateSlip	Çok geç! Elinden kayıyor!
+PumpGod.SuplexAim	TEPEDE YUKARI KAYDIR!
+PumpGod.SuplexMiss	Üstüne çöktü! Tekrar kaldır, daha hızlı!
+PumpGod.SuplexThrown	OLİMPİK SUPLEKS!
+PumpGod.Cheer	TEZAHÜRAT!
+PumpGod.CheerLeft	{left} kaldı
+PumpGod.Crowd.Amphora	Kalabalık bir shake fırlatıyor!
+PumpGod.Crowd.Petals	Kalabalık taç yaprakları atıyor! Tanrının dikkati dağıldı!
+PumpGod.Crowd.Chant	Kalabalık tezahürat yapıyor! Sonraki savuşturma daha kolay!
+Statue.Empty	Heykelin burada mı?
+Statue.Champion	👑 {name}: GOD MOGGER
+Guard.Kicked	Cihazından çok fazla istek geldi. Lütfen tekrar katıl!
+Plot.Free	Boş ev
+Plot.Owner	{name} evi
+Furniture.Store	Mobilya mağazası
+Furniture.Title	Mega Rahat Mobilya
+Furniture.Hint	Burada al, sonra evini döşe.
+Furniture.HomeTitle	Döşe: {slot}
+Furniture.HomeHint	Buraya ne geleceğini seç. Kaldırmak için tekrar dokun.
+Furniture.Decorate	Döşe
+Furniture.Place	Yerleştir
+Furniture.Placed	Yerleştirildi ✔
+Furniture.Owned	Senin ✔
+Furniture.AtStore	Mağazada
+Furniture.Bought	Yeni mobilya: {item}! Git evini döşe.
+Furniture.Comfort	Konfor: {comfort}. {minutes} dk boyunca +%{percent} Mog için evde dinlen.
+Rest.Rested	İyice dinlendin! Evden çıktıktan sonra {minutes} dk boyunca +%{percent} Mog.
+Rest.Badge	Dinlenmiş +%{percent} Mog {time}
+Rest.BadgeHome	Evde dinlenme: +%{percent} Mog
+Style.Drip	Drip'in: boss'lara karşı +%{percent}
+Slot.Sofa	Kanepe
+Slot.Tv	TV
+Slot.Bed	Yatak
+Slot.Rug	Halı
+Slot.Poster	Duvar
+Slot.Plant	Bitki
+Slot.Lamp	Lamba
+Slot.Trophy	Kupa rafı
+Furniture.SaggyCouch	Çökük kanepe
+Furniture.BenchSofa	Bench press kanepesi
+Furniture.LeopardSofa	Leopar desenli kanepe
+Furniture.ThroneSofa	Altın taht
+Furniture.TubeTv	Eski tüplü TV
+Furniture.GiantScreen	Dev ekran
+Furniture.Mattress	Yerde şilte
+Furniture.RaceCarBed	Yarış arabası yatak
+Furniture.PizzaRug	Pizza halı
+Furniture.ZebraRug	Zebra halı
+Furniture.GoldRug	Kraliyet halısı
+Furniture.FlexPoster	Flex posteri
+Furniture.SunsetPoster	Gün batımı posteri
+Furniture.NeonDumbbell	Neon dambıl tabelası
+Furniture.Cactus	Minicik kaktüs
+Furniture.ShakerPlant	Protein shaker bitkisi
+Furniture.LavaLamp	Lav lambası
+Furniture.DumbbellLamp	Dambıl lamba
+Furniture.BronzeCup	Katılım kupası
+Furniture.GoldenDumbbell	Altın dambıl
+Furniture.BicepStatue	Mermer Mogger büstü
+Style.Banana	Dev muz perçem
+Style.Mullet	İş adamı mullet'i
+Style.Mohawk	Pembe mohawk
+Style.ShinyBald	Parlak kel
+Style.Pompadour	Bir metrelik pompadour
+Style.Curly	Dağınık bukleler
+Style.LongHair	Uzun saç
+Style.Bun	Tepede topuz
+Style.Bob	Küt kesim
+Style.LumberBeard	Oduncu sakalı
+Style.Goatee	Kötü keçi sakalı
+Style.Handlebar	Gidon bıyık
+Style.ChinStrap	Kader sakalı
+Style.FluoShorts	Neon spor şortu
+Style.VelvetJoggers	Kadife eşofman altı
+Style.LeatherPants	Gıcırdayan deri pantolon
+Style.FrownBrows	Korkutucu kaşlar
+Style.SparkleSmile	Göz alıcı gülüş
+Style.MegaJaw	Mega çene
+Style.TightTank	Çok dar atlet
+Style.MogTank	Siyah Mog atleti
+Style.Hawaiian	Hawaii gömleği
+Style.TrackJacket	Retro eşofman ceketi
+Style.BoxerRobe	Boksör sabahlığı
+Style.Headband	Ter bandı
+Style.Sweatbands	Bileklik
+Style.DumbbellShades	Dambıl güneş gözlüğü
+Style.ShakerBackpack	Protein shaker sırt çantası
+Style.GoldChain	Dev altın zincir
+Style.PajamaTop	Kevin'in şanslı pijaması
+Style.BronzeMedal	Bronzluk bronz madalyası
+Style.CoachWhistle	Turbo düdüğü
+Style.ReindeerAntlers	Ren geyiği boynuzu ve kırmızı burun
+Style.SantaSuitTop	Swole Santa ceketi
+Style.SantaSuitBottom	Swole Santa pantolonu
+Style.TinySocks	Mr. No-Legs'in dev çorapları
+Style.RoyalFan	Kraliyet yelpazesi
+Style.CosmicEmperorTop	Cosmic Emperor üstü
+Style.CosmicEmperorBottom	Cosmic Emperor altı
+Style.GoldenTitanTop	Golden Titan üstü
+Style.GoldenTitanBottom	Golden Titan altı
+Style.NeonPhantomTop	Neon Phantom üstü
+Style.NeonPhantomBottom	Neon Phantom altı
+Style.GymDragonTop	Gym Dragon üstü
+Style.GymDragonBottom	Gym Dragon altı
+Style.EternalSunTop	Eternal Sun üstü
+Style.EternalSunBottom	Eternal Sun altı
+Style.MechaMoggerTop	Mecha-Mogger üstü
+Style.MechaMoggerBottom	Mecha-Mogger altı
+Style.MarbleStatueTop	Marble Statue üstü
+Style.MarbleStatueBottom	Marble Statue altı
+Style.InfernalDemonTop	Infernal Demon üstü
+Style.InfernalDemonBottom	Infernal Demon altı
+Style.PaperCrownTop	Kâğıt Taç üstü
+Style.PaperCrownBottom	Kâğıt Taç altı
+Boss.Brayan	Bronz Brayan
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	Mahallenin Kralı
+Boss.PumpGod	Pump Tanrısı
+Boss.ElfChief	Çıngırak, Baş Elf
+Boss.Reindeer	Antlerzilla, Kaslı Ren Geyiği
+Season.Welcome.Christmas	SWOLE POLE'e hoş geldin! Seni üç yılbaşı boss'u bekliyor.
+Season.Closed.Christmas	SWOLE POLE karla kaplı. {time} sonra açılıyor!
+Season.Reward.ElfChief	Yılbaşı evi açıldı! Evinde kar, ışıklar ve bir ağaç.
+Season.Reward.Reindeer	Ren geyiği boynuzu ve kırmızı burun açıldı!
+Season.Reward.Santa	Noel Baba kostümü açıldı!
+Santa.You	Sen
+Santa.Intro	Swole Santa buza atlıyor! Saldırılarından kaç!
+Santa.BellHint	Noel Baba'ya hasar vermek için altın çanlara dokun!
+Santa.Goal	🔔 Noel Baba'ya hasar vermek için altın çanlara dokun!
+Santa.BellNew	Altın bir çan! Koş ve ona dokun!
+Santa.BellTag	⬇ DOKUN! ⬇
+Santa.Round	Raunt {round}/{rounds}
+Santa.Enraged	Noel Baba sinirleniyor! Daha hızlı saldırılar!
+Santa.Dizzy	Noel Baba sersemledi: çanı kap!
+Santa.Ding	DING!
+Santa.FinaleTitle	Kızağı kaldır!
+Santa.FinaleCall	Noel Baba'nın nefesi kesildi! KIZAĞINI KALDIR!
+Santa.FinaleRetry	Tekrar! Daha yükseğe!
+Santa.FinaleFall	Kızak düştü! Tekrar dene, daha hızlı!
+Santa.Win	NOEL BABA KALDIRILDI! Güçlüler listesindesin!
+Santa.Lose	Bu raunt Noel Baba'nın! Ho ho ho!
+Boss.ReadyRink	Kapışma buz pistinde. Kaybedersen {cash} Cash ve {mog} Mog kaybedersin.
+Boss.Practice	Deneme kapışması (Studio): kaybedecek de kazanacak da bir şey yok.
+Boss.RinkBusy	Biri zaten pistte Swole Santa'yla savaşıyor. Git izle!
+Minigame.Hint.SleighLift	Kaldırmak için iki tarafı da basılı tut! Kızağı düz tutmak için yüksek tarafı bırak!
+Minigame.Twist.SleighLift.Kick	Noel Baba tekme atıyor! Hızla dengele!
+SleighLift.HoldBoth	Kaldırmak için İKİ tarafı da basılı tut!
+SleighLift.Lifting	Kalkıyor! Düz tut!
+SleighLift.LetGoLeft	Sol çok yüksek: SOL tarafı bırak!
+SleighLift.LetGoRight	Sağ çok yüksek: SAĞ tarafı bırak!
+SleighLift.LetGo	BIRAK!
+Creator.Title	Karakterini oluştur
+Creator.EditTitle	Görünümünü değiştir
+Creator.MirrorHint	Bunların hepsini daha sonra evindeki aynada bedava değiştirebilirsin.
+Creator.Tab.Body	Vücut
+Creator.Tab.Skin	Ten
+Creator.Tab.Eyes	Gözler
+Creator.Tab.Outfit	Kıyafet
+Creator.Tab.Name	Ad
+Creator.Gender.M	Erkek
+Creator.Gender.F	Kadın
+Creator.BodyHint	Herkes erişte gibi başlar. Gerisini spor salonu halleder.
+Creator.SkinTone	Ten rengi
+Creator.FunColors	Eğlenceli renkler
+Creator.HairStyle	Saç kesimi
+Creator.HairColor	Saç rengi
+Creator.BaseHair	Klasik
+Creator.MoreHair	Berberde daha fazla saç kesimi!
+Creator.EyeColor	Göz rengi
+Creator.Expression.Confident	Kendinden emin
+Creator.Expression.Nervous	Gergin
+Creator.Expression.Determined	Kararlı
+Creator.TopColor	Üst rengi
+Creator.ShortsColor	Şort rengi
+Creator.NickTitle	Lakap
+Creator.NamePreview	Herkes sana şöyle diyecek:
+Creator.Random	Rastgele
+Creator.Future	Gelecekteki beni gör
+Creator.Now	Şimdiye dön
+Creator.FutureCaption	Sen, GOD MOGGER olarak... bir gün.
+Creator.Save	Kaydet
+Creator.Cancel	İptal
+Creator.Saved	Harika görünüyorsun!
+Mirror.Prompt	Görünümü değiştir
+Mirror.NotYours	Bu senin aynan değil, kanka.
+Nick.Title.TheWall	Duvar
+Nick.Title.NoDaysOff	Tatil yok
+Nick.Title.LegDay	Bacak günü
+Nick.Title.MirrorSelfie	Ayna selfiesi
+Nick.Title.PreWorkout	Antrenman öncesi
+Nick.Title.BeastMode	Canavar modu
+Nick.Title.SixPack	Six-pack
+Nick.Title.ThePump	Pump
+Nick.Title.TankTop	Atlet
+Nick.Title.TheFlex	Flex
+Nick.Title.RepCounter	Tekrar sayacı
+Nick.Title.IronLung	Çelik ciğer
+Nick.Title.Noodle	Erişte
+Nick.Title.WeeklyWarrior	Haftalık savaşçı
+Nick.Title.NeverSkips	Asla atlamaz
+Nick.Title.CalendarCrusher	Takvim ezici
+Nick.Title.WristWrecker	Bilek kırıcı
+Nick.Title.IronGrip	Çelik pençe
+Nick.Title.Unmoggable	Moglanamaz
+Creator.RewardTitles	Özel unvanlar
+Creator.TitleNeedsTrophies	🔒 {title} (🏆 x{count} haftalık kupa)
+Creator.TitleNeedsWins	🔒 {title} ({count} düello galibiyeti)
+Creator.TitleNeedsGod	🔒 {title} (Pump Tanrısı'nı yen)
+Creator.TitleNeedsMastery	🔒 {title} ({exercise}: {rank} ustalığı)
+Creator.TitleNeeds.MasteryMachine	🔒 {title} (tüm makineler EFSANE'de)
+Nick.Title.MasteryCurl5	Biceps uzmanı
+Nick.Title.MasteryCurl10	Kavun lordu
+Nick.Title.MasteryPushUp5	Yer yumruklayan
+Nick.Title.MasteryPushUp10	Dünyayı iten
+Nick.Title.MasteryBenchPress5	Bench baronu
+Nick.Title.MasteryBenchPress10	Bench imparatoru
+Nick.Title.MasterySquat5	Squat bilgini
+Nick.Title.MasterySquat10	Quadriceps titanı
+Nick.Title.MasteryPullUp5	Bar asılısı
+Nick.Title.MasteryPullUp10	Yerçekimi zorbası
+Nick.Title.MasteryJumpRope5	İp büyücüsü
+Nick.Title.MasteryJumpRope10	Zıplama lordu
+Nick.Title.MasteryMachine	Ustalık makinesi
+Title.Unlocked	Yeni unvan açıldı: {title}! Evdeki aynadan seç.
+Nick.Title.GhostLifter	Hayalet kaldırıcı
+Nick.Title.StatueBeliever	Heykel mümini
+Nick.Title.SewerGains	Kanalizasyon kazanımları
+Nick.Title.NeverForget	Asla unutma
+Secret.Found	SIR BULUNDU
+Secret.FoundTitle	Gizli unvan açıldı: {title}
+Secret.Progress	Bulunan sırlar: {found}/{total}
+Secret.GhostLifter.Action	Kaldır
+Secret.GhostLifter.Line	buuu... güzel form
+Secret.SewerGains.Action	Kapıyı çal
+Secret.SewerGains.Line	Fare gününü asla atlama!
+Secret.NeverForget.Line	Nereden geldiğini asla unutma, kanka!
+Store.Title	Robux mağazası
+Store.MogTitle	Mog paketleri: sıradaki boss'a yaklaş
+Store.CashTitle	Cash sandıkları: göz kamaştıracak şekilde giyin
+Store.BoostTitle	Mog takviyeleri: her tekrar iki kat sayılır
+Store.TabMog	Mog
+Store.CashPack1	Küçük sandık
+Store.CashPack2	Büyük sandık
+Store.CashPack3	Altın sandık
+Store.MogPack1	Hızlı pump
+Store.MogPack2	Büyük pump
+Store.MogPack3	Boss boyutunda pump
+Store.BoostTime	{minutes} dakikalık oyun süresi için
+Store.BoostNote	Sayaç sadece oynarken işler. Tekrar almak süre ekler.
+Store.BoostActive	x{multiplier} Mog aktif: {time} kaldı
+Store.BoostGot	{minutes} dakika daha x{multiplier} Mog! Desteğin için teşekkürler!
+Store.OutfitPerks	Herkesin gördüğü eşsiz aura ve efektler. Maks. Drip ve boss'lara karşı +%{bonus}.
+Store.Owned	Senin
+Store.Wearing	Giyildi
+Store.NotOnSale	Henüz satışta değil
+Display.View	Gör
+Store.MogGot	+{amount} Mog! Desteğin için teşekkürler!
+Store.CashGot	+{amount} Cash! Desteğin için teşekkürler!
+Store.BossWin	{boss} çok mu güçlü? Şimdi kazan ve sonraki aşamaya geç!
+Store.NoThanks	Hayır, teşekkürler
+Store.BestValue	EN İYİ FIRSAT
+Store.Celebrate.Cash	+{amount} CASH!
+Store.Celebrate.Mog	+{amount} MOG!
+Store.Celebrate.Boost	x{multiplier} MOG!
+Store.Celebrate.BoostTime	{minutes} dakikalık oyun boyunca her tekrar iki kat sayılır!
+Store.Celebrate.Thanks	Desteğin için teşekkürler, efsane!
+Boss.VictoryBought	{boss}'u geçtin!
+Tour.Clothes.Title	Giyim mağazasına hoş geldin!
+Tour.Clothes.Line	Yeni kıyafet, yeni kazanımlar. Güven bana, kanka.
+Tour.Clothes.Mirror	Kıyafetleri aynalarda dene
+Tour.Barber.Title	Berbere hoş geldin!
+Tour.Barber.Line	Otur, kanka. Saçın bacak gününü atlıyor.
+Tour.Barber.Mirror	Saç kesimleri, sakallar ve yüzler: bir ayna seç
+Tour.Furniture.Title	Mobilya mağazasına hoş geldin!
+Tour.Furniture.Line	Rahat bir ev dinlenmiş bir kanka demek. Dinlenmiş kankalar büyür!
+Tour.Furniture.FurnitureShop	Tezgâhtan mobilya al, sonra evini döşe
+Tour.Grocery.Title	Bakkala hoş geldin!
+Tour.Grocery.Line	Atıştırmalıklarım o kadar güçlü ki kasların sana teşekkür edecek.
+Tour.Grocery.BoostShop	Atıştırmalıklar birkaç dakika boyunca Mog kazancını artırır
+Duel.Prompt	Bilek güreşi
+Duel.InviteFrom	{name} seni bilek güreşine davet ediyor! Kaybeden Mog'unun %{percent}'ini kaybeder.
+Duel.Accept	Gel bakalım!
+Duel.Decline	Şimdi değil
+Duel.InviteSent	{name}'e bilek güreşi daveti gönderildi! Kaybeden Mog'unun %{percent}'ini kaybeder.
+Duel.NoAnswer	{name} yanıt vermedi. Belki başka zaman!
+Duel.Declined	{name} şu an bilek güreşi yapmak istemiyor.
+Duel.Blocked	{name} az önce hayır dedi. Ona biraz zaman tanı!
+Duel.Busy	{name} şu an meşgul.
+Duel.NotReady	{name} hâlâ ısınıyor. Önce eğitimi bitirmesi gerek!
+Duel.InvitesOff	{name} düello davetlerini kapattı.
+Duel.TooFar	Kapışmak için {name}'e yaklaş!
+Duel.Cooldown	Başka bir davet göndermeden önce nefeslen!
+Duel.NoRoom	Burada bilek güreşi masasına yer yok. Düz ve boş bir yer bul!
+Duel.BotName	Spor salonu mankeni
+Duel.Tagline	Aynı gösterge. Aynı zamanlama. Saf yetenek!
+Duel.Go	İT!
+Duel.RoundTitle	Raunt {round} / {rounds}: {name}'in kolunu yatır!
+Duel.FinalRound	SON RAUNT!
+Duel.RoundFaster	Daha hızlı ibre, daha küçük bölge!
+Duel.RoundLost	RAUNT KAYBEDİLDİ!
+Duel.RoundDraw	BERABERE!
+Duel.Knockout	Kol masaya yapıştı!
+Duel.Result.Won	{name}'i yendin!
+Duel.Result.Lost	{name} seni yendi!
+Duel.Result.Draw	{name} ile berabere!
+Duel.Forfeit	Düellodan ayrıldın
+Duel.Cancelled	Düello iptal edildi
+Duel.Score	Rauntlar: {wins} - {theirWins}
+Duel.RewardMog	Galibiyet için +{mog} Mog!
+Duel.LostMog	-{mog} Mog. Antrenman yap ve rövanşını al!
+Duel.Capped	Sadece şan için: aynı oyuncuyla günde {count} düellodan sonra ödül yok.
+Duel.NotValid	Ödül yok: sayılması için en az {hits} iyi itiş yap.
+Duel.TotalWins	Kazanılan düellolar: {wins}
+Settings.Duels	Düello davetleri
+Settings.Duels.Hint	Diğer oyuncuların seni bilek güreşine davet etmesine izin ver
+Settings.XmasHouse	Yılbaşı evi
+Settings.XmasHouse.Hint	Evinde kar, ışıklar, ağaç ve kardan adam
+Daily.Tab.Today	BUGÜN
+Daily.Tab.Week	BU HAFTA
+Daily.Headline	☀️ BUGÜN ☀️
+Daily.UpTo	BUGÜN 💵 {cash} CASH'E KADAR!
+Daily.ResetsIn	Yeni görevler {time} sonra
+Daily.Quest.Series	{target} antrenman seti tamamla
+Daily.Quest.PerfectReps	{target} MÜKEMMEL tekrar yap
+Daily.Quest.SeriesAt	{target} set {exercise} tamamla
+Daily.Quest.MogEarned	Antrenmanla {target} Mog kazan
+Daily.Quest.Helps	{target} kasaba sakinine yardım et
+Daily.Quest.FlawlessHelp	Bir sakine hiç ıskalamadan yardım et
+Daily.Quest.CityEvent	Bir şehir etkinliğine katıl
+Daily.Quest.GradeA	{target} sette A veya S al
+Daily.Quest.OnFire	Bir sette ATEŞ GİBİ ol (maks. kombo)
+Daily.Quest.MasteryXp	{target} ustalık XP'si kazan
+Daily.Short.Series	Antrenman setleri
+Daily.Short.PerfectReps	Mükemmel tekrarlar
+Daily.Short.SeriesAt	Makine setleri
+Daily.Short.MogEarned	Kazanılan Mog
+Daily.Short.Helps	Sakinlere yardım
+Daily.Short.FlawlessHelp	Kusursuz yardım
+Daily.Short.CityEvent	Şehir etkinliği
+Daily.Short.GradeA	En iyi notlar
+Daily.Short.OnFire	ATEŞ GİBİ
+Daily.Short.MasteryXp	Ustalık XP'si
+Daily.QuestDone	Günlük görev tamam: {quest}! Ödüller'den al.
+Daily.Bonus	3'ünü de tamamla: bedava {boost} x{count}
+Daily.BonusClaim	Al
+Daily.Carried	Dün alınmayan görev ödüllerin eklendi: +{cash} Cash!
+Daily.CarriedBoost	Dün alınmayan atıştırmalığın stoğuna eklendi!
+Calendar.Title	📅 SPOR SALONU TAKVİMİ
+Calendar.Header	{filled}/{total} kutu · Tur {cycle}
+Calendar.Hint	Sıradaki kutuyu doldurmak için herhangi bir gün {minutes} dk oyna. Gün atlamak hiçbir şeyi sıfırlamaz!
+Calendar.Today	Bugünün kutusu doldu! Sıradaki için başka bir gün gel.
+Calendar.Claim	{count} AL
+Calendar.ClaimOne	AL!
+Calendar.Wait	{minutes} dk oyna
+Calendar.Done	Görüşürüz ✔
+Calendar.DayReady	📅 {day}. takvim kutusu hazır! Ödüller'den al.
+Calendar.Played	Oynanan günler: {days}
+Reward.Cash	+{cash} CASH!
+Reward.Style	YENİ: {item}!
+Reward.FromQuest	Günlük görev tamamlandı!
+Reward.FromBonus	Tüm günlük görevler tamam! Atıştırmalık stoğunda.
+Reward.FromCalendar	{day}. takvim kutusu
+Reward.FromCalendarMany	{count} takvim kutusu!
+Reward.StyleTip	Stil'den giy!
+Style.LoyalStreak	Sadık iz
+Style.DevotionGlow	Bağlılık parıltısı
+Style.CalendarConfetti	Takvim konfetisi
+Style.LoyalCrown	Sadık taç
+Shop.Reward.Calendar7	7. takvim kutusu
+Shop.Reward.Calendar14	14. takvim kutusu
+Shop.Reward.Calendar21	21. takvim kutusu
+Shop.Reward.Calendar30	30. takvim kutusu
+Nick.Title.Calendar30	Sadık kaldırıcı
+Nick.Title.Calendar60	Çelik müdavim
+Nick.Title.Calendar100	Spor salonu mobilyası
+Creator.TitleNeeds.Calendar30	🔒 {title} (30 gün oyna)
+Creator.TitleNeeds.Calendar60	🔒 {title} (60 gün oyna)
+Creator.TitleNeeds.Calendar100	🔒 {title} (100 gün oyna)
+Weekly.Headline	🔥 BU HAFTA 🔥
+Weekly.UpTo	💵 {cash} CASH'E KADAR!!
+Weekly.Go	HADİ! ➜
+Weekly.ResetsIn	Yeni meydan okumalar {time} sonra
+Weekly.Claim	AL +{cash}
+Weekly.Claimed	Alındı ✔
+Weekly.ClaimedCash	Haftalık meydan okuma ödülü: +{cash} Cash!
+Weekly.Bonus	3'ünü de tamamla: 🏆 haftalık kupa + {cash} Cash
+Weekly.BonusClaim	Kupayı al
+Weekly.Trophy	🏆 Haftalık kupa kazanıldı! +{cash} Cash. Kupalar: {count}
+Weekly.TrophyLate	🏆 Geçen haftanın kupası senin! Kupalar: {count}
+Weekly.ChallengeDone	Haftalık meydan okuma tamam: {challenge}! Bir dahaki girişinde al.
+Weekly.Carried	Geçen hafta almadığın ödüller: +{cash} Cash!
+Weekly.DayStamped	Haftalık sandık: gün işaretlendi! ({count}/7)
+Weekly.ChestHint	Bir kutuyu işaretlemek için günde {minutes} dk oyna. İşaretlenen günler: {days}/7
+Weekly.ChestToday	Bugün işaretlendi! İşaretlenen günler: {days}/7
+Weekly.ChestOpen	Aç +{cash}
+Weekly.ChestSunday	Pazar günü açılır
+Weekly.ChestOpened	Açıldı ✔
+Weekly.ChestBurst	+{cash} Cash!
+Weekly.ChestReward	Haftalık sandık: {days} günlük kazanım için +{cash} Cash!
+Weekly.Footer	🏆 {trophies}   Düellolar: {wins}G {losses}M {draws}B
+Weekly.Challenge.GradeS	{target} sette S al
+Weekly.Challenge.FlawlessHelps	{target} sakine ıskalamadan yardım et
+Weekly.Challenge.CityEvents	{target} şehir etkinliğine katıl
+Weekly.Challenge.Duels	{target} bilek güreşi düellosu oyna
+Weekly.Challenge.DuelWins	{target} bilek güreşi düellosu kazan
+Weekly.Challenge.MogOffs	Boss'lara karşı {target} Mog-off kazan
+Weekly.Challenge.Spots	Diğer oyunculara {target} tekrar spot ol
+Weekly.Short.GradeS	S notları
+Weekly.Short.Helps	Yardım eli
+Weekly.Short.FlawlessHelps	Kusursuz yardımcı
+Weekly.Short.CityEvents	Şehir etkinlikleri
+Weekly.Short.Duels	Bilek güreşi
+Weekly.Short.DuelWins	Bilek güreşi galibiyetleri
+Weekly.Short.MogOffs	Boss Mog-off'ları
+Weekly.Short.Spots	Spotçu
+Ascension.PanelTitle	✦ YÜKSELİŞ {level} ✦
+Ascension.Announce	✨ {name} YÜKSELİŞ {level}'e ulaştı!
+Ascension.Rule.1	Artık ısınmada sütunlar düşüyor!
+Ascension.Rule.2	Üç yerine beş şimşek!
+Ascension.Rule.3	Güç halkaları 2. rauntta geliyor!
+Ascension.Rule.4	Bazen nefes almadan iki saldırıyı peş peşe yapıyor!
+Ascension.Rule.5	Mozaik karolar 3. rauntta patlıyor!
+Ascension.Rule.6	Fırtınada sadece 2 güvenli çember kaldı!
+Ascension.Rule.7	Shake arabası ısınmaya dalıyor!
+Ascension.Rule.8	Kutsal çember çok daha seyrek çıkıyor!
+Ascension.Rule.9	Daha hızlı mızraklar ve daha fazla kombo!
+Ascension.Rule.10	Final suplex'i daha hızlı!
+Ascension.Harder	Pump Tanrısı'nın +%{hp} canı var ve %{damage} daha sert vuruyor.
+Ascension.Open	✦ YÜKSELİŞ {level} açık! Yeni kural: {rule}
+Ascension.NoLoss	Kaybedersen tüm Mog'un sende kalır.
+Ascension.Loss	Kaybedersen {mog} Mog kaybedersin.
+Ascension.Locked	✦ Sıradaki: {required} Mog'da YÜKSELİŞ {level} (sende {mog} var).
+Ascension.Max	✦ Son YÜKSELİŞ'e ulaştın. Tanrıların ötesindesin!
+Ascension.Fight	Yüksel!
+Ascension.FightIntro	YÜKSELİŞ {level}! {rule}
+Ascension.Watching	{name} YÜKSELİŞ {level}'i deniyor!
+Ascension.VictoryWatch	{name} YÜKSELİŞ {level}'e ulaştı!
+Ascension.Victory	YÜKSELİŞ {level}!
+Ascension.VictoryTitle	Yeni unvan: {title}
+Ascension.RewardAura	Yükseliş auran güçleniyor!
+Ascension.RewardBody	Vücudun büyüyor: +%{percent} boyut!
+Ascension.RewardNext	Sıradaki: {mog} Mog'da YÜKSELİŞ {level}.
+Ascension.RewardMax	Son YÜKSELİŞ'e ulaşıldı. Efsanevi!
+Club.Title	SPOR KULÜBÜ
+Club.Subtitle	Kankalarınla takım ol ve her sunucuda birlikte pump yapın!
+Club.SubtitleIn	Her üyenin her tekrarı kulüp sandığını doldurur!
+Club.CreateHeader	Kulübünü kur
+Club.NamePlaceholder	Kulüp adı
+Club.IconLabel	Arma
+Club.ColorLabel	Renk
+Club.CreateButton	Kur ({cost} Cash)
+Club.CreateLocked	Kulüp kurmak için {stage} aşamasına ulaş. Yine de bir kulübe katılabilirsin!
+Club.JoinHeader	Bir kulübe katıl
+Club.JoinButton	Katıl
+Club.JoinHint	Bir üyeden kulüp kodunu iste.
+Club.Members	{count}/{max} üye
+Club.Code	Kod: {code}
+Club.CodeHint	Bir arkadaşın herhangi bir sunucudan katılabilsin diye bu kodu ona ver.
+Club.WeekHeader	Bu haftanın kulüp sandığı
+Club.WeekMog	Bu hafta {mog} Mog
+Club.Tier	{tier}. seviye sandık
+Club.TierNeed	Kulüp {mog} Mog'a ulaşır
+Club.Claim	{cash} Cash al
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	Alındı ✓
+Club.ResetsIn	Yeni sandık {time} sonra
+Club.MembersHeader	Üyeler
+Club.Leader	👑 Lider
+Club.Online	● Burada
+Club.Offline	Uzakta
+Club.InviteHeader	Bu sunucudaki oyuncuları davet et
+Club.InviteNone	Buradaki her oyuncu zaten bir kulüpte.
+Club.FullHint	Kulübün dolu!
+Club.InviteSentShort	Gönderildi!
+Club.RankHeader	Haftanın en iyi kulüpleri
+Club.RankEmpty	Bu hafta henüz hiçbir kulüp pump yapmadı. İlk siz olun!
+Club.RankMog	{mog} Mog
+Club.Bonus	Sunucundaki kulüp üyeleri takım bonusu için arkadaş sayılır.
+Club.Leave	Kulüpten ayrıl
+Club.LeaveConfirm	Ayrılmak için tekrar dokun
+Club.InviteTitle	{from} seni davet ediyor!
+Club.InviteBody	{name} kulübüne katılınsın mı ({members}/{max} üye)?
+Club.Accept	Katıl!
+Club.Error	Kulüp servisi meşgul. Birazdan tekrar dene!
+Club.AlreadyIn	Zaten bir kulüptesin.
+Club.StageLocked	Kulüp kurmak için daha yüksek bir aşama gerek.
+Club.NotEnoughCash	Kulüp kurmak için {cost} Cash gerek!
+Club.NameLength	Kulüp adı {min} ile {max} karakter arasında olmalı.
+Club.Wait	Yavaş ol, kanka! Birkaç saniye bekle.
+Club.NameRejected	Bu isme izin verilmiyor. Başka bir tane seç!
+Club.Created	{name} kulübü kuruldu! Kod: {code}
+Club.CodeUnknown	Bu koda sahip kulüp yok.
+Club.Full	Bu kulüp dolu ({max} üye).
+Club.Joined	{name} kulübüne hoş geldin!
+Club.MemberJoined	{name} kulübe katıldı!
+Club.Left	{name} kulübünden ayrıldın.
+Club.MemberLeft	{name} kulüpten ayrıldı.
+Club.NewOwner	Artık kulüp liderisin!
+Club.Removed	Artık kulübünde değilsin.
+Club.InviteSent	{name}'e davet gönderildi!
+Club.InviteDeclined	{name} daveti reddetti.
+Objective.Short.Ascend	Yüksel: Pump Tanrısı'yla savaş
+Objective.Ascend	YÜKSELİŞ {level} için yeterli Mog'un var! Kolezyum'da Pump Tanrısı'yla rövanş yap.
+Objective.Short.AscendTrain	{mog} Mog'a ulaş: Yükseliş {level}
+Objective.AscendTrain	YÜKSELİŞ {level}'i açmak için {mog} Mog'a kadar antrenman yap, sonra Pump Tanrısı'nı tekrar yen.
+Objective.Short.AscendMax	Tanrıların ötesinde ✦10
+Objective.AscendMax	Son YÜKSELİŞ'e ulaştın! Şan için Pump Tanrısı'yla rövanş yap ya da bir arkadaşının tırmanmasına yardım et.
+Nick.Title.Ascension1	Yükselmiş
+Nick.Title.Ascension2	Bulut kaldırıcı
+Nick.Title.Ascension3	Gök pumpçısı
+Nick.Title.Ascension4	Fırtına flex'çisi
+Nick.Title.Ascension5	Yıldız bench
+Nick.Title.Ascension6	Kuyruklu yıldız biceps
+Nick.Title.Ascension7	Bulutsu kanka
+Nick.Title.Ascension8	Galaktik kazanımcı
+Nick.Title.Ascension9	Kozmik Mogger
+Nick.Title.Ascension10	Tanrıların ötesinde
+Creator.TitleNeeds.Ascension1	🔒 {title} (YÜKSELİŞ 1'e ulaş)
+Creator.TitleNeeds.Ascension2	🔒 {title} (YÜKSELİŞ 2'ye ulaş)
+Creator.TitleNeeds.Ascension3	🔒 {title} (YÜKSELİŞ 3'e ulaş)
+Creator.TitleNeeds.Ascension4	🔒 {title} (YÜKSELİŞ 4'e ulaş)
+Creator.TitleNeeds.Ascension5	🔒 {title} (YÜKSELİŞ 5'e ulaş)
+Creator.TitleNeeds.Ascension6	🔒 {title} (YÜKSELİŞ 6'ya ulaş)
+Creator.TitleNeeds.Ascension7	🔒 {title} (YÜKSELİŞ 7'ye ulaş)
+Creator.TitleNeeds.Ascension8	🔒 {title} (YÜKSELİŞ 8'e ulaş)
+Creator.TitleNeeds.Ascension9	🔒 {title} (YÜKSELİŞ 9'a ulaş)
+Creator.TitleNeeds.Ascension10	🔒 {title} (YÜKSELİŞ 10'a ulaş)
+Loading.Subtitle	bir GOD MOGGER ol 💪🗿
+Loading.Progress	Pump yapılıyor... %{percent}
+Loading.Ready	HADİ KAS YAPALIM!
+Loading.Reps	{count} TEKRAR
+Loading.Tip.1	İpucu: her egzersizin kendi mini oyunu var. Favorini bul!
+Loading.Tip.2	İpucu: MÜKEMMEL tekrarlar iyi tekrarlardan çok daha fazla Mog verir.
+Loading.Tip.3	İpucu: drip'in için Cash kazanmak üzere kasaba sakinlerine yardım et.
+Loading.Tip.4	İpucu: bir boss'u moglamadan önce yeterli Mog'a ihtiyacın var.
+Loading.Tip.5	İpucu: kazanım bonusuyla dönmek için evde dinlen.
+Loading.Tip.6	Bilgi: Kevin bacak gününü hiç atlamadı. Ama hiç yapmadı da.
+Loading.Tip.7	Bilgi: parktaki heykel %100 proteindir.
+Loading.Tip.8	İpucu: herkesi bilek güreşine davet et, şanslar hep eşit.
+Loading.Tip.9	İpucu: haftalık kulüp sandığını birlikte açmak için bir spor kulübüne katıl.
+Loading.Tip.10	Bilgi: Swole Santa kendi kızağıyla bench press yapar.
