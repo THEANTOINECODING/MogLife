@@ -1,0 +1,1127 @@
+# Traductions (zh-hant) des textes du jeu (clé de Texts.luau, tabulation, texte). Claude, 14/12/2026.
+# Générer la table Roblox : py -3 tools/build_localization.py
+Hud.NextBoss	下一個Boss：{boss}
+Hud.BossReady	準備好挑戰{boss}了！
+Hud.MaxStage	你是GOD MOGGER
+Hud.ComingSoon	下一個Boss：{boss}（即將登場！）
+Station.Train	訓練
+Station.Steal	搶位置（{price} R$）
+Station.Stolen	{name}付費搶走了你的位置！你的Mog全部保留。
+Station.Protected	這位兄弟還受保護{seconds}秒！
+Exercise.Curl	西瓜彎舉
+Exercise.PushUp	伏地挺身
+Exercise.BenchPress	臥推
+Exercise.PullUp	引體向上
+Exercise.JumpRope	跳繩
+Minigame.Perfect	完美！
+Minigame.Good	不錯
+Minigame.Miss	失誤
+Minigame.Streak	連續{streak}次
+Minigame.OnFire	火力全開！
+Minigame.Hint.Alternate	跟著節奏點擊發光的手那一側！
+Minigame.Hint.Beats	音符碰到線時點擊那一側！
+Minigame.Hint.Catch	滑動拇指接住雜貨！
+Minigame.Hint.Combo	按順序滑動箭頭，快！
+Minigame.Hint.Gauge	指針在綠區時點擊。金色 = 全力！
+Minigame.Hint.Hammer	鎚子正好在釘子上方時點擊！
+Minigame.Hint.HoldRelease	按住推動，在綠區放開！
+Minigame.Hint.Lanes	左右滑動進入空車道！
+Minigame.Hint.Pressure	踏板在上方時點擊踩下去！
+Minigame.Hint.Reaction	朝凱文指的方向滑動，越快越好！
+Minigame.Hint.Ring	圓環碰到圓圈時點擊！
+Minigame.Hint.Rope	繩子到腳下時點擊跳起！
+Minigame.Hint.Sequence	看遊客的路線，然後描出來！
+Minigame.Hint.Spotlight	把防曬乳滑向太陽！
+Minigame.Hint.Stack	點擊讓椅子正好落在椅子堆上！
+Minigame.Hint.Steer	左右滑動保持在路上！
+Minigame.Hint.Swipe	甜瓜落到手裡時向上滑！
+Minigame.Hint.Tilt	蹲到綠線，然後放開站起來！
+Minigame.Hint.Twist	點擊蓋子放氣，然後滑動轉開！
+Minigame.Hint.Snowball	往後拉，然後放開打中精靈！
+Minigame.Hint.Antlers	轉動手指，把你的角和牠的角扣在一起！
+Minigame.Hint.Wobble	拳頭打來時朝它滑動！
+Minigame.Hint.Trace	從綠點開始，在時間結束前描出姿勢！
+Minigame.Twist.Swipe.Slow	烏龜投擲：飛得更高，等一下！
+Minigame.Twist.Ring.Double	雙環：點兩下！
+Minigame.Twist.Ring.Red	紅環：別點！
+Minigame.Twist.HoldRelease.Drift	現在綠區會移動了！
+Minigame.Twist.Tilt.Pause	停頓深蹲：保持在綠區直到圓圈填滿！
+Minigame.Twist.Alternate.Both	雙手：同時點擊兩側！
+Minigame.Twist.Alternate.Swing	節奏變了，專心！
+Minigame.Twist.Rope.Fast	紅繩：很快！
+Minigame.Twist.Rope.Fake	小心，繩子最後會變慢！
+Minigame.Twist.Hold	按住
+Minigame.Twist.Twist.TapFirst	先點擊蓋子放氣！
+Minigame.Twist.Twist.Tight	頑固的蓋子：多點幾下！
+Minigame.Twist.Tok	咚！
+Minigame.Twist.Pssht	噗嘶！
+Minigame.Twist.TapCue	點擊！
+Minigame.Twist.TwistCue	滑動！
+Minigame.Twist.Pressure.Leak	漏氣的輪胎：失誤會漏氣！
+Minigame.Twist.Pressure.Big	貨運腳踏車：大輪胎，要多踩幾下！
+Minigame.Twist.Pressure.Puff	咻！
+Minigame.Twist.Hammer.Bent	彎釘子：敲兩下！
+Minigame.Twist.Hammer.Thumb	別敲到小孩的拇指！
+Minigame.Twist.Lanes.Double	連續兩波！
+Minigame.Twist.Catch.Hazard	別接鞋子或石頭！
+Minigame.Twist.Catch.Bounce	彈跳的水果，盯住它！
+Minigame.Twist.Reaction.Four	現在他也會指上和下了！
+Minigame.Twist.Reaction.Feint	灰色箭頭：是假動作，等一下！
+Minigame.Twist.Spotlight.Cloud	雲擋住太陽了，避開它們！
+Minigame.Twist.Snowball.Gift	別打中拿著禮物的精靈！
+Minigame.Twist.Snowball.Wind	有風！逆風瞄準！
+Minigame.Twist.Antlers.Push	牠在反推！跟著牠的角走！
+Minigame.Twist.Antlers.Double	雙重扣角：連續兩個角度！
+Minigame.Twist.Beats.Long	長音符：按到結束！
+Minigame.Twist.Wobble.Up	拳頭也會從上面打來！
+Minigame.Twist.Wobble.Double	雙拳！
+Minigame.Twist.Trace.Hard	更難的姿勢：閃電、雙二頭肌、星星！
+Minigame.Twist.Trace.Mirror	鏡像和傾斜的姿勢，專心！
+Minigame.Twist.Combo.Long	現在有五個箭頭！
+Minigame.ComboBroken	連擊中斷！
+Boost.Prompt	購買加成
+Boost.Checkout	收銀台
+Boost.Title	增肌燃料
+Boost.Subtitle	零食會放進你的包包。隨時吃一個：一段時間內獲得更多Mog。
+Boost.Effect	{minutes}分鐘內 x{multiplier} Mog
+Boost.Buy	購買：{price}
+Boost.Locked	在第{stage}階段解鎖。
+Boost.Bought	{boost}：加成生效{minutes}分鐘！
+Boost.BagFull	包包已滿
+Boost.Stored	{boost}已放入包包（{count}）！點擊零食來吃。
+Boost.StockFull	你的包包放不下更多{boost}了。先吃一個！
+Boost.BagTitle	零食包
+Boost.BagHint	一次只能用一個加成。選擇你的燃料！
+Boost.BagEmpty	你的包包是空的。去Shake Shack買零食吧。
+Boost.OneAtATime	{boost}還在生效。一次只能用一個加成！
+Boost.EatBusy	先做完手上的事，再吃零食！
+Boost.Eat	吃
+Boost.Snacks	🍱 零食 x{count}
+Data.LoadFailed	無法載入你的進度。請重新加入！
+Data.SessionEnded	你的進度在另一個伺服器上被開啟了。請重新加入！
+Boost.ProteinShake	蛋白奶昔
+Boost.TurboJuice	渦輪羽衣甘藍汁
+Boost.GiantSteak	誇張的巨型牛排
+Boost.GoldenEggs	金蛋早餐
+Mentor.Tip.Shop.Boosts	加成不會替你訓練。但能讓每一次都更有價值。
+Minigame.ComboStep	第{step}步，共{total}步
+Minigame.Control.Choose.Touch	點擊相符的格子
+Minigame.Control.Choose.Keyboard	用左 / 上 / 右選擇
+Minigame.Control.Choose.Gamepad	用方向鍵選擇
+Minigame.Control.Flick.Touch	繩子觸地時短按或點兩下
+Minigame.Control.Flick.Keyboard	左 = 短  •  右 = 雙
+Minigame.Control.Flick.Gamepad	方向鍵左 = 短  •  右 = 雙
+Minigame.Control.Aim.Touch	拖曳瞄準，然後放開
+Minigame.Control.Aim.Keyboard	用WASD操控，空白鍵發射
+Minigame.Control.Aim.Gamepad	用左搖桿瞄準，A發射
+Minigame.Control.Hold.Touch	按住，在金色標記處放開
+Minigame.Control.Hold.Keyboard	按住空白鍵，在金色標記處放開
+Minigame.Control.Hold.Gamepad	按住A，在金色標記處放開
+Minigame.Control.FindPull.Touch	按住標記處來拉
+Minigame.Control.FindPull.Keyboard	按住相符的方向來拉
+Minigame.Control.FindPull.Gamepad	在方向鍵上按住相符的方向
+Minigame.Control.FindHold.Touch	按住漏氣處，在金色處放開
+Minigame.Control.FindHold.Keyboard	按住相符的方向，在金色處放開
+Minigame.Control.FindHold.Gamepad	按住相符的方向鍵，在金色處放開
+Minigame.Control.Grip.Touch	按住相符的格子，在金色處放開
+Minigame.Control.Grip.Keyboard	按住左 / 上 / 右，在金色處放開
+Series.Complete	一組完成！+{mog} Mog
+Series.Accuracy	準確率 {score}%
+Objective.Short.Boss	挑戰{boss}！
+Objective.Short.TryExercise	試試{exercise}
+Objective.Short.Train	{exercise}練到{mog} Mog
+Objective.Short.Top	與健身之神再戰
+Cutscene.Skip	跳過
+Cutscene.Intro1	歡迎來到MUSCLE CITY
+Cutscene.Intro2	一座人人都壯得誇張的城市……
+Cutscene.Intro3	……除了你。
+Cutscene.Intro4	是時候離開媽媽的車庫，成為GOD MOGGER了。
+Cutscene.BossTitle	野生Boss出現了
+Cutscene.BossStage	第{stage}階段的守門人
+Objective.Boss	你準備好了！挑戰{boss}吧。
+Objective.TryExercise	新訓練已解鎖：試試{exercise}！
+Objective.Train	訓練到{mog} Mog去挑戰{boss}（{exercise}收益最高）。
+Objective.Top	你是GOD MOGGER！為了榮耀，在競技場與健身之神再戰吧。
+Series.Record	紀錄：{record}%
+Series.NewRecord	新紀錄！
+Mastery.Rank.None	無段位
+Mastery.Rank.Silver	白銀
+Mastery.Rank.Gold	黃金
+Mastery.Rank.Platinum	白金
+Mastery.Rank.Emerald	翡翠
+Mastery.Rank.Ruby	紅寶石
+Mastery.Rank.Diamond	鑽石
+Mastery.Rank.Obsidian	黑曜石
+Mastery.Rank.Cosmic	宇宙
+Mastery.Rank.Legend	傳奇
+Mastery.Window.Title	精通
+Mastery.Window.Subtitle	在器材上表現出色來精通它。每升一級，在該器材上獲得更多Mog！
+Mastery.Window.Footer	總精通：{levels} / {max}級
+Mastery.Window.Tip	完美動作和S評級給的精通經驗最多。
+Mastery.LevelRank	等級{level} · {rank}
+Mastery.Bonus	+{bonus}% Mog
+Mastery.NoBonus	尚無加成
+Mastery.XpMax	最高等級
+Mastery.Next	下一級：{rank}（+{bonus}% Mog）
+Mastery.Maxed	已完全精通。佩服。
+Mastery.Locked	擊敗{boss}以解鎖這台器材
+Mastery.EndBar	{exercise}精通：{rank}
+Mastery.UpTitle	{rank}精通！
+Mastery.UpSubtitle	{exercise}：在這台器材上+{bonus}% Mog
+Series.NoGrade	本組無評級
+Series.Continue	繼續
+Series.Done	完成
+Series.TooFar	你離開了訓練點。
+Series.Locked	擊敗{boss}後解鎖。
+Boss.Challenge	挑戰
+Boss.Required	需要：{required} Mog（你有{mog}）
+Boss.Drip	你的Drip：分數+{percent}%
+Boss.Ready	你準備好了。如果輸掉Mog-off，你會失去{mog} Mog和{cash} Cash。
+Boss.NotReady	他看起來比你強太多了。如果輸了，你會失去{mog} Mog和{cash} Cash。
+Boss.NotReadyFuture	先擊敗{boss}！如果現在開打，你會失去{mog} Mog和{cash} Cash。
+Boss.Rematch	娛樂再戰。沒有獎勵，也沒有風險。
+Boss.ReadyArena	戰鬥在競技場進行。如果輸了，你會失去{mog} Mog。
+Boss.RematchArena	為了榮耀在競技場再戰。如果輸了，你會失去{mog} Mog。
+Boss.ArenaBusy	已經有人在和健身之神戰鬥了。去觀戰加油吧！
+Boss.Fight	開戰！
+Boss.FightAnyway	照樣開戰
+Boss.Later	稍後
+Boss.RoundTitle	第{round} / {rounds}回合：Mog贏{boss}！
+Boss.RoundWon	第{round}回合：{score}比{opponent}。這回合你贏了！
+Boss.RoundLost	第{round}回合：{score}比{opponent}。這回合他贏了！
+Boss.Scoreboard	你 {score}  比  {opponent} {boss}
+Boss.Mogged	被一個眼神MOG了！你失去了{mog} Mog和{cash} Cash。
+Boss.Victory	勝利！{boss}被Mog上了軌道！
+Boss.NewStage	你現在是{stage}了！
+Boss.RewardItem	新風格物品：{item}
+Boss.RematchWon	你又Mog了{boss}一次。傳奇。
+Boss.Defeat	這次{boss}贏了。你失去了{mog} Mog和{cash} Cash。去訓練再回來！
+Boss.DefeatRematch	這次{boss}贏了。去訓練再回來！
+Boss.Aborted	你離開了戰鬥。
+Boss.Ok	衝！
+BossLine.Kevin	我週一開始。哪個週一？某個週一。
+BossLine.Brayan	我不曬太陽。我會發光。
+BossLine.CoachTurbo	你太棒了，渦輪！……喔，你也在啊。
+BossLine.NoLegs	腿只是傳說。平衡是一種生活方式。
+BossLine.BlockKing	在扇子面前跪下。扇子就是王冠。
+BossLine.PumpGod	來我的競技場吧，小二頭肌。觀眾想看表演。
+BossLine.ElfChief	我一天包一千份禮物。用二頭肌。
+BossLine.Reindeer	我的鼻子會發光。我的角能舉重。你的雪橇歸我了。
+BossLine.Santa	吼吼吼——等等。你以為你在大力士名單上？
+Boss.You	你
+Boss.Go	MOG！
+Boss.RoundBanner	第{round}回合
+Boss.RoundFaster	更快。更準。更狠。
+Boss.FinalRound	最終回合
+Boss.RoundWonShort	回合勝利！
+Boss.RoundLostShort	回合失敗
+Boss.MoggedStamp	被MOG了！
+Menu.Home	家
+Menu.Store	商店
+Menu.Rewards	獎勵
+Menu.Houses	房屋
+Menu.Mastery	精通
+Menu.Invite	邀請
+Menu.News	新聞
+Menu.More	更多
+Menu.Less	收起
+MogRush.Subtitle	🌍 全球 · 所有伺服器 · 訓練獲得的MOG
+MogRush.ResetsIn	⏱️ {time}後重置
+MogRush.Empty	還沒人訓練。來當第一個吧！💪
+MogRush.LastChampions	上一輪衝刺的冠軍
+MogRush.Hint	每30分鐘所有人從0重新開始
+MogRush.NewRoundFlash	新一輪衝刺！
+MogRush.NewRound	⏱️ 新一輪Mog Rush開始了！所有人從0開始。
+MogRush.Champion	🏆 {name}以{mog} Mog贏得了上一輪Mog Rush！
+MogRush.ToastFirst	🏆 你是全球Mog Rush第1名！
+MogRush.ToastTop	🌍 你是全球Mog Rush第{rank}名！
+MogWorld.Title	全球排行
+MogWorld.Subtitle	🌍 所有伺服器 · 總MOG · 歷史累計
+MogWorld.Tagline	👑 Roblox最強的Mogger們
+MogWorld.Empty	還沒有傳奇。來當第一個吧！💪
+MogWorld.StatusFirst	你是全球第1的Mogger！🗿
+MogWorld.StatusRanked	你是全球第{rank}名。繼續往上爬！
+MogWorld.StatusOutside	還沒進入全球前{count}名。繼續訓練！
+MogWorld.Never	👑 永不重置 👑
+MogWorld.Hint	所有伺服器上每位玩家的總Mog
+News.Title	新聞和獎勵
+News.Heading	更新內容
+News.Line.Codes	🎟️ 兌換碼來了！輸入MOGLAUNCH領取免費Cash。
+News.Line.Badges	🏅 每個階段和每個被你Mog的Boss都有徽章！
+News.Line.Friends	👥 和好友一起訓練：伺服器裡每有一個好友+10% Mog（最多+30%）。
+News.Line.GoldenHour	🔥 每週六18:00 UTC黃金健身時刻：所有人x1.5 Mog！
+News.Line.Away	🥤 你不在時搖搖杯也會賺Cash（最多8小時）。
+Starter.Heading	新手禮包（僅限一次）
+Starter.Ribbon	僅限一次
+Starter.Content	{cash} Cash、{minutes}分鐘x2 Mog，以及專屬稱號Day One。
+Starter.Offer	新手禮包，僅限一次：{cash} Cash、{minutes}分鐘x2 Mog，以及稱號Day One！
+Group.Heading	加入MOG LIFE群組
+Group.Content	加入我們的Roblox群組，然後領取{amount} Cash和專屬稱號Gym Family。
+Group.Join	加入群組
+Group.Claim	領取
+Codes.Placeholder	輸入兌換碼
+Codes.Redeem	兌換
+Rewards.CodeInvalid	此兌換碼不存在或已過期。
+Rewards.CodeUsed	你已經用過這個兌換碼了。
+Rewards.CodeCash	兌換成功：+{amount} Cash！
+Rewards.CodeBoost	兌換成功：{minutes}分鐘x{multiplier} Mog！
+Rewards.TryLater	Roblox沒有回應。請稍後再試。
+Rewards.GroupJoinFirst	先加入群組，再領取獎勵。
+Rewards.GroupThanks	歡迎加入Gym Family！+{amount} Cash
+Group.Welcome	歡迎加入Gym Family！你獲得了{outfit}套裝和{amount} Cash！
+Group.OutfitGift	Gym Family的禮物：{outfit}套裝歸你了！
+Group.StatueTitle	加入GYM FAMILY
+Group.StatueReward	免費套裝：{outfit}
+Group.StatueHow	加入MOG LIFE群組，然後在這裡領取！
+Group.StatueClaimed	感謝你成為Gym Family的一員！💪
+Group.StatueAction	領取免費套裝
+Rewards.ReferralThanks	{name}因為你完成了第一組：+{amount} Cash！
+Rewards.FriendBadge	👥 好友：+{percent}% Mog
+Rewards.GoldenSoon	🔥 黃金健身時刻還有{time}
+Rewards.GoldenActive	🔥 黃金健身時刻：x{multiplier} Mog（{time}）
+Rewards.GoldenStarted	🔥 黃金健身時刻開始了：所有人x{multiplier} Mog！
+Away.Text	你不在時搖搖杯一直在工作（{hours}小時）：+{amount} Cash！
+Away.TextCapped	你不在時搖搖杯一直在工作（最多8小時）：+{amount} Cash！
+Away.Ok	太棒了！
+Nick.Title.Recruiter	招募者
+Creator.TitleNeeds.DayOne	🔒 {title}（新手禮包）
+Creator.TitleNeeds.GymFamily	🔒 {title}（加入群組）
+Creator.TitleNeeds.Recruiter	🔒 {title}（邀請好友）
+House.Visiting	{name}的家  ❤ {likes}
+House.Like	❤ 按讚
+House.Liked	❤ 已按讚！
+House.LookAround	先看看……
+House.VisitFirst	按讚前先四處看看吧！
+House.LikedYours	{name}給你的家按了讚！+{cash} Cash
+House.YouLiked	你給{name}的家按了讚！
+House.Title	熱門房屋
+House.TabServer	本伺服器
+House.TabGlobal	全球排行
+House.Hint	參觀房屋並給最棒的按讚。按讚會給屋主Cash！
+House.RowServer	❤ {likes}  ·  舒適度 {comfort}
+House.Visit	參觀
+House.VisitLiked	參觀 ❤
+House.EmptyServer	這裡還沒有其他人有房子。
+House.EmptyGlobal	全球排行榜載入中……稍後再來看看！
+Movement.Run	衝刺
+Settings.Title	設定
+Settings.On	開
+Settings.Off	關
+Settings.Music	音樂
+Settings.Music.Hint	背景音樂
+Settings.Sounds	音效
+Settings.Sounds.Hint	動作、獎勵、提示音
+Settings.ScreenFx	畫面特效
+Settings.ScreenFx.Hint	震動、閃光和Boss大招
+Settings.OutfitFx	套裝特效
+Settings.OutfitFx.Hint	套裝粒子，以及所有人的拖尾和光環
+Settings.Vibration.Hint	每做一次動作手機或手把都會震動
+Settings.CloseUp	近景鏡頭
+Settings.CloseUp.Hint	訓練時拉近角色
+Settings.Names	玩家名稱
+Settings.Names.Hint	其他玩家頭上的名稱
+Settings.Players	顯示其他玩家
+Settings.Players.Hint	隱藏他們讓畫面更清爽
+Event.GoldenDumbbells.Title	金啞鈴！
+Event.GoldenDumbbells.Desc	金啞鈴在全城旋轉。跟著光柱走！其中一個是MEGA。
+Event.GoldenDumbbells.Got	金啞鈴！+{cash} Cash
+Event.GoldenDumbbells.GotMega	MEGA金啞鈴！+{cash} Cash
+Event.GoldenDumbbells.MegaTaken	{name}搶到了MEGA金啞鈴！
+Event.GoldenDumbbells.Left	剩餘啞鈴：{count}
+Event.FreeShakes.Title	奶昔雨！
+Event.FreeShakes.Desc	蛋白奶昔正空降到廣場。搶一杯，免費！
+Event.FreeShakes.Got	免費{boost}！你的肌肉更飽滿了。
+Event.FreeShakes.Already	每位兄弟一杯。給別人留點！
+Event.FreeShakes.Stronger	你已經有更強的加成在生效了！
+Event.FreeShakes.Left	剩餘奶昔：{count}
+Event.KevinInvasion.Title	凱文入侵！
+Event.KevinInvasion.Desc	凱文們佔領了廣場！在凱文擺姿勢時按MOG把他吹飛。
+Event.KevinInvasion.Left	已Mog的凱文：{count}/{goal}
+Event.KevinInvasion.KingLeft	👑 凱文國王：還要{count}次Mog
+Event.KevinInvasion.Now	就是現在！
+Event.KevinInvasion.Early	太早了！
+Event.KevinInvasion.Far	靠近一個凱文！
+Event.KevinInvasion.Hint	等他擺姿勢……
+Event.KevinInvasion.King	👑 凱文國王來了！一起Mog他！
+Event.KevinInvasion.KingHit	凱文國王：還剩{count}！
+Event.KevinInvasion.KingDown	{name}Mog了凱文國王！
+Event.KevinInvasion.Victory	凱文國王被擊敗了！+{cash} Cash
+Event.KevinInvasion.Best	你Mog的凱文最多（{count}）！真正的Kevin Buster。
+Event.KevinInvasion.Escaped	凱文國王跑了……下次吧，兄弟們！
+Creator.TitleNeeds.KevinBuster	🔒 {title}（在凱文入侵中Mog最多的凱文）
+Event.RunawayPiano.Title	鋼琴逃跑了！
+Event.RunawayPiano.Desc	一架鋼琴長出腳跑掉了！擒抱它{count}次來攔住它。
+Event.RunawayPiano.Prompt	擒抱！
+Event.RunawayPiano.Tackled	{name}擒抱了鋼琴！還剩{count}！
+Event.RunawayPiano.Left	剩餘擒抱：{count}
+Event.RunawayPiano.Got	你攔住了逃跑的鋼琴！+{cash} Cash
+Event.RunawayPiano.Helped	團隊合作！你幫忙攔住了鋼琴。+{cash} Cash
+Event.RunawayPiano.Stopped	{name}攔住了逃跑的鋼琴！
+Event.RunawayPiano.Tired	鋼琴喘不過氣了。現在擒抱！
+Event.Ended	活動結束！
+Event.TimeLeft	還剩{seconds}秒
+Spot.Prompt	保護
+Spot.Lifter	{name}正在保護你！+{bonus}% Mog
+Spot.Spotter	你正在保護{name}。幫他打氣！
+Spot.Ended	保護結束：幫助{name}獲得+{mog} Mog
+Emote.Pose1	雙二頭肌
+Emote.Pose5	勝利
+BossSpecial.Kevin	午睡時間！
+BossSpecial.Kevin.Hint	凱文的懶惰會傳染……保持清醒！
+BossSpecial.Brayan	古銅光芒！
+BossSpecial.Brayan.Hint	別直視那身古銅膚色！
+BossSpecial.CoachTurbo	哨子特訓！
+BossSpecial.CoachTurbo.Hint	教練一直吹個不停。
+BossSpecial.NoLegs	搖搖晃晃！
+BossSpecial.NoLegs.Hint	沒有腿，沒有平衡，沒有憐憫！
+BossSpecial.BlockKing	皇家之風！
+BossSpecial.BlockKing.Hint	皇家之扇吹飛一切！
+BossSpecial.PumpGod	MEGA充血！
+BossSpecial.PumpGod.Hint	連螢幕都在充血！
+BossSpecial.Whistle	嗶——！
+BossTaunt.Kevin.Ahead	看到了吧？訓練被高估了。午睡時間。
+BossTaunt.Kevin.Behind	等等等等，我還沒準備好。再來！
+BossTaunt.Brayan.Ahead	你被我的光芒閃瞎了。常有的事。
+BossTaunt.Brayan.Behind	喂！你擋住我的陽光了！
+BossTaunt.CoachTurbo.Ahead	這才叫渦輪勝利！我的。
+BossTaunt.CoachTurbo.Behind	再來一次！等等，不，不是給你的！
+BossTaunt.NoLegs.Ahead	待在上面。就像我的上半身。
+BossTaunt.NoLegs.Behind	我在……失去平衡。字面意思。
+BossTaunt.BlockKing.Ahead	扇子認可了。勉強。
+BossTaunt.BlockKing.Behind	扇子！再用力搧！更快！
+BossSpecial.ElfChief	暴風雪！
+BossSpecial.ElfChief.Hint	精靈們什麼都往這丟！
+BossTaunt.ElfChief.Ahead	太慢了！工坊從不睡覺！
+BossTaunt.ElfChief.Behind	雪跑進耳朵了！犯規！
+BossSpecial.Reindeer	紅鼻子光束！
+BossSpecial.Reindeer.Hint	牠的鼻子照亮了整片天空！
+BossTaunt.Reindeer.Ahead	我拉著雪橇環遊世界。你很輕。
+BossTaunt.Reindeer.Behind	我的角……要彎了！
+BossSpecial.Santa	吼吼撐住！
+BossSpecial.Santa.Hint	快樂巨人秀肌肉了！
+BossTaunt.Santa.Ahead	給你一塊煤，小二頭肌！
+BossTaunt.Santa.Behind	我的鬍子！你要用餅乾來賠！
+Npc.Mom	媽媽
+Npc.Courier	焦慮的外送員
+Npc.Kid	小鄰居
+Npc.Neighbor	鄰居
+Npc.MrsDoRe	多來太太
+Npc.Lifeguard	累壞的救生員
+Npc.Grocer	笨手笨腳的雜貨商
+Npc.Tourist	迷路的遊客
+Npc.VendorClothes	造型師可可
+Npc.VendorFurniture	裝潢師戴夫
+Npc.VendorGrocery	條碼巴里
+Npc.Mentor	神秘教練
+Mentor.Prompt	聽聽看
+Mentor.TutorialPrompt	教我怎麼做
+Tutorial.Progress	第{step}/{total}步
+Tutorial.Marker	這裡
+Tutorial.Train.Goal	在你的車庫做一組彎舉
+Tutorial.Train.Say	媽媽車庫裡的Normie……完美。拿起那些西瓜開始彎舉吧，年輕人。
+Tutorial.HelpMom.Goal	幫媽媽打開醃黃瓜罐
+Tutorial.HelpMom.Say	沒有目標的肌肉毫無意義。你媽媽有個罐子。去吧。
+Tutorial.TryLook.Goal	去理髮店試試新造型
+Tutorial.TryLook.Say	Cash是用來打扮的。在理髮店可以免費試任何造型。去看看吧。
+Tutorial.MogKevin.Goal	達到50 Mog，然後挑戰凱文
+Tutorial.MogKevin.Say	凱文說「明天開始」已經說了六年。訓練，然後Mog他。
+Tutorial.Done	你Mog了凱文。通往GOD MOGGER的道路已經打開。我會看著你的……在某個地方。
+Mentor.StageUp	你現在是{stage}了。你的肩膀現在有自己的天氣了。
+Mentor.UnlockExercise	新訓練已解鎖：{exercise}！
+Mentor.UnlockHelp	{npc}現在需要你的肌肉。幫忙賺Cash吧。
+Mentor.NextBoss	下一個挑戰：{boss}。帶著{mog} Mog回來。
+Mentor.Tip.Shop.Clothes	衣服不會讓你成為Mogger。但有幫助。點擊物品試穿。
+Mentor.Tip.Shop.Barber	好髮型零力量，無限自信。買之前先試試。
+Mentor.Tip.Shop.Furniture	冠軍需要配得上他的居家健身房。在這裡買，然後佈置你的家。
+Mentor.Tip.Shop.Mirror	鏡子從不說謊。它只會誇張。
+Mentor.Proverb1	曾有一位智者用西瓜做彎舉。然後把它吃了。平衡，年輕人。
+Mentor.Proverb2	肌肉在休息時生長。所以休息。然後舉。然後更努力地休息。
+Mentor.Proverb4	你跳過練腿日，練腿日也會跳過你。
+Mentor.Proverb5	每個God Mogger都曾是懷抱夢想和一罐醃黃瓜的Normie。
+Mentor.Proverb6	喝水。舉重。幫媽媽。
+Mentor.Proverb7	蛋白粉是暫時的。肌肉是永恆的。
+Mentor.Proverb8	想要Mog Boss，先要Mog自己。
+Mentor.Proverb9	當槓鈴感覺很重時，槓鈴是對的。聽槓鈴的。
+Mentor.Proverb10	汗水不過是肌肉喜極而泣。
+Help.BeachChairs	幫救生員疊椅子
+Help.Groceries	接住雜貨商的雜貨
+Help.Directions	幫遊客指路
+HelpLine.BeachChairs	終於有一座配得上我哨子的塔了。
+HelpLine.Groceries	一顆蛋都沒破！奇蹟！
+HelpLine.Directions	左、左、上……我還是跟著你的影子走吧。
+Help.Action	幫忙
+Help.OpenJar	打開媽媽的醃黃瓜罐
+Help.PumpTire	幫外送員的腳踏車打氣
+Help.Nails	幫樹屋釘釘子
+Help.PushCar	推鄰居的車
+Help.Piano	搬多來太太的鋼琴
+HelpLine.OpenJar	那個罐子已經嘲笑我三年了。
+HelpLine.PumpTire	我的包裹得救了！大部分。
+HelpLine.Nails	史上。最棒的。樹屋。
+HelpLine.PushCar	通常都發得動的。通常。
+HelpLine.Piano	小心，調過音了！
+Help.Thanks	{npc}：謝謝你，冠軍！+{cash} Cash
+Help.DressCodeBonus	{npc}很喜歡你的穿搭：服裝獎勵+{cash} Cash！
+Help.DripTip	給你的Drip打賞：+{cash} Cash！
+Compliment.T0.1	睡衣不錯，兄弟。大膽的選擇。
+Compliment.T0.2	你是摸黑穿的衣服嗎？
+Compliment.T0.3	先練肌肉，再講時尚，是吧？
+Compliment.T1.1	喔，有人去購物了！
+Compliment.T1.2	今天挺有精神喔！
+Compliment.T1.3	這身穿搭開始有效果了！
+Compliment.T2.1	哇，這Drip是認真的！
+Compliment.T2.2	這才叫造型！
+Compliment.T2.3	可以跟你合照嗎？
+Compliment.T3.1	那是……時尚傳奇嗎？！
+Compliment.T3.2	你的Drip閃瞎我了！
+Compliment.T3.3	我願意花錢只為了站在那身衣服旁邊！
+DressCode.Ask	{line} 服裝要求：{code} = +{percent}% Cash！
+DressCode.Met	{line} 我愛{code}！給你+{percent}% Cash！
+DressCode.FullSet	全套搭配
+DressCode.Hair	有型的髮型
+DressCode.Beard	鬍子
+DressCode.Face	臉部風格
+DressCode.Accessory	配件
+Help.Complete	搞定！+{cash} Cash
+Help.CompleteFlawless	完美無瑕！+{cash} Cash
+Help.CompleteNothing	全部失誤了……0 Cash
+Help.Cooldown	{npc}需要休息一下。{seconds}秒後再來。
+Shop.Mirror	鏡子
+Shop.Title	風格之鏡
+Shop.Category.Hair	髮型
+Shop.Category.Top	上衣
+Shop.Category.Sets	套裝
+Shop.Category.Beard	鬍子
+Shop.Category.Bottom	下身
+Shop.Category.Face	臉部
+Shop.Category.Trail	拖尾
+Shop.Category.Entrance	登場特效
+Luxury.Desc.Trail	{item}：發光拖尾跟著你到處走！
+Luxury.Desc.Aura	{item}：環繞你、人人可見的光環！
+Luxury.Desc.Entrance	{item}：決鬥或Boss戰開始時的華麗登場！
+Style.SweatStreak	汗水拖尾
+Style.ProteinRibbon	蛋白緞帶
+Style.GoldenGains	黃金肌肉
+Style.RainbowFlex	彩虹秀肌
+Style.SteamyPump	冒煙充血
+Style.MuscleSparks	肌肉火花
+Style.FlexFlames	秀肌火焰
+Style.CosmicMog	宇宙Mog
+Style.ConfettiCannon	彩帶砲
+Style.SmokeBomb	煙霧彈
+Style.ThunderStomp	雷霆跺地
+Style.GodRays	神聖光芒
+Shop.Confirm	確認花費{price}？
+Shop.PendingPrice	即將推出
+Shop.BuyRobux	購買：R$ {price}
+Shop.BuyRobuxNoPrice	用Robux購買
+Shop.PremiumTag	最強DRIP
+Shop.Equip	穿上
+Shop.Equipped	已穿上 ✔
+Shop.BossReward	擊敗{boss}
+Shop.HairColor	頭髮和鬍子顏色
+Shop.HairColorOriginal	自然
+Shop.TryingOn	試穿中：{item}
+Shop.YourLook	你的造型
+Shop.NotEnough	Cash不夠！去幫助城裡的人吧。
+Shop.Bought	新造型：{item}！
+Shop.Store.Clothes	服飾店
+Shop.Store.Barber	理髮店
+Shop.Title.Wardrobe	你的衣櫃
+Shop.WardrobeEmpty	這裡還什麼都沒有。去城裡的商店找找風格吧！
+Bus.Prompt	搭公車
+Bus.Title	去哪裡，冠軍？
+Bus.Stop.Plaza	城市廣場
+Bus.Stop.Shops	商店
+Bus.Stop.Gym	健身房
+Bus.Stop.Park	公園
+Bus.Stop.Arena	Boss競技場
+Bus.Stop.Colosseum	羅馬競技場
+Colosseum.PortalTo	登上羅馬競技場
+Colosseum.PortalBack	回到城裡
+Colosseum.PortalName	黃金傳送門
+PumpGod.Name	健身之神
+PumpGod.Roll	翻滾
+PumpGod.Intro	躲開紅區！跳過衝擊波！
+PumpGod.Defeat	健身之神太強了……去訓練再回來！
+PumpGod.Stopped	戰鬥已結束。
+PumpGod.Watching	{name}正在挑戰健身之神！
+PumpGod.PunchNow	出拳！
+PumpGod.ParryNow	格擋！
+PumpGod.GrabNow	抓住
+PumpGod.ThrowNow	投擲！
+PumpGod.HoldNow	按住！
+PumpGod.PowerPunch	MOG PUNCH!
+PumpGod.Tip.Winded	他喘不過氣了！衝過去按FLEX攻擊！
+PumpGod.Tip.Beat	按鈕發光時打出第三拳：MOG PUNCH！
+PumpGod.Tip.Javelin	閃電標槍！它飛到你面前時按FLEX打回去！
+PumpGod.Tip.Disc	一片金槓片掉下來了！按FLEX撿起，再按FLEX丟出去！
+PumpGod.Tip.Sacred	神聖之環！站進去並按住FLEX！
+PumpGod.Victory	勝利！健身之神飛上天了！
+PumpGod.VictoryWatch	{name}擊敗了健身之神！
+PumpGod.DefeatMog	健身之神太強了……你失去了{mog} Mog。去訓練再回來！
+PumpGod.Round1	第1回合：神之熱身
+PumpGod.Round2	第2回合：十二偉業
+PumpGod.Round3	第3回合：奧林帕斯之怒
+PumpGod.Finale	決戰：奧林匹克抱摔！
+PumpGod.RewardTitle	👑 你MOG了一位神！👑
+PumpGod.RewardName	新稱號：GOD MOGGER
+PumpGod.RewardLaurel	黃金桂冠！
+PumpGod.RewardStatue	你的金像矗立在羅馬競技場！
+PumpGod.Tip.Leap	他撲向你了！保持移動，滾出圈外！
+PumpGod.Tip.Tiles	離開發光的地磚！
+PumpGod.Tip.Gaze	灼熱凝視！躲到柱子後面！
+PumpGod.Tip.Storm	進入安全圈！
+PumpGod.Tip.Finale	圓環重合時點FLEX：抓住他，舉起3次，然後在最高點向上滑！
+PumpGod.SuplexThrow	投擲 ⬆
+PumpGod.SuplexGrab	抓住！
+PumpGod.SuplexHeave	舉起！
+PumpGod.SuplexWait	撐住……
+PumpGod.SuplexGrip	他跪下了！抓住他！
+PumpGod.SuplexLocked	鎖定！
+PumpGod.SuplexStep	舉起 {step}/{steps}！
+PumpGod.SuplexMissed	失誤！
+PumpGod.SuplexEarlyShove	太早了！他把你推開了！
+PumpGod.SuplexLateShove	太晚了！他把你推開了！
+PumpGod.SuplexEarlySlip	太早了！他要滑掉了！
+PumpGod.SuplexLateSlip	太晚了！他要滑掉了！
+PumpGod.SuplexAim	在最高點向上滑！
+PumpGod.SuplexMiss	他壓在你身上了！再舉一次，更快！
+PumpGod.SuplexThrown	奧林匹克抱摔！
+PumpGod.Cheer	加油！
+PumpGod.CheerLeft	還剩{left}
+PumpGod.Crowd.Amphora	觀眾丟來一杯奶昔！
+PumpGod.Crowd.Petals	觀眾撒花瓣！神分心了！
+PumpGod.Crowd.Chant	觀眾在吶喊！下一次格擋更容易！
+Statue.Empty	你的雕像放在這裡？
+Statue.Champion	👑 {name}：GOD MOGGER
+Guard.Kicked	你的裝置請求太多。請重新加入！
+Plot.Free	空屋
+Plot.Owner	{name}的家
+Furniture.Store	家具店
+Furniture.Title	超舒適家具
+Furniture.Hint	在這裡買，然後佈置你的家。
+Furniture.HomeTitle	佈置：{slot}
+Furniture.HomeHint	選擇放在這裡的東西。再點一次移除。
+Furniture.Decorate	佈置
+Furniture.Place	放置
+Furniture.Placed	已放置 ✔
+Furniture.Owned	已擁有 ✔
+Furniture.AtStore	在商店
+Furniture.Bought	新家具：{item}！去佈置你的家吧。
+Furniture.Comfort	舒適度：{comfort}。在家放鬆可獲得{minutes}分鐘+{percent}% Mog。
+Rest.Rested	休息充足！離家後{minutes}分鐘內+{percent}% Mog。
+Rest.Badge	休息充足 +{percent}% Mog {time}
+Rest.BadgeHome	在家休息：+{percent}% Mog
+Style.Drip	你的Drip：對Boss+{percent}%
+Slot.Sofa	沙發
+Slot.Tv	電視
+Slot.Bed	床
+Slot.Rug	地毯
+Slot.Poster	牆面
+Slot.Plant	植物
+Slot.Lamp	燈
+Slot.Trophy	獎盃架
+Furniture.SaggyCouch	塌陷的沙發
+Furniture.BenchSofa	臥推沙發
+Furniture.LeopardSofa	豹紋沙發
+Furniture.ThroneSofa	黃金王座
+Furniture.TubeTv	老式映像管電視
+Furniture.GiantScreen	巨型螢幕
+Furniture.Mattress	地上的床墊
+Furniture.RaceCarBed	賽車床
+Furniture.PizzaRug	披薩地毯
+Furniture.ZebraRug	斑馬紋地毯
+Furniture.GoldRug	皇家地毯
+Furniture.FlexPoster	秀肌海報
+Furniture.SunsetPoster	夕陽海報
+Furniture.NeonDumbbell	啞鈴霓虹燈招牌
+Furniture.Cactus	迷你仙人掌
+Furniture.ShakerPlant	蛋白搖搖杯盆栽
+Furniture.LavaLamp	熔岩燈
+Furniture.DumbbellLamp	啞鈴檯燈
+Furniture.BronzeCup	參加獎盃
+Furniture.GoldenDumbbell	黃金啞鈴
+Furniture.BicepStatue	大理石Mogger半身像
+Style.Banana	巨型香蕉飛機頭
+Style.Mullet	商務鯔魚頭
+Style.Mohawk	粉紅莫霍克
+Style.ShinyBald	閃亮光頭
+Style.Pompadour	一公尺高的飛機頭
+Style.Curly	亂糟糟的捲髮
+Style.LongHair	長髮
+Style.Bun	丸子頭
+Style.Bob	鮑伯頭
+Style.LumberBeard	伐木工鬍子
+Style.Goatee	反派山羊鬍
+Style.Handlebar	八字翹鬍
+Style.ChinStrap	命運鬍渣
+Style.FluoShorts	霓虹健身短褲
+Style.VelvetJoggers	絲絨慢跑褲
+Style.LeatherPants	嘎吱響的皮褲
+Style.FrownBrows	嚇人的眉毛
+Style.SparkleSmile	閃亮笑容
+Style.MegaJaw	超級下巴
+Style.TightTank	太緊的背心
+Style.MogTank	黑色Mog背心
+Style.Hawaiian	夏威夷襯衫
+Style.TrackJacket	復古運動外套
+Style.BoxerRobe	拳擊手長袍
+Style.Headband	吸汗頭帶
+Style.Sweatbands	護腕
+Style.DumbbellShades	啞鈴墨鏡
+Style.ShakerBackpack	蛋白搖搖杯背包
+Style.GoldChain	巨型金項鍊
+Style.PajamaTop	凱文的幸運睡衣
+Style.BronzeMedal	古銅膚色銅牌
+Style.CoachWhistle	渦輪的哨子
+Style.ReindeerAntlers	馴鹿角和紅鼻子
+Style.SantaSuitTop	Swole Santa外套
+Style.SantaSuitBottom	Swole Santa褲子
+Style.TinySocks	Mr. No-Legs的巨型襪子
+Style.RoyalFan	皇家之扇
+Style.CosmicEmperorTop	Cosmic Emperor上衣
+Style.CosmicEmperorBottom	Cosmic Emperor下身
+Style.GoldenTitanTop	Golden Titan上衣
+Style.GoldenTitanBottom	Golden Titan下身
+Style.NeonPhantomTop	Neon Phantom上衣
+Style.NeonPhantomBottom	Neon Phantom下身
+Style.GymDragonTop	Gym Dragon上衣
+Style.GymDragonBottom	Gym Dragon下身
+Style.EternalSunTop	Eternal Sun上衣
+Style.EternalSunBottom	Eternal Sun下身
+Style.MechaMoggerTop	Mecha-Mogger上衣
+Style.MechaMoggerBottom	Mecha-Mogger下身
+Style.MarbleStatueTop	Marble Statue上衣
+Style.MarbleStatueBottom	Marble Statue下身
+Style.InfernalDemonTop	Infernal Demon上衣
+Style.InfernalDemonBottom	Infernal Demon下身
+Style.PaperCrownTop	紙王冠上衣
+Style.PaperCrownBottom	紙王冠下身
+Boss.Brayan	古銅布萊恩
+Boss.NoLegs	Mr. No-Legs
+Boss.BlockKing	街區之王
+Boss.PumpGod	健身之神
+Boss.ElfChief	精靈頭領叮噹
+Boss.Reindeer	壯碩馴鹿Antlerzilla
+Season.Welcome.Christmas	歡迎來到SWOLE POLE！三位節日Boss正在等你。
+Season.Closed.Christmas	SWOLE POLE被大雪覆蓋。{time}後開放！
+Season.Reward.ElfChief	聖誕小屋已解鎖！你的家有雪、彩燈和聖誕樹。
+Season.Reward.Reindeer	馴鹿角和紅鼻子已解鎖！
+Season.Reward.Santa	聖誕老人服裝已解鎖！
+Santa.You	你
+Santa.Intro	Swole Santa跳上冰面了！躲開他的攻擊！
+Santa.BellHint	觸碰金鈴鐺來傷害聖誕老人！
+Santa.Goal	🔔 觸碰金鈴鐺來傷害聖誕老人！
+Santa.BellNew	一個金鈴鐺！跑過去碰它！
+Santa.BellTag	⬇ 觸碰！⬇
+Santa.Round	第{round}/{rounds}回合
+Santa.Enraged	聖誕老人生氣了！攻擊更快了！
+Santa.Dizzy	聖誕老人暈了：快拿鈴鐺！
+Santa.Ding	叮！
+Santa.FinaleTitle	舉起雪橇！
+Santa.FinaleCall	聖誕老人喘不過氣了！舉起他的雪橇！
+Santa.FinaleRetry	再來！更高！
+Santa.FinaleFall	雪橇掉了！再試一次，更快！
+Santa.Win	聖誕老人被舉起來了！你上了大力士名單！
+Santa.Lose	這回合聖誕老人贏了！吼吼吼！
+Boss.ReadyRink	戰鬥在溜冰場進行。如果輸了，你會失去{cash} Cash和{mog} Mog。
+Boss.Practice	測試戰鬥（Studio）：沒什麼可失去，也沒什麼可得到。
+Boss.RinkBusy	已經有人在溜冰場和Swole Santa戰鬥了。去觀戰吧！
+Minigame.Hint.SleighLift	按住兩側舉起！放開較高的一側讓雪橇保持水平！
+Minigame.Twist.SleighLift.Kick	聖誕老人在亂踢！快速保持平衡！
+SleighLift.HoldBoth	按住兩側來舉起！
+SleighLift.Lifting	起來了！保持水平！
+SleighLift.LetGoLeft	左邊太高：放開左側！
+SleighLift.LetGoRight	右邊太高：放開右側！
+SleighLift.LetGo	放開！
+Creator.Title	建立你的角色
+Creator.EditTitle	改變你的造型
+Creator.MirrorHint	這些以後都可以在你家的鏡子前免費更改。
+Creator.Tab.Body	身體
+Creator.Tab.Skin	皮膚
+Creator.Tab.Eyes	眼睛
+Creator.Tab.Outfit	套裝
+Creator.Tab.Name	名字
+Creator.Gender.M	男性
+Creator.Gender.F	女性
+Creator.BodyHint	每個人都從麵條身材開始。剩下的交給健身房。
+Creator.SkinTone	膚色
+Creator.FunColors	趣味顏色
+Creator.HairStyle	髮型
+Creator.HairColor	髮色
+Creator.BaseHair	經典
+Creator.MoreHair	理髮店有更多髮型！
+Creator.EyeColor	眼睛顏色
+Creator.Expression.Confident	自信
+Creator.Expression.Nervous	緊張
+Creator.Expression.Determined	堅定
+Creator.TopColor	上衣顏色
+Creator.ShortsColor	短褲顏色
+Creator.NickTitle	暱稱
+Creator.NamePreview	大家都會叫你：
+Creator.Random	隨機
+Creator.Future	看看未來的我
+Creator.Now	回到現在
+Creator.FutureCaption	你，作為GOD MOGGER……總有一天。
+Creator.Save	儲存
+Creator.Cancel	取消
+Creator.Saved	你看起來棒極了！
+Mirror.Prompt	換個造型
+Mirror.NotYours	那不是你的鏡子，兄弟。
+Nick.Title.TheWall	鐵壁
+Nick.Title.NoDaysOff	全年無休
+Nick.Title.LegDay	練腿日
+Nick.Title.MirrorSelfie	對鏡自拍
+Nick.Title.PreWorkout	練前補給
+Nick.Title.BeastMode	野獸模式
+Nick.Title.SixPack	六塊肌
+Nick.Title.ThePump	充血
+Nick.Title.TankTop	背心
+Nick.Title.TheFlex	秀肌
+Nick.Title.RepCounter	計數器
+Nick.Title.IronLung	鋼鐵之肺
+Nick.Title.Noodle	麵條
+Nick.Title.WeeklyWarrior	週末戰士
+Nick.Title.NeverSkips	從不缺席
+Nick.Title.CalendarCrusher	月曆粉碎者
+Nick.Title.WristWrecker	扳腕狂人
+Nick.Title.IronGrip	鋼鐵之握
+Nick.Title.Unmoggable	無法被Mog
+Creator.RewardTitles	專屬稱號
+Creator.TitleNeedsTrophies	🔒 {title}（🏆 每週獎盃 x{count}）
+Creator.TitleNeedsWins	🔒 {title}（決鬥勝利{count}次）
+Creator.TitleNeedsGod	🔒 {title}（擊敗健身之神）
+Creator.TitleNeedsMastery	🔒 {title}（{exercise}：{rank}精通）
+Creator.TitleNeeds.MasteryMachine	🔒 {title}（所有器材達到傳奇）
+Nick.Title.MasteryCurl5	彎舉鑑賞家
+Nick.Title.MasteryCurl10	瓜類領主
+Nick.Title.MasteryPushUp5	捶地者
+Nick.Title.MasteryPushUp10	推動地球者
+Nick.Title.MasteryBenchPress5	臥推男爵
+Nick.Title.MasteryBenchPress10	臥推皇帝
+Nick.Title.MasterySquat5	深蹲學者
+Nick.Title.MasterySquat10	股四頭肌泰坦
+Nick.Title.MasteryPullUp5	單槓吊掛者
+Nick.Title.MasteryPullUp10	重力霸凌者
+Nick.Title.MasteryJumpRope5	跳繩巫師
+Nick.Title.MasteryJumpRope10	跳躍領主
+Nick.Title.MasteryMachine	精通機器
+Title.Unlocked	新稱號已解鎖：{title}！在家裡的鏡子前選擇它。
+Nick.Title.GhostLifter	幽靈舉重者
+Nick.Title.StatueBeliever	雕像信徒
+Nick.Title.SewerGains	下水道肌肉
+Nick.Title.NeverForget	永不忘記
+Secret.Found	發現秘密
+Secret.FoundTitle	秘密稱號已解鎖：{title}
+Secret.Progress	已發現的秘密：{found}/{total}
+Secret.GhostLifter.Action	舉起
+Secret.GhostLifter.Line	吱吱……動作標準
+Secret.SewerGains.Action	敲門
+Secret.SewerGains.Line	永遠別跳過老鼠日！
+Secret.NeverForget.Line	永遠別忘了你從哪來，兄弟！
+Store.Title	Robux商店
+Store.MogTitle	Mog禮包：離下一個Boss更近
+Store.CashTitle	Cash寶箱：打扮得驚豔全場
+Store.BoostTitle	Mog加成：每次動作算雙倍
+Store.TabMog	Mog
+Store.CashPack1	小寶箱
+Store.CashPack2	大寶箱
+Store.CashPack3	黃金寶箱
+Store.MogPack1	快速充血
+Store.MogPack2	大充血
+Store.MogPack3	Boss級充血
+Store.BoostTime	遊戲時間{minutes}分鐘
+Store.BoostNote	計時器只在你遊玩時走。再次購買會增加時間。
+Store.BoostActive	x{multiplier} Mog生效中：還剩{time}
+Store.BoostGot	再獲得{minutes}分鐘x{multiplier} Mog！感謝支持！
+Store.OutfitPerks	人人可見的獨特光環和特效。最強Drip，對Boss+{bonus}%。
+Store.Owned	已擁有
+Store.Wearing	已穿上
+Store.NotOnSale	尚未販售
+Display.View	查看
+Store.MogGot	+{amount} Mog！感謝支持！
+Store.CashGot	+{amount} Cash！感謝支持！
+Store.BossWin	{boss}太強了？現在就贏下來，進入下一階段！
+Store.NoThanks	不用了，謝謝
+Store.BestValue	最划算
+Store.Celebrate.Cash	+{amount} CASH！
+Store.Celebrate.Mog	+{amount} MOG！
+Store.Celebrate.Boost	x{multiplier} MOG！
+Store.Celebrate.BoostTime	在{minutes}分鐘遊戲時間內，每次動作算雙倍！
+Store.Celebrate.Thanks	感謝支持，傳奇！
+Boss.VictoryBought	你跳過了{boss}！
+Tour.Clothes.Title	歡迎來到服飾店！
+Tour.Clothes.Line	新衣服，新肌肉。相信我，兄弟。
+Tour.Clothes.Mirror	在鏡子前試穿套裝
+Tour.Barber.Title	歡迎來到理髮店！
+Tour.Barber.Line	坐吧，兄弟。你的頭髮在跳過練腿日。
+Tour.Barber.Mirror	髮型、鬍子和臉部：選一面鏡子
+Tour.Furniture.Title	歡迎來到家具店！
+Tour.Furniture.Line	舒適的家讓兄弟休息好。休息好的兄弟會長大！
+Tour.Furniture.FurnitureShop	在櫃檯買家具，然後佈置你的家
+Tour.Grocery.Title	歡迎來到雜貨店！
+Tour.Grocery.Line	我的零食強到你的肌肉會感謝你。
+Tour.Grocery.BoostShop	零食能在幾分鐘內提升Mog獲取量
+Duel.Prompt	比腕力
+Duel.InviteFrom	{name}向你發起比腕力挑戰！輸的人失去自己{percent}%的Mog。
+Duel.Accept	來吧！
+Duel.Decline	現在不行
+Duel.InviteSent	已向{name}發起比腕力挑戰！輸的人失去自己{percent}%的Mog。
+Duel.NoAnswer	{name}沒有回應。下次吧！
+Duel.Declined	{name}現在不想比腕力。
+Duel.Blocked	{name}剛剛拒絕了。讓他休息一下！
+Duel.Busy	{name}現在很忙。
+Duel.NotReady	{name}還在熱身。他需要先完成教學！
+Duel.InvitesOff	{name}關閉了決鬥邀請。
+Duel.TooFar	靠近{name}來發起挑戰！
+Duel.Cooldown	喘口氣再發下一個邀請！
+Duel.NoRoom	這裡沒地方放比腕力桌。找一塊平坦空曠的地方！
+Duel.BotName	健身房假人
+Duel.Tagline	同樣的量表。同樣的時機。純靠實力！
+Duel.Go	推！
+Duel.RoundTitle	第{round} / {rounds}回合：扳倒{name}的手臂！
+Duel.FinalRound	最終回合！
+Duel.RoundFaster	指針更快，區域更小！
+Duel.RoundLost	回合失敗！
+Duel.RoundDraw	平手！
+Duel.Knockout	手臂被壓到桌上了！
+Duel.Result.Won	你擊敗了{name}！
+Duel.Result.Lost	{name}擊敗了你！
+Duel.Result.Draw	和{name}平手！
+Duel.Forfeit	你離開了決鬥
+Duel.Cancelled	決鬥已取消
+Duel.Score	回合：{wins} - {theirWins}
+Duel.RewardMog	獲勝+{mog} Mog！
+Duel.LostMog	-{mog} Mog。去訓練然後報仇！
+Duel.Capped	只為榮耀：同一玩家每天決鬥超過{count}次後不再有獎勵。
+Duel.NotValid	沒有獎勵：至少要有{hits}次漂亮的推才算數。
+Duel.TotalWins	決鬥勝場：{wins}
+Settings.Duels	決鬥邀請
+Settings.Duels.Hint	允許其他玩家向你發起比腕力挑戰
+Settings.XmasHouse	聖誕小屋
+Settings.XmasHouse.Hint	你的家有雪、彩燈、聖誕樹和雪人
+Daily.Tab.Today	今天
+Daily.Tab.Week	本週
+Daily.Headline	☀️ 今天 ☀️
+Daily.UpTo	今天最多 💵 {cash} CASH！
+Daily.ResetsIn	新任務還有{time}
+Daily.Quest.Series	完成{target}組訓練
+Daily.Quest.PerfectReps	做出{target}次完美動作
+Daily.Quest.SeriesAt	完成{target}組{exercise}
+Daily.Quest.MogEarned	透過訓練獲得{target} Mog
+Daily.Quest.Helps	幫助{target}位居民
+Daily.Quest.FlawlessHelp	零失誤幫助一位居民
+Daily.Quest.CityEvent	參加一次城市活動
+Daily.Quest.GradeA	在{target}組中獲得A或S
+Daily.Quest.OnFire	在一組中達到火力全開（最高連擊）
+Daily.Quest.MasteryXp	獲得{target}精通經驗
+Daily.Short.Series	訓練組數
+Daily.Short.PerfectReps	完美動作
+Daily.Short.SeriesAt	器材組數
+Daily.Short.MogEarned	獲得的Mog
+Daily.Short.Helps	幫助居民
+Daily.Short.FlawlessHelp	完美幫助
+Daily.Short.CityEvent	城市活動
+Daily.Short.GradeA	最高評級
+Daily.Short.OnFire	火力全開
+Daily.Short.MasteryXp	精通經驗
+Daily.QuestDone	每日任務完成：{quest}！去獎勵裡領取。
+Daily.Bonus	完成全部3個：免費{boost} x{count}
+Daily.BonusClaim	領取
+Daily.Carried	已補發昨天未領取的任務獎勵：+{cash} Cash！
+Daily.CarriedBoost	昨天未領取的零食已放入你的庫存！
+Calendar.Title	📅 健身月曆
+Calendar.Header	{filled}/{total}格 · 第{cycle}輪
+Calendar.Hint	任何一天玩{minutes}分鐘即可填滿下一格。漏掉幾天也不會重置！
+Calendar.Today	今天的格子已經填滿！改天再來填下一格。
+Calendar.Claim	領取{count}個
+Calendar.ClaimOne	領取！
+Calendar.Wait	玩{minutes}分鐘
+Calendar.Done	回頭見 ✔
+Calendar.DayReady	📅 月曆第{day}格已就緒！去獎勵裡領取。
+Calendar.Played	遊玩天數：{days}
+Reward.Cash	+{cash} CASH！
+Reward.Style	新：{item}！
+Reward.FromQuest	每日任務完成！
+Reward.FromBonus	所有每日任務都完成了！獎勵在你的零食庫存裡。
+Reward.FromCalendar	月曆第{day}格
+Reward.FromCalendarMany	月曆{count}格！
+Reward.StyleTip	在風格裡穿上它！
+Style.LoyalStreak	忠誠拖尾
+Style.DevotionGlow	奉獻之光
+Style.CalendarConfetti	月曆彩帶
+Style.LoyalCrown	忠誠王冠
+Shop.Reward.Calendar7	月曆第7格
+Shop.Reward.Calendar14	月曆第14格
+Shop.Reward.Calendar21	月曆第21格
+Shop.Reward.Calendar30	月曆第30格
+Nick.Title.Calendar30	忠誠舉重者
+Nick.Title.Calendar60	鋼鐵常客
+Nick.Title.Calendar100	健身家具
+Creator.TitleNeeds.Calendar30	🔒 {title}（遊玩30天）
+Creator.TitleNeeds.Calendar60	🔒 {title}（遊玩60天）
+Creator.TitleNeeds.Calendar100	🔒 {title}（遊玩100天）
+Weekly.Headline	🔥 本週 🔥
+Weekly.UpTo	最多 💵 {cash} CASH！！
+Weekly.Go	衝！ ➜
+Weekly.ResetsIn	新挑戰還有{time}
+Weekly.Claim	領取 +{cash}
+Weekly.Claimed	已領取 ✔
+Weekly.ClaimedCash	每週挑戰獎勵：+{cash} Cash！
+Weekly.Bonus	完成全部3個：🏆 每週獎盃 + {cash} Cash
+Weekly.BonusClaim	領取獎盃
+Weekly.Trophy	🏆 獲得每週獎盃！+{cash} Cash。獎盃：{count}
+Weekly.TrophyLate	🏆 上週的獎盃歸你了！獎盃：{count}
+Weekly.ChallengeDone	每週挑戰完成：{challenge}！下次登入時領取。
+Weekly.Carried	你上週沒領取的獎勵：+{cash} Cash！
+Weekly.DayStamped	每週寶箱：今日已打卡！（{count}/7）
+Weekly.ChestHint	每天玩{minutes}分鐘打卡一格。已打卡天數：{days}/7
+Weekly.ChestToday	今天已打卡！已打卡天數：{days}/7
+Weekly.ChestOpen	打開 +{cash}
+Weekly.ChestSunday	週日開啟
+Weekly.ChestOpened	已打開 ✔
+Weekly.ChestBurst	+{cash} Cash！
+Weekly.ChestReward	每週寶箱：{days}天的訓練換來+{cash} Cash！
+Weekly.Footer	🏆 {trophies}   決鬥：{wins}勝 {losses}負 {draws}和
+Weekly.Challenge.GradeS	在{target}組中獲得S
+Weekly.Challenge.FlawlessHelps	零失誤幫助{target}位居民
+Weekly.Challenge.CityEvents	參加{target}次城市活動
+Weekly.Challenge.Duels	進行{target}場比腕力決鬥
+Weekly.Challenge.DuelWins	贏得{target}場比腕力決鬥
+Weekly.Challenge.MogOffs	贏得{target}場對Boss的Mog-off
+Weekly.Challenge.Spots	為其他玩家保護{target}次動作
+Weekly.Short.GradeS	S評級
+Weekly.Short.Helps	援手
+Weekly.Short.FlawlessHelps	完美幫手
+Weekly.Short.CityEvents	城市活動
+Weekly.Short.Duels	比腕力
+Weekly.Short.DuelWins	比腕力勝場
+Weekly.Short.MogOffs	Boss Mog-off
+Weekly.Short.Spots	保護者
+Ascension.PanelTitle	✦ 飛升 {level} ✦
+Ascension.Announce	✨ {name}達到了飛升{level}！
+Ascension.Rule.1	現在熱身時柱子會倒下！
+Ascension.Rule.2	閃電從三道變成五道！
+Ascension.Rule.3	力量之環在第2回合出現！
+Ascension.Rule.4	他有時會不喘氣地連續兩次攻擊！
+Ascension.Rule.5	馬賽克地磚在第3回合爆炸！
+Ascension.Rule.6	風暴中只剩2個安全圈！
+Ascension.Rule.7	奶昔戰車衝進熱身環節！
+Ascension.Rule.8	神聖之環出現得少多了！
+Ascension.Rule.9	標槍更快，連擊更多！
+Ascension.Rule.10	最後的抱摔更快了！
+Ascension.Harder	健身之神生命值+{hp}%，攻擊力提升{damage}%。
+Ascension.Open	✦ 飛升{level}已開放！新規則：{rule}
+Ascension.NoLoss	如果輸了，你的Mog全部保留。
+Ascension.Loss	如果輸了，你會失去{mog} Mog。
+Ascension.Locked	✦ 下一個：{required} Mog時飛升{level}（你有{mog}）。
+Ascension.Max	✦ 你已達到最終飛升。你已超越眾神！
+Ascension.Fight	飛升！
+Ascension.FightIntro	飛升{level}！{rule}
+Ascension.Watching	{name}正在挑戰飛升{level}！
+Ascension.VictoryWatch	{name}達到了飛升{level}！
+Ascension.Victory	飛升{level}！
+Ascension.VictoryTitle	新稱號：{title}
+Ascension.RewardAura	你的飛升光環更強了！
+Ascension.RewardBody	你的身體長大了：體型+{percent}%！
+Ascension.RewardNext	下一個：{mog} Mog時飛升{level}。
+Ascension.RewardMax	已達到最終飛升。傳奇！
+Club.Title	健身俱樂部
+Club.Subtitle	和兄弟們組隊，在所有伺服器一起練！
+Club.SubtitleIn	每位成員的每次動作都會填充俱樂部寶箱！
+Club.CreateHeader	建立你的俱樂部
+Club.NamePlaceholder	俱樂部名稱
+Club.IconLabel	徽章
+Club.ColorLabel	顏色
+Club.CreateButton	建立（{cost} Cash）
+Club.CreateLocked	達到{stage}才能建立俱樂部。你仍然可以加入一個！
+Club.JoinHeader	加入俱樂部
+Club.JoinButton	加入
+Club.JoinHint	向成員索取俱樂部代碼。
+Club.Members	{count}/{max}名成員
+Club.Code	代碼：{code}
+Club.CodeHint	把這個代碼給好友，他就能從任何伺服器加入。
+Club.WeekHeader	本週俱樂部寶箱
+Club.WeekMog	本週{mog} Mog
+Club.Tier	{tier}級寶箱
+Club.TierNeed	俱樂部達到{mog} Mog
+Club.Claim	領取{cash} Cash
+Club.TierLocked	🔒 {cash} Cash
+Club.Claimed	已領取 ✓
+Club.ResetsIn	新寶箱還有{time}
+Club.MembersHeader	成員
+Club.Leader	👑 會長
+Club.Online	● 在這裡
+Club.Offline	離開
+Club.InviteHeader	邀請本伺服器的玩家
+Club.InviteNone	這裡的玩家都已經在俱樂部裡了。
+Club.FullHint	你的俱樂部已滿！
+Club.InviteSentShort	已送出！
+Club.RankHeader	本週頂尖俱樂部
+Club.RankEmpty	本週還沒有俱樂部訓練。來當第一個吧！
+Club.RankMog	{mog} Mog
+Club.Bonus	你伺服器裡的俱樂部成員在團隊加成中算作好友。
+Club.Leave	退出俱樂部
+Club.LeaveConfirm	再點一次退出
+Club.InviteTitle	{from}邀請了你！
+Club.InviteBody	加入俱樂部{name}（{members}/{max}名成員）？
+Club.Accept	加入！
+Club.Error	俱樂部服務忙碌中。請稍後再試！
+Club.AlreadyIn	你已經在一個俱樂部裡了。
+Club.StageLocked	你需要更高的階段才能建立俱樂部。
+Club.NotEnoughCash	你需要{cost} Cash才能建立俱樂部！
+Club.NameLength	俱樂部名稱必須是{min}到{max}個字元。
+Club.Wait	慢點，兄弟！等幾秒鐘。
+Club.NameRejected	這個名稱不允許使用。換一個吧！
+Club.Created	俱樂部{name}已建立！代碼：{code}
+Club.CodeUnknown	沒有使用這個代碼的俱樂部。
+Club.Full	這個俱樂部已滿（{max}名成員）。
+Club.Joined	歡迎加入{name}！
+Club.MemberJoined	{name}加入了俱樂部！
+Club.Left	你退出了{name}。
+Club.MemberLeft	{name}退出了俱樂部。
+Club.NewOwner	你現在是俱樂部會長了！
+Club.Removed	你已不在你的俱樂部裡了。
+Club.InviteSent	已向{name}送出邀請！
+Club.InviteDeclined	{name}拒絕了邀請。
+Objective.Short.Ascend	飛升：挑戰健身之神
+Objective.Ascend	你的Mog足夠飛升{level}了！在羅馬競技場與健身之神再戰。
+Objective.Short.AscendTrain	達到{mog} Mog：飛升{level}
+Objective.AscendTrain	訓練到{mog} Mog解鎖飛升{level}，然後再次擊敗健身之神。
+Objective.Short.AscendMax	超越眾神 ✦10
+Objective.AscendMax	你已達到最終飛升！為了榮耀與健身之神再戰，或者幫好友攀升。
+Nick.Title.Ascension1	飛升者
+Nick.Title.Ascension2	舉雲者
+Nick.Title.Ascension3	天空充血者
+Nick.Title.Ascension4	風暴秀肌者
+Nick.Title.Ascension5	星辰臥推
+Nick.Title.Ascension6	彗星彎舉
+Nick.Title.Ascension7	星雲兄弟
+Nick.Title.Ascension8	銀河增肌者
+Nick.Title.Ascension9	宇宙Mogger
+Nick.Title.Ascension10	超越眾神
+Creator.TitleNeeds.Ascension1	🔒 {title}（達到飛升1）
+Creator.TitleNeeds.Ascension2	🔒 {title}（達到飛升2）
+Creator.TitleNeeds.Ascension3	🔒 {title}（達到飛升3）
+Creator.TitleNeeds.Ascension4	🔒 {title}（達到飛升4）
+Creator.TitleNeeds.Ascension5	🔒 {title}（達到飛升5）
+Creator.TitleNeeds.Ascension6	🔒 {title}（達到飛升6）
+Creator.TitleNeeds.Ascension7	🔒 {title}（達到飛升7）
+Creator.TitleNeeds.Ascension8	🔒 {title}（達到飛升8）
+Creator.TitleNeeds.Ascension9	🔒 {title}（達到飛升9）
+Creator.TitleNeeds.Ascension10	🔒 {title}（達到飛升10）
+Loading.Subtitle	成為GOD MOGGER 💪🗿
+Loading.Progress	充血中……{percent}%
+Loading.Ready	一起變壯吧！
+Loading.Reps	{count}次
+Loading.Tip.1	提示：每種訓練都有自己的小遊戲。找到你最愛的！
+Loading.Tip.2	提示：完美動作比不錯的動作給的Mog多得多。
+Loading.Tip.3	提示：幫助居民來賺Cash打扮自己。
+Loading.Tip.4	提示：要有足夠的Mog才能Mog贏Boss。
+Loading.Tip.5	提示：在家休息，回來時帶著增肌加成。
+Loading.Tip.6	冷知識：凱文從沒跳過練腿日。但也從沒練過。
+Loading.Tip.7	冷知識：公園裡的雕像是100%蛋白質做的。
+Loading.Tip.8	提示：隨便向誰發起比腕力，機會總是公平的。
+Loading.Tip.9	提示：加入健身俱樂部，一起打開每週俱樂部寶箱。
+Loading.Tip.10	冷知識：Swole Santa用自己的雪橇做臥推。
