@@ -108,11 +108,13 @@ Les badges sont donnés d'après la sauvegarde : un joueur qui a déjà battu un
 
 Tous les textes du jeu sont traduits à la main dans 16 langues : français, espagnol, portugais, allemand, italien, russe, polonais, turc, indonésien, vietnamien, thaï, japonais, coréen, chinois simplifié, chinois traditionnel, arabe. Chaque joueur voit le jeu dans la langue de son compte Roblox ; les autres langues restent en anglais.
 
-1. Creator Hub → le jeu → **Localization** → **Upload CSV** → `assets/localization/MogLife_localization.csv` (un seul fichier, toutes les langues).
-2. Dans **Settings** de la Localization, ajouter les 16 langues ci-dessus si Roblox ne les a pas ajoutées, et cocher **Use translated content** pour chacune.
-3. Republier la place.
+1. Creator Hub → le jeu → **Audience → Localization** (« Localisation »).
+2. Onglet **Languages** (« Langues ») : langue source = anglais, puis **Add Language** pour les 16 langues ci-dessus.
+3. Onglet **Table Management** (« Gestion des tables ») → **Upload CSV** → `assets/localization/MogLife_localization_1.csv`, confirmer, puis recommencer avec `MogLife_localization_2.csv`. Deux fichiers, car Roblox limite un envoi à 1 000 textes ; le second s'ajoute au premier.
+4. Onglet **Settings** (« Paramètres ») : activer **Use Translated Content**.
+5. Republier la place.
 
-Après un changement de texte dans `Texts.luau` : ajouter la traduction dans `tools/localization/<langue>.tsv`, puis lancer `py -3 tools/build_localization.py` (il signale toute phrase sans traduction) et téléverser à nouveau le CSV.
+Après un changement de texte dans `Texts.luau` : ajouter la traduction dans `tools/localization/<langue>.tsv`, puis lancer `py -3 tools/build_localization.py` (il signale toute phrase sans traduction) et téléverser à nouveau les deux CSV.
 
 ## Étape 8 — Vérifier les achats Robux (5 min)
 

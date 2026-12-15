@@ -4,7 +4,8 @@
 
 Entrée : src/shared/Config/Texts.luau (anglais, source) et tools/localization/<langue>.tsv (clé de texte → traduction,
 une ligne par clé, séparées par une tabulation). Le nom du fichier est le code de langue Roblox (fr, es, pt, de…).
-Sortie : assets/localization/MogLife_localization.csv (colonnes Key, Context, Example, Source, puis une par langue).
+Sortie : assets/localization/MogLife_localization_1.csv, _2.csv… (colonnes Key, Context, Example, Source, puis une par
+langue). Roblox limite un envoi à 1 000 textes ajoutés ou modifiés (et 2 Mo) : il faut téléverser tous les fichiers, un par un.
 Roblox remplace chaque texte affiché dont la Source correspond : une phrase source n'apparaît qu'une fois.
 Les noms propres (prénoms, noms des tenues Robux, stades) restent en anglais dans toutes les langues : ils sont écrits
 tels quels pour que la traduction automatique de Roblox ne les déforme pas.
@@ -12,6 +13,7 @@ Le script signale les traductions dont les emplacements {nom} ne correspondent p
 """
 
 import csv
+import glob
 import os
 import re
 
@@ -19,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 TEXTS = os.path.join(ROOT, "src", "shared", "Config", "Texts.luau")
 LOC = os.path.join(HERE, "localization")
-OUT = os.path.join(ROOT, "assets", "localization", "MogLife_localization.csv")
+OUT_DIR = os.path.join(ROOT, "assets", "localization")
+MAX_ROWS = 800  # par fichier ; limite de Roblox : 1 000 textes par envoi
 
 # Ordre des colonnes (codes de langue Roblox, voir create.roblox.com/docs/production/localization/language-codes)
 LANGS = ["fr", "es", "pt", "de", "it", "ru", "pl", "tr", "id", "vi", "th", "ja", "ko", "zh-hans", "zh-hant", "ar"]
@@ -111,12 +114,18 @@ def main():
                 missing[lang] += 1
             row[lang] = value
         rows.append(row)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["Key", "Context", "Example", "Source"] + LANGS)
-        w.writeheader()
-        w.writerows(rows)
-    print(f"{len(rows)} phrases -> {OUT}")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for old in glob.glob(os.path.join(OUT_DIR, "MogLife_localization*.csv")):
+        os.remove(old)
+    for part, start in enumerate(range(0, len(rows), MAX_ROWS), 1):
+        chunk = rows[start : start + MAX_ROWS]
+        path = os.path.join(OUT_DIR, f"MogLife_localization_{part}.csv")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["Key", "Context", "Example", "Source"] + LANGS)
+            w.writeheader()
+            w.writerows(chunk)
+        print(f"{len(chunk)} phrases -> {os.path.basename(path)} ({os.path.getsize(path) // 1024} Ko)")
+    print(f"Total : {len(rows)} phrases")
     print("Sans traduction : " + ", ".join(f"{lang} {n}" for lang, n in missing.items()))
     print(f"Emplacements différents : {problems or 'aucun'}")
     stale = [f"{lang}:{k}" for lang in LANGS for k in tables[lang] if k not in keys]
