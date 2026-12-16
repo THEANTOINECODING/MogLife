@@ -511,11 +511,16 @@ local function openRun(update)
 			intro.Size = UDim2.fromOffset(right - left, 88)
 		else
 			intro.Visible = false
-			hint.TextColor3 = intro.TextColor3
-			task.delay(Balance.Minigames.AnnounceTime, function()
-				hint.TextColor3 = Color3.new(1, 1, 1)
-			end)
 		end
+	elseif compact then
+		-- Téléphone debout : elle couvrait le compteur et Stop, la même phrase est déjà juste dessous
+		intro.Visible = false
+	end
+	if not intro.Visible then
+		hint.TextColor3 = intro.TextColor3
+		task.delay(Balance.Minigames.AnnounceTime, function()
+			hint.TextColor3 = Color3.new(1, 1, 1)
+		end)
 	end
 	task.delay(Balance.Minigames.AnnounceTime, function()
 		if intro.Parent then
