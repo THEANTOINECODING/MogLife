@@ -470,10 +470,11 @@ local function buildGui()
 		Name = "Invite",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.new(0.5, 0, 0, 90),
-		Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, 150) else UDim2.fromOffset(460, 150),
+		Size = UDim2.new(1, -20, 0, 150),
 		Visible = false,
 		Parent = gui,
 	})
+	-- Largeur de l'écran, plafonnée : suit le téléphone qu'on tourne (calculée une fois à l'arrivée, elle débordait)
 	Ui.create("UISizeConstraint", { MaxSize = Vector2.new(460, 150), Parent = invitePanel })
 	inviteLabel = Ui.label({
 		Position = UDim2.fromOffset(16, 12),
@@ -666,7 +667,7 @@ local function buildGui()
 		Name = "Result",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.55),
-		Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, 270) else UDim2.fromOffset(480, 270),
+		Size = UDim2.new(1, -20, 0, 270),
 		Visible = false,
 		Parent = gui,
 	})

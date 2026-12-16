@@ -881,10 +881,11 @@ local function buildGui()
 		Name = "BossWin",
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -24),
-		Size = UDim2.fromOffset(420, 150),
+		Size = UDim2.new(1, -20, 0, 150), -- plafonnée : elle débordait des deux côtés sur un téléphone debout
 		Visible = false,
 		Parent = gui,
 	})
+	Ui.create("UISizeConstraint", { MaxSize = Vector2.new(420, 150), Parent = offerCard })
 	offerText = Ui.label({
 		Position = UDim2.fromOffset(14, 10),
 		Size = UDim2.new(1, -28, 0, 56),
@@ -973,6 +974,8 @@ local function showOffer(offer)
 		local function refreshOffer()
 			offerCard.Visible = not MinigameController.IsGameplayLocked()
 				and not panel.Visible
+				-- Après la fenêtre « tu as perdu » (sur téléphone couché, l'offre recouvrait son bouton)
+				and not UIController.IsStatsHidden()
 				and not player:GetAttribute("InRun")
 				and not player:GetAttribute("InFight")
 				and not player:GetAttribute("InDuel")

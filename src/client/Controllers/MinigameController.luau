@@ -409,9 +409,13 @@ local function openRun(update)
 		Position = if touchLandscape
 			then UDim2.fromOffset(16, 260)
 			else if UserInputService.TouchEnabled
-				then UDim2.new(1, -16, 0, if compact then 208 else 80)
+				-- Debout : à droite du compteur (il couvrait la consigne)
+				then UDim2.new(1, if compact then -12 else -16, 0, if compact then 126 else 80)
 				else UDim2.new(0, 16, 1, -16),
-		Size = if touchLandscape then UDim2.fromOffset(railButtonWidth, 50) else UDim2.fromOffset(130, 56),
+		Size = if touchLandscape
+			then UDim2.fromOffset(railButtonWidth, 50)
+			elseif compact then UDim2.fromOffset(84, 40)
+			else UDim2.fromOffset(130, 56),
 		BackgroundColor3 = Color3.fromRGB(200, 60, 60),
 		Text = Texts.Get("Minigame.Stop"),
 		Selectable = false,

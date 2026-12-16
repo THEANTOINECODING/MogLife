@@ -137,6 +137,10 @@ function Kit:Random(): Random
 	return self.rng
 end
 
+-- Téléphone debout : bas de la consigne (MinigameController) et marge sous le panneau
+local PORTRAIT_TOP = 234
+local PORTRAIT_BOTTOM = 30
+
 -- Panneau principal (à droite de l'écran). Un TextButton si `tappable`, pour capter les touches.
 function Kit:Panel(size: UDim2, tappable: boolean?): GuiObject
 	local compact = Ui.isPhonePortrait()
@@ -144,7 +148,7 @@ function Kit:Panel(size: UDim2, tappable: boolean?): GuiObject
 	local props = {
 		AnchorPoint = if compact then Vector2.new(0.5, 0) else Vector2.new(1, 0.5),
 		Position = if compact
-			then UDim2.new(0.5, 0, 0, 274)
+			then UDim2.new(0.5, 0, 0, PORTRAIT_TOP)
 			else UDim2.new(1, -40, 0.5, if UserInputService.TouchEnabled then 0 else 20),
 		Size = panelSize,
 		Parent = self.parent,
@@ -175,10 +179,13 @@ function Kit:Panel(size: UDim2, tappable: boolean?): GuiObject
 			if height <= 0 then
 				return
 			end
-			local top = if height < 600 then 230 else 274
+			-- En bas, sous les pouces : le personnage reste visible entre la consigne et le panneau (posé juste sous la
+			-- consigne, le panneau cachait la scène et laissait le bas de l'écran vide)
+			local top = PORTRAIT_TOP
 			local requestedHeight = height * size.Y.Scale + size.Y.Offset
-			panel.Position = UDim2.new(0.5, 0, 0, top)
-			panel.Size = UDim2.new(1, -24, 0, math.max(100, math.min(requestedHeight, height - top - 20)))
+			local panelHeight = math.max(100, math.min(requestedHeight, height - top - PORTRAIT_BOTTOM))
+			panel.Position = UDim2.new(0.5, 0, 0, math.max(top, height - panelHeight - PORTRAIT_BOTTOM))
+			panel.Size = UDim2.new(1, -24, 0, panelHeight)
 		end
 		self:Connect(self.parent:GetPropertyChangedSignal("AbsoluteSize"), fitPortrait)
 		fitPortrait()

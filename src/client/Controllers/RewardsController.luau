@@ -443,10 +443,11 @@ local function build()
 		Name = "RewardCard",
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -24),
-		Size = UDim2.fromOffset(440, 170),
+		Size = UDim2.new(1, -20, 0, 170),
 		Visible = false,
 		Parent = gui,
 	})
+	Ui.create("UISizeConstraint", { MaxSize = Vector2.new(440, 170), Parent = card })
 	Ui.create("UIScale", { Name = "Pop", Parent = card })
 	cardText = Ui.label({
 		Position = UDim2.fromOffset(14, 10),

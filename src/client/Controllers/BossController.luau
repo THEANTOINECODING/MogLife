@@ -875,10 +875,12 @@ local function buildGui()
 		Name = "Panel",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.55),
-		Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, 300) else UDim2.fromOffset(520, 300),
+		Size = UDim2.new(1, -20, 0, 300),
 		Visible = false,
 		Parent = gui,
 	})
+	-- Largeur de l'écran, plafonnée : suit le téléphone qu'on tourne
+	Ui.create("UISizeConstraint", { MaxSize = Vector2.new(520, 300), Parent = panel })
 	Ui.fitToScreen(panel, 40)
 	titleLabel = Ui.label({
 		Name = "Title",
