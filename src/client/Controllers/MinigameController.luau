@@ -453,13 +453,15 @@ local function openRun(update)
 		total = update.total,
 	})
 
-	-- Ordinateur : titre, compteur et combo centrés à gauche du panneau quand il mord sur le milieu de l'écran (petite
-	-- fenêtre, duel : « plaque le bras de… » finissait sous le panneau)
+	-- Ordinateur : titre, compteur, combo et consignes centrés à gauche du panneau quand il mord sur le milieu de l'écran
+	-- (petite fenêtre, duel : la fin des phrases passait sous le panneau)
+	local panelLeft: number? = nil
 	if not UserInputService.TouchEnabled then
 		local panel = minigame.root
 		local left = panel and panel.AbsolutePosition.X - root.AbsolutePosition.X or 0
 		local half = root.AbsoluteSize.X / 2
-		if left > half and left < half + 270 then
+		if left > half and left < half + 310 then
+			panelLeft = left
 			for _, name in { "Title", "Counter", "Combo" } do
 				local item = root:FindFirstChild(name) :: GuiObject?
 				if item then
@@ -467,6 +469,9 @@ local function openRun(update)
 						UDim2.new(0, math.max(left - 280, 270), item.Position.Y.Scale, item.Position.Y.Offset)
 				end
 			end
+			local width = math.min(600, left - 32)
+			hint.Size = UDim2.fromOffset(width, 34)
+			hint.Position = UDim2.new(0, left - 12 - width / 2, 1, -84)
 		end
 	end
 
@@ -487,6 +492,11 @@ local function openRun(update)
 		ZIndex = 50,
 		Parent = root,
 	})
+	if panelLeft then
+		local width = math.min(root.AbsoluteSize.X * 0.38, panelLeft - 32)
+		intro.Size = UDim2.fromOffset(width, 84)
+		intro.Position = UDim2.new(0, panelLeft - 12 - width / 2, 0.16, 0)
+	end
 	-- Téléphone couché : entre la colonne d'infos et le panneau du jeu (elle passait sur le titre). Trop étroit : la
 	-- consigne de la colonne passe en jaune à la place.
 	if touchLandscape then
