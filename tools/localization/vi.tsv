@@ -517,7 +517,7 @@ Shop.BuyRobux	Mua: R$ {price}
 Shop.BuyRobuxNoPrice	Mua bằng Robux
 Shop.PremiumTag	DRIP TỐI ĐA
 Shop.Equip	Mặc
-Shop.Equipped	Đang mặc ✔
+Shop.Equipped	Đang mặc ✓
 Shop.BossReward	Đánh bại {boss}
 Shop.HairColor	Màu tóc & râu
 Shop.HairColorOriginal	Tự nhiên
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Trang trí: {slot}
 Furniture.HomeHint	Chọn món đặt ở đây. Chạm lần nữa để gỡ.
 Furniture.Decorate	Trang trí
 Furniture.Place	Đặt
-Furniture.Placed	Đã đặt ✔
-Furniture.Owned	Của bạn ✔
+Furniture.Placed	Đã đặt ✓
+Furniture.Owned	Của bạn ✓
 Furniture.AtStore	Ở cửa hàng
 Furniture.Bought	Nội thất mới: {item}! Đi trang trí nhà bạn nào.
 Furniture.Comfort	Tiện nghi: {comfort}. Thư giãn ở nhà để có +{percent}% Mog trong {minutes} phút.
@@ -938,7 +938,7 @@ Calendar.Today	Ô hôm nay đã điền! Quay lại vào ngày khác để đi�
 Calendar.Claim	NHẬN {count}
 Calendar.ClaimOne	NHẬN!
 Calendar.Wait	Chơi {minutes} phút
-Calendar.Done	Hẹn gặp lại ✔
+Calendar.Done	Hẹn gặp lại ✓
 Calendar.DayReady	📅 Ô lịch {day} đã sẵn sàng! Nhận ở Phần thưởng.
 Calendar.Played	Số ngày đã chơi: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (chơi 60 ngày)
 Creator.TitleNeeds.Calendar100	🔒 {title} (chơi 100 ngày)
 Weekly.Headline	🔥 TUẦN NÀY 🔥
 Weekly.UpTo	TỚI 💵 {cash} CASH!!
-Weekly.Go	LÊN NÀO! ➜
+Weekly.Go	LÊN NÀO!
 Weekly.ResetsIn	Thử thách mới sau {time}
 Weekly.Claim	NHẬN +{cash}
-Weekly.Claimed	Đã nhận ✔
+Weekly.Claimed	Đã nhận ✓
 Weekly.ClaimedCash	Thưởng thử thách tuần: +{cash} Cash!
 Weekly.Bonus	Hoàn thành cả 3: 🏆 cúp tuần + {cash} Cash
 Weekly.BonusClaim	Nhận cúp
@@ -980,7 +980,7 @@ Weekly.ChestHint	Chơi {minutes} phút mỗi ngày để đánh dấu một ô. 
 Weekly.ChestToday	Hôm nay đã đánh dấu! Ngày đã đánh dấu: {days}/7
 Weekly.ChestOpen	Mở +{cash}
 Weekly.ChestSunday	Mở vào Chủ nhật
-Weekly.ChestOpened	Đã mở ✔
+Weekly.ChestOpened	Đã mở ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Rương tuần: +{cash} Cash cho {days} ngày tập luyện!
 Weekly.Footer	🏆 {trophies}   Tay đôi: {wins}T {losses}B {draws}H
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Vật tay
 Weekly.Short.DuelWins	Trận vật tay thắng
 Weekly.Short.MogOffs	Mog-off với boss
 Weekly.Short.Spots	Người hỗ trợ
-Ascension.PanelTitle	✦ THĂNG THIÊN {level} ✦
+Ascension.PanelTitle	★ THĂNG THIÊN {level} ★
 Ascension.Announce	✨ {name} đã đạt THĂNG THIÊN {level}!
 Ascension.Rule.1	Giờ các cột đổ xuống trong lúc khởi động!
 Ascension.Rule.2	Năm tia sét thay vì ba!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	Vòng tròn thiêng xuất hiện ít hơn nhiều!
 Ascension.Rule.9	Lao nhanh hơn và combo nhiều hơn!
 Ascension.Rule.10	Cú suplex cuối nhanh hơn!
 Ascension.Harder	Thần Pump có thêm +{hp}% máu và đánh mạnh hơn {damage}%.
-Ascension.Open	✦ THĂNG THIÊN {level} đã mở! Luật mới: {rule}
+Ascension.Open	★ THĂNG THIÊN {level} đã mở! Luật mới: {rule}
 Ascension.NoLoss	Nếu thua, bạn vẫn giữ toàn bộ Mog.
 Ascension.Loss	Nếu thua, bạn mất {mog} Mog.
-Ascension.Locked	✦ Tiếp theo: THĂNG THIÊN {level} ở {required} Mog (bạn có {mog}).
-Ascension.Max	✦ Bạn đã đạt THĂNG THIÊN cuối cùng. Bạn vượt trên các vị thần!
+Ascension.Locked	★ Tiếp theo: THĂNG THIÊN {level} ở {required} Mog (bạn có {mog}).
+Ascension.Max	★ Bạn đã đạt THĂNG THIÊN cuối cùng. Bạn vượt trên các vị thần!
 Ascension.Fight	Thăng thiên!
 Ascension.FightIntro	THĂNG THIÊN {level}! {rule}
 Ascension.Watching	{name} đang thử THĂNG THIÊN {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Thăng thiên: đấu Thần Pump
 Objective.Ascend	Bạn đủ Mog cho THĂNG THIÊN {level}! Tái đấu Thần Pump ở Đấu trường La Mã.
 Objective.Short.AscendTrain	Đạt {mog} Mog: Thăng thiên {level}
 Objective.AscendTrain	Tập đến {mog} Mog để mở THĂNG THIÊN {level}, rồi đánh bại Thần Pump lần nữa.
-Objective.Short.AscendMax	Vượt trên các vị thần ✦10
+Objective.Short.AscendMax	Vượt trên các vị thần ★10
 Objective.AscendMax	Bạn đã đạt THĂNG THIÊN cuối cùng! Tái đấu Thần Pump vì vinh quang, hoặc giúp bạn bè leo lên.
 Nick.Title.Ascension1	Đã thăng thiên
 Nick.Title.Ascension2	Kẻ nâng mây

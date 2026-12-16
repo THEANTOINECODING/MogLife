@@ -89,7 +89,7 @@ EFFECTS.Brayan = function(_root, overlay)
 			TweenService:Create(flash, TweenInfo.new(0.7), { BackgroundTransparency = 1 }):Play()
 			floatingLabel(
 				overlay,
-				"✦",
+				"★",
 				Color3.fromRGB(255, 240, 180),
 				UDim2.fromScale(0.5, 0.5),
 				UDim2.fromScale(0.5, 0.42),

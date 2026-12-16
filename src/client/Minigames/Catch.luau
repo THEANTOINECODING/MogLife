@@ -14,7 +14,8 @@ local SETTINGS = Balance.Minigames.Catch
 local BASKET_Y = 0.86
 local KEY_SPEED = 1.6
 local FRUITS = { "🍎", "🍌", "🥚", "🥦", "🍞", "🍊" }
-local HAZARDS = { "👟", "🪨" }
+-- Symboles affichés par la police de Roblox seulement : « 🪨 », « ➤ », « ➜ », « ✦ », « ✕ » et « 🪞 » restent invisibles
+local HAZARDS = { "👟", "🥌" }
 
 local Catch = {}
 

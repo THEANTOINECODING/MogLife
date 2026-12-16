@@ -517,7 +517,7 @@ Shop.BuyRobux	Satın al: R$ {price}
 Shop.BuyRobuxNoPrice	Robux ile al
 Shop.PremiumTag	MAKS. DRIP
 Shop.Equip	Giy
-Shop.Equipped	Giyildi ✔
+Shop.Equipped	Giyildi ✓
 Shop.BossReward	{boss}'u yen
 Shop.HairColor	Saç ve sakal rengi
 Shop.HairColorOriginal	Doğal
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Döşe: {slot}
 Furniture.HomeHint	Buraya ne geleceğini seç. Kaldırmak için tekrar dokun.
 Furniture.Decorate	Döşe
 Furniture.Place	Yerleştir
-Furniture.Placed	Yerleştirildi ✔
-Furniture.Owned	Senin ✔
+Furniture.Placed	Yerleştirildi ✓
+Furniture.Owned	Senin ✓
 Furniture.AtStore	Mağazada
 Furniture.Bought	Yeni mobilya: {item}! Git evini döşe.
 Furniture.Comfort	Konfor: {comfort}. {minutes} dk boyunca +%{percent} Mog için evde dinlen.
@@ -938,7 +938,7 @@ Calendar.Today	Bugünün kutusu doldu! Sıradaki için başka bir gün gel.
 Calendar.Claim	{count} AL
 Calendar.ClaimOne	AL!
 Calendar.Wait	{minutes} dk oyna
-Calendar.Done	Görüşürüz ✔
+Calendar.Done	Görüşürüz ✓
 Calendar.DayReady	📅 {day}. takvim kutusu hazır! Ödüller'den al.
 Calendar.Played	Oynanan günler: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (60 gün oyna)
 Creator.TitleNeeds.Calendar100	🔒 {title} (100 gün oyna)
 Weekly.Headline	🔥 BU HAFTA 🔥
 Weekly.UpTo	💵 {cash} CASH'E KADAR!!
-Weekly.Go	HADİ! ➜
+Weekly.Go	HADİ!
 Weekly.ResetsIn	Yeni meydan okumalar {time} sonra
 Weekly.Claim	AL +{cash}
-Weekly.Claimed	Alındı ✔
+Weekly.Claimed	Alındı ✓
 Weekly.ClaimedCash	Haftalık meydan okuma ödülü: +{cash} Cash!
 Weekly.Bonus	3'ünü de tamamla: 🏆 haftalık kupa + {cash} Cash
 Weekly.BonusClaim	Kupayı al
@@ -980,7 +980,7 @@ Weekly.ChestHint	Bir kutuyu işaretlemek için günde {minutes} dk oyna. İşare
 Weekly.ChestToday	Bugün işaretlendi! İşaretlenen günler: {days}/7
 Weekly.ChestOpen	Aç +{cash}
 Weekly.ChestSunday	Pazar günü açılır
-Weekly.ChestOpened	Açıldı ✔
+Weekly.ChestOpened	Açıldı ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Haftalık sandık: {days} günlük kazanım için +{cash} Cash!
 Weekly.Footer	🏆 {trophies}   Düellolar: {wins}G {losses}M {draws}B
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Bilek güreşi
 Weekly.Short.DuelWins	Bilek güreşi galibiyetleri
 Weekly.Short.MogOffs	Boss Mog-off'ları
 Weekly.Short.Spots	Spotçu
-Ascension.PanelTitle	✦ YÜKSELİŞ {level} ✦
+Ascension.PanelTitle	★ YÜKSELİŞ {level} ★
 Ascension.Announce	✨ {name} YÜKSELİŞ {level}'e ulaştı!
 Ascension.Rule.1	Artık ısınmada sütunlar düşüyor!
 Ascension.Rule.2	Üç yerine beş şimşek!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	Kutsal çember çok daha seyrek çıkıyor!
 Ascension.Rule.9	Daha hızlı mızraklar ve daha fazla kombo!
 Ascension.Rule.10	Final suplex'i daha hızlı!
 Ascension.Harder	Pump Tanrısı'nın +%{hp} canı var ve %{damage} daha sert vuruyor.
-Ascension.Open	✦ YÜKSELİŞ {level} açık! Yeni kural: {rule}
+Ascension.Open	★ YÜKSELİŞ {level} açık! Yeni kural: {rule}
 Ascension.NoLoss	Kaybedersen tüm Mog'un sende kalır.
 Ascension.Loss	Kaybedersen {mog} Mog kaybedersin.
-Ascension.Locked	✦ Sıradaki: {required} Mog'da YÜKSELİŞ {level} (sende {mog} var).
-Ascension.Max	✦ Son YÜKSELİŞ'e ulaştın. Tanrıların ötesindesin!
+Ascension.Locked	★ Sıradaki: {required} Mog'da YÜKSELİŞ {level} (sende {mog} var).
+Ascension.Max	★ Son YÜKSELİŞ'e ulaştın. Tanrıların ötesindesin!
 Ascension.Fight	Yüksel!
 Ascension.FightIntro	YÜKSELİŞ {level}! {rule}
 Ascension.Watching	{name} YÜKSELİŞ {level}'i deniyor!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Yüksel: Pump Tanrısı'yla savaş
 Objective.Ascend	YÜKSELİŞ {level} için yeterli Mog'un var! Kolezyum'da Pump Tanrısı'yla rövanş yap.
 Objective.Short.AscendTrain	{mog} Mog'a ulaş: Yükseliş {level}
 Objective.AscendTrain	YÜKSELİŞ {level}'i açmak için {mog} Mog'a kadar antrenman yap, sonra Pump Tanrısı'nı tekrar yen.
-Objective.Short.AscendMax	Tanrıların ötesinde ✦10
+Objective.Short.AscendMax	Tanrıların ötesinde ★10
 Objective.AscendMax	Son YÜKSELİŞ'e ulaştın! Şan için Pump Tanrısı'yla rövanş yap ya da bir arkadaşının tırmanmasına yardım et.
 Nick.Title.Ascension1	Yükselmiş
 Nick.Title.Ascension2	Bulut kaldırıcı

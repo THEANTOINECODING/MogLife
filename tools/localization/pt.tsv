@@ -517,7 +517,7 @@ Shop.BuyRobux	Comprar: R$ {price}
 Shop.BuyRobuxNoPrice	Comprar com Robux
 Shop.PremiumTag	DRIP MÁXIMO
 Shop.Equip	Vestir
-Shop.Equipped	Vestindo ✔
+Shop.Equipped	Vestindo ✓
 Shop.BossReward	Vença {boss}
 Shop.HairColor	Cor do cabelo e da barba
 Shop.HairColorOriginal	Natural
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Decorar: {slot}
 Furniture.HomeHint	Escolha o que vai aqui. Toque de novo para remover.
 Furniture.Decorate	Decorar
 Furniture.Place	Colocar
-Furniture.Placed	Colocado ✔
-Furniture.Owned	Seu ✔
+Furniture.Placed	Colocado ✓
+Furniture.Owned	Seu ✓
 Furniture.AtStore	Na loja
 Furniture.Bought	Novo móvel: {item}! Vá decorar sua casa.
 Furniture.Comfort	Conforto: {comfort}. Relaxe em casa para ter +{percent}% Mog por {minutes} min.
@@ -938,7 +938,7 @@ Calendar.Today	A casa de hoje está preenchida! Volte outro dia para a próxima.
 Calendar.Claim	RESGATAR {count}
 Calendar.ClaimOne	RESGATAR!
 Calendar.Wait	Jogue {minutes} min
-Calendar.Done	Até logo ✔
+Calendar.Done	Até logo ✓
 Calendar.DayReady	📅 A casa {day} do calendário está pronta! Resgate em Prêmios.
 Calendar.Played	Dias jogados: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (jogue 60 dias)
 Creator.TitleNeeds.Calendar100	🔒 {title} (jogue 100 dias)
 Weekly.Headline	🔥 ESTA SEMANA 🔥
 Weekly.UpTo	ATÉ 💵 {cash} CASH!!
-Weekly.Go	BORA! ➜
+Weekly.Go	BORA!
 Weekly.ResetsIn	Novos desafios em {time}
 Weekly.Claim	RESGATAR +{cash}
-Weekly.Claimed	Resgatado ✔
+Weekly.Claimed	Resgatado ✓
 Weekly.ClaimedCash	Prêmio do desafio semanal: +{cash} Cash!
 Weekly.Bonus	Termine os 3: 🏆 troféu semanal + {cash} Cash
 Weekly.BonusClaim	Pegar troféu
@@ -980,7 +980,7 @@ Weekly.ChestHint	Jogue {minutes} min por dia para marcar uma casa. Dias marcados
 Weekly.ChestToday	Hoje está marcado! Dias marcados: {days}/7
 Weekly.ChestOpen	Abrir +{cash}
 Weekly.ChestSunday	Abre no domingo
-Weekly.ChestOpened	Aberto ✔
+Weekly.ChestOpened	Aberto ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Baú semanal: +{cash} Cash por {days} dias de ganhos!
 Weekly.Footer	🏆 {trophies}   Duelos: {wins}V {losses}D {draws}E
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Queda de braço
 Weekly.Short.DuelWins	Vitórias na queda de braço
 Weekly.Short.MogOffs	Mog-offs contra chefes
 Weekly.Short.Spots	Ajudante
-Ascension.PanelTitle	✦ ASCENSÃO {level} ✦
+Ascension.PanelTitle	★ ASCENSÃO {level} ★
 Ascension.Announce	✨ {name} alcançou a ASCENSÃO {level}!
 Ascension.Rule.1	Agora as colunas caem durante o aquecimento!
 Ascension.Rule.2	Cinco raios em vez de três!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	O círculo sagrado aparece bem menos!
 Ascension.Rule.9	Dardos mais rápidos e ainda mais combos!
 Ascension.Rule.10	O suplex final é mais rápido!
 Ascension.Harder	O Deus do Pump tem +{hp}% de vida e bate {damage}% mais forte.
-Ascension.Open	✦ A ASCENSÃO {level} está aberta! Nova regra: {rule}
+Ascension.Open	★ A ASCENSÃO {level} está aberta! Nova regra: {rule}
 Ascension.NoLoss	Se perder, você mantém todo o seu Mog.
 Ascension.Loss	Se perder, você perde {mog} Mog.
-Ascension.Locked	✦ Próxima: ASCENSÃO {level} com {required} Mog (você tem {mog}).
-Ascension.Max	✦ Você alcançou a última ASCENSÃO. Você está além dos deuses!
+Ascension.Locked	★ Próxima: ASCENSÃO {level} com {required} Mog (você tem {mog}).
+Ascension.Max	★ Você alcançou a última ASCENSÃO. Você está além dos deuses!
 Ascension.Fight	Ascender!
 Ascension.FightIntro	ASCENSÃO {level}! {rule}
 Ascension.Watching	{name} tenta a ASCENSÃO {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Ascender: lute contra o Deus do Pump
 Objective.Ascend	Você tem Mog suficiente para a ASCENSÃO {level}! Revanche contra o Deus do Pump no Coliseu.
 Objective.Short.AscendTrain	Chegue a {mog} Mog: Ascensão {level}
 Objective.AscendTrain	Treine até {mog} Mog para desbloquear a ASCENSÃO {level} e vença o Deus do Pump de novo.
-Objective.Short.AscendMax	Além dos deuses ✦10
+Objective.Short.AscendMax	Além dos deuses ★10
 Objective.AscendMax	Você alcançou a última ASCENSÃO! Revanche contra o Deus do Pump pela glória, ou ajude um amigo a subir.
 Nick.Title.Ascension1	Ascendido
 Nick.Title.Ascension2	Levantador de nuvens

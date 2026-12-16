@@ -517,7 +517,7 @@ Shop.BuyRobux	Compra: R$ {price}
 Shop.BuyRobuxNoPrice	Compra con Robux
 Shop.PremiumTag	DRIP MASSIMO
 Shop.Equip	Indossa
-Shop.Equipped	Indossato ✔
+Shop.Equipped	Indossato ✓
 Shop.BossReward	Batti {boss}
 Shop.HairColor	Colore di capelli e barba
 Shop.HairColorOriginal	Naturale
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Arreda: {slot}
 Furniture.HomeHint	Scegli cosa va qui. Toccalo di nuovo per toglierlo.
 Furniture.Decorate	Arreda
 Furniture.Place	Posiziona
-Furniture.Placed	Posizionato ✔
-Furniture.Owned	Tuo ✔
+Furniture.Placed	Posizionato ✓
+Furniture.Owned	Tuo ✓
 Furniture.AtStore	Al negozio
 Furniture.Bought	Nuovo mobile: {item}! Vai ad arredare casa tua.
 Furniture.Comfort	Comfort: {comfort}. Rilassati a casa per avere +{percent}% Mog per {minutes} min.
@@ -938,7 +938,7 @@ Calendar.Today	La casella di oggi è piena! Torna un altro giorno per la prossim
 Calendar.Claim	RISCATTA {count}
 Calendar.ClaimOne	RISCATTA!
 Calendar.Wait	Gioca {minutes} min
-Calendar.Done	A presto ✔
+Calendar.Done	A presto ✓
 Calendar.DayReady	📅 La casella {day} del calendario è pronta! Riscattala in Premi.
 Calendar.Played	Giorni giocati: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (gioca 60 giorni)
 Creator.TitleNeeds.Calendar100	🔒 {title} (gioca 100 giorni)
 Weekly.Headline	🔥 QUESTA SETTIMANA 🔥
 Weekly.UpTo	FINO A 💵 {cash} CASH!!
-Weekly.Go	ANDIAMO! ➜
+Weekly.Go	ANDIAMO!
 Weekly.ResetsIn	Nuove sfide tra {time}
 Weekly.Claim	RISCATTA +{cash}
-Weekly.Claimed	Riscattato ✔
+Weekly.Claimed	Riscattato ✓
 Weekly.ClaimedCash	Premio della sfida settimanale: +{cash} Cash!
 Weekly.Bonus	Completale tutte e 3: 🏆 trofeo settimanale + {cash} Cash
 Weekly.BonusClaim	Prendi il trofeo
@@ -980,7 +980,7 @@ Weekly.ChestHint	Gioca {minutes} min al giorno per spuntare una casella. Giorni 
 Weekly.ChestToday	Oggi è spuntato! Giorni spuntati: {days}/7
 Weekly.ChestOpen	Apri +{cash}
 Weekly.ChestSunday	Si apre domenica
-Weekly.ChestOpened	Aperto ✔
+Weekly.ChestOpened	Aperto ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Forziere settimanale: +{cash} Cash per {days} giorni di gains!
 Weekly.Footer	🏆 {trophies}   Duelli: {wins}V {losses}S {draws}P
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Braccio di ferro
 Weekly.Short.DuelWins	Vittorie a braccio di ferro
 Weekly.Short.MogOffs	Mog-off contro i boss
 Weekly.Short.Spots	Assistente
-Ascension.PanelTitle	✦ ASCENSIONE {level} ✦
+Ascension.PanelTitle	★ ASCENSIONE {level} ★
 Ascension.Announce	✨ {name} ha raggiunto l'ASCENSIONE {level}!
 Ascension.Rule.1	Ora le colonne cadono durante il riscaldamento!
 Ascension.Rule.2	Cinque fulmini invece di tre!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	Il cerchio sacro appare molto meno spesso!
 Ascension.Rule.9	Giavellotti più veloci e ancora più combo!
 Ascension.Rule.10	Il suplex finale è più veloce!
 Ascension.Harder	Il Dio del Pump ha +{hp}% di vita e colpisce il {damage}% più forte.
-Ascension.Open	✦ L'ASCENSIONE {level} è aperta! Nuova regola: {rule}
+Ascension.Open	★ L'ASCENSIONE {level} è aperta! Nuova regola: {rule}
 Ascension.NoLoss	Se perdi, tieni tutto il tuo Mog.
 Ascension.Loss	Se perdi, perdi {mog} Mog.
-Ascension.Locked	✦ Prossima: ASCENSIONE {level} a {required} Mog (ne hai {mog}).
-Ascension.Max	✦ Hai raggiunto l'ultima ASCENSIONE. Sei oltre gli dei!
+Ascension.Locked	★ Prossima: ASCENSIONE {level} a {required} Mog (ne hai {mog}).
+Ascension.Max	★ Hai raggiunto l'ultima ASCENSIONE. Sei oltre gli dei!
 Ascension.Fight	Ascendi!
 Ascension.FightIntro	ASCENSIONE {level}! {rule}
 Ascension.Watching	{name} tenta l'ASCENSIONE {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Ascendi: combatti il Dio del Pump
 Objective.Ascend	Hai abbastanza Mog per l'ASCENSIONE {level}! Rivincita contro il Dio del Pump al Colosseo.
 Objective.Short.AscendTrain	Raggiungi {mog} Mog: Ascensione {level}
 Objective.AscendTrain	Allenati fino a {mog} Mog per sbloccare l'ASCENSIONE {level}, poi batti di nuovo il Dio del Pump.
-Objective.Short.AscendMax	Oltre gli dei ✦10
+Objective.Short.AscendMax	Oltre gli dei ★10
 Objective.AscendMax	Hai raggiunto l'ultima ASCENSIONE! Rivincita contro il Dio del Pump per la gloria, o aiuta un amico a salire.
 Nick.Title.Ascension1	Asceso
 Nick.Title.Ascension2	Sollevatore di nuvole

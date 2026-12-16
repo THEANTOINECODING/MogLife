@@ -316,7 +316,7 @@ local function renderWeekly()
 		local done = chest.days[day] == true
 		cell.BackgroundColor3 = if done then GREEN elseif day == state.day then Color3.fromRGB(80, 70, 110) else ROW
 		local mark = cell:FindFirstChild("Mark") :: TextLabel
-		mark.Text = if done then "✔" else Texts.Get(`Weekly.Day{day}`)
+		mark.Text = if done then "✓" else Texts.Get(`Weekly.Day{day}`)
 	end
 	chestLabel.Text = if chest.todayDone
 		then Texts.Get("Weekly.ChestToday", { days = chest.stamps })
@@ -767,7 +767,7 @@ local function buildCalendar()
 			}),
 			check = Ui.label({
 				Size = UDim2.fromScale(1, 1),
-				Text = "✔",
+				Text = "✓",
 				TextColor3 = Color3.fromRGB(170, 255, 170),
 				TextStrokeTransparency = 0.3,
 				Visible = false,
@@ -991,11 +991,6 @@ local function buildGui()
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 		Parent = goButton,
 	})
-	-- La police n'a pas la flèche « ➜ » : elle laissait un blanc qui décalait le texte. Retirée une fois traduit (sans la
-	-- flèche, la phrase anglaise n'est plus celle de la table : Roblox ne la traduirait pas toute seule)
-	Texts.OnReady(function()
-		goButton.Text = (string.gsub(Texts.Get("Weekly.Go"), "%s*➜", ""))
-	end)
 	goScale = Ui.create("UIScale", { Parent = goButton })
 	Ui.markModal(panel, goButton)
 	Ui.onBack(goButton, function()

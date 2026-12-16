@@ -990,8 +990,9 @@ local function showOffer(offer)
 		local scale = offerCard:FindFirstChildOfClass("UIScale") or Ui.create("UIScale", { Parent = offerCard })
 		scale.Scale = 0.6
 		TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-		-- L'offre disparaît d'elle-même à la fin de sa fenêtre (le serveur la refuse ensuite)
-		task.delay(tonumber(offer.window) or 60, function()
+		-- L'offre disparaît d'elle-même à la fin de sa fenêtre (le serveur la refuse ensuite, et compte depuis l'envoi :
+		-- l'attente avant l'affichage est déjà prise dessus)
+		task.delay(math.max((tonumber(offer.window) or 60) - (tonumber(offer.delay) or 0), 1), function()
 			if token == offerToken then
 				currentOffer = nil
 				offerCard.Visible = false

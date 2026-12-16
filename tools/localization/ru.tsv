@@ -517,7 +517,7 @@ Shop.BuyRobux	Купить: R$ {price}
 Shop.BuyRobuxNoPrice	Купить за Robux
 Shop.PremiumTag	МАКС. DRIP
 Shop.Equip	Надеть
-Shop.Equipped	Надето ✔
+Shop.Equipped	Надето ✓
 Shop.BossReward	Победи {boss}
 Shop.HairColor	Цвет волос и бороды
 Shop.HairColorOriginal	Натуральный
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Обставить: {slot}
 Furniture.HomeHint	Выбери, что будет здесь. Нажми ещё раз, чтобы убрать.
 Furniture.Decorate	Обставить
 Furniture.Place	Поставить
-Furniture.Placed	Стоит ✔
-Furniture.Owned	Твоё ✔
+Furniture.Placed	Стоит ✓
+Furniture.Owned	Твоё ✓
 Furniture.AtStore	В магазине
 Furniture.Bought	Новая мебель: {item}! Иди обставлять дом.
 Furniture.Comfort	Уют: {comfort}. Отдохни дома, чтобы получить +{percent}% Mog на {minutes} мин.
@@ -938,7 +938,7 @@ Calendar.Today	Сегодняшняя клетка заполнена! Возв�
 Calendar.Claim	ЗАБРАТЬ {count}
 Calendar.ClaimOne	ЗАБРАТЬ!
 Calendar.Wait	Играй {minutes} мин
-Calendar.Done	До скорого ✔
+Calendar.Done	До скорого ✓
 Calendar.DayReady	📅 Клетка календаря {day} готова! Забери её в «Наградах».
 Calendar.Played	Дней сыграно: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (играй 60 дней)
 Creator.TitleNeeds.Calendar100	🔒 {title} (играй 100 дней)
 Weekly.Headline	🔥 НА ЭТОЙ НЕДЕЛЕ 🔥
 Weekly.UpTo	ДО 💵 {cash} CASH!!
-Weekly.Go	ПОГНАЛИ! ➜
+Weekly.Go	ПОГНАЛИ!
 Weekly.ResetsIn	Новые испытания через {time}
 Weekly.Claim	ЗАБРАТЬ +{cash}
-Weekly.Claimed	Забрано ✔
+Weekly.Claimed	Забрано ✓
 Weekly.ClaimedCash	Награда за недельное испытание: +{cash} Cash!
 Weekly.Bonus	Выполни все 3: 🏆 недельный трофей + {cash} Cash
 Weekly.BonusClaim	Забрать трофей
@@ -980,7 +980,7 @@ Weekly.ChestHint	Играй {minutes} мин в день, чтобы отмет�
 Weekly.ChestToday	Сегодня отмечено! Отмечено дней: {days}/7
 Weekly.ChestOpen	Открыть +{cash}
 Weekly.ChestSunday	Откроется в воскресенье
-Weekly.ChestOpened	Открыто ✔
+Weekly.ChestOpened	Открыто ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Недельный сундук: +{cash} Cash за {days} дн. прогресса!
 Weekly.Footer	🏆 {trophies}   Дуэли: {wins}П {losses}Пр {draws}Н
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Армрестлинг
 Weekly.Short.DuelWins	Победы в армрестлинге
 Weekly.Short.MogOffs	Mog-off против боссов
 Weekly.Short.Spots	Страхующий
-Ascension.PanelTitle	✦ ВОЗНЕСЕНИЕ {level} ✦
+Ascension.PanelTitle	★ ВОЗНЕСЕНИЕ {level} ★
 Ascension.Announce	✨ {name} достиг ВОЗНЕСЕНИЯ {level}!
 Ascension.Rule.1	Теперь колонны падают во время разминки!
 Ascension.Rule.2	Пять молний вместо трёх!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	Священный круг появляется гораздо
 Ascension.Rule.9	Копья быстрее и ещё больше комбо!
 Ascension.Rule.10	Финальный суплекс быстрее!
 Ascension.Harder	У Бога Пампа +{hp}% здоровья, и он бьёт на {damage}% сильнее.
-Ascension.Open	✦ ВОЗНЕСЕНИЕ {level} открыто! Новое правило: {rule}
+Ascension.Open	★ ВОЗНЕСЕНИЕ {level} открыто! Новое правило: {rule}
 Ascension.NoLoss	Если проиграешь, весь твой Mog останется с тобой.
 Ascension.Loss	Если проиграешь, потеряешь {mog} Mog.
-Ascension.Locked	✦ Далее: ВОЗНЕСЕНИЕ {level} при {required} Mog (у тебя {mog}).
-Ascension.Max	✦ Ты достиг последнего ВОЗНЕСЕНИЯ. Ты выше богов!
+Ascension.Locked	★ Далее: ВОЗНЕСЕНИЕ {level} при {required} Mog (у тебя {mog}).
+Ascension.Max	★ Ты достиг последнего ВОЗНЕСЕНИЯ. Ты выше богов!
 Ascension.Fight	Вознестись!
 Ascension.FightIntro	ВОЗНЕСЕНИЕ {level}! {rule}
 Ascension.Watching	{name} идёт на ВОЗНЕСЕНИЕ {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Вознесись: сразись с Богом Памп
 Objective.Ascend	У тебя достаточно Mog для ВОЗНЕСЕНИЯ {level}! Реванш с Богом Пампа в Колизее.
 Objective.Short.AscendTrain	Набери {mog} Mog: Вознесение {level}
 Objective.AscendTrain	Тренируйся до {mog} Mog, чтобы открыть ВОЗНЕСЕНИЕ {level}, и снова победи Бога Пампа.
-Objective.Short.AscendMax	Выше богов ✦10
+Objective.Short.AscendMax	Выше богов ★10
 Objective.AscendMax	Ты достиг последнего ВОЗНЕСЕНИЯ! Реванш с Богом Пампа ради славы, или помоги другу подняться.
 Nick.Title.Ascension1	Вознесённый
 Nick.Title.Ascension2	Поднимающий облака

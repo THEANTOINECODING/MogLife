@@ -215,7 +215,7 @@ local function buildGui()
 	bellArrow = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Size = UDim2.fromOffset(64, 64),
-		Text = "➤",
+		Text = "▶",
 		TextColor3 = GOLD,
 		Visible = false,
 		Parent = gui,

@@ -728,7 +728,7 @@ function Kit:Burst(quality: string, at: GuiObject?)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromOffset(26, 26),
-			Text = "✦",
+			Text = "★",
 			TextColor3 = color,
 			TextStrokeTransparency = 1,
 			ZIndex = 31,

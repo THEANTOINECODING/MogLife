@@ -517,7 +517,7 @@ Shop.BuyRobux	ซื้อ: R$ {price}
 Shop.BuyRobuxNoPrice	ซื้อด้วย Robux
 Shop.PremiumTag	DRIP สูงสุด
 Shop.Equip	สวมใส่
-Shop.Equipped	สวมอยู่ ✔
+Shop.Equipped	สวมอยู่ ✓
 Shop.BossReward	เอาชนะ {boss}
 Shop.HairColor	สีผมและเครา
 Shop.HairColorOriginal	ธรรมชาติ
@@ -605,8 +605,8 @@ Furniture.HomeTitle	ตกแต่ง: {slot}
 Furniture.HomeHint	เลือกว่าจะวางอะไรตรงนี้ แตะอีกครั้งเพื่อเอาออก
 Furniture.Decorate	ตกแต่ง
 Furniture.Place	วาง
-Furniture.Placed	วางแล้ว ✔
-Furniture.Owned	ของคุณ ✔
+Furniture.Placed	วางแล้ว ✓
+Furniture.Owned	ของคุณ ✓
 Furniture.AtStore	ที่ร้าน
 Furniture.Bought	เฟอร์นิเจอร์ใหม่: {item}! ไปตกแต่งบ้านกัน
 Furniture.Comfort	ความสบาย: {comfort} พักผ่อนที่บ้านเพื่อรับ +{percent}% Mog {minutes} นาที
@@ -938,7 +938,7 @@ Calendar.Today	ช่องของวันนี้เต็มแล้ว! 
 Calendar.Claim	รับ {count}
 Calendar.ClaimOne	รับ!
 Calendar.Wait	เล่น {minutes} นาที
-Calendar.Done	แล้วเจอกัน ✔
+Calendar.Done	แล้วเจอกัน ✓
 Calendar.DayReady	📅 ช่องปฏิทินที่ {day} พร้อมแล้ว! รับได้ที่รางวัล
 Calendar.Played	วันที่เล่น: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (เล่น 60 วัน)
 Creator.TitleNeeds.Calendar100	🔒 {title} (เล่น 100 วัน)
 Weekly.Headline	🔥 สัปดาห์นี้ 🔥
 Weekly.UpTo	สูงสุด 💵 {cash} CASH!!
-Weekly.Go	ลุยเลย! ➜
+Weekly.Go	ลุยเลย!
 Weekly.ResetsIn	ความท้าทายใหม่ในอีก {time}
 Weekly.Claim	รับ +{cash}
-Weekly.Claimed	รับแล้ว ✔
+Weekly.Claimed	รับแล้ว ✓
 Weekly.ClaimedCash	รางวัลความท้าทายรายสัปดาห์: +{cash} Cash!
 Weekly.Bonus	ทำครบทั้ง 3: 🏆 ถ้วยรายสัปดาห์ + {cash} Cash
 Weekly.BonusClaim	รับถ้วย
@@ -980,7 +980,7 @@ Weekly.ChestHint	เล่น {minutes} นาทีต่อวันเพื�
 Weekly.ChestToday	วันนี้ติ๊กแล้ว! วันที่ติ๊กแล้ว: {days}/7
 Weekly.ChestOpen	เปิด +{cash}
 Weekly.ChestSunday	เปิดวันอาทิตย์
-Weekly.ChestOpened	เปิดแล้ว ✔
+Weekly.ChestOpened	เปิดแล้ว ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	หีบรายสัปดาห์: +{cash} Cash จากการสร้างกล้าม {days} วัน!
 Weekly.Footer	🏆 {trophies}   ดวล: ชนะ {wins} แพ้ {losses} เสมอ {draws}
@@ -999,7 +999,7 @@ Weekly.Short.Duels	งัดข้อ
 Weekly.Short.DuelWins	ชนะงัดข้อ
 Weekly.Short.MogOffs	Mog-off กับบอส
 Weekly.Short.Spots	ผู้สปอต
-Ascension.PanelTitle	✦ ASCENSION {level} ✦
+Ascension.PanelTitle	★ ASCENSION {level} ★
 Ascension.Announce	✨ {name} ถึง ASCENSION {level} แล้ว!
 Ascension.Rule.1	ตอนนี้เสาถล่มระหว่างวอร์มอัป!
 Ascension.Rule.2	สายฟ้าห้าลูกแทนที่จะเป็นสาม!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	วงศักดิ์สิทธิ์ปรากฏน้
 Ascension.Rule.9	หอกเร็วขึ้นและคอมโบมากขึ้น!
 Ascension.Rule.10	ซูเพล็กซ์สุดท้ายเร็วขึ้น!
 Ascension.Harder	เทพแห่งพัมพ์มีพลังชีวิต +{hp}% และตีแรงขึ้น {damage}%
-Ascension.Open	✦ ASCENSION {level} เปิดแล้ว! กฎใหม่: {rule}
+Ascension.Open	★ ASCENSION {level} เปิดแล้ว! กฎใหม่: {rule}
 Ascension.NoLoss	ถ้าแพ้ คุณยังเก็บ Mog ไว้ได้ทั้งหมด
 Ascension.Loss	ถ้าแพ้ คุณจะเสีย {mog} Mog
-Ascension.Locked	✦ ถัดไป: ASCENSION {level} ที่ {required} Mog (คุณมี {mog})
-Ascension.Max	✦ คุณถึง ASCENSION สุดท้ายแล้ว คุณอยู่เหนือเหล่าเทพ!
+Ascension.Locked	★ ถัดไป: ASCENSION {level} ที่ {required} Mog (คุณมี {mog})
+Ascension.Max	★ คุณถึง ASCENSION สุดท้ายแล้ว คุณอยู่เหนือเหล่าเทพ!
 Ascension.Fight	Ascend!
 Ascension.FightIntro	ASCENSION {level}! {rule}
 Ascension.Watching	{name} กำลังพยายาม ASCENSION {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Ascend: สู้กับเทพแห่งพัม�
 Objective.Ascend	คุณมี Mog พอสำหรับ ASCENSION {level} แล้ว! รีแมตช์เทพแห่งพัมพ์ที่โคลอสเซียม
 Objective.Short.AscendTrain	ไปให้ถึง {mog} Mog: Ascension {level}
 Objective.AscendTrain	ฝึกให้ถึง {mog} Mog เพื่อปลดล็อก ASCENSION {level} แล้วเอาชนะเทพแห่งพัมพ์อีกครั้ง
-Objective.Short.AscendMax	เหนือเหล่าเทพ ✦10
+Objective.Short.AscendMax	เหนือเหล่าเทพ ★10
 Objective.AscendMax	คุณถึง ASCENSION สุดท้ายแล้ว! รีแมตช์เทพแห่งพัมพ์เพื่อเกียรติยศ หรือช่วยเพื่อนไต่ขึ้นมา
 Nick.Title.Ascension1	ผู้ Ascend
 Nick.Title.Ascension2	ผู้ยกเมฆ

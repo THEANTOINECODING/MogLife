@@ -517,7 +517,7 @@ Shop.BuyRobux	Comprar: R$ {price}
 Shop.BuyRobuxNoPrice	Comprar con Robux
 Shop.PremiumTag	DRIP MÁXIMO
 Shop.Equip	Ponerse
-Shop.Equipped	Puesto ✔
+Shop.Equipped	Puesto ✓
 Shop.BossReward	Vence a {boss}
 Shop.HairColor	Color de pelo y barba
 Shop.HairColorOriginal	Natural
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Decorar: {slot}
 Furniture.HomeHint	Elige qué va aquí. Tócalo otra vez para quitarlo.
 Furniture.Decorate	Decorar
 Furniture.Place	Colocar
-Furniture.Placed	Colocado ✔
-Furniture.Owned	Tuyo ✔
+Furniture.Placed	Colocado ✓
+Furniture.Owned	Tuyo ✓
 Furniture.AtStore	En la tienda
 Furniture.Bought	¡Nuevo mueble: {item}! Ve a decorar tu casa.
 Furniture.Comfort	Confort: {comfort}. Relájate en casa para tener +{percent}% Mog durante {minutes} min.
@@ -938,7 +938,7 @@ Calendar.Today	¡La casilla de hoy está llena! Vuelve otro día por la siguient
 Calendar.Claim	RECLAMAR {count}
 Calendar.ClaimOne	¡RECLAMAR!
 Calendar.Wait	Juega {minutes} min
-Calendar.Done	Hasta pronto ✔
+Calendar.Done	Hasta pronto ✓
 Calendar.DayReady	📅 ¡La casilla {day} del calendario está lista! Reclámala en Premios.
 Calendar.Played	Días jugados: {days}
 Reward.Cash	¡+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (juega 60 días)
 Creator.TitleNeeds.Calendar100	🔒 {title} (juega 100 días)
 Weekly.Headline	🔥 ESTA SEMANA 🔥
 Weekly.UpTo	¡¡HASTA 💵 {cash} CASH!!
-Weekly.Go	¡VAMOS! ➜
+Weekly.Go	¡VAMOS!
 Weekly.ResetsIn	Nuevos desafíos en {time}
 Weekly.Claim	RECLAMAR +{cash}
-Weekly.Claimed	Reclamado ✔
+Weekly.Claimed	Reclamado ✓
 Weekly.ClaimedCash	Premio del desafío semanal: ¡+{cash} Cash!
 Weekly.Bonus	Termina los 3: 🏆 trofeo semanal + {cash} Cash
 Weekly.BonusClaim	Conseguir trofeo
@@ -980,7 +980,7 @@ Weekly.ChestHint	Juega {minutes} min al día para marcar una casilla. Días marc
 Weekly.ChestToday	¡Hoy está marcado! Días marcados: {days}/7
 Weekly.ChestOpen	Abrir +{cash}
 Weekly.ChestSunday	Se abre el domingo
-Weekly.ChestOpened	Abierto ✔
+Weekly.ChestOpened	Abierto ✓
 Weekly.ChestBurst	¡+{cash} Cash!
 Weekly.ChestReward	Cofre semanal: ¡+{cash} Cash por {days} días de ganancias!
 Weekly.Footer	🏆 {trophies}   Duelos: {wins}V {losses}D {draws}E
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Pulso
 Weekly.Short.DuelWins	Victorias de pulso
 Weekly.Short.MogOffs	Mog-offs contra jefes
 Weekly.Short.Spots	Asistente
-Ascension.PanelTitle	✦ ASCENSIÓN {level} ✦
+Ascension.PanelTitle	★ ASCENSIÓN {level} ★
 Ascension.Announce	✨ ¡{name} alcanzó la ASCENSIÓN {level}!
 Ascension.Rule.1	¡Ahora las columnas caen durante el calentamiento!
 Ascension.Rule.2	¡Cinco rayos en vez de tres!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	¡El círculo sagrado aparece mucho menos!
 Ascension.Rule.9	¡Jabalinas más rápidas y aún más combos!
 Ascension.Rule.10	¡El suplex final es más rápido!
 Ascension.Harder	El Dios del Pump tiene +{hp}% de vida y pega un {damage}% más fuerte.
-Ascension.Open	✦ ¡La ASCENSIÓN {level} está abierta! Nueva regla: {rule}
+Ascension.Open	★ ¡La ASCENSIÓN {level} está abierta! Nueva regla: {rule}
 Ascension.NoLoss	Si pierdes, conservas todo tu Mog.
 Ascension.Loss	Si pierdes, pierdes {mog} Mog.
-Ascension.Locked	✦ Siguiente: ASCENSIÓN {level} con {required} Mog (tienes {mog}).
-Ascension.Max	✦ Alcanzaste la última ASCENSIÓN. ¡Estás más allá de los dioses!
+Ascension.Locked	★ Siguiente: ASCENSIÓN {level} con {required} Mog (tienes {mog}).
+Ascension.Max	★ Alcanzaste la última ASCENSIÓN. ¡Estás más allá de los dioses!
 Ascension.Fight	¡Ascender!
 Ascension.FightIntro	¡ASCENSIÓN {level}! {rule}
 Ascension.Watching	¡{name} intenta la ASCENSIÓN {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Asciende: pelea contra el Dios del Pump
 Objective.Ascend	¡Tienes suficiente Mog para la ASCENSIÓN {level}! Revancha contra el Dios del Pump en el Coliseo.
 Objective.Short.AscendTrain	Llega a {mog} Mog: Ascensión {level}
 Objective.AscendTrain	Entrena hasta {mog} Mog para desbloquear la ASCENSIÓN {level} y vuelve a vencer al Dios del Pump.
-Objective.Short.AscendMax	Más allá de los dioses ✦10
+Objective.Short.AscendMax	Más allá de los dioses ★10
 Objective.AscendMax	¡Alcanzaste la última ASCENSIÓN! Revancha contra el Dios del Pump por la gloria, o ayuda a un amigo a subir.
 Nick.Title.Ascension1	Ascendido
 Nick.Title.Ascension2	Levantador de nubes

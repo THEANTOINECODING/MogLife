@@ -193,7 +193,7 @@ function Trace.new(parent: GuiObject, interval: number, onRep: (string) -> (), o
 	local headArrow = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Size = UDim2.fromOffset(34, 34),
-		Text = "➤",
+		Text = "▶",
 		TextColor3 = GREEN,
 		TextScaled = true,
 		ZIndex = 5,

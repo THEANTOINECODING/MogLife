@@ -1950,7 +1950,7 @@ function handlers.End(message)
 						"Ascension.VictoryTitle",
 						{ title = Texts.Get(`Nick.Title.{ascension.title}`) }
 					),
-					glyphs = { "✦", "⭐", "💪", "✨" },
+					glyphs = { "★", "⭐", "💪", "✨" },
 					duration = 3.6,
 					onDone = showCard,
 				})

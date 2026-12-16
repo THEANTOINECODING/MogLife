@@ -517,7 +517,7 @@ Shop.BuyRobux	Kaufen: R$ {price}
 Shop.BuyRobuxNoPrice	Mit Robux kaufen
 Shop.PremiumTag	MAX DRIP
 Shop.Equip	Anziehen
-Shop.Equipped	Angezogen ✔
+Shop.Equipped	Angezogen ✓
 Shop.BossReward	Besiege {boss}
 Shop.HairColor	Haar- und Bartfarbe
 Shop.HairColorOriginal	Natürlich
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Dekorieren: {slot}
 Furniture.HomeHint	Wähl, was hierhin kommt. Tippe nochmal, um es zu entfernen.
 Furniture.Decorate	Dekorieren
 Furniture.Place	Platzieren
-Furniture.Placed	Platziert ✔
-Furniture.Owned	Gehört dir ✔
+Furniture.Placed	Platziert ✓
+Furniture.Owned	Gehört dir ✓
 Furniture.AtStore	Im Laden
 Furniture.Bought	Neues Möbelstück: {item}! Dekoriere dein Haus.
 Furniture.Comfort	Komfort: {comfort}. Chill zuhause für +{percent}% Mog für {minutes} Min.
@@ -938,7 +938,7 @@ Calendar.Today	Das heutige Feld ist gefüllt! Komm an einem anderen Tag für das
 Calendar.Claim	{count} ABHOLEN
 Calendar.ClaimOne	ABHOLEN!
 Calendar.Wait	Spiel {minutes} Min.
-Calendar.Done	Bis bald ✔
+Calendar.Done	Bis bald ✓
 Calendar.DayReady	📅 Kalenderfeld {day} ist bereit! Hol es dir bei Belohnungen.
 Calendar.Played	Gespielte Tage: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (spiel 60 Tage)
 Creator.TitleNeeds.Calendar100	🔒 {title} (spiel 100 Tage)
 Weekly.Headline	🔥 DIESE WOCHE 🔥
 Weekly.UpTo	BIS ZU 💵 {cash} CASH!!
-Weekly.Go	LOS GEHT'S! ➜
+Weekly.Go	LOS GEHT'S!
 Weekly.ResetsIn	Neue Herausforderungen in {time}
 Weekly.Claim	+{cash} ABHOLEN
-Weekly.Claimed	Abgeholt ✔
+Weekly.Claimed	Abgeholt ✓
 Weekly.ClaimedCash	Belohnung der Wochen-Herausforderung: +{cash} Cash!
 Weekly.Bonus	Schaff alle 3: 🏆 Wochentrophäe + {cash} Cash
 Weekly.BonusClaim	Trophäe holen
@@ -980,7 +980,7 @@ Weekly.ChestHint	Spiel {minutes} Min. am Tag, um ein Feld abzuhaken. Abgehakte T
 Weekly.ChestToday	Heute ist abgehakt! Abgehakte Tage: {days}/7
 Weekly.ChestOpen	Öffnen +{cash}
 Weekly.ChestSunday	Öffnet Sonntag
-Weekly.ChestOpened	Geöffnet ✔
+Weekly.ChestOpened	Geöffnet ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Wochentruhe: +{cash} Cash für {days} Tage Gains!
 Weekly.Footer	🏆 {trophies}   Duelle: {wins}S {losses}N {draws}U
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Armdrücken
 Weekly.Short.DuelWins	Armdrück-Siege
 Weekly.Short.MogOffs	Boss-Mog-offs
 Weekly.Short.Spots	Sicherer
-Ascension.PanelTitle	✦ ASZENSION {level} ✦
+Ascension.PanelTitle	★ ASZENSION {level} ★
 Ascension.Announce	✨ {name} hat ASZENSION {level} erreicht!
 Ascension.Rule.1	Die Säulen fallen jetzt beim Aufwärmen!
 Ascension.Rule.2	Fünf Blitze statt drei!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	Der heilige Kreis taucht viel seltener auf!
 Ascension.Rule.9	Schnellere Speere und noch mehr Combos!
 Ascension.Rule.10	Der finale Suplex ist schneller!
 Ascension.Harder	Der Pump-Gott hat +{hp}% Leben und schlägt {damage}% härter zu.
-Ascension.Open	✦ ASZENSION {level} ist offen! Neue Regel: {rule}
+Ascension.Open	★ ASZENSION {level} ist offen! Neue Regel: {rule}
 Ascension.NoLoss	Wenn du verlierst, behältst du dein ganzes Mog.
 Ascension.Loss	Wenn du verlierst, verlierst du {mog} Mog.
-Ascension.Locked	✦ Nächste: ASZENSION {level} bei {required} Mog (du hast {mog}).
-Ascension.Max	✦ Du hast die letzte ASZENSION erreicht. Du stehst über den Göttern!
+Ascension.Locked	★ Nächste: ASZENSION {level} bei {required} Mog (du hast {mog}).
+Ascension.Max	★ Du hast die letzte ASZENSION erreicht. Du stehst über den Göttern!
 Ascension.Fight	Aufsteigen!
 Ascension.FightIntro	ASZENSION {level}! {rule}
 Ascension.Watching	{name} versucht ASZENSION {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Aufsteigen: kämpfe gegen den Pump-Gott
 Objective.Ascend	Du hast genug Mog für ASZENSION {level}! Rückkampf gegen den Pump-Gott im Kolosseum.
 Objective.Short.AscendTrain	Erreiche {mog} Mog: Aszension {level}
 Objective.AscendTrain	Trainiere bis {mog} Mog, um ASZENSION {level} freizuschalten, dann besiege den Pump-Gott erneut.
-Objective.Short.AscendMax	Über den Göttern ✦10
+Objective.Short.AscendMax	Über den Göttern ★10
 Objective.AscendMax	Du hast die letzte ASZENSION erreicht! Rückkampf gegen den Pump-Gott für den Ruhm, oder hilf einem Freund beim Aufstieg.
 Nick.Title.Ascension1	Aufgestiegen
 Nick.Title.Ascension2	Wolkenheber

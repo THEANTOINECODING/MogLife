@@ -69,7 +69,7 @@ local function addMarker(object: Instance)
 	}, {
 		Ui.label({
 			Size = UDim2.fromScale(1, 1),
-			Text = "✦",
+			Text = "★",
 			TextColor3 = GOLD,
 		}),
 	})

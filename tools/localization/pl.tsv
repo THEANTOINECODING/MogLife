@@ -517,7 +517,7 @@ Shop.BuyRobux	Kup: R$ {price}
 Shop.BuyRobuxNoPrice	Kup za Robux
 Shop.PremiumTag	MAKS. DRIP
 Shop.Equip	Załóż
-Shop.Equipped	Założone ✔
+Shop.Equipped	Założone ✓
 Shop.BossReward	Pokonaj {boss}
 Shop.HairColor	Kolor włosów i brody
 Shop.HairColorOriginal	Naturalny
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Dekoruj: {slot}
 Furniture.HomeHint	Wybierz, co tu stanie. Stuknij ponownie, żeby usunąć.
 Furniture.Decorate	Dekoruj
 Furniture.Place	Postaw
-Furniture.Placed	Postawione ✔
-Furniture.Owned	Twoje ✔
+Furniture.Placed	Postawione ✓
+Furniture.Owned	Twoje ✓
 Furniture.AtStore	W sklepie
 Furniture.Bought	Nowy mebel: {item}! Idź udekorować dom.
 Furniture.Comfort	Komfort: {comfort}. Odpocznij w domu, żeby mieć +{percent}% Mog przez {minutes} min.
@@ -938,7 +938,7 @@ Calendar.Today	Dzisiejsze pole wypełnione! Wróć innego dnia po następne.
 Calendar.Claim	ODBIERZ {count}
 Calendar.ClaimOne	ODBIERZ!
 Calendar.Wait	Graj {minutes} min
-Calendar.Done	Do zobaczenia ✔
+Calendar.Done	Do zobaczenia ✓
 Calendar.DayReady	📅 Pole kalendarza {day} gotowe! Odbierz w Nagrodach.
 Calendar.Played	Dni gry: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (graj 60 dni)
 Creator.TitleNeeds.Calendar100	🔒 {title} (graj 100 dni)
 Weekly.Headline	🔥 W TYM TYGODNIU 🔥
 Weekly.UpTo	DO 💵 {cash} CASH!!
-Weekly.Go	JAZDA! ➜
+Weekly.Go	JAZDA!
 Weekly.ResetsIn	Nowe wyzwania za {time}
 Weekly.Claim	ODBIERZ +{cash}
-Weekly.Claimed	Odebrane ✔
+Weekly.Claimed	Odebrane ✓
 Weekly.ClaimedCash	Nagroda za tygodniowe wyzwanie: +{cash} Cash!
 Weekly.Bonus	Ukończ wszystkie 3: 🏆 tygodniowe trofeum + {cash} Cash
 Weekly.BonusClaim	Odbierz trofeum
@@ -980,7 +980,7 @@ Weekly.ChestHint	Graj {minutes} min dziennie, żeby odhaczyć pole. Odhaczone dn
 Weekly.ChestToday	Dziś odhaczone! Odhaczone dni: {days}/7
 Weekly.ChestOpen	Otwórz +{cash}
 Weekly.ChestSunday	Otwiera się w niedzielę
-Weekly.ChestOpened	Otwarte ✔
+Weekly.ChestOpened	Otwarte ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Tygodniowa skrzynia: +{cash} Cash za {days} dni gainów!
 Weekly.Footer	🏆 {trophies}   Pojedynki: {wins}W {losses}P {draws}R
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Siłowanie na rękę
 Weekly.Short.DuelWins	Wygrane na rękę
 Weekly.Short.MogOffs	Mog-offy z bossami
 Weekly.Short.Spots	Asekurant
-Ascension.PanelTitle	✦ WNIEBOWSTĄPIENIE {level} ✦
+Ascension.PanelTitle	★ WNIEBOWSTĄPIENIE {level} ★
 Ascension.Announce	✨ {name} osiągnął WNIEBOWSTĄPIENIE {level}!
 Ascension.Rule.1	Teraz kolumny spadają podczas rozgrzewki!
 Ascension.Rule.2	Pięć błyskawic zamiast trzech!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	Święty krąg pojawia się dużo rzadziej!
 Ascension.Rule.9	Szybsze oszczepy i jeszcze więcej combo!
 Ascension.Rule.10	Finałowy suplex jest szybszy!
 Ascension.Harder	Bóg Pompy ma +{hp}% zdrowia i bije o {damage}% mocniej.
-Ascension.Open	✦ WNIEBOWSTĄPIENIE {level} jest otwarte! Nowa zasada: {rule}
+Ascension.Open	★ WNIEBOWSTĄPIENIE {level} jest otwarte! Nowa zasada: {rule}
 Ascension.NoLoss	Jeśli przegrasz, zachowasz cały swój Mog.
 Ascension.Loss	Jeśli przegrasz, tracisz {mog} Mog.
-Ascension.Locked	✦ Dalej: WNIEBOWSTĄPIENIE {level} przy {required} Mog (masz {mog}).
-Ascension.Max	✦ Osiągnąłeś ostatnie WNIEBOWSTĄPIENIE. Jesteś ponad bogami!
+Ascension.Locked	★ Dalej: WNIEBOWSTĄPIENIE {level} przy {required} Mog (masz {mog}).
+Ascension.Max	★ Osiągnąłeś ostatnie WNIEBOWSTĄPIENIE. Jesteś ponad bogami!
 Ascension.Fight	Wznieś się!
 Ascension.FightIntro	WNIEBOWSTĄPIENIE {level}! {rule}
 Ascension.Watching	{name} próbuje WNIEBOWSTĄPIENIA {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Wznieś się: walcz z Bogiem Pompy
 Objective.Ascend	Masz dość Mog na WNIEBOWSTĄPIENIE {level}! Rewanż z Bogiem Pompy w Koloseum.
 Objective.Short.AscendTrain	Zdobądź {mog} Mog: Wniebowstąpienie {level}
 Objective.AscendTrain	Trenuj do {mog} Mog, żeby odblokować WNIEBOWSTĄPIENIE {level}, potem znowu pokonaj Boga Pompy.
-Objective.Short.AscendMax	Ponad bogami ✦10
+Objective.Short.AscendMax	Ponad bogami ★10
 Objective.AscendMax	Osiągnąłeś ostatnie WNIEBOWSTĄPIENIE! Rewanż z Bogiem Pompy dla chwały albo pomóż znajomemu się wspiąć.
 Nick.Title.Ascension1	Wniebowstąpiony
 Nick.Title.Ascension2	Podnoszący chmury

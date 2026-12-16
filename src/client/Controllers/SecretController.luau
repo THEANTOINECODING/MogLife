@@ -34,7 +34,7 @@ local GOLD = Color3.fromRGB(255, 210, 60)
 local GHOST_BLUE = Color3.fromRGB(170, 220, 255)
 local SEWER_GREEN = Color3.fromRGB(120, 255, 120)
 local MAX_DISTANCE = 150
-local ICONS = { GhostLifter = "👻", StatueBeliever = "🗿", SewerGains = "🐀", NeverForget = "🪞" }
+local ICONS = { GhostLifter = "👻", StatueBeliever = "🗿", SewerGains = "🐀", NeverForget = "🦵" }
 
 local player = Players.LocalPlayer
 

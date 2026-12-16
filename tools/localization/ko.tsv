@@ -517,7 +517,7 @@ Shop.BuyRobux	구매: R$ {price}
 Shop.BuyRobuxNoPrice	Robux로 구매
 Shop.PremiumTag	최대 DRIP
 Shop.Equip	착용
-Shop.Equipped	착용 중 ✔
+Shop.Equipped	착용 중 ✓
 Shop.BossReward	{boss} 이기기
 Shop.HairColor	머리 & 수염 색
 Shop.HairColorOriginal	자연색
@@ -605,8 +605,8 @@ Furniture.HomeTitle	꾸미기: {slot}
 Furniture.HomeHint	여기에 놓을 것을 골라요. 다시 탭하면 치워요.
 Furniture.Decorate	꾸미기
 Furniture.Place	배치
-Furniture.Placed	배치됨 ✔
-Furniture.Owned	보유 ✔
+Furniture.Placed	배치됨 ✓
+Furniture.Owned	보유 ✓
 Furniture.AtStore	상점에서
 Furniture.Bought	새 가구: {item}! 집을 꾸미러 가요.
 Furniture.Comfort	편안함: {comfort}. 집에서 쉬면 {minutes}분 동안 +{percent}% Mog.
@@ -938,7 +938,7 @@ Calendar.Today	오늘 칸은 채워졌어요! 다음 칸은 다른 날에 와요
 Calendar.Claim	{count}개 받기
 Calendar.ClaimOne	받기!
 Calendar.Wait	{minutes}분 플레이
-Calendar.Done	또 만나요 ✔
+Calendar.Done	또 만나요 ✓
 Calendar.DayReady	📅 달력 {day}번째 칸 준비 완료! 보상에서 받아요.
 Calendar.Played	플레이한 날: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (60일 플레이)
 Creator.TitleNeeds.Calendar100	🔒 {title} (100일 플레이)
 Weekly.Headline	🔥 이번 주 🔥
 Weekly.UpTo	최대 💵 {cash} CASH!!
-Weekly.Go	가자! ➜
+Weekly.Go	가자!
 Weekly.ResetsIn	새 도전까지 {time}
 Weekly.Claim	받기 +{cash}
-Weekly.Claimed	받음 ✔
+Weekly.Claimed	받음 ✓
 Weekly.ClaimedCash	주간 도전 보상: +{cash} Cash!
 Weekly.Bonus	3개 모두 완료: 🏆 주간 트로피 + {cash} Cash
 Weekly.BonusClaim	트로피 받기
@@ -980,7 +980,7 @@ Weekly.ChestHint	하루 {minutes}분 플레이로 칸 체크. 체크한 날: {da
 Weekly.ChestToday	오늘 체크 완료! 체크한 날: {days}/7
 Weekly.ChestOpen	열기 +{cash}
 Weekly.ChestSunday	일요일에 열려요
-Weekly.ChestOpened	열림 ✔
+Weekly.ChestOpened	열림 ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	주간 상자: {days}일의 운동으로 +{cash} Cash!
 Weekly.Footer	🏆 {trophies}   결투: {wins}승 {losses}패 {draws}무
@@ -999,7 +999,7 @@ Weekly.Short.Duels	팔씨름
 Weekly.Short.DuelWins	팔씨름 승리
 Weekly.Short.MogOffs	보스 Mog-off
 Weekly.Short.Spots	보조자
-Ascension.PanelTitle	✦ 어센션 {level} ✦
+Ascension.PanelTitle	★ 어센션 {level} ★
 Ascension.Announce	✨ {name}님이 어센션 {level}에 도달했어요!
 Ascension.Rule.1	이제 워밍업 중에 기둥이 무너져요!
 Ascension.Rule.2	번개가 세 개 대신 다섯 개!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	신성한 원이 훨씬 드물게 나타나요!
 Ascension.Rule.9	더 빠른 창과 더 많은 콤보!
 Ascension.Rule.10	마지막 수플렉스가 더 빨라요!
 Ascension.Harder	펌프의 신은 체력 +{hp}%, 공격력 {damage}% 증가.
-Ascension.Open	✦ 어센션 {level} 오픈! 새 규칙: {rule}
+Ascension.Open	★ 어센션 {level} 오픈! 새 규칙: {rule}
 Ascension.NoLoss	져도 Mog는 모두 그대로예요.
 Ascension.Loss	지면 {mog} Mog를 잃어요.
-Ascension.Locked	✦ 다음: {required} Mog에서 어센션 {level} (보유 {mog}).
-Ascension.Max	✦ 마지막 어센션에 도달했어요. 당신은 신들을 넘어섰어요!
+Ascension.Locked	★ 다음: {required} Mog에서 어센션 {level} (보유 {mog}).
+Ascension.Max	★ 마지막 어센션에 도달했어요. 당신은 신들을 넘어섰어요!
 Ascension.Fight	승천!
 Ascension.FightIntro	어센션 {level}! {rule}
 Ascension.Watching	{name}님이 어센션 {level}에 도전 중!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	승천: 펌프의 신과 싸우기
 Objective.Ascend	어센션 {level}에 필요한 Mog가 모였어요! 콜로세움에서 펌프의 신과 재대결해요.
 Objective.Short.AscendTrain	{mog} Mog 달성: 어센션 {level}
 Objective.AscendTrain	{mog} Mog까지 운동해 어센션 {level}을 해금하고, 다시 펌프의 신을 이겨요.
-Objective.Short.AscendMax	신들을 넘어서 ✦10
+Objective.Short.AscendMax	신들을 넘어서 ★10
 Objective.AscendMax	마지막 어센션에 도달했어요! 영광을 위해 펌프의 신과 재대결하거나, 친구의 승천을 도와요.
 Nick.Title.Ascension1	승천자
 Nick.Title.Ascension2	구름 리프터

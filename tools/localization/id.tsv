@@ -517,7 +517,7 @@ Shop.BuyRobux	Beli: R$ {price}
 Shop.BuyRobuxNoPrice	Beli dengan Robux
 Shop.PremiumTag	DRIP MAKS
 Shop.Equip	Pakai
-Shop.Equipped	Dipakai ✔
+Shop.Equipped	Dipakai ✓
 Shop.BossReward	Kalahkan {boss}
 Shop.HairColor	Warna rambut & jenggot
 Shop.HairColorOriginal	Alami
@@ -605,8 +605,8 @@ Furniture.HomeTitle	Dekorasi: {slot}
 Furniture.HomeHint	Pilih apa yang ditaruh di sini. Ketuk lagi untuk melepas.
 Furniture.Decorate	Dekorasi
 Furniture.Place	Taruh
-Furniture.Placed	Ditaruh ✔
-Furniture.Owned	Milikmu ✔
+Furniture.Placed	Ditaruh ✓
+Furniture.Owned	Milikmu ✓
 Furniture.AtStore	Di toko
 Furniture.Bought	Mebel baru: {item}! Ayo dekorasi rumahmu.
 Furniture.Comfort	Kenyamanan: {comfort}. Santai di rumah untuk +{percent}% Mog selama {minutes} mnt.
@@ -938,7 +938,7 @@ Calendar.Today	Kotak hari ini sudah terisi! Kembali di hari lain untuk kotak ber
 Calendar.Claim	KLAIM {count}
 Calendar.ClaimOne	KLAIM!
 Calendar.Wait	Main {minutes} mnt
-Calendar.Done	Sampai jumpa ✔
+Calendar.Done	Sampai jumpa ✓
 Calendar.DayReady	📅 Kotak kalender {day} siap! Klaim di Hadiah.
 Calendar.Played	Hari bermain: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (main 60 hari)
 Creator.TitleNeeds.Calendar100	🔒 {title} (main 100 hari)
 Weekly.Headline	🔥 MINGGU INI 🔥
 Weekly.UpTo	HINGGA 💵 {cash} CASH!!
-Weekly.Go	AYO! ➜
+Weekly.Go	AYO!
 Weekly.ResetsIn	Tantangan baru dalam {time}
 Weekly.Claim	KLAIM +{cash}
-Weekly.Claimed	Diklaim ✔
+Weekly.Claimed	Diklaim ✓
 Weekly.ClaimedCash	Hadiah tantangan mingguan: +{cash} Cash!
 Weekly.Bonus	Selesaikan ketiganya: 🏆 trofi mingguan + {cash} Cash
 Weekly.BonusClaim	Ambil trofi
@@ -980,7 +980,7 @@ Weekly.ChestHint	Main {minutes} mnt sehari untuk mencentang kotak. Hari dicentan
 Weekly.ChestToday	Hari ini sudah dicentang! Hari dicentang: {days}/7
 Weekly.ChestOpen	Buka +{cash}
 Weekly.ChestSunday	Terbuka hari Minggu
-Weekly.ChestOpened	Dibuka ✔
+Weekly.ChestOpened	Dibuka ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	Peti mingguan: +{cash} Cash untuk {days} hari gains!
 Weekly.Footer	🏆 {trophies}   Duel: {wins}M {losses}K {draws}S
@@ -999,7 +999,7 @@ Weekly.Short.Duels	Panco
 Weekly.Short.DuelWins	Kemenangan panco
 Weekly.Short.MogOffs	Mog-off boss
 Weekly.Short.Spots	Spotter
-Ascension.PanelTitle	✦ ASCENSION {level} ✦
+Ascension.PanelTitle	★ ASCENSION {level} ★
 Ascension.Announce	✨ {name} mencapai ASCENSION {level}!
 Ascension.Rule.1	Sekarang pilar runtuh saat pemanasan!
 Ascension.Rule.2	Lima petir, bukan tiga!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	Lingkaran suci jauh lebih jarang muncul!
 Ascension.Rule.9	Lembing lebih cepat dan lebih banyak kombo!
 Ascension.Rule.10	Suplex terakhir lebih cepat!
 Ascension.Harder	Dewa Pump punya +{hp}% nyawa dan memukul {damage}% lebih keras.
-Ascension.Open	✦ ASCENSION {level} terbuka! Aturan baru: {rule}
+Ascension.Open	★ ASCENSION {level} terbuka! Aturan baru: {rule}
 Ascension.NoLoss	Jika kalah, semua Mog-mu tetap milikmu.
 Ascension.Loss	Jika kalah, kamu kehilangan {mog} Mog.
-Ascension.Locked	✦ Berikutnya: ASCENSION {level} di {required} Mog (kamu punya {mog}).
-Ascension.Max	✦ Kamu mencapai ASCENSION terakhir. Kamu melampaui para dewa!
+Ascension.Locked	★ Berikutnya: ASCENSION {level} di {required} Mog (kamu punya {mog}).
+Ascension.Max	★ Kamu mencapai ASCENSION terakhir. Kamu melampaui para dewa!
 Ascension.Fight	Naik!
 Ascension.FightIntro	ASCENSION {level}! {rule}
 Ascension.Watching	{name} mencoba ASCENSION {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	Naik: lawan Dewa Pump
 Objective.Ascend	Mog-mu cukup untuk ASCENSION {level}! Tanding ulang Dewa Pump di Colosseum.
 Objective.Short.AscendTrain	Capai {mog} Mog: Ascension {level}
 Objective.AscendTrain	Berlatih sampai {mog} Mog untuk membuka ASCENSION {level}, lalu kalahkan Dewa Pump lagi.
-Objective.Short.AscendMax	Melampaui para dewa ✦10
+Objective.Short.AscendMax	Melampaui para dewa ★10
 Objective.AscendMax	Kamu mencapai ASCENSION terakhir! Tanding ulang Dewa Pump demi kejayaan, atau bantu teman naik.
 Nick.Title.Ascension1	Yang Naik
 Nick.Title.Ascension2	Pengangkat awan

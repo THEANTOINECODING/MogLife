@@ -517,7 +517,7 @@ Shop.BuyRobux	購入：R$ {price}
 Shop.BuyRobuxNoPrice	Robuxで購入
 Shop.PremiumTag	最大DRIP
 Shop.Equip	装備
-Shop.Equipped	装備中 ✔
+Shop.Equipped	装備中 ✓
 Shop.BossReward	{boss}を倒す
 Shop.HairColor	髪とヒゲの色
 Shop.HairColorOriginal	ナチュラル
@@ -605,8 +605,8 @@ Furniture.HomeTitle	飾る：{slot}
 Furniture.HomeHint	ここに置くものを選ぼう。もう一度タップで外す。
 Furniture.Decorate	飾る
 Furniture.Place	置く
-Furniture.Placed	配置済み ✔
-Furniture.Owned	所持 ✔
+Furniture.Placed	配置済み ✓
+Furniture.Owned	所持 ✓
 Furniture.AtStore	お店にて
 Furniture.Bought	新しい家具：{item}！家を飾りに行こう。
 Furniture.Comfort	快適度：{comfort}。家でくつろぐと{minutes}分間+{percent}% Mog。
@@ -938,7 +938,7 @@ Calendar.Today	今日のマスは埋まった！次のマスは別の日に。
 Calendar.Claim	{count}個受け取る
 Calendar.ClaimOne	受け取る！
 Calendar.Wait	{minutes}分プレイ
-Calendar.Done	またね ✔
+Calendar.Done	またね ✓
 Calendar.DayReady	📅 カレンダーの{day}マス目が準備完了！報酬で受け取ろう。
 Calendar.Played	プレイ日数：{days}
 Reward.Cash	+{cash} CASH！
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title}（60日プレイ）
 Creator.TitleNeeds.Calendar100	🔒 {title}（100日プレイ）
 Weekly.Headline	🔥 今週 🔥
 Weekly.UpTo	最大 💵 {cash} CASH！！
-Weekly.Go	行くぞ！ ➜
+Weekly.Go	行くぞ！
 Weekly.ResetsIn	新しいチャレンジまで{time}
 Weekly.Claim	受け取る +{cash}
-Weekly.Claimed	受け取り済み ✔
+Weekly.Claimed	受け取り済み ✓
 Weekly.ClaimedCash	週間チャレンジ報酬：+{cash} Cash！
 Weekly.Bonus	3つすべて達成：🏆 週間トロフィー + {cash} Cash
 Weekly.BonusClaim	トロフィーを受け取る
@@ -980,7 +980,7 @@ Weekly.ChestHint	1日{minutes}分プレイでマスにチェック。チェッ�
 Weekly.ChestToday	今日はチェック済み！チェック済み：{days}/7
 Weekly.ChestOpen	開ける +{cash}
 Weekly.ChestSunday	日曜日に開く
-Weekly.ChestOpened	開封済み ✔
+Weekly.ChestOpened	開封済み ✓
 Weekly.ChestBurst	+{cash} Cash！
 Weekly.ChestReward	週間宝箱：{days}日間のトレーニングで+{cash} Cash！
 Weekly.Footer	🏆 {trophies}   決闘：{wins}勝 {losses}敗 {draws}分
@@ -999,7 +999,7 @@ Weekly.Short.Duels	腕相撲
 Weekly.Short.DuelWins	腕相撲の勝利
 Weekly.Short.MogOffs	ボスとのMog-off
 Weekly.Short.Spots	補助役
-Ascension.PanelTitle	✦ アセンション {level} ✦
+Ascension.PanelTitle	★ アセンション {level} ★
 Ascension.Announce	✨ {name}がアセンション{level}に到達！
 Ascension.Rule.1	ウォームアップ中に柱が倒れてくるようになった！
 Ascension.Rule.2	稲妻が3本から5本に！
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	聖なる円の出現がずっと少なくなる！
 Ascension.Rule.9	槍がもっと速く、コンボももっと多く！
 Ascension.Rule.10	最後のスープレックスが速くなる！
 Ascension.Harder	パンプの神の体力が+{hp}%、攻撃力が{damage}%アップ。
-Ascension.Open	✦ アセンション{level}解放！新ルール：{rule}
+Ascension.Open	★ アセンション{level}解放！新ルール：{rule}
 Ascension.NoLoss	負けてもMogはすべて残る。
 Ascension.Loss	負けると{mog} Mogを失う。
-Ascension.Locked	✦ 次：{required} Mogでアセンション{level}（所持 {mog}）。
-Ascension.Max	✦ 最後のアセンションに到達。君は神々を超えた！
+Ascension.Locked	★ 次：{required} Mogでアセンション{level}（所持 {mog}）。
+Ascension.Max	★ 最後のアセンションに到達。君は神々を超えた！
 Ascension.Fight	昇天せよ！
 Ascension.FightIntro	アセンション{level}！{rule}
 Ascension.Watching	{name}がアセンション{level}に挑戦中！
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	昇天：パンプの神と戦う
 Objective.Ascend	アセンション{level}に必要なMogがたまった！コロシアムでパンプの神と再戦しよう。
 Objective.Short.AscendTrain	{mog} Mogに到達：アセンション{level}
 Objective.AscendTrain	{mog} Mogまで鍛えてアセンション{level}を解放し、もう一度パンプの神を倒そう。
-Objective.Short.AscendMax	神々を超えて ✦10
+Objective.Short.AscendMax	神々を超えて ★10
 Objective.AscendMax	最後のアセンションに到達！栄光のためにパンプの神と再戦するか、フレンドの昇天を手伝おう。
 Nick.Title.Ascension1	昇天者
 Nick.Title.Ascension2	雲リフター

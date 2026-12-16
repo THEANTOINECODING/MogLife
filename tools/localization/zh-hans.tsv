@@ -517,7 +517,7 @@ Shop.BuyRobux	购买：R$ {price}
 Shop.BuyRobuxNoPrice	用Robux购买
 Shop.PremiumTag	最强DRIP
 Shop.Equip	穿上
-Shop.Equipped	已穿上 ✔
+Shop.Equipped	已穿上 ✓
 Shop.BossReward	击败{boss}
 Shop.HairColor	头发和胡子颜色
 Shop.HairColorOriginal	自然
@@ -605,8 +605,8 @@ Furniture.HomeTitle	布置：{slot}
 Furniture.HomeHint	选择放在这里的东西。再点一次移除。
 Furniture.Decorate	布置
 Furniture.Place	放置
-Furniture.Placed	已放置 ✔
-Furniture.Owned	已拥有 ✔
+Furniture.Placed	已放置 ✓
+Furniture.Owned	已拥有 ✓
 Furniture.AtStore	在商店
 Furniture.Bought	新家具：{item}！去布置你的家吧。
 Furniture.Comfort	舒适度：{comfort}。在家放松可获得{minutes}分钟+{percent}% Mog。
@@ -938,7 +938,7 @@ Calendar.Today	今天的格子已经填满！改天再来填下一格。
 Calendar.Claim	领取{count}个
 Calendar.ClaimOne	领取！
 Calendar.Wait	玩{minutes}分钟
-Calendar.Done	回头见 ✔
+Calendar.Done	回头见 ✓
 Calendar.DayReady	📅 日历第{day}格已就绪！去奖励里领取。
 Calendar.Played	游玩天数：{days}
 Reward.Cash	+{cash} CASH！
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title}（游玩60天）
 Creator.TitleNeeds.Calendar100	🔒 {title}（游玩100天）
 Weekly.Headline	🔥 本周 🔥
 Weekly.UpTo	最多 💵 {cash} CASH！！
-Weekly.Go	冲！ ➜
+Weekly.Go	冲！
 Weekly.ResetsIn	新挑战还有{time}
 Weekly.Claim	领取 +{cash}
-Weekly.Claimed	已领取 ✔
+Weekly.Claimed	已领取 ✓
 Weekly.ClaimedCash	每周挑战奖励：+{cash} Cash！
 Weekly.Bonus	完成全部3个：🏆 每周奖杯 + {cash} Cash
 Weekly.BonusClaim	领取奖杯
@@ -980,7 +980,7 @@ Weekly.ChestHint	每天玩{minutes}分钟打卡一格。已打卡天数：{days}
 Weekly.ChestToday	今天已打卡！已打卡天数：{days}/7
 Weekly.ChestOpen	打开 +{cash}
 Weekly.ChestSunday	周日开启
-Weekly.ChestOpened	已打开 ✔
+Weekly.ChestOpened	已打开 ✓
 Weekly.ChestBurst	+{cash} Cash！
 Weekly.ChestReward	每周宝箱：{days}天的训练换来+{cash} Cash！
 Weekly.Footer	🏆 {trophies}   决斗：{wins}胜 {losses}负 {draws}平
@@ -999,7 +999,7 @@ Weekly.Short.Duels	掰手腕
 Weekly.Short.DuelWins	掰手腕胜场
 Weekly.Short.MogOffs	Boss Mog-off
 Weekly.Short.Spots	保护者
-Ascension.PanelTitle	✦ 飞升 {level} ✦
+Ascension.PanelTitle	★ 飞升 {level} ★
 Ascension.Announce	✨ {name}达到了飞升{level}！
 Ascension.Rule.1	现在热身时柱子会倒下！
 Ascension.Rule.2	闪电从三道变成五道！
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	神圣之环出现得少多了！
 Ascension.Rule.9	标枪更快，连击更多！
 Ascension.Rule.10	最后的抱摔更快了！
 Ascension.Harder	健身之神生命值+{hp}%，攻击力提升{damage}%。
-Ascension.Open	✦ 飞升{level}已开放！新规则：{rule}
+Ascension.Open	★ 飞升{level}已开放！新规则：{rule}
 Ascension.NoLoss	如果输了，你的Mog全部保留。
 Ascension.Loss	如果输了，你会失去{mog} Mog。
-Ascension.Locked	✦ 下一个：{required} Mog时飞升{level}（你有{mog}）。
-Ascension.Max	✦ 你已达到最终飞升。你已超越众神！
+Ascension.Locked	★ 下一个：{required} Mog时飞升{level}（你有{mog}）。
+Ascension.Max	★ 你已达到最终飞升。你已超越众神！
 Ascension.Fight	飞升！
 Ascension.FightIntro	飞升{level}！{rule}
 Ascension.Watching	{name}正在挑战飞升{level}！
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	飞升：挑战健身之神
 Objective.Ascend	你的Mog足够飞升{level}了！在斗兽场与健身之神再战。
 Objective.Short.AscendTrain	达到{mog} Mog：飞升{level}
 Objective.AscendTrain	训练到{mog} Mog解锁飞升{level}，然后再次击败健身之神。
-Objective.Short.AscendMax	超越众神 ✦10
+Objective.Short.AscendMax	超越众神 ★10
 Objective.AscendMax	你已达到最终飞升！为了荣耀与健身之神再战，或者帮好友攀升。
 Nick.Title.Ascension1	飞升者
 Nick.Title.Ascension2	举云者

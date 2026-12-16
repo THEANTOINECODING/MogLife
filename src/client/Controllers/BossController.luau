@@ -670,7 +670,7 @@ local function onBossUpdate(update)
 				return
 			end
 			filmBoss(update.bossId, 1.5, function()
-				shout("✦", GOLD, nil, 0.3)
+				shout("★", GOLD, nil, 0.3)
 			end)
 		end)
 		local name = bossName(update.bossId)

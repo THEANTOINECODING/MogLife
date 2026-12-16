@@ -541,7 +541,7 @@ Shop.BuyRobux	Acheter : {price} R$
 Shop.BuyRobuxNoPrice	Acheter avec des Robux
 Shop.PremiumTag	DRIP MAX
 Shop.Equip	Porter
-Shop.Equipped	Porté ✔
+Shop.Equipped	Porté ✓
 Shop.BossReward	Bats {boss}
 Shop.HairColor	Couleur des cheveux et de la barbe
 Shop.HairColorOriginal	Naturel
@@ -634,8 +634,8 @@ Furniture.HomeTitle	Décorer : {slot}
 Furniture.HomeHint	Choisis ce qui va ici. Touche-le encore pour le retirer.
 Furniture.Decorate	Décorer
 Furniture.Place	Poser
-Furniture.Placed	Posé ✔
-Furniture.Owned	Acheté ✔
+Furniture.Placed	Posé ✓
+Furniture.Owned	Acheté ✓
 Furniture.AtStore	Au magasin
 Furniture.Bought	Nouveau meuble : {item} ! Va décorer ta maison.
 Furniture.Comfort	Confort : {comfort}. Détends-toi chez toi pour +{percent} % de Mog pendant {minutes} min.
@@ -980,7 +980,7 @@ Calendar.Today	La case du jour est remplie ! Reviens un autre jour pour la suiva
 Calendar.Claim	RÉCUPÉRER {count}
 Calendar.ClaimOne	RÉCUPÉRER !
 Calendar.Wait	Joue {minutes} min
-Calendar.Done	À bientôt ✔
+Calendar.Done	À bientôt ✓
 Calendar.DayReady	📅 La case {day} du calendrier est prête ! Récupère-la dans Récompenses.
 Calendar.Played	Jours joués : {days}
 Reward.Cash	+{cash} CASH !
@@ -1007,12 +1007,12 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (joue 60 jours)
 Creator.TitleNeeds.Calendar100	🔒 {title} (joue 100 jours)
 Weekly.Headline	🔥 CETTE SEMAINE 🔥
 Weekly.UpTo	JUSQU'À 💵 {cash} CASH !!
-Weekly.Go	C'EST PARTI ! ➜
+Weekly.Go	C'EST PARTI !
 Weekly.ResetsIn	Nouveaux défis dans {time}
 Weekly.TimeDays	{days} j {hours} h
 Weekly.TimeHours	{hours} h {minutes} min
 Weekly.Claim	RÉCUPÉRER +{cash}
-Weekly.Claimed	Récupéré ✔
+Weekly.Claimed	Récupéré ✓
 Weekly.ClaimedCash	Récompense du défi de la semaine : +{cash} Cash !
 Weekly.Bonus	Termine les 3 : 🏆 trophée de la semaine + {cash} Cash
 Weekly.BonusClaim	Prendre le trophée
@@ -1025,7 +1025,7 @@ Weekly.ChestHint	Joue {minutes} min par jour pour cocher une case. Jours cochés
 Weekly.ChestToday	Aujourd'hui est coché ! Jours cochés : {days}/7
 Weekly.ChestOpen	Ouvrir +{cash}
 Weekly.ChestSunday	S'ouvre dimanche
-Weekly.ChestOpened	Ouvert ✔
+Weekly.ChestOpened	Ouvert ✓
 Weekly.ChestBurst	+{cash} Cash !
 Weekly.ChestReward	Coffre de la semaine : +{cash} Cash pour {days} jours de gains !
 Weekly.Footer	🏆 {trophies}   Duels : {wins} V {losses} D {draws} N
@@ -1055,11 +1055,11 @@ Ascension.Rule.8	Le cercle sacré apparaît beaucoup moins souvent !
 Ascension.Rule.9	Javelots plus rapides et encore plus de combos !
 Ascension.Rule.10	Le suplex final est plus rapide !
 Ascension.Harder	Le Dieu du Pump a +{hp} % de vie et frappe {damage} % plus fort.
-Ascension.Open	✦ ASCENSION {level} est ouverte ! Nouvelle règle : {rule}
+Ascension.Open	★ ASCENSION {level} est ouverte ! Nouvelle règle : {rule}
 Ascension.NoLoss	Si tu perds, tu gardes tout ton Mog.
 Ascension.Loss	Si tu perds, tu perds {mog} Mog.
-Ascension.Locked	✦ Suivante : ASCENSION {level} à {required} Mog (tu en as {mog}).
-Ascension.Max	✦ Tu as atteint la dernière ASCENSION. Tu es au-delà des dieux !
+Ascension.Locked	★ Suivante : ASCENSION {level} à {required} Mog (tu en as {mog}).
+Ascension.Max	★ Tu as atteint la dernière ASCENSION. Tu es au-delà des dieux !
 Ascension.Fight	Ascension !
 Ascension.FightIntro	ASCENSION {level} ! {rule}
 Ascension.Watching	{name} tente l'ASCENSION {level} !
@@ -1131,7 +1131,7 @@ Objective.Short.Ascend	Ascension : affronte le Dieu du Pump
 Objective.Ascend	Tu as assez de Mog pour l'ASCENSION {level} ! Défie à nouveau le Dieu du Pump au Colisée.
 Objective.Short.AscendTrain	Atteins {mog} Mog : Ascension {level}
 Objective.AscendTrain	Entraîne-toi jusqu'à {mog} Mog pour débloquer l'ASCENSION {level}, puis bats encore le Dieu du Pump.
-Objective.Short.AscendMax	Au-delà des dieux ✦10
+Objective.Short.AscendMax	Au-delà des dieux ★10
 Objective.AscendMax	Tu as atteint la dernière ASCENSION ! Défie le Dieu du Pump pour la gloire, ou aide un ami à grimper.
 Nick.Title.Ascension1	Ascensionné
 Nick.Title.Ascension2	Soulèveur des nuages
@@ -1185,7 +1185,7 @@ Group.StatueAction	Tenue gratuite
 Loading.Weight	{weight} KG
 Loading.Mogged	MOGGÉ !
 Store.TabMog	Mog
-Ascension.PanelTitle	✦ ASCENSION {level} ✦
+Ascension.PanelTitle	★ ASCENSION {level} ★
 Ascension.Announce	✨ {name} a atteint l'ASCENSION {level} !
 Club.TierLocked	🔒 {cash} Cash
 Club.RankMog	{mog} Mog

@@ -517,7 +517,7 @@ Shop.BuyRobux	شراء: R$ {price}
 Shop.BuyRobuxNoPrice	اشترِ بـ Robux
 Shop.PremiumTag	أقصى DRIP
 Shop.Equip	ارتدِ
-Shop.Equipped	مرتدى ✔
+Shop.Equipped	مرتدى ✓
 Shop.BossReward	اهزم {boss}
 Shop.HairColor	لون الشعر واللحية
 Shop.HairColorOriginal	طبيعي
@@ -605,8 +605,8 @@ Furniture.HomeTitle	تزيين: {slot}
 Furniture.HomeHint	اختر ما يوضع هنا. انقر مجددًا لإزالته.
 Furniture.Decorate	زيّن
 Furniture.Place	ضع
-Furniture.Placed	موضوع ✔
-Furniture.Owned	ملكك ✔
+Furniture.Placed	موضوع ✓
+Furniture.Owned	ملكك ✓
 Furniture.AtStore	في المتجر
 Furniture.Bought	أثاث جديد: {item}! اذهب لتزيين منزلك.
 Furniture.Comfort	الراحة: {comfort}. استرخِ في المنزل لتحصل على +{percent}% Mog لمدة {minutes} د.
@@ -938,7 +938,7 @@ Calendar.Today	خانة اليوم ممتلئة! عد في يوم آخر للخ�
 Calendar.Claim	استلم {count}
 Calendar.ClaimOne	استلم!
 Calendar.Wait	العب {minutes} د
-Calendar.Done	أراك لاحقًا ✔
+Calendar.Done	أراك لاحقًا ✓
 Calendar.DayReady	📅 خانة التقويم {day} جاهزة! استلمها في الجوائز.
 Calendar.Played	الأيام الملعوبة: {days}
 Reward.Cash	+{cash} CASH!
@@ -964,10 +964,10 @@ Creator.TitleNeeds.Calendar60	🔒 {title} (العب 60 يومًا)
 Creator.TitleNeeds.Calendar100	🔒 {title} (العب 100 يوم)
 Weekly.Headline	🔥 هذا الأسبوع 🔥
 Weekly.UpTo	حتى 💵 {cash} CASH!!
-Weekly.Go	هيا بنا! ➜
+Weekly.Go	هيا بنا!
 Weekly.ResetsIn	تحديات جديدة بعد {time}
 Weekly.Claim	استلم +{cash}
-Weekly.Claimed	تم الاستلام ✔
+Weekly.Claimed	تم الاستلام ✓
 Weekly.ClaimedCash	جائزة التحدي الأسبوعي: +{cash} Cash!
 Weekly.Bonus	أكمل الثلاث: 🏆 كأس أسبوعي + {cash} Cash
 Weekly.BonusClaim	خذ الكأس
@@ -980,7 +980,7 @@ Weekly.ChestHint	العب {minutes} د يوميًا لتسجّل خانة. ال�
 Weekly.ChestToday	تم تسجيل اليوم! الأيام المسجلة: {days}/7
 Weekly.ChestOpen	افتح +{cash}
 Weekly.ChestSunday	يُفتح يوم الأحد
-Weekly.ChestOpened	مفتوح ✔
+Weekly.ChestOpened	مفتوح ✓
 Weekly.ChestBurst	+{cash} Cash!
 Weekly.ChestReward	الصندوق الأسبوعي: +{cash} Cash مقابل {days} أيام من التمرين!
 Weekly.Footer	🏆 {trophies}   المبارزات: {wins}ف {losses}خ {draws}ت
@@ -999,7 +999,7 @@ Weekly.Short.Duels	مصارعة الذراع
 Weekly.Short.DuelWins	انتصارات مصارعة الذراع
 Weekly.Short.MogOffs	Mog-off الزعماء
 Weekly.Short.Spots	المساند
-Ascension.PanelTitle	✦ الارتقاء {level} ✦
+Ascension.PanelTitle	★ الارتقاء {level} ★
 Ascension.Announce	✨ وصل {name} إلى الارتقاء {level}!
 Ascension.Rule.1	الآن تسقط الأعمدة أثناء الإحماء!
 Ascension.Rule.2	خمس صواعق بدلًا من ثلاث!
@@ -1012,11 +1012,11 @@ Ascension.Rule.8	الدائرة المقدسة تظهر أقل بكثير!
 Ascension.Rule.9	رماح أسرع وكومبو أكثر!
 Ascension.Rule.10	السوبلكس الأخير أسرع!
 Ascension.Harder	لدى إله البامب +{hp}% من الصحة ويضرب أقوى بنسبة {damage}%.
-Ascension.Open	✦ الارتقاء {level} مفتوح! قاعدة جديدة: {rule}
+Ascension.Open	★ الارتقاء {level} مفتوح! قاعدة جديدة: {rule}
 Ascension.NoLoss	إذا خسرت، تحتفظ بكل الـ Mog الخاص بك.
 Ascension.Loss	إذا خسرت، تفقد {mog} Mog.
-Ascension.Locked	✦ التالي: الارتقاء {level} عند {required} Mog (لديك {mog}).
-Ascension.Max	✦ وصلت إلى آخر ارتقاء. أنت فوق الآلهة!
+Ascension.Locked	★ التالي: الارتقاء {level} عند {required} Mog (لديك {mog}).
+Ascension.Max	★ وصلت إلى آخر ارتقاء. أنت فوق الآلهة!
 Ascension.Fight	ارتقِ!
 Ascension.FightIntro	الارتقاء {level}! {rule}
 Ascension.Watching	{name} يحاول الارتقاء {level}!
@@ -1089,7 +1089,7 @@ Objective.Short.Ascend	ارتقِ: قاتل إله البامب
 Objective.Ascend	لديك ما يكفي من Mog للارتقاء {level}! أعد النزال مع إله البامب في الكولوسيوم.
 Objective.Short.AscendTrain	اوصل إلى {mog} Mog: الارتقاء {level}
 Objective.AscendTrain	تمرّن حتى {mog} Mog لتفتح الارتقاء {level}، ثم اهزم إله البامب مجددًا.
-Objective.Short.AscendMax	فوق الآلهة ✦10
+Objective.Short.AscendMax	فوق الآلهة ★10
 Objective.AscendMax	وصلت إلى آخر ارتقاء! أعد النزال مع إله البامب من أجل المجد، أو ساعد صديقًا على الصعود.
 Nick.Title.Ascension1	المرتقي
 Nick.Title.Ascension2	رافع السحب
