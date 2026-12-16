@@ -16,6 +16,7 @@ local keyHeld = false
 local locked = false
 local sprinting = false
 local sentLocked = false
+local hidden = false
 
 local SprintController = {}
 
@@ -23,7 +24,7 @@ local function update()
 	local busy = locked or player:GetAttribute("InRun") == true or player:GetAttribute("InDuel") == true
 	local wanted = not busy and (heldTouch ~= nil or keyHeld)
 	if button then
-		button.Visible = UserInputService.TouchEnabled and not busy
+		button.Visible = UserInputService.TouchEnabled and not busy and not hidden
 		button.BackgroundColor3 = if wanted then Color3.fromRGB(100, 225, 110) else Color3.fromRGB(255, 175, 35)
 	end
 	if wanted == sprinting and locked == sentLocked then
@@ -37,6 +38,12 @@ local function update()
 		humanoid.WalkSpeed = if wanted then Balance.Movement.SprintSpeed else Balance.Movement.WalkSpeed
 	end
 	Remotes.SetSprint:FireServer(wanted, locked)
+end
+
+-- Range le bouton sans toucher à la vitesse (finale du Dieu du Pump)
+function SprintController.SetHidden(value: boolean)
+	hidden = value
+	update()
 end
 
 function SprintController.SetLocked(value: boolean)

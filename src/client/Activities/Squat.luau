@@ -8,6 +8,23 @@ Squat.__index = Squat
 local STAND_Z = -2.3 -- juste devant les montants, la barre posée un peu derrière la nuque
 local UNRACK_TIME = 0.5
 
+-- Caméra de trois quarts face : de profil (réglage commun), le disque de la barre cachait toute la tête
+Squat.CloseUp = {
+	steps = {
+		{ 35, 0.15 },
+		{ -35, 0.15 },
+		{ 20, 0.15 },
+		{ -20, 0.15 },
+		{ 50, 0.2 },
+		{ -50, 0.2 },
+		{ 0, 0.3 },
+		{ 75, 0.12 },
+		{ -75, 0.12 },
+		{ 30, 1 },
+		{ -30, 1 },
+	},
+}
+
 function Squat.Stand(top: CFrame): CFrame
 	return top * CFrame.new(0, 0, STAND_Z)
 end

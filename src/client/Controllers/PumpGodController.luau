@@ -52,6 +52,7 @@ local HUD_LOW = UDim2.new(0.5, 0, 1, -18)
 local BOSS_LOW = UDim2.new(0.5, 0, 1, -60)
 local HUD_HIGH = UDim2.new(0.5, 0, 1, -212)
 local BOSS_HIGH = UDim2.new(0.5, 0, 1, -250)
+local PHONE_BAR_SHIFT = -52
 local hudHome = HUD_LOW
 
 type Fight = {
@@ -142,6 +143,7 @@ local rewardCard: Frame
 local rewardTitle: TextLabel
 local rewardLines: TextLabel
 local SoundController
+local SprintController
 -- Caméra posée par le combat (finale, victoire) : on rend la main à Roblox à la fin
 local cinematicUntil = 0
 
@@ -232,6 +234,14 @@ local function releaseCamera()
 	cinematicUntil = 0
 	local camera = workspace.CurrentCamera
 	if camera and camera.CameraType == Enum.CameraType.Scriptable then
+		-- Derrière le joueur, en légère plongée : la caméra rendue gardait l'angle du ciel (victoire, finale) et passait
+		-- sous les gradins, l'écran rempli par une marche
+		local root = rootOf(player)
+		if root then
+			local ahead = root.CFrame.LookVector * Vector3.new(1, 0, 1)
+			ahead = if ahead.Magnitude > 0.1 then ahead.Unit else Vector3.zAxis
+			camera.CFrame = CFrame.lookAt(root.Position - ahead * 9 + Vector3.new(0, 5, 0), root.Position + ahead * 12)
+		end
 		camera.CameraType = Enum.CameraType.Custom
 	end
 end
@@ -438,9 +448,11 @@ local function layout()
 	bossBar.Size = UDim2.fromOffset(width, if phone then 24 else 26)
 	-- ROULADE au-dessus de FLEX, à gauche du bouton de saut de Roblox et de celui de course (SprintController)
 	local tall = not phone and size.X > size.Y and size.Y > 600
-	hudHome = if phone then HUD_HIGH else HUD_LOW
+	-- Téléphone couché : barres entre le pouce gauche et FLEX (centrées, leur bout passait sous le bouton)
+	local shift = if phone or tall or not UserInputService.TouchEnabled then 0 else PHONE_BAR_SHIFT
+	hudHome = (if phone then HUD_HIGH else HUD_LOW) + UDim2.fromOffset(shift, 0)
 	hud.Position = hudHome
-	bossBar.Position = if phone then BOSS_HIGH else BOSS_LOW
+	bossBar.Position = (if phone then BOSS_HIGH else BOSS_LOW) + UDim2.fromOffset(shift, 0)
 	cheerButton.Position = if tall then UDim2.new(1, -190, 1, -70) else UDim2.new(1, -110, 1, -40)
 	rollButton.Position = if tall then UDim2.new(1, -112, 1, -230) else UDim2.new(1, -112, 1, -120)
 	flexButton.Position = if tall then UDim2.new(1, -182, 1, -56) else UDim2.new(1, -110, 1, -22)
@@ -756,6 +768,9 @@ local function showControls(visible: boolean)
 	flexButton.Visible = visible
 	if not visible and flexHeld then
 		flexHeld = nil
+	end
+	if not visible then
+		SprintController.SetHidden(false)
 	end
 end
 
@@ -1239,6 +1254,9 @@ function handlers.Finale(message)
 	}
 	current.finale = finale
 	local fighter = current.fighter
+	if fighter == player then
+		SprintController.SetHidden(true) -- plus de déplacement : COURIR ne servait à rien, à côté du bouton à marteler
+	end
 	if fighter == player or near(current.center) then
 		Fighter.Release(fighter)
 		Fighter.Finale(fighter, function()
@@ -1972,6 +1990,7 @@ end
 
 function PumpGodController.Init(controllers)
 	SoundController = controllers.SoundController
+	SprintController = controllers.SprintController
 	Fighter.Init(controllers.ActivityController)
 end
 

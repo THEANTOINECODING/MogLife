@@ -979,12 +979,15 @@ function BossController.Start()
 			setMeterSide(you.X > them.X)
 		end
 	end)
-	-- Une série lancée avec la fenêtre de résultat encore ouverte : elle se ferme (elle couvrait le mini-jeu)
-	player:GetAttributeChangedSignal("InRun"):Connect(function()
-		if player:GetAttribute("InRun") and not fight and panel.Visible then
-			hidePanel()
-		end
-	end)
+	-- Série, duel ou autre combat (Colisée, patinoire) commencé avec la fenêtre de résultat encore ouverte : elle se
+	-- ferme (elle couvrait le jeu)
+	for _, name in { "InRun", "InFight", "InDuel" } do
+		player:GetAttributeChangedSignal(name):Connect(function()
+			if player:GetAttribute(name) and not fight and panel.Visible then
+				hidePanel()
+			end
+		end)
+	end
 	player.CharacterAdded:Connect(function()
 		if fight then
 			endPresentation()

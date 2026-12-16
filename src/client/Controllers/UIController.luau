@@ -389,6 +389,7 @@ end
 local hideReasons: { [string]: boolean } = {}
 local hiddenListeners: { () -> () } = {}
 local ObjectiveController
+local MinigameController
 function UIController.SetStatsHidden(hidden: boolean, reason: string?)
 	hideReasons[reason or "Default"] = if hidden then true else nil
 	local anyReason = next(hideReasons) ~= nil
@@ -423,6 +424,7 @@ end
 
 function UIController.Init(controllers)
 	ObjectiveController = controllers.ObjectiveController
+	MinigameController = controllers.MinigameController
 end
 
 -- Messages en attente : plusieurs messages arrivés ensemble (fin d'une aide : merci, dress code, pourboire)
@@ -455,6 +457,15 @@ local function showToast(text: string, duration: number)
 	end)
 end
 
+-- Série, combat, duel ou écran de fin de série : les messages attendent (« case du calendrier prête » passait en plein
+-- milieu d'un mini-jeu)
+local function toastsWait(): boolean
+	return player:GetAttribute("InRun") == true
+		or player:GetAttribute("InFight") == true
+		or player:GetAttribute("InDuel") == true
+		or MinigameController.IsEndShown()
+end
+
 local function pumpToasts()
 	if toastPumping then
 		return
@@ -465,6 +476,9 @@ local function pumpToasts()
 			local wait = TOAST_MIN - (os.clock() - toastShownAt)
 			if wait > 0 then
 				task.wait(wait)
+			end
+			while toastsWait() do
+				task.wait(0.2)
 			end
 			local nextToast = table.remove(toastQueue, 1)
 			if nextToast then

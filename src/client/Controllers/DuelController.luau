@@ -9,6 +9,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Duels = require(ReplicatedStorage.Shared.Config.Duels)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
@@ -585,8 +586,7 @@ local function buildGui()
 	-- Jauge du bras de fer : ton camp (or) à gauche, celui de l'adversaire (rouge) à droite, le poing entre les deux
 	meter = Ui.create("Frame", {
 		Name = "Lean",
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -140),
+		AnchorPoint = Vector2.new(0.5, 0),
 		Size = UDim2.new(0.6, 0, 0, 34),
 		BackgroundColor3 = RED,
 		Visible = false,
@@ -649,6 +649,17 @@ local function buildGui()
 			SortOrder = Enum.SortOrder.LayoutOrder,
 		}),
 	})
+
+	-- La jauge prend la place des compteurs Mog / Cash, rangés pendant le duel : en bas, elle passait sur le mini-jeu.
+	-- Téléphone couché : dans la rangée de la barre de Roblox, manches à droite (le panneau du jeu commence dessous).
+	Ui.watchViewport(function()
+		local lying = UserInputService.TouchEnabled and not Ui.isPhonePortrait()
+		meter.Position = if lying then UDim2.new(0.5, 0, 0, -32) else UDim2.new(0.5, 0, 0, 34)
+		meter.Size = UDim2.new(0.6, 0, 0, if lying then 26 else 34)
+		pipsFrame.AnchorPoint = if lying then Vector2.new(0, 0.5) else Vector2.new(0.5, 1)
+		pipsFrame.Position = if lying then UDim2.new(1, 12, 0.5, 0) else UDim2.new(0.5, 0, 0, -8)
+		pipsFrame.Size = if lying then UDim2.fromOffset(70, 18) else UDim2.new(1, 0, 0, 18)
+	end)
 
 	-- Résultat
 	resultPanel = Ui.panel({

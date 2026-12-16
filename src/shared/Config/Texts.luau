@@ -1573,7 +1573,11 @@ local function translate(text: string): string
 		return text
 	end
 	local ok, result = pcall(translator.Translate, translator, game, text)
-	return if ok and typeof(result) == "string" and result ~= "" then result else text
+	if not ok or typeof(result) ~= "string" or result == "" then
+		return text
+	end
+	-- Espace insécable devant la ponctuation (français) : « MOG ! » se coupait en deux lignes, le « ! » seul
+	return (string.gsub(result, " ([!?:;%%»])", "\u{00A0}%1"))
 end
 
 -- Le texte existe-t-il ? (ex. compter les répliques numérotées d'un PNJ)

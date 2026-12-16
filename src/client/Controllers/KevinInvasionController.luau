@@ -746,6 +746,9 @@ local function buildGui()
 		Visible = false,
 		Parent = gui,
 	})
+	Texts.OnReady(function()
+		mogButton.Text = Texts.Get("Event.KevinInvasion.Button")
+	end)
 	local corner = mogButton:FindFirstChildOfClass("UICorner")
 	if corner then
 		corner.CornerRadius = UDim.new(1, 0)
