@@ -494,7 +494,14 @@ function startRound(player: Player, fight: Fight)
 		end,
 	})
 	if not started then
+		-- Réinitialisé ou parti entre deux manches : même règle qu'un abandon en pleine manche (D113). Avant la première
+		-- manche, rien n'est joué : le combat est simplement annulé.
+		if fight.round > 1 and (fight.stakes > 0 or fight.mogStakes > 0) then
+			finishFight(player, fight)
+			return
+		end
 		endFight(player)
+		Remotes.BossUpdate:FireClient(player, { state = "Aborted", bossId = fight.bossId })
 		return
 	end
 	task.spawn(playBoss, player, fight, interval, token)
@@ -524,20 +531,23 @@ local function isPractice(state): boolean
 end
 
 local function onChallenge(player: Player, bossId: unknown)
-	if typeof(bossId) ~= "string" or fights[player] or MinigameService.IsBusy(player) then
+	if typeof(bossId) ~= "string" or fights[player] then
 		return
 	end
+	-- Un refus se dit toujours : le client a figé le joueur en ouvrant la fenêtre de défi, il attend une réponse
+	local function refuse()
+		Remotes.BossUpdate:FireClient(player, { state = "Refused", bossId = bossId })
+	end
 	local now = os.clock()
-	if now - (lastChallenge[player] or -math.huge) < BOSS.ChallengeCooldown then
+	if MinigameService.IsBusy(player) or now - (lastChallenge[player] or -math.huge) < BOSS.ChallengeCooldown then
+		refuse()
 		return
 	end
 	lastChallenge[player] = now
 	local spot = nearestSpot(player, bossId)
-	if not spot then
-		return
-	end
-	local state = assess(player, bossId)
-	if not state then
+	local state = if spot then assess(player, bossId) else nil
+	if not spot or not state then
+		refuse()
 		return
 	end
 
@@ -775,7 +785,12 @@ end
 local function checkMeetings()
 	for _, player in Players:GetPlayers() do
 		local data = DataService.Get(player)
-		if not data or fights[player] or MinigameService.IsBusy(player) then
+		if
+			not data
+			or BossService.IsFighting(player)
+			or MinigameService.IsBusy(player)
+			or player:GetAttribute("InDuel") == true
+		then
 			continue
 		end
 		for bossId, list in spots do

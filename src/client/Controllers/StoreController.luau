@@ -975,7 +975,22 @@ local function showOffer(offer)
 		setText()
 		-- Le prix réel arrive un peu après : on le relit
 		task.delay(1.5, setText)
-		offerCard.Visible = true
+		-- Pendant une série, un combat ou une fenêtre ouverte, la carte se range (elle couvrait le mini-jeu) ; elle
+		-- revient ensuite s'il reste du temps
+		local function refreshOffer()
+			offerCard.Visible = not MinigameController.IsGameplayLocked()
+				and not panel.Visible
+				and not player:GetAttribute("InRun")
+				and not player:GetAttribute("InFight")
+				and not player:GetAttribute("InDuel")
+		end
+		refreshOffer()
+		task.spawn(function()
+			while token == offerToken and currentOffer == offer do
+				refreshOffer()
+				task.wait(0.25)
+			end
+		end)
 		local scale = offerCard:FindFirstChildOfClass("UIScale") or Ui.create("UIScale", { Parent = offerCard })
 		scale.Scale = 0.6
 		TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back), { Scale = 1 }):Play()

@@ -33,6 +33,41 @@ function DataService.Get(player: Player)
 	return profile and profile.Data
 end
 
+-- Attend les données d'un joueur qui vient d'arriver (nil s'il part avant)
+function DataService.WaitFor(player: Player)
+	while player.Parent == Players and not profiles[player] do
+		task.wait(0.1)
+	end
+	return DataService.Get(player)
+end
+
+-- Sauvegarde tout de suite et attend que l'écriture soit confirmée : `saved` reçoit les dernières données réellement
+-- écrites et dit si elles contiennent ce qu'on attend. Faux si la session se ferme sans l'avoir écrit.
+function DataService.SaveUntil(player: Player, saved: (data: any) -> boolean): boolean
+	local profile = profiles[player]
+	if not profile then
+		return false
+	end
+	if saved(profile.LastSavedData) then
+		return true
+	end
+	if profile:IsActive() then
+		profile:Save()
+	end
+	-- Session fermée pendant l'attente : la dernière écriture est peut-être encore en route
+	local closing = 0
+	while closing < Balance.SaveCloseWait do
+		local waited = task.wait(0.2)
+		if saved(profile.LastSavedData) then
+			return true
+		end
+		if not profile:IsActive() then
+			closing += waited
+		end
+	end
+	return false
+end
+
 local function onPlayerAdded(player: Player)
 	local profile = store:StartSessionAsync(`Player_{player.UserId}`, {
 		Cancel = function()

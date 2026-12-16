@@ -474,8 +474,12 @@ end
 
 function startFinale(fight: Fight)
 	local token = fight.token
-	if fight.ended or MinigameService.IsBusy(fight.player) then
+	if fight.ended then
 		return
+	end
+	if MinigameService.IsBusy(fight.player) then
+		-- Un autre mini-jeu encore ouvert : il s'arrête, sinon la finale ne commencerait jamais
+		MinigameService.EndRun(fight.player, "Stopped")
 	end
 	fight.good = 0
 	local anchor = finaleAnchor(fight)

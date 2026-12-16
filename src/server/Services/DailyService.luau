@@ -59,6 +59,11 @@ local function dailyOf(data: any): any
 	daily.Quests = daily.Quests or {}
 	daily.Progress = daily.Progress or {}
 	daily.Claimed = daily.Claimed or {}
+	-- Listes toujours pleines : un tableau à trous (seule la 3e quête commencée) est mal gardé par les DataStores
+	for index in daily.Quests do
+		daily.Progress[index] = tonumber(daily.Progress[index]) or 0
+		daily.Claimed[index] = daily.Claimed[index] == true
+	end
 	return daily
 end
 
@@ -277,6 +282,7 @@ local function rollover(player: Player, data: any)
 	daily.Quests = pick(player, data.Stage, day)
 	daily.Progress = {}
 	daily.Claimed = {}
+	dailyOf(data)
 	daily.Bonus = false
 end
 

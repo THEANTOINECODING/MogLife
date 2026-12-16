@@ -120,6 +120,14 @@ function MinigameService.StartRun(player: Player, spec: RunSpec): boolean
 	if runs[player] then
 		return false
 	end
+	-- En plein combat de boss ou duel (présentation et entractes compris), pas d'exercice ni d'aide : la manche
+	-- suivante ne pourrait plus commencer et le combat resterait bloqué
+	if
+		(spec.kind == "Exercise" or spec.kind == "Help")
+		and (player:GetAttribute("InFight") == true or player:GetAttribute("InDuel") == true)
+	then
+		return false
+	end
 	-- Assis sur un banc ou un canapé : il se relève pour l'activité
 	SeatService.StandUp(player)
 	runs[player] = { spec = spec, reps = 0, streak = 0, points = 0, manual = 0, startedAt = os.clock(), lastRepAt = 0 }

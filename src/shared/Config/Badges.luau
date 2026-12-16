@@ -6,6 +6,7 @@
 
 return {
 	CheckEvery = 6, -- secondes entre deux vérifications de la sauvegarde de chaque joueur
+	MaxTries = 3, -- essais ratés (panne de Roblox, badge désactivé) avant d’attendre la prochaine visite du joueur
 
 	-- Stade atteint (index dans Stages.List -> numéro du badge) : 2 = Gym Rat … 7 = GOD MOGGER
 	Stages = {

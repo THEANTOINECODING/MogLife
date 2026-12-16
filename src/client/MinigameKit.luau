@@ -257,7 +257,24 @@ function Kit:WidePanel(heightScale: number): GuiObject
 	return panel
 end
 
+-- Le joueur écrit dans le chat : ses touches ne sont pas des gestes de jeu (taper « a » donnait un raté)
+function Kit.Typing(): boolean
+	return UserInputService:GetFocusedTextBox() ~= nil
+end
+
 function Kit:Connect(signal: RBXScriptSignal, callback: (...any) -> ())
+	if signal == Kit.Input.InputBegan then
+		table.insert(
+			self.connections,
+			signal:Connect(function(input, ...)
+				if input.UserInputType == Enum.UserInputType.Keyboard and Kit.Typing() then
+					return
+				end
+				callback(input, ...)
+			end)
+		)
+		return
+	end
 	table.insert(self.connections, signal:Connect(callback))
 end
 
@@ -534,7 +551,11 @@ end
 -- Direction maintenue au clavier ou au stick : vecteur (-1..1, -1..1), Y positif vers le bas
 function Kit:HeldDirection(): Vector2
 	local x, y = 0, 0
+	local typing = Kit.Typing()
 	local function down(...)
+		if typing then
+			return false
+		end
 		for _, key in { ... } do
 			if UserInputService:IsKeyDown(key) then
 				return true

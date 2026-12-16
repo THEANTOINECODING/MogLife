@@ -120,6 +120,10 @@ local function buildStatue(pedestal: BasePart, scale: number, gold: boolean, use
 	if not description then
 		local ok, result = pcall(Players.GetHumanoidDescriptionFromUserId, Players, userId)
 		if not ok then
+			-- Avatar pas lu (panne passagère) : socle à refaire au prochain passage
+			if shown[pedestal] == userId then
+				shown[pedestal] = nil
+			end
 			return
 		end
 		descriptions[userId] = result

@@ -221,6 +221,10 @@ local function onStealPrompt(buyer: Player, station: BasePart, exerciseId: strin
 	if not occupant or occupant == buyer or not data or MinigameService.IsBusy(buyer) then
 		return
 	end
+	-- En plein combat ou duel, sa série ne pourrait pas commencer : pas de fenêtre d'achat
+	if buyer:GetAttribute("InFight") or buyer:GetAttribute("InDuel") then
+		return
+	end
 	if data.Stage < Exercises[exerciseId].requiredStage then
 		return
 	end

@@ -77,6 +77,7 @@ type Current = {
 	feedback: TextLabel,
 	gainLabel: TextLabel,
 	comboLabel: TextLabel,
+	comboSize: Vector2, -- taille normale du combo (plus étroite dans la colonne d'un téléphone en paysage)
 	fire: Frame,
 	streak: number,
 	lastLocalRep: number,
@@ -112,7 +113,9 @@ local function setWorldTagsHidden(hidden: boolean)
 		end
 	else
 		for _, tag in hiddenTags do
-			tag.Enabled = true
+			if tag.Parent then
+				tag.Enabled = true
+			end
 		end
 		table.clear(hiddenTags)
 	end
@@ -502,6 +505,7 @@ local function openRun(update)
 		feedback = feedback,
 		gainLabel = gainLabel,
 		comboLabel = comboLabel,
+		comboSize = Vector2.new(comboLabel.Size.X.Offset, comboLabel.Size.Y.Offset),
 		fire = fire,
 		streak = 0,
 		lastLocalRep = 0,
@@ -553,9 +557,10 @@ local function showCombo(session: Current, streak: number, combo: number)
 	-- Le label « saute » à chaque répétition, plus fort quand on passe un palier
 	local tierUp = combo > MinigameController.LastCombo
 	local grow = if tierUp then 1.5 else 1.15
-	label.Size = UDim2.fromOffset(320 * grow, 34 * grow)
+	local size = session.comboSize
+	label.Size = UDim2.fromOffset(size.X * grow, size.Y * grow)
 	TweenService:Create(label, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-		Size = UDim2.fromOffset(320, 34),
+		Size = UDim2.fromOffset(size.X, size.Y),
 	}):Play()
 end
 

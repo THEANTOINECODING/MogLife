@@ -15,7 +15,8 @@ local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local HOUSE = Balance.House
-local STORE_NAME = "HouseLikesV1"
+-- Les tests dans Studio ont leur propre classement : ils ne se mélangent jamais aux vrais joueurs
+local STORE_NAME = if RunService:IsStudio() then "HouseLikesV1_Studio" else "HouseLikesV1"
 
 local DataService
 local StatsService
@@ -157,7 +158,7 @@ local function onVisit(player: Player, ownerUserId: unknown)
 	if now - (lastVisit[player] or 0) < HOUSE.VisitCooldown then
 		return
 	end
-	if MinigameService.IsBusy(player) or BossService.IsFighting(player) then
+	if MinigameService.IsBusy(player) or BossService.IsFighting(player) or player:GetAttribute("InDuel") then
 		return
 	end
 	local plot, owner = PlotService.GetPlotOfUserId(ownerUserId)
@@ -218,8 +219,11 @@ local function nameOf(userId: number): string
 		return player.DisplayName
 	end
 	local ok, name = pcall(Players.GetNameFromUserIdAsync, Players, userId)
-	names[userId] = if ok and typeof(name) == "string" then name else "?"
-	return names[userId]
+	if ok and typeof(name) == "string" then
+		names[userId] = name
+		return name
+	end
+	return "?" -- pas retenu : nouvel essai à la prochaine lecture
 end
 
 local function flushDirty()
@@ -227,12 +231,13 @@ local function flushDirty()
 	if not current then
 		return
 	end
-	for userId, likes in dirty do
+	-- Copie : un « J'aime » peut arriver pendant une écriture
+	for userId, likes in table.clone(dirty) do
 		dirty[userId] = nil
 		local ok, err = pcall(current.SetAsync, current, tostring(userId), likes)
 		if not ok then
 			warn(`[HouseService] Global ranking write failed: {err}`)
-			dirty[userId] = likes
+			dirty[userId] = dirty[userId] or likes
 			return
 		end
 	end

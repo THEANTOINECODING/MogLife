@@ -13,6 +13,8 @@ local BadgeAwardService = {}
 
 local DataService
 local asked: { [Player]: { [number]: boolean } } = {}
+-- Échecs de chaque badge pendant la session : au-delà de Badges.MaxTries, on attend la prochaine visite du joueur
+local failures: { [Player]: { [number]: number } } = {}
 
 local function give(player: Player, badgeId: number)
 	if badgeId == 0 then
@@ -34,7 +36,13 @@ local function give(player: Player, badgeId: number)
 			BadgeService:AwardBadge(player.UserId, badgeId)
 		end)
 		if not ok then
-			done[badgeId] = nil -- nouvel essai à la prochaine vérification
+			local tries = failures[player]
+			if tries then
+				tries[badgeId] = (tries[badgeId] or 0) + 1
+				if tries[badgeId] < Badges.MaxTries then
+					done[badgeId] = nil -- nouvel essai à la prochaine vérification
+				end
+			end
 			warn(`[BadgeAwardService] badge {badgeId} non donné : {err}`)
 		end
 	end)
@@ -81,12 +89,15 @@ end
 function BadgeAwardService.Start()
 	Players.PlayerAdded:Connect(function(player)
 		asked[player] = {}
+		failures[player] = {}
 	end)
 	for _, player in Players:GetPlayers() do
 		asked[player] = {}
+		failures[player] = {}
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		asked[player] = nil
+		failures[player] = nil
 	end)
 	task.spawn(function()
 		while true do

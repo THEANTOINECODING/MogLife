@@ -95,6 +95,20 @@ local function stageUp(player: Player, stageIndex: number)
 	end
 end
 
+-- Étapes déjà accomplies qu'on ne peut plus refaire (Kevin battu avant son étape, ou tutoriel rejoué) : sautées. Sans
+-- cela le tutoriel ne finirait jamais, et les duels resteraient fermés
+local function skipBeaten(player: Player, data: any)
+	local step = Tutorial.Steps[data.Tutorial.Step]
+	while step and step.event == "BossBeaten" and step.arg and data.BossesBeaten[step.arg] == true do
+		data.Tutorial.Step += 1
+		step = Tutorial.Steps[data.Tutorial.Step]
+	end
+	if not step and not data.Tutorial.Done then
+		data.Tutorial.Done = true
+		Analytics.Step(player, data, "TutorialDone")
+	end
+end
+
 -- Un événement du jeu : fait avancer le tutoriel, et déclenche les conseils
 function TutorialService.OnEvent(player: Player, event: string, arg: any)
 	local data = DataService.Get(player)
@@ -105,9 +119,8 @@ function TutorialService.OnEvent(player: Player, event: string, arg: any)
 		local step = Tutorial.Steps[data.Tutorial.Step]
 		if step and step.event == event and (step.arg == nil or step.arg == arg) then
 			data.Tutorial.Step += 1
-			if data.Tutorial.Step > #Tutorial.Steps then
-				data.Tutorial.Done = true
-				Analytics.Step(player, data, "TutorialDone")
+			skipBeaten(player, data)
+			if data.Tutorial.Done then
 				say(player, "Tutorial.Done")
 				send(player)
 			else
@@ -188,6 +201,9 @@ local function onPlayerLoaded(player: Player)
 	-- Joueur qui a déjà progressé (avant l'arrivée du tutoriel) : il n'en a pas besoin
 	if not data.Tutorial.Done and data.Tutorial.Step == 1 and (data.Stage > 1 or data.Mog > 0) then
 		data.Tutorial.Done = true
+	end
+	if not data.Tutorial.Done then
+		skipBeaten(player, data)
 	end
 	-- Personnage pas encore créé : le menu de création s'ouvre d'abord, la suite vient après (LookCreated)
 	if not (data.Look and data.Look.Created) then

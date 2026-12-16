@@ -65,6 +65,12 @@ local fight: { bossId: string, rounds: number, results: { boolean } }? = nil
 local specialGui: ScreenGui
 local stopSpecial: (() -> ())? = nil
 
+-- Fin du dernier combat encore à l'écran (caméra, puis panneau du résultat) : pas de nouveau défi avant, sinon le
+-- résultat en retard effaçait la fenêtre de défi ou la présentation du combat suivant
+local resultUntil = 0
+local ANSWER_TIMEOUT = 5 -- secondes sans réponse du serveur à un défi avant de rendre la main au joueur
+local challenge = 0
+
 local BossController = {}
 
 local function hidePanel()
@@ -396,6 +402,9 @@ local function filmBoss(bossId: string, duration: number, onDone: (() -> ())?)
 end
 
 local function onBossPrompt(info)
+	if os.clock() < resultUntil then
+		return
+	end
 	local name = bossName(info.bossId)
 	local required =
 		Texts.Get("Boss.Required", { required = Format.Short(info.mogRequired), mog = Format.Short(info.mog) })
@@ -408,7 +417,15 @@ local function onBossPrompt(info)
 
 	local function confirm()
 		hidePanel()
+		challenge += 1
+		local sent = challenge
 		Remotes.ChallengeBoss:FireServer(info.bossId)
+		task.delay(ANSWER_TIMEOUT, function()
+			if challenge == sent then
+				challenge += 1
+				MinigameController.SetGameplayLocked(false, "Boss")
+			end
+		end)
 	end
 
 	-- Colisée du Pump (D94) : l'enjeu est du Mog, même en revanche
@@ -515,7 +532,13 @@ local function intro(bossId: string, duration: number)
 end
 
 local function onBossUpdate(update)
-	if update.state == "FightStarted" then
+	challenge += 1 -- le serveur a répondu
+	if update.state == "Refused" then
+		if not fight then
+			hidePanel()
+			MinigameController.SetGameplayLocked(false, "Boss")
+		end
+	elseif update.state == "FightStarted" then
 		hidePanel()
 		fight = { bossId = update.bossId, rounds = update.rounds or 3, results = {} }
 		setFightLayout(true)
@@ -623,6 +646,7 @@ local function onBossUpdate(update)
 		shout(Texts.Get("Boss.MoggedStamp"), GOLD, bossName(update.bossId), 1.2)
 		-- La caméra du duel filme d'abord la fin du duel (BossFights, D85), puis suit le boss qui s'envole
 		local outro = BossFights.FinishTime
+		resultUntil = os.clock() + outro + 1.6
 		task.delay(outro, function()
 			endPresentation(true)
 			filmBoss(update.bossId, 1.5, function()
@@ -669,6 +693,7 @@ local function onBossUpdate(update)
 			)
 			else Texts.Get("Boss.DefeatRematch", { boss = bossName(update.bossId) })
 		-- La caméra du duel filme d'abord la fin du duel (BossFights, D85)
+		resultUntil = os.clock() + BossFights.FinishTime
 		task.delay(BossFights.FinishTime, function()
 			endPresentation(true)
 			filmBoss(update.bossId, 1.4)

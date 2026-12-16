@@ -74,16 +74,21 @@ local function watchPlayer(other: Player)
 	if other == player then
 		return
 	end
-	other.CharacterAdded:Connect(function(character)
-		task.wait(0.5)
-		applyToCharacter(other)
+	local function watch(character: Model)
 		-- Les pièces du corps arrivent après l'apparition (corps de stade, habits)
 		character.DescendantAdded:Connect(function(part)
 			if (part:IsA("BasePart") or part:IsA("Decal")) and not SettingsController.Get("Players") then
 				part.LocalTransparencyModifier = 1
 			end
 		end)
-	end)
+		task.wait(0.5)
+		applyToCharacter(other)
+	end
+	other.CharacterAdded:Connect(watch)
+	-- Joueur déjà là à notre arrivée
+	if other.Character then
+		task.spawn(watch, other.Character)
+	end
 end
 
 -- ------------------------------------------------------------------ interface
@@ -259,6 +264,7 @@ function SettingsController.Start()
 		end
 		applyAll()
 		OutfitFxController.Refresh()
+		LuxuryController.Refresh()
 	end)
 end
 

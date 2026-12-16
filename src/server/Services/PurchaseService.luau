@@ -57,9 +57,22 @@ local function remember(data, purchaseId: string)
 	end
 end
 
+-- Confirme un reçu à Roblox seulement quand la sauvegarde qui le contient est vraiment écrite : si le serveur plante
+-- avant, Roblox renverra le reçu et l'achat ne sera pas perdu
+local function confirm(player: Player, purchaseId: string): Enum.ProductPurchaseDecision
+	local written = DataService.SaveUntil(player, function(saved)
+		return typeof(saved) == "table" and typeof(saved.Receipts) == "table" and saved.Receipts[purchaseId] ~= nil
+	end)
+	return if written
+		then Enum.ProductPurchaseDecision.PurchaseGranted
+		else Enum.ProductPurchaseDecision.NotProcessedYet
+end
+
 local function processReceipt(receipt): Enum.ProductPurchaseDecision
 	local player = Players:GetPlayerByUserId(receipt.PlayerId)
-	local data = player and DataService.Get(player)
+	-- À la connexion, Roblox renvoie les reçus en attente avant que la sauvegarde soit chargée : on l'attend, sinon le
+	-- reçu serait refusé à chaque connexion et le joueur n'aurait jamais son achat
+	local data = player and DataService.WaitFor(player)
 	if not player or not data then
 		-- Roblox réessaiera à sa prochaine connexion
 		return Enum.ProductPurchaseDecision.NotProcessedYet
@@ -68,7 +81,7 @@ local function processReceipt(receipt): Enum.ProductPurchaseDecision
 		data.Receipts = {}
 	end
 	if data.Receipts[receipt.PurchaseId] then
-		return Enum.ProductPurchaseDecision.PurchaseGranted
+		return confirm(player, receipt.PurchaseId)
 	end
 	local handler = handlers[receipt.ProductId]
 	if not handler then
@@ -85,7 +98,7 @@ local function processReceipt(receipt): Enum.ProductPurchaseDecision
 	end
 	remember(data, receipt.PurchaseId)
 	Analytics.Event(player, "RobuxPurchase", receipt.CurrencySpent or 0, tostring(receipt.ProductId))
-	return Enum.ProductPurchaseDecision.PurchaseGranted
+	return confirm(player, receipt.PurchaseId)
 end
 
 -- Même chemin que les reçus de Roblox (tests dans Studio : DevCommands "Receipt")

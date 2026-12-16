@@ -52,6 +52,8 @@ local cardMain: TextButton
 local cardOther: TextButton
 local cardAction: (() -> ())? = nil
 local queue: { { [string]: any } } = {}
+local codeBox: TextBox? = nil
+local renderWaiting = false -- une mise à jour est arrivée pendant la saisie d'un code : affichée juste après
 
 local RewardsController = {}
 
@@ -85,7 +87,24 @@ local function heading(order: number, key: string)
 	})
 end
 
+-- Action d'un bouton de la liste : au relâcher, jamais à l'appui (faire défiler la liste au doigt en partant d'un
+-- bouton ouvrait une fenêtre d'achat), et à la manette aussi
+local function onTap(button: GuiButton, action: () -> ())
+	Ui.juice(button)
+	button.Activated:Connect(action)
+end
+
 local function render()
+	-- Un code en cours de saisie n'est jamais effacé par une mise à jour du serveur
+	local typed = ""
+	if codeBox then
+		if codeBox:IsFocused() then
+			renderWaiting = true
+			return
+		end
+		typed = codeBox.Text
+	end
+	renderWaiting = false
 	for _, child in list:GetChildren() do
 		if not child:IsA("UIListLayout") then
 			child:Destroy()
@@ -186,7 +205,7 @@ local function render()
 		Ui.stroke(Ui.Ink, 2.5).Parent = buy
 		Ui.outline(buy, 2)
 		ShopArt.shine(buy, 2.2, 0.5)
-		Ui.juice(buy, function()
+		onTap(buy, function()
 			Remotes.RewardsAction:FireServer("BuyStarter")
 		end)
 	end
@@ -210,7 +229,7 @@ local function render()
 			Text = Texts.Get("Group.Join"),
 			Parent = buttons,
 		})
-		Ui.juice(join, function()
+		onTap(join, function()
 			task.spawn(function()
 				pcall(function()
 					GroupService:PromptJoinAsync(state.groupId)
@@ -226,7 +245,7 @@ local function render()
 			Text = Texts.Get("Group.Claim"),
 			Parent = buttons,
 		})
-		Ui.juice(claim, function()
+		onTap(claim, function()
 			Remotes.RewardsAction:FireServer("ClaimGroup")
 		end)
 	end
@@ -241,7 +260,7 @@ local function render()
 		TextColor3 = Color3.new(1, 1, 1),
 		PlaceholderText = Texts.Get("Codes.Placeholder"),
 		PlaceholderColor3 = Color3.fromRGB(150, 150, 165),
-		Text = "",
+		Text = typed,
 		Font = Ui.Font,
 		TextScaled = true,
 		ClearTextOnFocus = false,
@@ -252,6 +271,15 @@ local function render()
 		Ui.create("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }),
 		Ui.create("UITextSizeConstraint", { MaxTextSize = 26 }),
 	})
+	codeBox = box
+	box.FocusLost:Connect(function()
+		-- Un instant plus tard : le bouton « valider » touché pour sortir de la saisie doit encore exister
+		task.delay(0.3, function()
+			if renderWaiting and panel.Visible then
+				render()
+			end
+		end)
+	end)
 	local redeem = Ui.button({
 		Name = "Redeem",
 		AnchorPoint = Vector2.new(1, 0),
@@ -261,7 +289,7 @@ local function render()
 		Text = Texts.Get("Codes.Redeem"),
 		Parent = codeRow,
 	})
-	Ui.juice(redeem, function()
+	onTap(redeem, function()
 		if box.Text ~= "" then
 			Remotes.RewardsAction:FireServer("Redeem", box.Text)
 			box.Text = ""

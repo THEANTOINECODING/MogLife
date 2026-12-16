@@ -108,7 +108,7 @@ function Tilt.new(parent: GuiObject, interval: number, onRep: (string) -> (), op
 
 	local function keyDown(): boolean
 		for _, key in DOWN_KEYS do
-			if UserInputService:IsKeyDown(key) then
+			if not Kit.Typing() and UserInputService:IsKeyDown(key) then
 				return true
 			end
 		end

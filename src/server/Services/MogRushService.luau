@@ -79,8 +79,11 @@ local function nameOf(userId: number, noYield: boolean?): string
 		return player.DisplayName
 	end
 	local ok, name = pcall(Players.GetNameFromUserIdAsync, Players, userId)
-	names[userId] = if ok and typeof(name) == "string" then name else "?"
-	return names[userId]
+	if ok and typeof(name) == "string" then
+		names[userId] = name
+		return name
+	end
+	return "?" -- pas retenu : nouvel essai à la prochaine lecture
 end
 
 -- ranked : valeurs du classement du Mog total (cran d'Ascension × RANK_FACTOR + Mog)
@@ -114,21 +117,23 @@ local function readTop(roundId: number, size: number): { Entry }?
 	return readStore(storeFor(roundId), size)
 end
 
--- Envoie le Mog en attente de ces joueurs vers le classement de cette manche
+-- Envoie le Mog en attente vers le classement de cette manche. `amounts` est soit `pending` lui-même, soit des
+-- montants mis de côté (joueur parti, manche finie). Chaque montant est retiré AVANT l'envoi (et remis s'il échoue) :
+-- un joueur qui part pendant l'envoi n'est jamais compté deux fois.
 local function flush(roundId: number, amounts: { [Player]: number })
 	local store = storeFor(roundId)
 	if not store then
 		return
 	end
-	for player, amount in amounts do
-		local whole = math.floor(amount)
+	for player in table.clone(amounts) do
+		local whole = math.floor(amounts[player] or 0)
 		if whole >= 1 then
+			amounts[player] -= whole
 			local ok, err = pcall(store.IncrementAsync, store, tostring(player.UserId), whole)
-			if ok then
-				if roundId == round and pending[player] then
-					pending[player] -= whole
+			if not ok then
+				if amounts[player] then
+					amounts[player] += whole
 				end
-			else
 				warn(`[MogRushService] Global board write failed: {err}`)
 				return -- nouvel essai au prochain envoi
 			end
@@ -389,7 +394,7 @@ function MogRushService.Start()
 		end
 	end)
 	game:BindToClose(function()
-		flush(round, table.clone(pending))
+		flush(round, pending)
 		flushWorld()
 	end)
 
@@ -410,7 +415,7 @@ function MogRushService.Start()
 			sinceRead += MogRush.SendEvery
 			if sinceFlush >= MogRush.FlushEvery then
 				sinceFlush = 0
-				flush(round, table.clone(pending))
+				flush(round, pending)
 				flushWorld()
 			end
 			if sinceRead >= MogRush.ReadEvery then

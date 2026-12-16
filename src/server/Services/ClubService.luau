@@ -61,7 +61,7 @@ local busy: { [Player]: boolean } = {}
 local lastAction: { [Player]: number } = {}
 local lastCreate: { [Player]: number } = {}
 local invites: { [Player]: { code: string, from: Player, expires: number } } = {}
-local filtered: { [string]: string } = {} -- "<créateur>|<nom>" -> nom filtré
+local filtered: { [string]: string } = {} -- nom -> nom filtré
 
 -- ------------------------------------------------------------------ outils
 
@@ -102,11 +102,20 @@ local function cleanName(raw: unknown): string?
 	return name
 end
 
--- Filtre de Roblox (texte affiché à tous) au nom de `userId` ; nil si le filtre ne répond pas
+-- Filtre de Roblox (texte affiché à tous) au nom de `userId` ; nil si le filtre ne répond pas. Roblox n'accepte que
+-- l'identifiant d'un joueur présent sur ce serveur : si le créateur du club n'est pas là, c'est un joueur présent
+-- (celui pour qui on affiche le nom) qui le remplace.
 local function filter(text: string, userId: number): string?
-	local key = `{userId}|{text}`
+	local key = text
 	if filtered[key] then
 		return filtered[key]
+	end
+	if not Players:GetPlayerByUserId(userId) then
+		local present = Players:GetPlayers()[1]
+		if not present then
+			return nil
+		end
+		userId = present.UserId
 	end
 	local ok, result = pcall(function()
 		local object = TextService:FilterStringAsync(text, userId, Enum.TextFilterContext.PublicChat)
@@ -140,20 +149,28 @@ local function remember(code: string, record: Record): Club
 	return club
 end
 
-local function load(code: string): Club?
+-- Lit la fiche d'un club. Deuxième valeur : vrai si la lecture a échoué (panne des DataStores) ; on ne sait alors
+-- rien de neuf sur le club, et surtout pas qu'il a disparu.
+-- fresh : ignore la copie que Roblox garde quelques secondes
+local function load(code: string, fresh: boolean?): (Club?, boolean)
 	if not store then
-		return nil
+		return nil, true
 	end
-	local ok, value = pcall(store.GetAsync, store, code)
+	local options = nil
+	if fresh then
+		options = Instance.new("DataStoreGetOptions")
+		options.UseCache = false
+	end
+	local ok, value = pcall(store.GetAsync, store, code, options)
 	if not ok then
 		warn(`[ClubService] Read failed for {code}: {value}`)
-		return clubs[code]
+		return clubs[code], true
 	end
 	if not validRecord(value) then
 		clubs[code] = nil
-		return nil
+		return nil, false
 	end
-	return remember(code, value :: Record)
+	return remember(code, value :: Record), false
 end
 
 local function isMember(record: Record, userId: number): boolean
@@ -163,6 +180,16 @@ local function isMember(record: Record, userId: number): boolean
 		end
 	end
 	return false
+end
+
+-- Le joueur n'est-il vraiment plus dans ce club ? Relu dans le DataStore avant de le dire : la fiche gardée sur ce
+-- serveur peut dater d'avant son adhésion (faite sur un autre serveur), et une panne ne retire personne
+local function isRemoved(code: string, userId: number): boolean
+	local club, failed = load(code, true)
+	if failed then
+		return false
+	end
+	return not club or not isMember(club.record, userId)
 end
 
 -- Membres de ce club présents sur ce serveur
@@ -635,13 +662,15 @@ local function flush(index: number)
 	if not counter then
 		return
 	end
-	for code, amount in pending do
-		local whole = math.floor(amount)
+	-- Copie : des séries continuent de remplir `pending` pendant les envois
+	for code in table.clone(pending) do
+		local whole = math.floor(pending[code] or 0)
 		if whole >= 1 then
+			-- Retiré avant l'envoi (et remis s'il échoue) : deux envois en même temps ne comptent jamais deux fois
+			pending[code] -= whole
 			local ok, err = pcall(counter.IncrementAsync, counter, code, whole)
-			if ok then
-				pending[code] -= whole
-			else
+			if not ok then
+				pending[code] = (pending[code] or 0) + whole
 				warn(`[ClubService] Week counter write failed: {err}`)
 				return
 			end
@@ -669,7 +698,8 @@ local function refresh()
 		end
 		-- Retiré du club ailleurs (club effacé) : on le dit au joueur
 		for _, player in presentMembers(code) do
-			if not club or not isMember(club.record, player.UserId) then
+			local known = club and isMember(club.record, player.UserId)
+			if not known and isRemoved(code, player.UserId) and codeOf(player) == code then
 				clearMembership(player)
 				notify(player, "Club.Removed")
 			else
@@ -710,8 +740,9 @@ local function refresh()
 				ranked = true
 			end
 		end
-		if not present[code] and not ranked and not pending[code] then
+		if not present[code] and not ranked and (pending[code] or 0) < 1 then
 			clubs[code] = nil
+			pending[code] = nil
 		end
 	end
 	for _, player in Players:GetPlayers() do
@@ -730,10 +761,12 @@ local function onLoaded(player: Player)
 	local code = codeOf(player)
 	if code then
 		local club = clubs[code] or load(code)
-		if not club or not isMember(club.record, player.UserId) then
+		local known = club and isMember(club.record, player.UserId)
+		if not known and isRemoved(code, player.UserId) and codeOf(player) == code then
 			clearMembership(player)
 			notify(player, "Club.Removed")
-		else
+		elseif clubs[code] then
+			club = clubs[code]
 			applyAttributes(player)
 			local counter = weekStore(week)
 			if counter then

@@ -110,6 +110,8 @@ return {
 	-- Le serveur refuse une répétition arrivée avant repInterval × cette tolérance
 	RepIntervalTolerance = 0.85,
 	-- Un run sans répétition pendant Intervals × sa cadence + Extra secondes s'arrête (client figé, D113)
+	-- Achat Robux : secondes d'attente au plus de la dernière écriture quand la session du joueur se ferme (DataService)
+	SaveCloseWait = 10,
 	RunIdle = { Intervals = 6, Extra = 20 },
 	GamepadDeadzone = 0.2,
 	-- Distance max (studs) entre le joueur et la station pendant une série

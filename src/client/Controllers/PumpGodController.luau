@@ -249,22 +249,24 @@ end
 local function rollSpin(character: Model)
 	local lower = character:FindFirstChild("LowerTorso")
 	local joint = lower and lower:FindFirstChild("Root")
-	if not joint or not joint:IsA("Motor6D") then
+	-- AnimationConstraint (avatars actuels, imposé par Roblox à partir de février 2027) ou Motor6D : `Transform` marche
+	-- avec les deux, mais doit être écrit après l'Animator, à chaque image (PreSimulation)
+	if not joint or not (joint:IsA("AnimationConstraint") or joint:IsA("Motor6D")) then
 		return
 	end
-	local original = joint.C0
+	local moving = joint :: any
 	local start = os.clock()
 	local connection
-	connection = RunService.RenderStepped:Connect(function()
+	connection = RunService.PreSimulation:Connect(function()
 		local k = (os.clock() - start) / ROLL.Time
 		if k >= 1 or not joint.Parent then
-			joint.C0 = original
+			moving.Transform = CFrame.identity
 			connection:Disconnect()
 			return
 		end
 		local e = k * k * (3 - 2 * k)
 		local tuck = math.sin(k * math.pi)
-		joint.C0 = original * CFrame.new(0, -1.3 * tuck, 0) * CFrame.Angles(-2 * math.pi * e, 0, 0)
+		moving.Transform = CFrame.new(0, -1.3 * tuck, 0) * CFrame.Angles(-2 * math.pi * e, 0, 0)
 	end)
 end
 
