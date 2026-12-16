@@ -1535,17 +1535,37 @@ local Texts = {}
 -- ne correspond à aucune source). Côté client, on traduit donc le modèle (« You lose {amount} Cash! ») dans la
 -- langue du joueur AVANT d'y mettre les valeurs. Côté serveur, ou tant que le traducteur n'est pas prêt : anglais.
 local translator: Translator? = nil
+local waiting: { () -> () } = {}
 local RunService = game:GetService("RunService")
 if RunService:IsClient() then
 	task.spawn(function()
 		local player = game:GetService("Players").LocalPlayer
-		local ok, result = pcall(function()
-			return game:GetService("LocalizationService"):GetTranslatorForPlayerAsync(player)
-		end)
-		if ok then
-			translator = result
+		-- Une panne au démarrage ne doit pas laisser la moitié des textes en anglais toute la partie : on réessaie
+		for try = 1, 6 do
+			local ok, result = pcall(function()
+				return game:GetService("LocalizationService"):GetTranslatorForPlayerAsync(player)
+			end)
+			if ok then
+				translator = result
+				break
+			end
+			task.wait(try * 2)
 		end
+		for _, callback in waiting do
+			task.spawn(callback)
+		end
+		table.clear(waiting)
 	end)
+end
+
+-- Appelle `callback` dès que les traductions sont là (tout de suite si elles le sont déjà). Pour les textes écrits au
+-- démarrage que Roblox ne traduit pas tout seul : phrases composées, texte d'aide des zones de saisie.
+function Texts.OnReady(callback: () -> ())
+	if translator or RunService:IsServer() then
+		callback()
+	else
+		table.insert(waiting, callback)
+	end
 end
 
 local function translate(text: string): string

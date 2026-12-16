@@ -572,7 +572,7 @@ local function progressRow(parent: Instance, order: number, onClaim: (button: Te
 	local frame, icon = card(parent, order, 70, ROW)
 	local label = Ui.label({
 		Position = UDim2.fromOffset(60, 4),
-		Size = UDim2.new(0.7, -66, 0, 36),
+		Size = UDim2.new(0.7, -78, 0, 36),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextWrapped = true, -- deux lignes plutôt qu'un texte minuscule (téléphone, langues longues)
 		Parent = frame,
@@ -580,7 +580,7 @@ local function progressRow(parent: Instance, order: number, onClaim: (button: Te
 	Ui.create("UITextSizeConstraint", { MaxTextSize = 22, Parent = label })
 	local bar = Ui.create("Frame", {
 		Position = UDim2.fromOffset(60, 44),
-		Size = UDim2.new(0.7, -120, 0, 16),
+		Size = UDim2.new(0.7, -134, 0, 16),
 		BackgroundColor3 = Color3.fromRGB(20, 14, 30),
 		Parent = frame,
 	}, { Ui.corner(UDim.new(1, 0)), Ui.stroke(Color3.new(0, 0, 0), 2, 0.2) })
@@ -591,7 +591,7 @@ local function progressRow(parent: Instance, order: number, onClaim: (button: Te
 	}, { Ui.corner(UDim.new(1, 0)), Ui.gradient(Color3.new(1, 1, 1), Color3.fromRGB(190, 190, 190)) })
 	local count = Ui.label({
 		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.new(0.7, -54, 0, 52),
+		Position = UDim2.new(0.7, -68, 0, 52),
 		Size = UDim2.fromOffset(50, 20),
 		Font = Enum.Font.GothamBold,
 		Parent = frame,

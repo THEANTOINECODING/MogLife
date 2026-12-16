@@ -593,7 +593,7 @@ local function buildGui()
 	})
 	local tabBar = Ui.create("ScrollingFrame", {
 		Position = UDim2.fromScale(0.02, 0.02),
-		Size = UDim2.fromScale(0.96, 0.1),
+		Size = UDim2.fromScale(0.96, 0.14), -- assez haut pour le doigt sur téléphone
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ScrollingDirection = Enum.ScrollingDirection.X,
@@ -616,6 +616,12 @@ local function buildGui()
 			LayoutOrder = index,
 			Parent = tabBar,
 		})
+		-- Marge réduite : « Cheveux » devenait illisible sur téléphone
+		local padding = button:FindFirstChildOfClass("UIPadding")
+		if padding then
+			padding.PaddingLeft = UDim.new(0, 3)
+			padding.PaddingRight = UDim.new(0, 3)
+		end
 		button.Activated:Connect(function()
 			tab = name
 			render()
@@ -623,8 +629,8 @@ local function buildGui()
 		tabButtons[name] = button
 	end
 	content = Ui.create("ScrollingFrame", {
-		Position = UDim2.fromScale(0.03, 0.15),
-		Size = UDim2.fromScale(0.94, 0.82),
+		Position = UDim2.fromScale(0.03, 0.19),
+		Size = UDim2.fromScale(0.94, 0.78),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ScrollBarThickness = 6,

@@ -281,6 +281,7 @@ return {
 		GuideSessions = 2, -- la main fantôme se montre les 2 premières parties de chaque mini-jeu (par session)
 		GuideMaxReps = 3, -- et disparaît à la première réussite, ou au plus tard après 3 répétitions
 		AnnounceTime = 2.2, -- secondes d'affichage d'une nouveauté (« anneau rouge : ne touche pas ! »)
+		IntroMinWidth = 150, -- place minimale (pixels) pour la grande consigne entre la colonne et le jeu (téléphone)
 		DragSensitivity = 1.15, -- glisser-déplacer : 1 = l'objet suit exactement le doigt
 
 		-- Curl : glisser vers le haut quand le repère touche la ligne dorée

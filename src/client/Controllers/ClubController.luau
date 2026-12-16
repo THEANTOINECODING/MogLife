@@ -572,14 +572,14 @@ local function setOpen(open: boolean)
 	end
 end
 
-local function textBox(parent: Instance, order: number, placeholder: string, maxLength: number): TextBox
+local function textBox(parent: Instance, order: number, placeholderKey: string, maxLength: number): TextBox
 	local box = Ui.create("TextBox", {
 		LayoutOrder = order,
 		Size = UDim2.new(1, 0, 0, 46),
 		BackgroundColor3 = Color3.fromRGB(16, 20, 36),
 		Font = Ui.Font,
 		Text = "",
-		PlaceholderText = placeholder,
+		PlaceholderText = "",
 		PlaceholderColor3 = Color3.fromRGB(120, 130, 160),
 		TextColor3 = Color3.new(1, 1, 1),
 		TextScaled = true,
@@ -596,6 +596,9 @@ local function textBox(parent: Instance, order: number, placeholder: string, max
 		}),
 	})
 	box.AutoLocalize = false
+	Texts.OnReady(function()
+		box.PlaceholderText = Texts.Get(placeholderKey)
+	end)
 	-- Longueur limitée pendant la frappe (le serveur revérifie)
 	box:GetPropertyChangedSignal("Text"):Connect(function()
 		local length = utf8.len(box.Text)
@@ -609,7 +612,7 @@ end
 local function buildCreate()
 	createCard = card("Create", 1)
 	header(createCard, "Club.CreateHeader", 1)
-	nameBox = textBox(createCard, 2, text("Club.NamePlaceholder"), Clubs.NameMax)
+	nameBox = textBox(createCard, 2, "Club.NamePlaceholder", Clubs.NameMax)
 	-- Icône : grille ; couleur : pastilles ; aperçu de l'emblème à côté du bouton
 	label({
 		LayoutOrder = 3,
@@ -734,7 +737,7 @@ local function buildJoin()
 		BackgroundTransparency = 1,
 		Parent = joinCard,
 	})
-	codeBox = textBox(row, 0, text("Club.CodePlaceholder"), Clubs.CodeLength)
+	codeBox = textBox(row, 0, "Club.CodePlaceholder", Clubs.CodeLength)
 	codeBox.Size = UDim2.new(0.6, -6, 1, 0)
 	codeBox:GetPropertyChangedSignal("Text"):Connect(function()
 		local upper = string.upper(codeBox.Text)

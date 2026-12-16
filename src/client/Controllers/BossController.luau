@@ -51,6 +51,7 @@ local onPrimary: (() -> ())? = nil
 -- Mise en scène du combat
 local vsBand: Frame
 local vsBossLabel: TextLabel
+local vsYouLabel: TextLabel
 local vsLineLabel: TextLabel
 local bigLabel: TextLabel -- compte à rebours, annonces de manche, MOGGED!
 local subLabel: TextLabel
@@ -73,9 +74,19 @@ local challenge = 0
 
 local BossController = {}
 
+-- Pendant le combat, l'écran est au duel : le panneau Mog / Cash et l'objectif laissent la place aux annonces
+local function setFightLayout(active: boolean)
+	UIController.SetStatsHidden(active, "Fight")
+	MinigameController.SetSideButtonsHidden(active, "Fight")
+end
+
 local function hidePanel()
 	panel.Visible = false
 	onPrimary = nil
+	-- Fenêtre de résultat remplacée par un nouveau défi puis refusée : Mog, Cash et menu restaient cachés
+	if not fight then
+		setFightLayout(false)
+	end
 end
 
 -- Affiche le panneau. secondaryText = nil : un seul bouton.
@@ -344,10 +355,15 @@ local function startSpecial(bossId: string)
 	end)
 end
 
--- Pendant le combat, l'écran est au duel : le panneau Mog / Cash et l'objectif laissent la place aux annonces
-local function setFightLayout(active: boolean)
-	UIController.SetStatsHidden(active, "Fight")
-	MinigameController.SetSideButtonsHidden(active, "Fight")
+-- Le joueur est déjà reparti dans une série, une aide ou un duel : le résultat s'affiche en message court, ni fenêtre
+-- par-dessus le mini-jeu, ni caméra sur le boss
+local function showLateResult(text: string): boolean
+	if not (player:GetAttribute("InRun") or player:GetAttribute("InDuel")) then
+		return false
+	end
+	setFightLayout(false)
+	UIController.Toast(text, 3.5)
+	return true
 end
 
 local function endPresentation(keepLayout: boolean?)
@@ -507,6 +523,7 @@ end
 -- Présentation : bandeau VS, réplique du boss, puis 3-2-1-MOG! calé sur la durée annoncée par le serveur
 local function intro(bossId: string, duration: number)
 	vsBossLabel.Text = bossName(bossId)
+	vsYouLabel.Text = `{Texts.Get("Boss.You")} - {player.DisplayName}`
 	vsLineLabel.Text = Texts.Get(`BossLine.{bossId}`)
 	vsBand.Visible = true
 	vsBand.Position = UDim2.fromScale(-1, 0.3)
@@ -649,12 +666,22 @@ local function onBossUpdate(update)
 		resultUntil = os.clock() + outro + 1.6
 		task.delay(outro, function()
 			endPresentation(true)
+			if player:GetAttribute("InRun") or player:GetAttribute("InDuel") then
+				return
+			end
 			filmBoss(update.bossId, 1.5, function()
 				shout("✦", GOLD, nil, 0.3)
 			end)
 		end)
 		local name = bossName(update.bossId)
 		task.delay(outro + 1.6, function()
+			if
+				showLateResult(
+					Texts.Get(if update.firstWin then "Boss.Victory" else "Boss.RematchWon", { boss = name })
+				)
+			then
+				return
+			end
 			if update.firstWin then
 				-- Boss de saison (D140) : pas de nouveau stade, la récompense de la saison à la place
 				local lines = {
@@ -696,6 +723,9 @@ local function onBossUpdate(update)
 		resultUntil = os.clock() + BossFights.FinishTime
 		task.delay(BossFights.FinishTime, function()
 			endPresentation(true)
+			if showLateResult(text) then
+				return
+			end
 			filmBoss(update.bossId, 1.4)
 			showPanel(bossName(update.bossId), "", text, Texts.Get("Boss.Ok"))
 			onPrimary = function()
@@ -733,12 +763,12 @@ local function buildGui()
 		Visible = false,
 		Parent = gui,
 	}, { Ui.stroke(GOLD, 3, 0) })
-	Ui.label({
+	vsYouLabel = Ui.label({
 		Position = UDim2.fromScale(0.04, 0.12),
 		Size = UDim2.fromScale(0.36, 0.5),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextColor3 = Color3.new(1, 1, 1),
-		Text = `{Texts.Get("Boss.You")} - {player.DisplayName}`,
+		Text = "",
 		Parent = vsBand,
 	})
 	Ui.label({
@@ -947,6 +977,12 @@ function BossController.Start()
 			local you = camera:WorldToViewportPoint(root.Position)
 			local them = camera:WorldToViewportPoint(bossPart.Position)
 			setMeterSide(you.X > them.X)
+		end
+	end)
+	-- Une série lancée avec la fenêtre de résultat encore ouverte : elle se ferme (elle couvrait le mini-jeu)
+	player:GetAttributeChangedSignal("InRun"):Connect(function()
+		if player:GetAttribute("InRun") and not fight and panel.Visible then
+			hidePanel()
 		end
 	end)
 	player.CharacterAdded:Connect(function()

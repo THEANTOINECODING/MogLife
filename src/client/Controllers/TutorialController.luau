@@ -24,6 +24,7 @@ local UIController
 local card: Frame
 local goalLabel: TextLabel
 local progressLabel: TextLabel
+local MinigameController
 local speech: Frame
 local speechLabel: TextLabel
 local beam: Beam
@@ -65,8 +66,17 @@ local function findTarget(target: Tutorial.Target): BasePart?
 	return best
 end
 
+-- Mini-jeu, combat ou duel : l'objectif et sa flèche se rangent (ils passaient sur le combat)
+local function playing(): boolean
+	return player:GetAttribute("InRun") == true
+		or player:GetAttribute("InFight") == true
+		or player:GetAttribute("InDuel") == true
+		or UIController.IsStatsHidden() -- fenêtre ouverte ou fin de combat
+		or MinigameController.IsEndShown() -- sur téléphone, la carte couvrait la note de fin de série
+end
+
 local function updateGuide()
-	local step = if current and not current.done then Tutorial.Steps[current.step] else nil
+	local step = if current and not current.done and not playing() then Tutorial.Steps[current.step] else nil
 	local target = step and findTarget(step.target)
 	local visible = target ~= nil and startAttachment ~= nil and startAttachment.Parent ~= nil
 	if target then
@@ -78,7 +88,7 @@ end
 
 local function render()
 	local step = if current and not current.done then Tutorial.Steps[current.step] else nil
-	card.Visible = step ~= nil
+	card.Visible = step ~= nil and not playing()
 	if step and current then
 		goalLabel.Text = Texts.Get(`Tutorial.{step.id}.Goal`)
 		progressLabel.Text = Texts.Get("Tutorial.Progress", { step = current.step, total = current.total })
@@ -92,6 +102,10 @@ local function speakNext()
 		return
 	end
 	speaking = true
+	-- Pas par-dessus un mini-jeu ni l'écran de fin de série (elle couvrait les boutons Continuer et Terminé)
+	repeat
+		task.wait(0.3)
+	until not playing()
 	speechLabel.Text = table.remove(queue, 1) :: string
 	speech.Visible = true
 	speech.GroupTransparency = 1
@@ -232,6 +246,7 @@ end
 
 function TutorialController.Init(controllers)
 	UIController = controllers.UIController
+	MinigameController = controllers.MinigameController
 end
 
 function TutorialController.Start()
@@ -244,14 +259,17 @@ function TutorialController.Start()
 		current = state
 		render()
 	end)
+	for _, name in { "InRun", "InFight", "InDuel" } do
+		player:GetAttributeChangedSignal(name):Connect(render)
+	end
 	Remotes.MentorSay.OnClientEvent:Connect(function(message)
 		table.insert(queue, UIController.Resolve(message))
 		speakNext()
 	end)
 	task.spawn(function()
 		while true do
-			task.wait(0.5)
-			updateGuide()
+			task.wait(0.25)
+			render()
 		end
 	end)
 end

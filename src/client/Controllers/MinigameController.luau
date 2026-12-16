@@ -451,7 +451,11 @@ local function openRun(update)
 		Name = "Intro",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, if compact then 0.2 else 0.16),
-		Size = if compact then UDim2.new(1, -24, 0, 60) else UDim2.new(0.7, 0, 0, 64),
+		-- Ordinateur : assez étroit pour ne pas passer sur l'annonce du mini-jeu, au-dessus de son panneau (à droite)
+		Size = if compact
+			then UDim2.new(1, -24, 0, 60)
+			elseif UserInputService.TouchEnabled then UDim2.new(0.7, 0, 0, 64)
+			else UDim2.new(0.38, 0, 0, 84),
 		TextWrapped = true,
 		TextColor3 = Color3.fromRGB(255, 230, 140),
 		TextStrokeTransparency = 0,
@@ -459,6 +463,26 @@ local function openRun(update)
 		ZIndex = 50,
 		Parent = root,
 	})
+	-- Téléphone couché : entre la colonne d'infos et le panneau du jeu (elle passait sur le titre). Trop étroit : la
+	-- consigne de la colonne passe en jaune à la place.
+	if touchLandscape then
+		local panel = minigame.root
+		local left = railWidth + 32
+		local right = root.AbsoluteSize.X - 16
+		if panel and panel.AbsoluteSize.X < root.AbsoluteSize.X * 0.6 then
+			right = panel.AbsolutePosition.X - root.AbsolutePosition.X - 12
+		end
+		if right - left >= Balance.Minigames.IntroMinWidth then
+			intro.Position = UDim2.new(0, (left + right) / 2, 0.16, 0)
+			intro.Size = UDim2.fromOffset(right - left, 88)
+		else
+			intro.Visible = false
+			hint.TextColor3 = intro.TextColor3
+			task.delay(Balance.Minigames.AnnounceTime, function()
+				hint.TextColor3 = Color3.new(1, 1, 1)
+			end)
+		end
+	end
 	task.delay(Balance.Minigames.AnnounceTime, function()
 		if intro.Parent then
 			TweenService:Create(intro, TweenInfo.new(0.4), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
@@ -645,6 +669,11 @@ local function onEnded(update)
 	MinigameController.SetGameplayLocked(false)
 end
 
+-- L'écran de fin de série est affiché (la bulle du Coach attend : elle couvrait ses boutons)
+function MinigameController.IsEndShown(): boolean
+	return endPanel ~= nil and endPanel.Visible
+end
+
 local function buildGui()
 	gui = Ui.create("ScreenGui", { Name = "Minigame", ResetOnSpawn = false })
 
@@ -668,15 +697,15 @@ local function buildGui()
 	-- Note (S/A/B/C) à gauche, détails à droite
 	gradeLabel = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromOffset(80, 82),
+		Position = UDim2.fromOffset(80, 68),
 		Size = UDim2.fromOffset(110, 110),
 		Text = "",
 		Parent = endPanel,
 	})
 	starsLabel = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromOffset(80, 138),
-		Size = UDim2.fromOffset(130, 30),
+		Position = UDim2.fromOffset(80, 120), -- au-dessus de la barre de maîtrise (y = 150)
+		Size = UDim2.fromOffset(130, 26),
 		TextColor3 = Color3.fromRGB(255, 210, 60),
 		Parent = endPanel,
 	})

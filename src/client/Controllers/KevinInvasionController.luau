@@ -773,8 +773,9 @@ local function buildGui()
 		Parent = mogButton,
 	})
 	hintLabel = Ui.label({
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 0, -6),
+		-- Aligné à droite du bouton : centré, il passait sur le bouton COURIR du téléphone
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.new(1, 0, 0, -6),
 		Size = UDim2.fromOffset(190, 24),
 		Font = Enum.Font.GothamBold,
 		Parent = mogButton,
@@ -791,7 +792,8 @@ local function buildGui()
 end
 
 local function updateButton(now: number)
-	local show = active and not EventController.IsBusy() and next(entries) ~= nil
+	-- Rangé aussi quand une fenêtre est ouverte (il la recouvrait sur téléphone)
+	local show = active and not EventController.IsBusy() and not UIController.IsStatsHidden() and next(entries) ~= nil
 	mogButton.Visible = show
 	if not show then
 		return

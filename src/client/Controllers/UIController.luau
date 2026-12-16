@@ -289,13 +289,22 @@ local function buildHud()
 	})
 	Ui.outline(progressLabel, 2)
 
+	-- Messages au-dessus de toutes les fenêtres (Boutique : 12) : « code validé » ou « pas assez de Cash » passaient
+	-- derrière la fenêtre où on venait d'appuyer
+	local toastGui = Ui.create("ScreenGui", {
+		Name = "Toasts",
+		ResetOnSpawn = false,
+		IgnoreGuiInset = true,
+		DisplayOrder = 14,
+		Parent = player:WaitForChild("PlayerGui"),
+	})
 	toastLabel = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.28),
 		Size = UDim2.fromOffset(560, 52),
 		Text = "",
 		TextTransparency = 1,
-		Parent = gui,
+		Parent = toastGui,
 	})
 	toastStroke = Ui.outline(toastLabel, 3)
 	toastStroke.Transparency = 1
