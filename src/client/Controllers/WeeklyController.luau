@@ -609,7 +609,7 @@ local function bonusCard(parent: Instance, order: number, iconText: string, onCl
 	Ui.gradient(Color3.fromRGB(240, 175, 30), Color3.fromRGB(140, 80, 10)).Parent = bonus
 	local label = shout({
 		Position = UDim2.fromOffset(60, 6),
-		Size = UDim2.new(0.7, -66, 1, -12),
+		Size = UDim2.new(0.7, -78, 1, -12),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextWrapped = true,
 		Parent = bonus,
@@ -981,8 +981,7 @@ local function buildGui()
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -12),
 		BackgroundColor3 = RED_DOT,
-		-- La police n'a pas la flèche « ➜ » : elle laissait un blanc qui décalait le texte
-		Text = (string.gsub(Texts.Get("Weekly.Go"), "%s*➜", "")),
+		Text = Texts.Get("Weekly.Go"),
 		TextStrokeTransparency = 0.2,
 		Parent = panel,
 	})
@@ -992,6 +991,11 @@ local function buildGui()
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 		Parent = goButton,
 	})
+	-- La police n'a pas la flèche « ➜ » : elle laissait un blanc qui décalait le texte. Retirée une fois traduit (sans la
+	-- flèche, la phrase anglaise n'est plus celle de la table : Roblox ne la traduirait pas toute seule)
+	Texts.OnReady(function()
+		goButton.Text = (string.gsub(Texts.Get("Weekly.Go"), "%s*➜", ""))
+	end)
 	goScale = Ui.create("UIScale", { Parent = goButton })
 	Ui.markModal(panel, goButton)
 	Ui.onBack(goButton, function()

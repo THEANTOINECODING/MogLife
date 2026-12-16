@@ -453,6 +453,23 @@ local function openRun(update)
 		total = update.total,
 	})
 
+	-- Ordinateur : titre, compteur et combo centrés à gauche du panneau quand il mord sur le milieu de l'écran (petite
+	-- fenêtre, duel : « plaque le bras de… » finissait sous le panneau)
+	if not UserInputService.TouchEnabled then
+		local panel = minigame.root
+		local left = panel and panel.AbsolutePosition.X - root.AbsolutePosition.X or 0
+		local half = root.AbsoluteSize.X / 2
+		if left > half and left < half + 270 then
+			for _, name in { "Title", "Counter", "Combo" } do
+				local item = root:FindFirstChild(name) :: GuiObject?
+				if item then
+					item.Position =
+						UDim2.new(0, math.max(left - 280, 270), item.Position.Y.Scale, item.Position.Y.Offset)
+				end
+			end
+		end
+	end
+
 	-- Au départ, la consigne s'affiche en grand au milieu de l'écran, puis s'efface (elle reste dans la colonne)
 	local intro = Ui.label({
 		Name = "Intro",
