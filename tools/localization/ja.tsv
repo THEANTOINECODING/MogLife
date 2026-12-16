@@ -1125,3 +1125,9 @@ Loading.Tip.7	豆知識：公園の像は100%プロテインでできている�
 Loading.Tip.8	ヒント：誰にでも腕相撲を挑もう、勝率はいつも公平だ。
 Loading.Tip.9	ヒント：ジムクラブに入って、週間クラブ宝箱をみんなで開けよう。
 Loading.Tip.10	豆知識：Swole Santaは自分のソリでベンチプレスする。
+Boss.Kevin	ケビン「明日から始める」
+Mastery.NextTitle	次：{rank}と称号「{title}」
+Mastery.UpNewTitle	新しい称号を解放：「{title}」
+Mastery.UpAll	すべてのマシンがレジェンド！新しい称号：「{title}」
+Help.Failed	{npc}：「えっと…がんばってくれて、ありがとう、かな。」（今回はCashなし）
+Help.Done	{npc}：「{line}」+{cash} Cash

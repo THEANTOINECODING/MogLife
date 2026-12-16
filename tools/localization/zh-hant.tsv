@@ -1125,3 +1125,9 @@ Loading.Tip.7	冷知識：公園裡的雕像是100%蛋白質做的。
 Loading.Tip.8	提示：隨便向誰發起比腕力，機會總是公平的。
 Loading.Tip.9	提示：加入健身俱樂部，一起打開每週俱樂部寶箱。
 Loading.Tip.10	冷知識：Swole Santa用自己的雪橇做臥推。
+Boss.Kevin	凱文「明天開始」
+Mastery.NextTitle	下一級：{rank}和稱號「{title}」
+Mastery.UpNewTitle	解鎖新稱號：「{title}」
+Mastery.UpAll	所有器材都是傳奇！新稱號：「{title}」
+Help.Failed	{npc}：「呃……謝謝你試過了，大概吧。」（這次沒有Cash）
+Help.Done	{npc}：「{line}」+{cash} Cash

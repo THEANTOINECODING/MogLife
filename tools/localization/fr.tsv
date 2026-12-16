@@ -1190,3 +1190,9 @@ Ascension.Announce	✨ {name} a atteint l'ASCENSION {level} !
 Club.TierLocked	🔒 {cash} Cash
 Club.RankMog	{mog} Mog
 Loading.Subtitle	deviens un GOD MOGGER 💪🗿
+Boss.Kevin	Kevin « Je commence demain »
+Mastery.NextTitle	Suivant : {rank} et le titre « {title} »
+Mastery.UpNewTitle	Nouveau titre débloqué : « {title} »
+Mastery.UpAll	Toutes les machines sont LÉGENDE ! Nouveau titre : « {title} »
+Help.Failed	{npc} : « Euh... merci d'avoir essayé, je suppose. » (pas de Cash cette fois)
+Help.Done	{npc} : « {line} » +{cash} Cash

@@ -1125,3 +1125,9 @@ Loading.Tip.7	เกร็ดน่ารู้: รูปปั้นในส�
 Loading.Tip.8	เคล็ดลับ: ท้าใครก็ได้งัดข้อ โอกาสยุติธรรมเสมอ
 Loading.Tip.9	เคล็ดลับ: เข้าคลับยิมเพื่อเปิดหีบคลับรายสัปดาห์ด้วยกัน
 Loading.Tip.10	เกร็ดน่ารู้: Swole Santa เบนช์เพรสเลื่อนของตัวเอง
+Boss.Kevin	เควิน "เริ่มพรุ่งนี้"
+Mastery.NextTitle	ถัดไป: {rank} และฉายา "{title}"
+Mastery.UpNewTitle	ปลดล็อกฉายาใหม่: "{title}"
+Mastery.UpAll	ทุกเครื่องเป็นตำนานแล้ว! ฉายาใหม่: "{title}"
+Help.Failed	{npc}: "เอ่อ... ขอบคุณที่พยายามนะ มั้ง" (ครั้งนี้ไม่ได้ Cash)
+Help.Done	{npc}: "{line}" +{cash} Cash

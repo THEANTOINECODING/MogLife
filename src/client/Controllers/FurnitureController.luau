@@ -20,15 +20,27 @@ local SHOP_TAG = "FurnitureShop"
 local SLOT_TAG = "FurnitureSlot"
 local PLOT_TAG = "Plot"
 
+-- Fenêtre (pixels) ; FlatBelow : hauteur d'écran sous laquelle c'est un téléphone couché
+local LAYOUT = {
+	Normal = UDim2.fromOffset(600, 500),
+	Portrait = UDim2.new(1, -20, 0, 540),
+	Flat = UDim2.fromOffset(660, 340),
+	FlatBelow = 500,
+	TabHeight = 40,
+	TabGap = 6,
+}
+
 local player = Players.LocalPlayer
 
 local MinigameController
+local UIController
 
 local panel: Frame
 local titleLabel: TextLabel
 local hintLabel: TextLabel
 local cashLabel: TextLabel
 local tabsFrame: Frame
+local tabsGrid: UIGridLayout
 local list: ScrollingFrame
 local tabs: { [string]: TextButton } = {}
 
@@ -88,6 +100,7 @@ local function unlockingBoss(requiredStage: number): string
 end
 
 local render
+local layout
 
 local function onItemButton(itemId: string)
 	local item = Furniture.Items[itemId]
@@ -196,6 +209,23 @@ local function comfortText(): string
 	})
 end
 
+-- Tailles de la fenêtre : sur téléphone couché, elle est large et basse avec les 8 onglets sur une ligne (la version
+-- haute était réduite de moitié : onglets de 13 pixels, intouchables) ; ailleurs, 2 lignes de 4 à la taille d'un pouce
+function layout()
+	local camera = workspace.CurrentCamera
+	local portrait = Ui.isPhonePortrait()
+	local flat = not portrait and camera ~= nil and camera.ViewportSize.Y < LAYOUT.FlatBelow
+	local tabsHeight = if flat then LAYOUT.TabHeight else LAYOUT.TabHeight * 2 + LAYOUT.TabGap
+	panel.Size = if portrait then LAYOUT.Portrait elseif flat then LAYOUT.Flat else LAYOUT.Normal
+	tabsFrame.Size = UDim2.new(1, -32, 0, tabsHeight)
+	tabsGrid.CellSize = if flat
+		then UDim2.new(1 / 8, -LAYOUT.TabGap, 1, 0)
+		else UDim2.new(1 / 4, -LAYOUT.TabGap, 0, LAYOUT.TabHeight)
+	local top = if mode == "Store" then 80 + tabsHeight + 8 else 84
+	list.Position = UDim2.fromOffset(16, top)
+	list.Size = UDim2.new(1, -32, 1, -top - 12)
+end
+
 local function open(newMode: "Store" | "Home", slotName: string?)
 	mode = newMode
 	slot = slotName or slot
@@ -204,21 +234,20 @@ local function open(newMode: "Store" | "Home", slotName: string?)
 	if mode == "Store" then
 		titleLabel.Text = Texts.Get("Furniture.Title")
 		hintLabel.Text = comfortText()
-		list.Position = UDim2.fromOffset(16, 134)
-		list.Size = UDim2.new(1, -32, 1, -150)
 	else
 		titleLabel.Text = Texts.Get("Furniture.HomeTitle", { slot = Texts.Get(`Slot.{slot}`) })
 		hintLabel.Text = Texts.Get("Furniture.HomeHint")
-		list.Position = UDim2.fromOffset(16, 84)
-		list.Size = UDim2.new(1, -32, 1, -100)
 	end
+	layout()
 	panel.Visible = true
+	UIController.SetStatsHidden(true, "Furniture")
 	MinigameController.SetGameplayLocked(true, "Furniture")
 	render()
 end
 
 local function close()
 	panel.Visible = false
+	UIController.SetStatsHidden(false, "Furniture")
 	MinigameController.SetGameplayLocked(false, "Furniture")
 end
 
@@ -227,14 +256,11 @@ local function buildGui()
 	panel = Ui.panel({
 		Name = "Panel",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.55),
-		Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, 480) else UDim2.fromOffset(600, 480),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = LAYOUT.Normal,
 		Visible = false,
 		Parent = gui,
 	})
-	Ui.watchViewport(function()
-		panel.Size = if Ui.isPhonePortrait() then UDim2.new(1, -20, 0, 480) else UDim2.fromOffset(600, 480)
-	end)
 	Ui.fitToScreen(panel)
 	titleLabel = Ui.label({
 		Position = UDim2.fromOffset(16, 12),
@@ -263,15 +289,13 @@ local function buildGui()
 	tabsFrame = Ui.create("Frame", {
 		Name = "Tabs",
 		Position = UDim2.fromOffset(16, 80),
-		Size = UDim2.new(1, -32, 0, 48),
 		BackgroundTransparency = 1,
 		Parent = panel,
-	}, {
-		Ui.create("UIGridLayout", {
-			CellSize = UDim2.new(0.25, -6, 0.5, -3),
-			CellPadding = UDim2.fromOffset(6, 4),
-			SortOrder = Enum.SortOrder.LayoutOrder,
-		}),
+	})
+	tabsGrid = Ui.create("UIGridLayout", {
+		CellPadding = UDim2.fromOffset(LAYOUT.TabGap, LAYOUT.TabGap),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Parent = tabsFrame,
 	})
 	for index, slotName in Furniture.Slots do
 		local tab = Ui.button({
@@ -284,6 +308,8 @@ local function buildGui()
 		if padding then
 			padding.PaddingTop = UDim.new(0, 2)
 			padding.PaddingBottom = UDim.new(0, 2)
+			padding.PaddingLeft = UDim.new(0, 4)
+			padding.PaddingRight = UDim.new(0, 4)
 		end
 		tab.Activated:Connect(function()
 			slot = slotName
@@ -304,6 +330,8 @@ local function buildGui()
 	}, {
 		Ui.create("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
 	})
+
+	Ui.watchViewport(layout)
 
 	local closeButton = Ui.closeButton({ Text = Texts.Get("Shop.Close"), Parent = panel })
 	Ui.markModal(panel)
@@ -349,6 +377,7 @@ end
 
 function FurnitureController.Init(controllers)
 	MinigameController = controllers.MinigameController
+	UIController = controllers.UIController
 end
 
 function FurnitureController.Start()

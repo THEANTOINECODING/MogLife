@@ -1125,3 +1125,9 @@ Loading.Tip.7	Curiosidade: a estátua do parque é 100% proteína.
 Loading.Tip.8	Dica: desafie qualquer um para uma queda de braço, as chances são sempre justas.
 Loading.Tip.9	Dica: entre num clube da academia para abrir juntos o baú semanal do clube.
 Loading.Tip.10	Curiosidade: o Swole Santa faz supino com o próprio trenó.
+Boss.Kevin	Kevin "Começo Amanhã"
+Mastery.NextTitle	Próximo: {rank} e o título "{title}"
+Mastery.UpNewTitle	Novo título desbloqueado: "{title}"
+Mastery.UpAll	Todas as máquinas são LENDA! Novo título: "{title}"
+Help.Failed	{npc}: "Hã... obrigado por tentar, eu acho." (sem Cash desta vez)
+Help.Done	{npc}: "{line}" +{cash} Cash

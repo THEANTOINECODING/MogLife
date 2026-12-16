@@ -1125,3 +1125,9 @@ Loading.Tip.7	Факт: статуя в парке на 100% состоит из
 Loading.Tip.8	Совет: вызывай кого угодно на армрестлинг, шансы всегда равны.
 Loading.Tip.9	Совет: вступи в клуб зала, чтобы вместе открывать недельный сундук клуба.
 Loading.Tip.10	Факт: Swole Santa жмёт лёжа свои собственные сани.
+Boss.Kevin	Кевин «Начну завтра»
+Mastery.NextTitle	Далее: {rank} и титул «{title}»
+Mastery.UpNewTitle	Открыт новый титул: «{title}»
+Mastery.UpAll	Все тренажёры — ЛЕГЕНДА! Новый титул: «{title}»
+Help.Failed	{npc}: «Э-э... спасибо за попытку, наверное». (на этот раз без Cash)
+Help.Done	{npc}: «{line}» +{cash} Cash

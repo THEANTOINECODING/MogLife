@@ -1125,3 +1125,9 @@ Loading.Tip.7	معلومة: التمثال في الحديقة مصنوع من �
 Loading.Tip.8	نصيحة: تحدَّ أي أحد في مصارعة الذراع، الفرص عادلة دائمًا.
 Loading.Tip.9	نصيحة: انضم إلى نادي صالة لتفتحوا صندوق النادي الأسبوعي معًا.
 Loading.Tip.10	معلومة: Swole Santa يرفع مزلجته الخاصة في تمرين البنش.
+Boss.Kevin	كيفن "سأبدأ غدًا"
+Mastery.NextTitle	التالي: {rank} ولقب "{title}"
+Mastery.UpNewTitle	تم فتح لقب جديد: "{title}"
+Mastery.UpAll	كل الأجهزة أسطورة! لقب جديد: "{title}"
+Help.Failed	{npc}: "أه... شكرًا على المحاولة، أظن." (لا Cash هذه المرة)
+Help.Done	{npc}: "{line}" +{cash} Cash

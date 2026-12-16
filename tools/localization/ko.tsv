@@ -1125,3 +1125,9 @@ Loading.Tip.7	재미있는 사실: 공원의 동상은 100% 프로틴이에요.
 Loading.Tip.8	팁: 누구에게나 팔씨름을 신청해요, 확률은 항상 공정해요.
 Loading.Tip.9	팁: 헬스 클럽에 가입해 주간 클럽 상자를 함께 열어요.
 Loading.Tip.10	재미있는 사실: Swole Santa는 자기 썰매로 벤치 프레스를 해요.
+Boss.Kevin	케빈 "내일부터 할게"
+Mastery.NextTitle	다음: {rank} 및 칭호 "{title}"
+Mastery.UpNewTitle	새 칭호 해금: "{title}"
+Mastery.UpAll	모든 기구가 레전드! 새 칭호: "{title}"
+Help.Failed	{npc}: "음... 해보려고 한 건 고마워요, 아마도." (이번엔 Cash 없음)
+Help.Done	{npc}: "{line}" +{cash} Cash

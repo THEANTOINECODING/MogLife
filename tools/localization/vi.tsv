@@ -1125,3 +1125,9 @@ Loading.Tip.7	Sự thật: bức tượng trong công viên là 100% protein.
 Loading.Tip.8	Mẹo: thách bất kỳ ai vật tay, cơ hội luôn công bằng.
 Loading.Tip.9	Mẹo: tham gia câu lạc bộ gym để cùng mở rương câu lạc bộ hằng tuần.
 Loading.Tip.10	Sự thật: Swole Santa đẩy ngực bằng chính chiếc xe trượt của mình.
+Boss.Kevin	Kevin "Mai Bắt Đầu"
+Mastery.NextTitle	Tiếp theo: {rank} và danh hiệu "{title}"
+Mastery.UpNewTitle	Đã mở danh hiệu mới: "{title}"
+Mastery.UpAll	Mọi máy đều là HUYỀN THOẠI! Danh hiệu mới: "{title}"
+Help.Failed	{npc}: "Ờ... cảm ơn vì đã cố, chắc vậy." (lần này không có Cash)
+Help.Done	{npc}: "{line}" +{cash} Cash

@@ -1125,3 +1125,9 @@ Loading.Tip.7	Dato curioso: la estatua del parque es 100% proteína.
 Loading.Tip.8	Consejo: reta a cualquiera a un pulso, las probabilidades siempre son justas.
 Loading.Tip.9	Consejo: únete a un club de gym para abrir juntos el cofre semanal del club.
 Loading.Tip.10	Dato curioso: Swole Santa hace press de banca con su propio trineo.
+Boss.Kevin	Kevin "Empiezo mañana"
+Mastery.NextTitle	Siguiente: {rank} y el título "{title}"
+Mastery.UpNewTitle	Nuevo título desbloqueado: "{title}"
+Mastery.UpAll	¡Todas las máquinas son LEYENDA! Nuevo título: "{title}"
+Help.Failed	{npc}: "Eh... gracias por intentarlo, supongo." (esta vez sin Cash)
+Help.Done	{npc}: "{line}" +{cash} Cash

@@ -1125,3 +1125,9 @@ Loading.Tip.7	Curiosità: la statua nel parco è al 100% proteine.
 Loading.Tip.8	Consiglio: sfida chiunque a braccio di ferro, le probabilità sono sempre giuste.
 Loading.Tip.9	Consiglio: unisciti a un club della palestra per aprire insieme il forziere settimanale.
 Loading.Tip.10	Curiosità: Swole Santa fa panca piana con la sua slitta.
+Boss.Kevin	Kevin "Comincio domani"
+Mastery.NextTitle	Prossimo: {rank} e il titolo "{title}"
+Mastery.UpNewTitle	Nuovo titolo sbloccato: "{title}"
+Mastery.UpAll	Ogni macchina è LEGGENDA! Nuovo titolo: "{title}"
+Help.Failed	{npc}: "Ehm... grazie per averci provato, credo." (niente Cash stavolta)
+Help.Done	{npc}: "{line}" +{cash} Cash

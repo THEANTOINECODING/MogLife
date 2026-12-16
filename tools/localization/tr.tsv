@@ -1125,3 +1125,9 @@ Loading.Tip.7	Bilgi: parktaki heykel %100 proteindir.
 Loading.Tip.8	İpucu: herkesi bilek güreşine davet et, şanslar hep eşit.
 Loading.Tip.9	İpucu: haftalık kulüp sandığını birlikte açmak için bir spor kulübüne katıl.
 Loading.Tip.10	Bilgi: Swole Santa kendi kızağıyla bench press yapar.
+Boss.Kevin	Kevin "Yarın Başlarım"
+Mastery.NextTitle	Sıradaki: {rank} ve "{title}" unvanı
+Mastery.UpNewTitle	Yeni unvan açıldı: "{title}"
+Mastery.UpAll	Her makine EFSANE! Yeni unvan: "{title}"
+Help.Failed	{npc}: "Şey... denediğin için sağ ol, sanırım." (bu sefer Cash yok)
+Help.Done	{npc}: "{line}" +{cash} Cash

@@ -166,12 +166,14 @@ end
 local function open()
 	BoostController.CloseBag()
 	panel.Visible = true
+	UIController.SetStatsHidden(true, "Boost")
 	MinigameController.SetGameplayLocked(true, "Boost")
 	render()
 end
 
 local function close()
 	panel.Visible = false
+	UIController.SetStatsHidden(false, "Boost")
 	MinigameController.SetGameplayLocked(false, "Boost")
 end
 
@@ -241,6 +243,7 @@ function BoostController.OpenBag()
 		return
 	end
 	bag.Visible = true
+	UIController.SetStatsHidden(true, "Snacks")
 	MinigameController.SetGameplayLocked(true, "Snacks")
 	renderBag()
 end
@@ -248,6 +251,7 @@ end
 function BoostController.CloseBag()
 	if bag and bag.Visible then
 		bag.Visible = false
+		UIController.SetStatsHidden(false, "Snacks")
 		MinigameController.SetGameplayLocked(false, "Snacks")
 	end
 end

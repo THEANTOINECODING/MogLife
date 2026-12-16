@@ -53,7 +53,7 @@ function EmoteController.Toggle(anchor: GuiObject?)
 end
 
 local function buildGui()
-	local gui = Ui.create("ScreenGui", { Name = "Emotes", ResetOnSpawn = false, DisplayOrder = 1 })
+	local gui = Ui.create("ScreenGui", { Name = "Emotes", ResetOnSpawn = false, DisplayOrder = 5 })
 	menu = Ui.panel({
 		Name = "Poses",
 		AnchorPoint = Vector2.new(0, 0.5),
@@ -74,13 +74,12 @@ local function buildGui()
 		local pose = Ui.button({
 			Name = `Pose{index}`,
 			Size = UDim2.new(1, -16, 0, 40),
-			BackgroundColor3 = Color3.new(1, 1, 1),
+			BackgroundColor3 = POSE_COLOR, -- uni : un dégradé teignait aussi le texte en rose
 			AutoButtonColor = false,
 			Text = Texts.Get(`Emote.Pose{index}`),
 			LayoutOrder = index,
 			Parent = menu,
 		})
-		Ui.gradient(Ui.shade(POSE_COLOR, 1.25), POSE_COLOR).Parent = pose
 		Ui.stroke(Ui.Ink, 2.5).Parent = pose
 		Ui.outline(pose, 2)
 		Ui.juice(pose)

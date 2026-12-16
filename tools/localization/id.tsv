@@ -1125,3 +1125,9 @@ Loading.Tip.7	Fakta: patung di taman itu 100% protein.
 Loading.Tip.8	Tips: tantang siapa saja panco, peluangnya selalu adil.
 Loading.Tip.9	Tips: gabung klub gym untuk membuka peti klub mingguan bersama.
 Loading.Tip.10	Fakta: Swole Santa bench press kereta luncurnya sendiri.
+Boss.Kevin	Kevin "Mulai Besok"
+Mastery.NextTitle	Berikutnya: {rank} dan gelar "{title}"
+Mastery.UpNewTitle	Gelar baru terbuka: "{title}"
+Mastery.UpAll	Semua mesin sudah LEGENDA! Gelar baru: "{title}"
+Help.Failed	{npc}: "Eh... makasih sudah mencoba, kayaknya." (kali ini tanpa Cash)
+Help.Done	{npc}: "{line}" +{cash} Cash

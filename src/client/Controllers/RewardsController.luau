@@ -196,12 +196,11 @@ local function render()
 			AnchorPoint = Vector2.new(1, 1),
 			Position = UDim2.new(1, -10, 1, -10),
 			Size = UDim2.new(1, -140, 0, 50),
-			BackgroundColor3 = Color3.new(1, 1, 1),
+			BackgroundColor3 = GREEN, -- uni : un dégradé teint aussi le texte
 			AutoButtonColor = false,
 			Text = priceText(state.starterRobux),
 			Parent = showcase,
 		})
-		Ui.gradient(Ui.shade(GREEN, 1.35), Ui.shade(GREEN, 0.85)).Parent = buy
 		Ui.stroke(Ui.Ink, 2.5).Parent = buy
 		Ui.outline(buy, 2)
 		ShopArt.shine(buy, 2.2, 0.5)

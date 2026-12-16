@@ -110,7 +110,17 @@ local function speakNext()
 	speech.Visible = true
 	speech.GroupTransparency = 1
 	TweenService:Create(speech, TweenInfo.new(0.25), { GroupTransparency = 0 }):Play()
-	task.delay(SPEECH_TIME, function()
+	task.spawn(function()
+		-- Fenêtre ouverte ou mini-jeu lancé pendant la réplique : elle se range et son temps s'arrête (elle défilait
+		-- cachée derrière la fenêtre et le conseil était perdu)
+		local shown = 0
+		while shown < SPEECH_TIME do
+			speech.Visible = not playing()
+			local dt = task.wait(0.1)
+			if speech.Visible then
+				shown += dt
+			end
+		end
 		TweenService:Create(speech, TweenInfo.new(0.25), { GroupTransparency = 1 }):Play()
 		task.wait(0.3)
 		speech.Visible = false
@@ -126,7 +136,7 @@ local function buildGui()
 	card = Ui.panel({
 		Name = "Objective",
 		Position = UDim2.fromOffset(12, 64),
-		Size = UDim2.fromOffset(250, 100),
+		Size = UDim2.fromOffset(250, 104),
 		Visible = false,
 		Parent = gui,
 	})
@@ -155,8 +165,8 @@ local function buildGui()
 	local skip = Ui.button({
 		Name = "Skip",
 		AnchorPoint = Vector2.new(1, 1),
-		Position = UDim2.new(1, -10, 1, -8),
-		Size = UDim2.fromOffset(84, 26),
+		Position = UDim2.new(1, -8, 1, -6),
+		Size = UDim2.fromOffset(104, 32),
 		BackgroundColor3 = Color3.fromRGB(90, 90, 100),
 		Text = Texts.Get("Tutorial.Skip"),
 		Parent = card,

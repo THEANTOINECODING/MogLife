@@ -1577,7 +1577,9 @@ local function translate(text: string): string
 		return text
 	end
 	-- Espace insécable devant la ponctuation (français) : « MOG ! » se coupait en deux lignes, le « ! » seul
-	return (string.gsub(result, " ([!?:;%%»])", "\u{00A0}%1"))
+	-- (pareil entre un prix et « R$ »)
+	result = string.gsub(result, " ([!?:;%%»])", "\u{00A0}%1")
+	return (string.gsub(result, " (R%$)", "\u{00A0}%1"))
 end
 
 -- Le texte existe-t-il ? (ex. compter les répliques numérotées d'un PNJ)

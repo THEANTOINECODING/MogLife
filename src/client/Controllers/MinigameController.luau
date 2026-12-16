@@ -156,7 +156,10 @@ local savedTouchGuiEnabled: boolean? = nil
 -- Invites de proximité coupées aussi pendant un combat (FightHudController) : leur touche F volait celle du combat
 local promptBlocks: { [string]: boolean } = {}
 local function refreshPrompts()
-	ProximityPromptService.Enabled = next(lockReasons) == nil and next(promptBlocks) == nil
+	-- Fenêtre ouverte (boutique, club, réglages…) : sans ça, E lançait une série derrière elle
+	ProximityPromptService.Enabled = next(lockReasons) == nil
+		and next(promptBlocks) == nil
+		and not UIController.IsWindowOpen()
 end
 
 function MinigameController.SetPromptsBlocked(blocked: boolean, reason: string)
@@ -855,6 +858,7 @@ end
 
 function MinigameController.Start()
 	CameraFraming.SetFreeArea(freeArea)
+	UIController.OnStatsHiddenChanged(refreshPrompts)
 	buildGui()
 
 	-- Un nouveau personnage (mort, respawn) repart avec ses valeurs par défaut ; si un blocage est en cours (fenêtre,

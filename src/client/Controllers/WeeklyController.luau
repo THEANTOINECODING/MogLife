@@ -981,7 +981,8 @@ local function buildGui()
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -12),
 		BackgroundColor3 = RED_DOT,
-		Text = Texts.Get("Weekly.Go"),
+		-- La police n'a pas la flèche « ➜ » : elle laissait un blanc qui décalait le texte
+		Text = (string.gsub(Texts.Get("Weekly.Go"), "%s*➜", "")),
 		TextStrokeTransparency = 0.2,
 		Parent = panel,
 	})

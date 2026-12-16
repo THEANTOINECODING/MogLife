@@ -55,8 +55,16 @@ PIECE_FORMAT = {
 
 def load_texts():
     source = open(TEXTS, encoding="utf-8").read()
-    pairs = re.findall(r'^\s*\["([^"]+)"\]\s*=\s*"((?:[^"\\]|\\.)*)"', source, re.M)
-    return [(k, v.replace('\\"', '"').replace("\\n", "\n")) for k, v in pairs]
+    # Les deux écritures de Luau : "..." et '...' (celles entre apostrophes étaient oubliées, dont le nom de Kevin)
+    pairs = re.findall(
+        r"""^\s*\["([^"]+)"\]\s*=\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')""", source, re.M
+    )
+    declared = len(re.findall(r'^\s*\["[^"]+"\]\s*=', source, re.M))
+    if declared != len(pairs):
+        print(f"ATTENTION : {declared} textes déclarés, {len(pairs)} lus")
+    return [
+        (k, (a or b).replace('\\"', '"').replace("\\'", "'").replace("\\n", "\n")) for k, a, b in pairs
+    ]
 
 
 def load_lang(lang):

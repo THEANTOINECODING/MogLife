@@ -1125,3 +1125,9 @@ Loading.Tip.7	Fun Fact: Die Statue im Park besteht zu 100% aus Protein.
 Loading.Tip.8	Tipp: Fordere jeden zum Armdrücken heraus, die Chancen sind immer fair.
 Loading.Tip.9	Tipp: Tritt einem Gym-Club bei, um gemeinsam die wöchentliche Club-Truhe zu öffnen.
 Loading.Tip.10	Fun Fact: Swole Santa drückt seinen eigenen Schlitten auf der Bank.
+Boss.Kevin	Kevin „Ich fang morgen an“
+Mastery.NextTitle	Nächstes: {rank} und der Titel „{title}“
+Mastery.UpNewTitle	Neuer Titel freigeschaltet: „{title}“
+Mastery.UpAll	Jede Maschine ist LEGENDE! Neuer Titel: „{title}“
+Help.Failed	{npc}: „Äh... danke für den Versuch, schätze ich.“ (diesmal kein Cash)
+Help.Done	{npc}: „{line}“ +{cash} Cash

@@ -181,7 +181,8 @@ end
 -- Bouton d'achat : vert bonbon avec le prix et un reflet qui passe ; gris et inactif si le produit n'existe pas encore
 local function buyButton(props: { [string]: any }, id: number, price: number?, onBuy: () -> ()): TextButton
 	local onSale = id ~= 0
-	props.BackgroundColor3 = if onSale then Color3.new(1, 1, 1) else GREY
+	-- Couleur unie : un UIGradient teint aussi le texte (le prix était vert sur vert)
+	props.BackgroundColor3 = if onSale then GREEN else GREY
 	props.AutoButtonColor = false
 	props.Text = if not onSale
 		then Texts.Get("Store.NotOnSale")
@@ -191,7 +192,6 @@ local function buyButton(props: { [string]: any }, id: number, price: number?, o
 	Ui.stroke(Ui.Ink, 2.5).Parent = button
 	Ui.outline(button, 2)
 	if onSale then
-		Ui.gradient(Ui.shade(GREEN, 1.35), Ui.shade(GREEN, 0.85)).Parent = button
 		ShopArt.shine(button, 2.2, 0.5)
 		Ui.juice(button)
 		button.Activated:Connect(onBuy)
@@ -307,7 +307,7 @@ local function packCard(parent: Instance, spec: CardSpec, wide: boolean, count: 
 			card,
 			Texts.Get("Store.Bonus", { percent = math.floor(spec.bonus * 100 + 0.5) }),
 			Color3.fromRGB(235, 55, 85),
-			if wide then UDim2.fromOffset(100, 90) else UDim2.fromOffset(26, 26),
+			if wide then UDim2.fromOffset(100, 90) else UDim2.fromOffset(34, if spec.best then 56 else 34), -- sous le ruban, qui cachait le pourcentage
 			9
 		)
 		sticker.Size = UDim2.fromOffset(if wide then 48 else 58, if wide then 48 else 58)
@@ -604,7 +604,7 @@ local function renderOutfits()
 		Text = Texts.Get("Store.OutfitPerks", { bonus = math.floor(Balance.Drip.RobuxBossBonus * 100 + 0.5) }),
 		Parent = right,
 	})
-	-- Liste des tenues : deux colonnes (paysage) ou une bande qui défile de côté (téléphone debout)
+	-- Liste des tenues sur deux colonnes (debout, une bande qui défilait de côté n'en montrait que deux sur huit)
 	local list = Ui.create("ScrollingFrame", {
 		Name = "Sets",
 		Position = UDim2.fromOffset(0, 82),
@@ -612,22 +612,16 @@ local function renderOutfits()
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ScrollBarThickness = 4,
-		ScrollingDirection = if portrait then Enum.ScrollingDirection.X else Enum.ScrollingDirection.Y,
-		AutomaticCanvasSize = if portrait then Enum.AutomaticSize.X else Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		CanvasSize = UDim2.new(),
 		Parent = right,
 	}, {
-		if portrait
-			then Ui.create("UIListLayout", {
-				FillDirection = Enum.FillDirection.Horizontal,
-				Padding = UDim.new(0, 8),
-				SortOrder = Enum.SortOrder.LayoutOrder,
-			})
-			else Ui.create("UIGridLayout", {
-				CellSize = UDim2.new(0.5, -8, 0, 56),
-				CellPadding = UDim2.fromOffset(8, 8),
-				SortOrder = Enum.SortOrder.LayoutOrder,
-			}),
+		Ui.create("UIGridLayout", {
+			CellSize = UDim2.new(0.5, -8, 0, 56),
+			CellPadding = UDim2.fromOffset(8, 8),
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}),
 		Ui.create("UIPadding", {
 			PaddingTop = UDim.new(0, 3),
 			PaddingLeft = UDim.new(0, 3),
@@ -927,9 +921,8 @@ local function buildGui()
 		{ color = GOLD, count = 10, speed = 18, transparency = 0.72, size = UDim2.fromScale(3, 3), zIndex = 0 }
 	)
 	ShopArt.glowStroke(offerCard, GOLD, 3)
-	offerButton.BackgroundColor3 = Color3.new(1, 1, 1)
+	offerButton.BackgroundColor3 = GREEN
 	offerButton.AutoButtonColor = false
-	Ui.gradient(Ui.shade(GREEN, 1.35), Ui.shade(GREEN, 0.85)).Parent = offerButton
 	Ui.stroke(Ui.Ink, 2.5).Parent = offerButton
 	Ui.outline(offerButton, 2)
 	ShopArt.shine(offerButton, 2.2, 0.5)

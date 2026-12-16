@@ -360,7 +360,7 @@ function UIController.AttachCounterButton(name: string, color: Color3, onClick: 
 		Position = UDim2.new(1, -3, 0.5, 0),
 		Size = UDim2.fromScale(0.8, 0.8),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundColor3 = color,
 		AutoButtonColor = false,
 		Font = Ui.Font,
 		TextScaled = true,
@@ -370,7 +370,6 @@ function UIController.AttachCounterButton(name: string, color: Color3, onClick: 
 		Parent = entry.chip,
 	}, {
 		Ui.corner(UDim.new(1, 0)),
-		Ui.gradient(Ui.shade(color, 1.4), color),
 		Ui.stroke(Ui.Ink, 2.5),
 		Ui.create("UIPadding", {
 			PaddingTop = UDim.new(0.1, 0),

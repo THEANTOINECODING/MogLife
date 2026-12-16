@@ -1125,3 +1125,9 @@ Loading.Tip.7	Ciekawostka: posąg w parku to w 100% białko.
 Loading.Tip.8	Wskazówka: wyzwij każdego na rękę, szanse są zawsze uczciwe.
 Loading.Tip.9	Wskazówka: dołącz do klubu siłowni, żeby razem otwierać tygodniową skrzynię klubu.
 Loading.Tip.10	Ciekawostka: Swole Santa wyciska na ławce własne sanie.
+Boss.Kevin	Kevin „Zacznę jutro”
+Mastery.NextTitle	Dalej: {rank} i tytuł „{title}”
+Mastery.UpNewTitle	Odblokowano nowy tytuł: „{title}”
+Mastery.UpAll	Każda maszyna to LEGENDA! Nowy tytuł: „{title}”
+Help.Failed	{npc}: „Eee... dzięki, że próbowałeś, chyba.” (tym razem bez Cash)
+Help.Done	{npc}: „{line}” +{cash} Cash

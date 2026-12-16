@@ -1125,3 +1125,9 @@ Loading.Tip.7	冷知识：公园里的雕像是100%蛋白质做的。
 Loading.Tip.8	提示：随便向谁发起掰手腕，机会总是公平的。
 Loading.Tip.9	提示：加入健身俱乐部，一起打开每周俱乐部宝箱。
 Loading.Tip.10	冷知识：Swole Santa用自己的雪橇做卧推。
+Boss.Kevin	凯文“明天开始”
+Mastery.NextTitle	下一级：{rank}和称号“{title}”
+Mastery.UpNewTitle	解锁新称号：“{title}”
+Mastery.UpAll	所有器械都是传奇！新称号：“{title}”
+Help.Failed	{npc}：“呃……谢谢你试过了，大概吧。”（这次没有Cash）
+Help.Done	{npc}：“{line}” +{cash} Cash

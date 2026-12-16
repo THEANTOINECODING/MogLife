@@ -20,6 +20,7 @@ local SEASON_STOP = "Season"
 local player = Players.LocalPlayer
 
 local MinigameController
+local UIController
 
 local panel: Frame
 local list: Frame
@@ -28,6 +29,7 @@ local TravelController = {}
 
 local function close()
 	panel.Visible = false
+	UIController.SetStatsHidden(false, "Travel")
 	MinigameController.SetGameplayLocked(false, "Travel")
 end
 
@@ -55,6 +57,7 @@ local function openBus(currentStop: string?)
 		end)
 	end
 	panel.Visible = true
+	UIController.SetStatsHidden(true, "Travel")
 	MinigameController.SetGameplayLocked(true, "Travel")
 end
 
@@ -64,7 +67,7 @@ local function buildGui()
 	panel = Ui.panel({
 		Name = "Bus",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.55),
+		Position = UDim2.fromScale(0.5, 0.5), -- centrée : à 0,55, elle dépassait en bas sur téléphone
 		Size = UDim2.fromOffset(360, 420),
 		Visible = false,
 		Parent = gui,
@@ -92,6 +95,7 @@ end
 
 function TravelController.Init(controllers)
 	MinigameController = controllers.MinigameController
+	UIController = controllers.UIController
 end
 
 function TravelController.Start()

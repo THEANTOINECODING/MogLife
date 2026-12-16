@@ -224,7 +224,14 @@ function Ui.fitToScreen(panel: GuiObject, margin: number?)
 		if width < 1 or height < 1 then
 			return
 		end
-		scale.Scale = math.min(1, (area.X - gap) / width, (area.Y - gap) / height)
+		local fitted = math.min(1, (area.X - gap) / width, (area.Y - gap) / height)
+		scale.Scale = fitted
+		-- La croix garde une taille de pouce quand la fenêtre est réduite (27 pixels dans la Boutique sur iPhone)
+		local close = panel:FindFirstChild("Close")
+		if close and close:IsA("GuiButton") then
+			local size44 = 44 * math.min(1.4, 1 / fitted)
+			close.Size = UDim2.fromOffset(size44, size44)
+		end
 	end
 	panel:GetPropertyChangedSignal("Size"):Connect(update)
 	panel:GetPropertyChangedSignal("Parent"):Connect(update)
