@@ -734,16 +734,19 @@ return {
 		MeetDistance = 24, -- studs : la première fois qu'on s'approche d'un boss, il est présenté (cinématique)
 	},
 
-	-- Prendre la place d'un joueur sur une machine en payant (D110) : produit développeur à créer dans le Creator Hub
-	-- (Monétisation > Produits développeur, 15 Robux), puis coller son numéro dans ProductId. À 0, l'invite est cachée.
+	-- Prendre la place d'un joueur sur une machine en payant (D110) : produit développeur « Take the spot » du
+	-- Creator Hub (activé par Antoine le 17/12, D161). À 0, l'invite est cachée.
 	StealSpot = {
-		ProductId = 0,
-		PriceRobux = 15, -- affiché sur l'invite ; le prix réel est celui du produit dans le Creator Hub
+		ProductId = 3728264051,
+		PriceRobux = 20, -- affiché tant que le prix réel (Creator Hub, peut varier selon le pays) n'est pas lu
 		ProtectSeconds = 60, -- l'acheteur et le joueur délogé ne peuvent plus être délogés pendant ce temps
 		HoldSeconds = 0.5, -- appui long sur l'invite, contre les achats par erreur
 		EjectSpeed = 45, -- éjection drôle de l'occupant : studs/s vers l'arrière, vers le haut, rotation
 		EjectLift = 35,
 		EjectSpin = 18,
+		EjectWait = 2, -- secondes max avant que le personnage ne soit plus figé par sa série
+		EjectPush = 0.15, -- secondes pendant lesquelles l'élan est donné
+		EjectTime = 0.6, -- secondes de vol avant qu'il ne se relève
 	},
 
 	-- Boutique de boosts (camion à shakes, distributeur)

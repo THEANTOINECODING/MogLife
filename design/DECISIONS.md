@@ -4,6 +4,10 @@ Format : date — décision — raison. La plus récente en haut.
 
 ## 2026-12-17 — Têtes, coupes et Stop pendant un combat
 
+- **D161 — Audit de lancement : corrections acceptées par Antoine.**
+  - **« Prendre la place » activé** : produit 3728264051, 20 R$ (`Balance.StealSpot`). L'invite montre à chaque joueur le prix qu'il paiera (tarif régional). Testé à deux joueurs avec un reçu simulé. L'éjection ne marchait pas (personnage figé par son propre client) : elle est maintenant jouée par `ActivityController`.
+  - **Nouveautés** : ligne des badges, et message d'accueil de la saison tant qu'elle est ouverte.
+  - **Sur Roblox** : description corrigée (limite de 1 000 caractères), Neon Phantom à 149 R$.
 - **D160 — Demandes d'Antoine.**
   - **Stop (ou B) contre un boss ou en duel : deux appuis**, le premier arme le bouton 3 s (`Balance.Minigames.StopConfirmTime`). Arrêter, c'est perdre. Exercices et aides : arrêt immédiat, inchangé.
   - **Coupes : le front reste nu.** Les calottes coloraient le crâne jusqu'aux yeux ; elles ont maintenant une ligne de cheveux (`hair.py`, `hair_shell` dans `build_bodies.py`). Calotte des crânes rasés retirée.

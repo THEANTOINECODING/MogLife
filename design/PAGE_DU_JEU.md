@@ -17,15 +17,15 @@ Start as a noodle-armed nobody and pump your way to the top of the most ridiculo
 Watermelon curls, bench press, squats, pull-ups, jump rope and more. Hit your timing for PERFECT reps and earn Mog!
 
 🗿 OUT-MOG THE BOSSES
-Kevin "I'll Start Tomorrow", Brayan the Bronzed, Coach Turbo, Mr. No-Legs, the King of the Block... and the Pump God himself. Each one has his own live Mog-off. Beat them to grow a bigger body!
+Kevin, Brayan the Bronzed, Coach Turbo, Mr. No-Legs, the King of the Block... and the Pump God himself. Each one has his own live Mog-off. Beat them to grow a bigger body!
 
 🦸 HELP THE TOWN, GET THE CASH
 Open stuck jars, carry groceries, tackle a runaway piano... every job is a new minigame. Spend your Cash on haircuts, outfits and wild style.
 
 🎄 SWOLE POLE IS OPEN!
-Snowball fight with Jingles, wrestle Antlerzilla the Ripped Reindeer on the ice, then survive Swole Santa's arena to win his legendary suit!
+Snowball fight with Jingles, wrestle Antlerzilla the Ripped Reindeer, then survive Swole Santa's arena to win his legendary suit!
 
-🏠 Your own house, gym clubs with friends, weekly challenges, mastery ranks, daily quests and Ascension for true gods.
+🏠 Your own house, gym clubs, weekly challenges, mastery ranks, daily quests and Ascension for true gods.
 
 Join a club, flex on your friends and become a GOD MOGGER! 💪
 ```

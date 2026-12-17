@@ -237,17 +237,16 @@ local function onStealPrompt(buyer: Player, station: BasePart, exerciseId: strin
 	MarketplaceService:PromptProductPurchase(buyer, STEAL.ProductId)
 end
 
--- Scène drôle : l'occupant est projeté en arrière en tournoyant, loin de la machine
-local function ejectFrom(occupant: Player, station: BasePart)
+-- Scène drôle : l'occupant est projeté en arrière en tournoyant, loin de la machine. Son propre client applique l'élan
+-- (ActivityController) : il tient encore son personnage figé quand la série s'arrête
+local function ejectDirection(occupant: Player, station: BasePart): Vector3?
 	local root = occupant.Character and occupant.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	if not root then
-		return
+		return nil
 	end
 	local away = root.Position - station.Position
 	away = Vector3.new(away.X, 0, away.Z)
-	local direction = if away.Magnitude > 0.1 then away.Unit else -station.CFrame.LookVector
-	root.AssemblyLinearVelocity = direction * STEAL.EjectSpeed + Vector3.new(0, STEAL.EjectLift, 0)
-	root.AssemblyAngularVelocity = Vector3.new(0, STEAL.EjectSpin, 0)
+	return if away.Magnitude > 0.1 then away.Unit else -station.CFrame.LookVector
 end
 
 -- Achat confirmé : l'occupant est délogé (il garde le Mog déjà gagné), l'acheteur commence sa série
@@ -261,8 +260,11 @@ local function deliverSteal(buyer: Player): boolean
 	if occupant and occupant ~= buyer then
 		MinigameService.EndRun(occupant, "Stopped")
 		protectedUntil[occupant] = os.clock() + STEAL.ProtectSeconds
-		ejectFrom(occupant, station)
-		Remotes.Notify:FireClient(occupant, { key = "Station.Stolen", args = { name = buyer.DisplayName } })
+		Remotes.Notify:FireClient(occupant, {
+			key = "Station.Stolen",
+			args = { name = buyer.DisplayName },
+			eject = ejectDirection(occupant, station),
+		})
 	end
 	-- La machine est libérée même si la série de l'occupant s'était déjà arrêtée autrement
 	setOccupant(station, nil)

@@ -117,9 +117,14 @@ local function render()
 	end
 
 	heading(nextOrder(), "News.Heading")
-	for _, key in Rewards.News.Lines do
+	local lines = table.clone(Rewards.News.Lines)
+	-- Saison ouverte (attributs posés par SeasonService) : elle passe en tête, et disparaît d'elle-même à la fermeture
+	if workspace:GetAttribute("SeasonOpen") == true then
+		table.insert(lines, 1, `Season.Welcome.{workspace:GetAttribute("SeasonId")}`)
+	end
+	for _, key in lines do
 		Ui.label({
-			Size = UDim2.new(1, 0, 0, 44),
+			Size = UDim2.new(1, -14, 0, 44),
 			Text = Texts.Get(key),
 			TextScaled = true,
 			TextWrapped = true,

@@ -11,6 +11,7 @@
 -- Le client ne décide de rien : le serveur (PurchaseService, StyleService) n'accorde que ce que Roblox confirme.
 
 local MarketplaceService = game:GetService("MarketplaceService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -1075,8 +1076,22 @@ function StoreController.Init(controllers)
 	MenuController = controllers.MenuController
 end
 
+-- Invite « Prendre la place » (ExerciseService) : le prix affiché est celui que ce joueur paiera vraiment (le produit
+-- peut coûter moins cher selon le pays)
+local function watchStealPrompts()
+	ProximityPromptService.PromptShown:Connect(function(prompt)
+		if prompt.Name == "StealPrompt" then
+			local steal = Balance.StealSpot
+			local price = priceOf(steal.ProductId, Enum.InfoType.Product, steal.PriceRobux)
+			prompt.ActionText = Texts.Get("Station.Steal", { price = price })
+		end
+	end)
+	priceOf(Balance.StealSpot.ProductId, Enum.InfoType.Product)
+end
+
 function StoreController.Start()
 	buildGui()
+	watchStealPrompts()
 	if #packsOf("Mog") > 0 then
 		UIController.AttachCounterButton("Mog", Color3.fromRGB(230, 160, 30), function()
 			open("Mog")

@@ -34,10 +34,17 @@ return {
 	CodeCooldown = 2, -- secondes entre deux essais
 
 	-- Nouveautés : la case « News » du menu porte une pastille tant que le joueur n'a pas vu cette version.
-	-- Lines : clés de Texts.luau (News.Line.*), dans l'ordre. News.Line.Badges : à remettre quand les badges existeront.
+	-- Lines : clés de Texts.luau (News.Line.*), dans l'ordre. Pendant une saison ouverte, son message
+	-- d'accueil (Season.Welcome.<id>) s'ajoute en tête tout seul (RewardsController).
 	News = {
-		Version = 1,
-		Lines = { "News.Line.Codes", "News.Line.Friends", "News.Line.GoldenHour", "News.Line.Away" },
+		Version = 2,
+		Lines = {
+			"News.Line.Codes",
+			"News.Line.Badges",
+			"News.Line.Friends",
+			"News.Line.GoldenHour",
+			"News.Line.Away",
+		},
 	},
 
 	-- Un ami invité (Roblox : invitation ou lien de partage) fait sa première série : celui qui l'a invité, s'il est

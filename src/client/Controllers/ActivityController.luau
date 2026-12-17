@@ -60,6 +60,7 @@ type Animator = {
 }
 
 local localPlayer = Players.LocalPlayer
+local STEAL = Balance.StealSpot
 local addSweat: (Model) -> ParticleEmitter?
 local startCloseUp: (Model, any, BasePart?, any) -> ()
 local stopCloseUp: () -> ()
@@ -512,7 +513,38 @@ function ActivityController.Init(controllers)
 	BossScene.Connect(ActivityController.SetBusy, controllers.NpcController.Base)
 end
 
+-- Délogé de sa machine (« Prendre la place ») : projeté en tournoyant dès que son personnage n'est plus figé
+local function onNotify(message: any)
+	local direction = typeof(message) == "table" and message.eject
+	if typeof(direction) ~= "Vector3" then
+		return
+	end
+	local character = localPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid then
+		return
+	end
+	local deadline = os.clock() + STEAL.EjectWait
+	while root.Anchored and os.clock() < deadline do
+		task.wait()
+	end
+	-- Il ne tient plus debout pendant le vol, et l'élan est redonné quelques images : juste après avoir été figé, le
+	-- personnage n'obéit pas encore à ce client
+	humanoid.PlatformStand = true
+	local pushed = os.clock() + STEAL.EjectPush
+	while os.clock() < pushed do
+		root.AssemblyLinearVelocity = direction * STEAL.EjectSpeed + Vector3.new(0, STEAL.EjectLift, 0)
+		root.AssemblyAngularVelocity = Vector3.new(0, STEAL.EjectSpin, 0)
+		task.wait()
+	end
+	task.wait(STEAL.EjectTime)
+	humanoid.PlatformStand = false
+	humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+end
+
 function ActivityController.Start()
+	Remotes.Notify.OnClientEvent:Connect(onNotify)
 	-- Filet de sécurité (D88) : sa propre série est finie (mini-jeu fermé) mais l'animation n'a pas reçu sa fin :
 	-- on la termine, sinon le personnage resterait tenu en place (« plus rien ne marche »)
 	Remotes.SeriesUpdate.OnClientEvent:Connect(function(update)
