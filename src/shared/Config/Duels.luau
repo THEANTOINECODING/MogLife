@@ -51,7 +51,7 @@ return {
 
 	-- Le perdant perd une part de son Mog (D110, choix d'Antoine : « il faut perdre beaucoup »), jamais sous le Mog
 	-- qu'il fallait pour atteindre son stade. Annoncé dans l'invitation.
-	LossMogShare = 0.15,
+	LossMogShare = 0.10, -- 15 % avant D163
 	-- Il perd aussi une part de son Cash (D162), plafonnée selon son stade : mêmes chiffres que face à un boss
 	-- (Balance.Boss.DefeatCashLoss…). Le gain du vainqueur est fixe et vient du jeu, jamais de la poche du perdant :
 	-- pas de mise entre joueurs, et un second compte ne peut pas transférer son Cash.
@@ -69,9 +69,9 @@ return {
 	-- Le vainqueur gagne aussi du Mog (D88) : une petite part de son propre Mog (il ne vaut pas une série d'exercices
 	-- pour les gros joueurs, mais compte pour les petits), bornée. Mêmes conditions que le Cash (participation valide,
 	-- limite par paire et par jour).
-	WinMogShare = 0.03, -- 3 % du Mog du vainqueur (0,6 % avant D162 : trop peu pour se voir) ❓
+	WinMogShare = 0.06, -- 6 % du Mog du vainqueur (choix d'Antoine, D163)
 	WinMogMin = 10,
-	WinMogMax = 3000,
+	WinMogMax = 12_000, -- 6 % de 200 000 Mog : le plafond ne joue qu'au-delà
 
 	-- Duel d'entraînement contre un mannequin (Studio uniquement, DevCommands « DuelBot ») : sa précision
 	Bot = { perfect = 0.3, good = 0.45 },

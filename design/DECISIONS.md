@@ -4,6 +4,7 @@ Format : date — décision — raison. La plus récente en haut.
 
 ## 2026-12-17 — Têtes, coupes et Stop pendant un combat
 
+- **D163 — Bras de fer : le vainqueur gagne 6 % de son Mog, le perdant en perd 10 %** (choix d'Antoine ; remplace les 3 % et 15 % de D162). Plafond du gain relevé à 12 000. Cash inchangé : -10 % pour le perdant. Contre un boss, la perte reste de 15 %.
 - **D162 — Demandes d'Antoine : croix sur les messages du coach, bras de fer qui compte.**
   - **Bulle du coach** : une croix la ferme et annule les répliques en attente. Ses proverbes (« Listen ») passent aussi dans cette bulle.
   - **Bras de fer** : le perdant perd 15 % de son Mog (inchangé, jamais sous le seuil de son stade) et maintenant 10 % de son Cash (plafonné par stade) ; il ne reçoit plus de Cash de consolation. Le vainqueur gagne 3 % de son Mog (0,6 % avant) et deux fois plus de Cash. Montants ❓ à régler.
