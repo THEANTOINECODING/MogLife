@@ -115,6 +115,7 @@ Tous les textes du jeu sont traduits à la main dans 16 langues : français, esp
 1. Creator Hub → le jeu → **Audience → Localization** (« Localisation »).
 2. Onglet **Languages** (« Langues ») : langue source = anglais, puis **Add Language** pour les 16 langues ci-dessus.
 3. Onglet **Table Management** (« Gestion des tables ») → **Upload CSV** → `assets/localization/MogLife_localization_1.csv`, confirmer, puis recommencer avec `MogLife_localization_2.csv`. Deux fichiers, car Roblox limite un envoi à 1 000 textes ; le second s'ajoute au premier.
+   > **Erreur « Impossible d'appliquer les modifications »** (17/12) : la phrase anglaise a changé, mais Roblox garde l'ancienne sous la même clé (colonne Key). Envoyer ces phrases dans un petit fichier **sans clé**, comme `MogLife_corrections.csv` : le jeu traduit d'après la phrase, jamais d'après la clé.
 4. Onglet **Settings** (« Paramètres ») : activer **Use Translated Content**.
 5. Republier la place.
 
