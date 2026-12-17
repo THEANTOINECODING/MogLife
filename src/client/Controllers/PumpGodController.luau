@@ -170,9 +170,15 @@ end
 
 local function showBanner(text: string, time: number)
 	banner.Text = text
-	-- Finale sur téléphone debout : au-dessus de l'anneau, qui la couvrait
-	local high = fight ~= nil and fight.finale ~= nil and not fight.ended and Ui.isPhonePortrait()
-	banner.Position = UDim2.fromScale(0.5, if high then 0.14 else 0.3)
+	-- Finale : au-dessus de l'anneau, qui la couvrait
+	local high = fight ~= nil and fight.finale ~= nil and not fight.ended
+	if high then
+		-- Téléphone couché : tout en haut, l'écran est bas
+		local short = gui.AbsoluteSize.Y < 500
+		banner.Position = if short then UDim2.new(0.5, 0, 0, 26) else UDim2.fromScale(0.5, 0.14)
+	else
+		banner.Position = UDim2.fromScale(0.5, 0.3)
+	end
 	banner.Visible = true
 	local stamp = os.clock()
 	banner:SetAttribute("Stamp", stamp)
