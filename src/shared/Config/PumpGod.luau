@@ -206,6 +206,7 @@ return {
 		LowHigh = 0.6,
 		Follow = 0.07, -- part du chemin faite à chaque image (douceur)
 		Fov = 8, -- à-coup du champ de vision à chaque poussée réussie
+		PortraitBack = 1.7, -- téléphone debout : recul de la caméra (fois la distance)
 		VictoryLook = 5.5,
 	},
 	-- Bouton FLEX (D95) : gris s'il ne fait rien, jaune qui gonfle et dégonfle quand une action est possible

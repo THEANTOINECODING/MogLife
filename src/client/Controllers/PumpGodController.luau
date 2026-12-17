@@ -170,6 +170,9 @@ end
 
 local function showBanner(text: string, time: number)
 	banner.Text = text
+	-- Finale sur téléphone debout : au-dessus de l'anneau, qui la couvrait
+	local high = fight ~= nil and fight.finale ~= nil and not fight.ended and Ui.isPhonePortrait()
+	banner.Position = UDim2.fromScale(0.5, if high then 0.14 else 0.3)
 	banner.Visible = true
 	local stamp = os.clock()
 	banner:SetAttribute("Stamp", stamp)
@@ -1310,6 +1313,8 @@ function handlers.Suplex(message)
 	local result = message.result
 	local clock = os.clock()
 	if previous == "Intro" and message.phase == "Grip" and mineNow then
+		-- Plan coupé : en glissant, la caméra traversait le corps du dieu
+		finale.cut = true
 		showBanner(Texts.Get("PumpGod.SuplexGrip"), 2.5)
 		tip("Finale")
 	end
@@ -2105,6 +2110,11 @@ function PumpGodController.Start()
 						eye = root.Position + flat(around).Unit * cam.SuplexDistance + up * cam.SuplexHigh
 						aim = root.Position:Lerp(chest, 0.5)
 					end
+				end
+				-- Téléphone debout : l'écran est étroit, la caméra recule (sinon le dieu le remplit entièrement) ; pas
+				-- pendant l'intro, déjà large : elle passerait derrière le décor de l'arène
+				if phase ~= "Intro" and Ui.isPhonePortrait() then
+					eye = aim + (eye - aim) * cam.PortraitBack
 				end
 				local wanted = CFrame.lookAt(eye, aim)
 				camera.CameraType = Enum.CameraType.Scriptable
