@@ -1192,10 +1192,10 @@ local STRINGS: { [string]: string } = {
 
 	-- Duels entre joueurs : bras de fer (D68)
 	["Duel.Prompt"] = "Arm Wrestle",
-	["Duel.InviteFrom"] = "{name} challenges you to an arm wrestle! The loser drops {percent}% of their Mog.",
+	["Duel.InviteFrom"] = "{name} challenges you to an arm wrestle! The loser drops {percent}% of their Mog and {cash}% of their Cash.",
 	["Duel.Accept"] = "Bring it!",
 	["Duel.Decline"] = "Not now",
-	["Duel.InviteSent"] = "Arm wrestle challenge sent to {name}! The loser drops {percent}% of their Mog.",
+	["Duel.InviteSent"] = "Arm wrestle challenge sent to {name}! The loser drops {percent}% of their Mog and {cash}% of their Cash.",
 	["Duel.NoAnswer"] = "{name} didn't answer. Maybe next time!",
 	["Duel.Declined"] = "{name} doesn't want to arm wrestle right now.",
 	["Duel.Blocked"] = "{name} said no recently. Give them a little break!",
@@ -1227,6 +1227,7 @@ local STRINGS: { [string]: string } = {
 	["Duel.Score"] = "Rounds: {wins} - {theirWins}",
 	["Duel.RewardCash"] = "+{cash} Cash",
 	["Duel.RewardMog"] = "+{mog} Mog for the win!",
+	["Duel.LostCash"] = "-{cash} Cash",
 	["Duel.LostMog"] = "-{mog} Mog. Train and get your revenge!",
 	["Duel.Capped"] = "Just for glory: rewards stop after {count} duels a day with the same player.",
 	["Duel.NotValid"] = "No reward: land at least {hits} good pushes to count.",

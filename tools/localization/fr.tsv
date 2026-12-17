@@ -906,10 +906,10 @@ Tour.Grocery.Title	Bienvenue à l'épicerie !
 Tour.Grocery.Line	Mes en-cas sont si forts que tes muscles vont te dire merci.
 Tour.Grocery.BoostShop	Les en-cas boostent ton Mog pendant quelques minutes
 Duel.Prompt	Bras de fer
-Duel.InviteFrom	{name} te défie au bras de fer ! Le perdant perd {percent} % de son Mog.
+Duel.InviteFrom	{name} te défie au bras de fer ! Le perdant perd {percent} % de son Mog et {cash} % de son Cash.
 Duel.Accept	Vas-y !
 Duel.Decline	Pas maintenant
-Duel.InviteSent	Défi de bras de fer envoyé à {name} ! Le perdant perd {percent} % de son Mog.
+Duel.InviteSent	Défi de bras de fer envoyé à {name} ! Le perdant perd {percent} % de son Mog et {cash} % de son Cash.
 Duel.NoAnswer	{name} n'a pas répondu. La prochaine fois !
 Duel.Declined	{name} ne veut pas faire de bras de fer pour l'instant.
 Duel.Blocked	{name} a refusé récemment. Laisse-lui un peu de répit !
@@ -936,6 +936,7 @@ Duel.Cancelled	Duel annulé
 Duel.Score	Manches : {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog pour la victoire !
 Duel.LostMog	-{mog} Mog. Entraîne-toi et prends ta revanche !
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Juste pour la gloire : plus de récompense après {count} duels par jour contre le même joueur.
 Duel.NotValid	Pas de récompense : il faut au moins {hits} bonnes poussées pour compter.
 Duel.TotalWins	Duels gagnés : {wins}

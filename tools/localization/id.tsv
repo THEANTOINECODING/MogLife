@@ -864,10 +864,10 @@ Tour.Grocery.Title	Selamat datang di toko kelontong!
 Tour.Grocery.Line	Camilanku sangat kuat sampai ototmu akan berterima kasih.
 Tour.Grocery.BoostShop	Camilan meningkatkan perolehan Mog selama beberapa menit
 Duel.Prompt	Panco
-Duel.InviteFrom	{name} menantangmu panco! Yang kalah kehilangan {percent}% Mog-nya.
+Duel.InviteFrom	{name} menantangmu panco! Yang kalah kehilangan {percent}% Mog dan {cash}% Cash-nya.
 Duel.Accept	Ayo!
 Duel.Decline	Jangan sekarang
-Duel.InviteSent	Tantangan panco dikirim ke {name}! Yang kalah kehilangan {percent}% Mog-nya.
+Duel.InviteSent	Tantangan panco dikirim ke {name}! Yang kalah kehilangan {percent}% Mog dan {cash}% Cash-nya.
 Duel.NoAnswer	{name} tidak menjawab. Mungkin lain kali!
 Duel.Declined	{name} sedang tidak mau panco.
 Duel.Blocked	{name} baru saja menolak. Beri dia waktu!
@@ -894,6 +894,7 @@ Duel.Cancelled	Duel dibatalkan
 Duel.Score	Ronde: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog untuk kemenangan!
 Duel.LostMog	-{mog} Mog. Berlatih dan balas dendam!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Hanya demi kejayaan: hadiah berhenti setelah {count} duel per hari dengan pemain yang sama.
 Duel.NotValid	Tanpa hadiah: lakukan setidaknya {hits} dorongan bagus agar dihitung.
 Duel.TotalWins	Duel dimenangkan: {wins}

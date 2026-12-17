@@ -864,10 +864,10 @@ Tour.Grocery.Title	식료품점에 오신 걸 환영해요!
 Tour.Grocery.Line	내 간식은 너무 강력해서 근육이 고마워할 거야.
 Tour.Grocery.BoostShop	간식은 몇 분 동안 Mog 획득량을 늘려줘요
 Duel.Prompt	팔씨름
-Duel.InviteFrom	{name}님이 팔씨름을 신청했어요! 진 사람은 자기 Mog의 {percent}%를 잃어요.
+Duel.InviteFrom	{name}님이 팔씨름을 신청했어요! 진 사람은 자기 Mog의 {percent}%와 Cash의 {cash}%를 잃어요.
 Duel.Accept	덤벼!
 Duel.Decline	지금은 안 돼
-Duel.InviteSent	{name}님에게 팔씨름 신청을 보냈어요! 진 사람은 자기 Mog의 {percent}%를 잃어요.
+Duel.InviteSent	{name}님에게 팔씨름 신청을 보냈어요! 진 사람은 자기 Mog의 {percent}%와 Cash의 {cash}%를 잃어요.
 Duel.NoAnswer	{name}님이 답하지 않았어요. 다음에!
 Duel.Declined	{name}님은 지금 팔씨름을 원하지 않아요.
 Duel.Blocked	{name}님이 방금 거절했어요. 잠시 쉬게 해줘요!
@@ -894,6 +894,7 @@ Duel.Cancelled	결투 취소됨
 Duel.Score	라운드: {wins} - {theirWins}
 Duel.RewardMog	승리로 +{mog} Mog!
 Duel.LostMog	-{mog} Mog. 운동하고 복수해요!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	영광만을 위해: 같은 플레이어와 하루 {count}번 결투 후에는 보상이 없어요.
 Duel.NotValid	보상 없음: 인정받으려면 좋은 밀기를 최소 {hits}번 해야 해요.
 Duel.TotalWins	결투 승리: {wins}

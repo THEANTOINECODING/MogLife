@@ -864,10 +864,10 @@ Tour.Grocery.Title	Добро пожаловать в продуктовый!
 Tour.Grocery.Line	Мои перекусы такие сильные, что мышцы скажут спасибо.
 Tour.Grocery.BoostShop	Перекусы ускоряют прирост Mog на несколько минут
 Duel.Prompt	Армрестлинг
-Duel.InviteFrom	{name} вызывает тебя на армрестлинг! Проигравший теряет {percent}% своего Mog.
+Duel.InviteFrom	{name} вызывает тебя на армрестлинг! Проигравший теряет {percent}% своего Mog и {cash}% своего Cash.
 Duel.Accept	Давай!
 Duel.Decline	Не сейчас
-Duel.InviteSent	Вызов на армрестлинг отправлен {name}! Проигравший теряет {percent}% своего Mog.
+Duel.InviteSent	Вызов на армрестлинг отправлен {name}! Проигравший теряет {percent}% своего Mog и {cash}% своего Cash.
 Duel.NoAnswer	{name} не ответил. Может, в другой раз!
 Duel.Declined	{name} сейчас не хочет бороться на руках.
 Duel.Blocked	{name} недавно отказался. Дай ему передохнуть!
@@ -894,6 +894,7 @@ Duel.Cancelled	Дуэль отменена
 Duel.Score	Раунды: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog за победу!
 Duel.LostMog	-{mog} Mog. Тренируйся и отомсти!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Только ради славы: награды прекращаются после {count} дуэлей в день с одним игроком.
 Duel.NotValid	Без награды: сделай хотя бы {hits} хороших нажатий, чтобы засчиталось.
 Duel.TotalWins	Победы в дуэлях: {wins}

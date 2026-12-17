@@ -864,10 +864,10 @@ Tour.Grocery.Title	ยินดีต้อนรับสู่ร้านข�
 Tour.Grocery.Line	ของว่างของฉันแรงมากจนกล้ามของคุณจะขอบคุณ
 Tour.Grocery.BoostShop	ของว่างเพิ่ม Mog ที่ได้รับเป็นเวลาไม่กี่นาที
 Duel.Prompt	งัดข้อ
-Duel.InviteFrom	{name} ท้างัดข้อคุณ! คนแพ้เสีย {percent}% ของ Mog ตัวเอง
+Duel.InviteFrom	{name} ท้างัดข้อคุณ! คนแพ้เสีย {percent}% ของ Mog และ {cash}% ของ Cash ตัวเอง
 Duel.Accept	มาเลย!
 Duel.Decline	ไม่ใช่ตอนนี้
-Duel.InviteSent	ส่งคำท้างัดข้อไปหา {name} แล้ว! คนแพ้เสีย {percent}% ของ Mog ตัวเอง
+Duel.InviteSent	ส่งคำท้างัดข้อไปหา {name} แล้ว! คนแพ้เสีย {percent}% ของ Mog และ {cash}% ของ Cash ตัวเอง
 Duel.NoAnswer	{name} ไม่ตอบ ไว้คราวหน้านะ!
 Duel.Declined	{name} ยังไม่อยากงัดข้อตอนนี้
 Duel.Blocked	{name} เพิ่งปฏิเสธไป ให้เขาพักก่อน!
@@ -894,6 +894,7 @@ Duel.Cancelled	ยกเลิกการดวล
 Duel.Score	ยก: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog จากการชนะ!
 Duel.LostMog	-{mog} Mog ฝึกแล้วกลับมาแก้แค้น!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	เพื่อเกียรติยศเท่านั้น: ไม่มีรางวัลหลังดวล {count} ครั้งต่อวันกับผู้เล่นคนเดิม
 Duel.NotValid	ไม่มีรางวัล: ต้องดันดี ๆ อย่างน้อย {hits} ครั้งถึงจะนับ
 Duel.TotalWins	ดวลที่ชนะ: {wins}

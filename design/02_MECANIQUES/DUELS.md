@@ -35,9 +35,11 @@ contre les boss sans le remplacer.
 
 ## Récompenses
 
-- Le vainqueur gagne aussi du Mog (D88) : 0,6 % de son propre Mog, entre 5 et 1 500, mêmes conditions que le Cash
+- Le vainqueur gagne aussi du Mog (D88) : 3 % de son propre Mog (0,6 % avant D162), entre 10 et 3 000, mêmes conditions que le Cash
   (participation valide, limite par paire et par jour) ; rien pour une victoire par abandon.
-- Cash selon le stade de chaque joueur : victoire > égalité > défaite (Config/Duels.luau).
+- Cash selon le stade : victoire 20 à 260, égalité un peu moins, défaite rien (Config/Duels.luau).
+- **Le perdant perd aussi 10 % de son Cash** (D162), plafonné selon son stade comme face à un boss. Le gain du
+  vainqueur vient du jeu, pas de la poche du perdant : pas de mise entre joueurs, pas de transfert entre deux comptes.
 - **Le perdant perd 15 % de son Mog** (D110, choix d'Antoine : « il faut perdre beaucoup »), jamais sous le Mog qu'il
   fallait pour atteindre son stade ; aussi en cas d'abandon en cours de duel. Annoncé dans l'invitation.
 - Drip (D111) : la tenue portée ajoute au plus +5 % à chaque poussée (seule chose qui n'est pas identique pour les deux).

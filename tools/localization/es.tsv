@@ -864,10 +864,10 @@ Tour.Grocery.Title	¡Bienvenido a la tienda de comestibles!
 Tour.Grocery.Line	Mis snacks son tan fuertes que tus músculos te darán las gracias.
 Tour.Grocery.BoostShop	Los snacks aumentan tus ganancias de Mog durante unos minutos
 Duel.Prompt	Pulso
-Duel.InviteFrom	¡{name} te reta a un pulso! El que pierde suelta el {percent}% de su Mog.
+Duel.InviteFrom	¡{name} te reta a un pulso! El que pierde suelta el {percent}% de su Mog y el {cash}% de su Cash.
 Duel.Accept	¡Venga!
 Duel.Decline	Ahora no
-Duel.InviteSent	¡Reto de pulso enviado a {name}! El que pierde suelta el {percent}% de su Mog.
+Duel.InviteSent	¡Reto de pulso enviado a {name}! El que pierde suelta el {percent}% de su Mog y el {cash}% de su Cash.
 Duel.NoAnswer	{name} no respondió. ¡Quizás la próxima!
 Duel.Declined	{name} no quiere hacer pulso ahora.
 Duel.Blocked	{name} dijo que no hace poco. ¡Dale un respiro!
@@ -894,6 +894,7 @@ Duel.Cancelled	Duelo cancelado
 Duel.Score	Rondas: {wins} - {theirWins}
 Duel.RewardMog	¡+{mog} Mog por la victoria!
 Duel.LostMog	-{mog} Mog. ¡Entrena y vénganse!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Solo por la gloria: no hay premios después de {count} duelos al día con el mismo jugador.
 Duel.NotValid	Sin premio: consigue al menos {hits} buenos empujes para que cuente.
 Duel.TotalWins	Duelos ganados: {wins}

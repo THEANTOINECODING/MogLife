@@ -864,10 +864,10 @@ Tour.Grocery.Title	欢迎来到杂货店！
 Tour.Grocery.Line	我的零食强到你的肌肉会感谢你。
 Tour.Grocery.BoostShop	零食能在几分钟内提升Mog获取量
 Duel.Prompt	掰手腕
-Duel.InviteFrom	{name}向你发起掰手腕挑战！输的人失去自己{percent}%的Mog。
+Duel.InviteFrom	{name}向你发起掰手腕挑战！输的人失去自己{percent}%的Mog和{cash}%的Cash。
 Duel.Accept	来吧！
 Duel.Decline	现在不行
-Duel.InviteSent	已向{name}发起掰手腕挑战！输的人失去自己{percent}%的Mog。
+Duel.InviteSent	已向{name}发起掰手腕挑战！输的人失去自己{percent}%的Mog和{cash}%的Cash。
 Duel.NoAnswer	{name}没有回应。下次吧！
 Duel.Declined	{name}现在不想掰手腕。
 Duel.Blocked	{name}刚刚拒绝了。让他歇会儿！
@@ -894,6 +894,7 @@ Duel.Cancelled	决斗已取消
 Duel.Score	回合：{wins} - {theirWins}
 Duel.RewardMog	获胜+{mog} Mog！
 Duel.LostMog	-{mog} Mog。去训练然后报仇！
+Duel.LostCash	-{cash} Cash
 Duel.Capped	只为荣耀：同一玩家每天决斗超过{count}次后不再有奖励。
 Duel.NotValid	没有奖励：至少要有{hits}次漂亮的推才算数。
 Duel.TotalWins	决斗胜场：{wins}

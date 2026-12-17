@@ -864,10 +864,10 @@ Tour.Grocery.Title	Chào mừng đến tiệm tạp hóa!
 Tour.Grocery.Line	Đồ ăn vặt của tôi mạnh đến mức cơ bắp bạn sẽ cảm ơn bạn.
 Tour.Grocery.BoostShop	Đồ ăn vặt tăng lượng Mog nhận được trong vài phút
 Duel.Prompt	Vật tay
-Duel.InviteFrom	{name} thách bạn vật tay! Người thua mất {percent}% Mog của mình.
+Duel.InviteFrom	{name} thách bạn vật tay! Người thua mất {percent}% Mog và {cash}% Cash của mình.
 Duel.Accept	Chơi luôn!
 Duel.Decline	Không phải bây giờ
-Duel.InviteSent	Đã gửi lời thách vật tay đến {name}! Người thua mất {percent}% Mog của mình.
+Duel.InviteSent	Đã gửi lời thách vật tay đến {name}! Người thua mất {percent}% Mog và {cash}% Cash của mình.
 Duel.NoAnswer	{name} không trả lời. Lần sau nhé!
 Duel.Declined	{name} không muốn vật tay lúc này.
 Duel.Blocked	{name} vừa từ chối. Để họ nghỉ chút đã!
@@ -894,6 +894,7 @@ Duel.Cancelled	Đã hủy trận đấu tay đôi
 Duel.Score	Hiệp: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog cho chiến thắng!
 Duel.LostMog	-{mog} Mog. Tập luyện và phục thù!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Chỉ vì vinh quang: hết thưởng sau {count} trận mỗi ngày với cùng một người chơi.
 Duel.NotValid	Không thưởng: đẩy tốt ít nhất {hits} lần để được tính.
 Duel.TotalWins	Trận tay đôi đã thắng: {wins}

@@ -864,10 +864,10 @@ Tour.Grocery.Title	食料品店へようこそ！
 Tour.Grocery.Line	うちのおやつは強力すぎて、筋肉が君に感謝するぞ。
 Tour.Grocery.BoostShop	おやつで数分間Mogの獲得量がアップ
 Duel.Prompt	腕相撲
-Duel.InviteFrom	{name}が腕相撲を挑んできた！負けた方は自分のMogの{percent}%を失う。
+Duel.InviteFrom	{name}が腕相撲を挑んできた！負けた方は自分のMogの{percent}%とCashの{cash}%を失う。
 Duel.Accept	受けて立つ！
 Duel.Decline	今はやめとく
-Duel.InviteSent	{name}に腕相撲の挑戦を送った！負けた方は自分のMogの{percent}%を失う。
+Duel.InviteSent	{name}に腕相撲の挑戦を送った！負けた方は自分のMogの{percent}%とCashの{cash}%を失う。
 Duel.NoAnswer	{name}は返事をしなかった。また今度！
 Duel.Declined	{name}は今は腕相撲をしたくないみたい。
 Duel.Blocked	{name}はさっき断ったばかり。少し休ませてあげよう！
@@ -894,6 +894,7 @@ Duel.Cancelled	決闘キャンセル
 Duel.Score	ラウンド：{wins} - {theirWins}
 Duel.RewardMog	勝利で+{mog} Mog！
 Duel.LostMog	-{mog} Mog。鍛えてリベンジしよう！
+Duel.LostCash	-{cash} Cash
 Duel.Capped	栄光のためだけ：同じプレイヤーとの決闘は1日{count}回を超えると報酬なし。
 Duel.NotValid	報酬なし：カウントされるには最低{hits}回のいい押しが必要。
 Duel.TotalWins	決闘の勝利数：{wins}

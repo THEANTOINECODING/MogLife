@@ -52,7 +52,8 @@ local function spawnMentor(spot: Instance)
 			index = index % count + 1
 		end
 		last[player] = index
-		Remotes.Notify:FireClient(player, { key = `Mentor.Proverb{index}` })
+		-- Dans sa bulle (avec la croix), tout de suite : elle passe devant la réplique en cours
+		Remotes.MentorSay:FireClient(player, { key = `Mentor.Proverb{index}`, now = true })
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		last[player] = nil

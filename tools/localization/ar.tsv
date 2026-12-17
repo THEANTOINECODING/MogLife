@@ -864,10 +864,10 @@ Tour.Grocery.Title	أهلًا بك في البقالة!
 Tour.Grocery.Line	وجباتي الخفيفة قوية لدرجة أن عضلاتك ستشكرك.
 Tour.Grocery.BoostShop	الوجبات الخفيفة تزيد مكاسب Mog لبضع دقائق
 Duel.Prompt	مصارعة الذراع
-Duel.InviteFrom	{name} يتحداك في مصارعة الذراع! الخاسر يفقد {percent}% من الـ Mog الخاص به.
+Duel.InviteFrom	{name} يتحداك في مصارعة الذراع! الخاسر يفقد {percent}% من الـ Mog و{cash}% من الـ Cash الخاص به.
 Duel.Accept	هات ما عندك!
 Duel.Decline	ليس الآن
-Duel.InviteSent	أُرسل تحدي مصارعة الذراع إلى {name}! الخاسر يفقد {percent}% من الـ Mog الخاص به.
+Duel.InviteSent	أُرسل تحدي مصارعة الذراع إلى {name}! الخاسر يفقد {percent}% من الـ Mog و{cash}% من الـ Cash الخاص به.
 Duel.NoAnswer	لم يرد {name}. ربما في المرة القادمة!
 Duel.Declined	{name} لا يريد مصارعة الذراع الآن.
 Duel.Blocked	رفض {name} قبل قليل. امنحه استراحة!
@@ -894,6 +894,7 @@ Duel.Cancelled	أُلغيت المبارزة
 Duel.Score	الجولات: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog للفوز!
 Duel.LostMog	-{mog} Mog. تمرّن وخذ ثأرك!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	من أجل المجد فقط: تتوقف الجوائز بعد {count} مبارزات يوميًا مع اللاعب نفسه.
 Duel.NotValid	بلا جائزة: قم بـ {hits} دفعات جيدة على الأقل لتُحتسب.
 Duel.TotalWins	المبارزات المكسوبة: {wins}

@@ -864,10 +864,10 @@ Tour.Grocery.Title	Bakkala hoş geldin!
 Tour.Grocery.Line	Atıştırmalıklarım o kadar güçlü ki kasların sana teşekkür edecek.
 Tour.Grocery.BoostShop	Atıştırmalıklar birkaç dakika boyunca Mog kazancını artırır
 Duel.Prompt	Bilek güreşi
-Duel.InviteFrom	{name} seni bilek güreşine davet ediyor! Kaybeden Mog'unun %{percent}'ini kaybeder.
+Duel.InviteFrom	{name} seni bilek güreşine davet ediyor! Kaybeden Mog'unun %{percent}'ini ve Cash'inin %{cash}'ini kaybeder.
 Duel.Accept	Gel bakalım!
 Duel.Decline	Şimdi değil
-Duel.InviteSent	{name}'e bilek güreşi daveti gönderildi! Kaybeden Mog'unun %{percent}'ini kaybeder.
+Duel.InviteSent	{name}'e bilek güreşi daveti gönderildi! Kaybeden Mog'unun %{percent}'ini ve Cash'inin %{cash}'ini kaybeder.
 Duel.NoAnswer	{name} yanıt vermedi. Belki başka zaman!
 Duel.Declined	{name} şu an bilek güreşi yapmak istemiyor.
 Duel.Blocked	{name} az önce hayır dedi. Ona biraz zaman tanı!
@@ -894,6 +894,7 @@ Duel.Cancelled	Düello iptal edildi
 Duel.Score	Rauntlar: {wins} - {theirWins}
 Duel.RewardMog	Galibiyet için +{mog} Mog!
 Duel.LostMog	-{mog} Mog. Antrenman yap ve rövanşını al!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Sadece şan için: aynı oyuncuyla günde {count} düellodan sonra ödül yok.
 Duel.NotValid	Ödül yok: sayılması için en az {hits} iyi itiş yap.
 Duel.TotalWins	Kazanılan düellolar: {wins}

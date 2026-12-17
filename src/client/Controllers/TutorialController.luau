@@ -1,7 +1,8 @@
 -- Tutoriel et paroles du mentor (étape 5) :
 -- - une carte d'objectif en haut à gauche (étape, objectif, bouton « Passer ») ;
 -- - un trait lumineux bleu jusqu'à la cible de l'étape (sa station de curl, Maman, le coiffeur, Kevin) ;
--- - une bulle en bas de l'écran où le mentor parle (les répliques s'enchaînent, une à la fois).
+-- - une bulle en bas de l'écran où le mentor parle (les répliques s'enchaînent, une à la fois) ; la
+--   croix la ferme et annule les répliques en attente (D162).
 -- Le serveur décide de l'étape (TutorialService) ; ce contrôleur ne fait qu'afficher.
 
 local CollectionService = game:GetService("CollectionService")
@@ -34,6 +35,7 @@ local marker: BillboardGui
 local current: { step: number, total: number, done: boolean }? = nil
 local queue: { string } = {}
 local speaking = false
+local skipLine = false -- la réplique affichée s'arrête tout de suite
 
 local TutorialController = {}
 
@@ -106,7 +108,13 @@ local function speakNext()
 	repeat
 		task.wait(0.3)
 	until not playing()
-	speechLabel.Text = table.remove(queue, 1) :: string
+	skipLine = false
+	local line = table.remove(queue, 1)
+	if not line then
+		speaking = false
+		return
+	end
+	speechLabel.Text = line
 	speech.Visible = true
 	speech.GroupTransparency = 1
 	TweenService:Create(speech, TweenInfo.new(0.25), { GroupTransparency = 0 }):Play()
@@ -114,7 +122,7 @@ local function speakNext()
 		-- Fenêtre ouverte ou mini-jeu lancé pendant la réplique : elle se range et son temps s'arrête (elle défilait
 		-- cachée derrière la fenêtre et le conseil était perdu)
 		local shown = 0
-		while shown < SPEECH_TIME do
+		while shown < SPEECH_TIME and not skipLine do
 			speech.Visible = not playing()
 			local dt = task.wait(0.1)
 			if speech.Visible then
@@ -127,6 +135,12 @@ local function speakNext()
 		speaking = false
 		speakNext()
 	end)
+end
+
+-- Croix de la bulle : le coach se tait, répliques en attente comprises (l'objectif reste dans sa carte)
+local function hush()
+	table.clear(queue)
+	skipLine = true
 end
 
 local function buildGui()
@@ -180,7 +194,7 @@ local function buildGui()
 		Name = "MentorSpeech",
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -96),
-		Size = UDim2.new(0.9, 0, 0, 74),
+		Size = UDim2.new(0.9, 0, 0, 84),
 		BackgroundColor3 = Color3.fromRGB(25, 20, 40),
 		BackgroundTransparency = 0.1,
 		Visible = false,
@@ -188,11 +202,11 @@ local function buildGui()
 	}, {
 		Ui.corner(UDim.new(0, 14)),
 		Ui.stroke(GUIDE_COLOR, 3, 0),
-		Ui.create("UISizeConstraint", { MaxSize = Vector2.new(640, 74) }),
+		Ui.create("UISizeConstraint", { MaxSize = Vector2.new(640, 84) }),
 	})
 	Ui.label({
 		Position = UDim2.fromOffset(14, 6),
-		Size = UDim2.new(1, -28, 0, 20),
+		Size = UDim2.new(1, -84, 0, 20),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextColor3 = GUIDE_COLOR,
 		Text = Texts.Get("Npc.Mentor"),
@@ -200,11 +214,17 @@ local function buildGui()
 	})
 	speechLabel = Ui.label({
 		Position = UDim2.fromOffset(14, 28),
-		Size = UDim2.new(1, -28, 1, -34),
+		Size = UDim2.new(1, -84, 1, -34),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextWrapped = true,
 		Parent = speech,
 	})
+	local close = Ui.closeButton({
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -12, 0.5, 0),
+		Parent = speech,
+	})
+	close.Activated:Connect(hush)
 	gui.Parent = player:WaitForChild("PlayerGui")
 
 	-- Trait lumineux jusqu'à la cible
@@ -273,7 +293,13 @@ function TutorialController.Start()
 		player:GetAttributeChangedSignal(name):Connect(render)
 	end
 	Remotes.MentorSay.OnClientEvent:Connect(function(message)
-		table.insert(queue, UIController.Resolve(message))
+		local line = UIController.Resolve(message)
+		if message.now then
+			table.insert(queue, 1, line)
+			skipLine = true
+		else
+			table.insert(queue, line)
+		end
 		speakNext()
 	end)
 	task.spawn(function()

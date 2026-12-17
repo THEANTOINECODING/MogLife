@@ -864,10 +864,10 @@ Tour.Grocery.Title	Bem-vindo à mercearia!
 Tour.Grocery.Line	Meus lanches são tão fortes que seus músculos vão agradecer.
 Tour.Grocery.BoostShop	Os lanches aumentam seus ganhos de Mog por alguns minutos
 Duel.Prompt	Queda de braço
-Duel.InviteFrom	{name} te desafia para uma queda de braço! Quem perder solta {percent}% do Mog.
+Duel.InviteFrom	{name} te desafia para uma queda de braço! Quem perder solta {percent}% do Mog e {cash}% do Cash.
 Duel.Accept	Manda ver!
 Duel.Decline	Agora não
-Duel.InviteSent	Desafio de queda de braço enviado para {name}! Quem perder solta {percent}% do Mog.
+Duel.InviteSent	Desafio de queda de braço enviado para {name}! Quem perder solta {percent}% do Mog e {cash}% do Cash.
 Duel.NoAnswer	{name} não respondeu. Fica para a próxima!
 Duel.Declined	{name} não quer fazer queda de braço agora.
 Duel.Blocked	{name} recusou há pouco. Dê um tempo!
@@ -894,6 +894,7 @@ Duel.Cancelled	Duelo cancelado
 Duel.Score	Rodadas: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog pela vitória!
 Duel.LostMog	-{mog} Mog. Treine e se vingue!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Só pela glória: os prêmios param depois de {count} duelos por dia com o mesmo jogador.
 Duel.NotValid	Sem prêmio: acerte pelo menos {hits} bons empurrões para contar.
 Duel.TotalWins	Duelos vencidos: {wins}

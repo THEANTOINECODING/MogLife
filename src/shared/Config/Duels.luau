@@ -52,6 +52,11 @@ return {
 	-- Le perdant perd une part de son Mog (D110, choix d'Antoine : « il faut perdre beaucoup »), jamais sous le Mog
 	-- qu'il fallait pour atteindre son stade. Annoncé dans l'invitation.
 	LossMogShare = 0.15,
+	-- Il perd aussi une part de son Cash (D162), plafonnée selon son stade : mêmes chiffres que face à un boss
+	-- (Balance.Boss.DefeatCashLoss…). Le gain du vainqueur est fixe et vient du jeu, jamais de la poche du perdant :
+	-- pas de mise entre joueurs, et un second compte ne peut pas transférer son Cash.
+	LossCashShare = 0.10,
+	LossCashCap = { 50, 120, 300, 600, 1_200, 2_500 }, -- ❓
 
 	-- Récompenses (Cash, selon le stade de chaque joueur).
 	-- Participation valide = au moins MinHits répétitions réussies (Good ou Perfect) pendant le duel.
@@ -59,15 +64,14 @@ return {
 	-- au-delà, le duel reste possible « pour l'honneur » (sans Cash ni victoire comptée).
 	MinHits = 4,
 	RewardsPerPairPerDay = 3,
-	WinCash = { 10, 20, 35, 60, 90, 130 }, -- ❓
+	WinCash = { 20, 40, 70, 120, 180, 260 }, -- ❓ doublé en D162
 	DrawCash = { 6, 12, 20, 35, 55, 80 }, -- ❓
-	LossCash = { 3, 6, 10, 18, 28, 40 }, -- ❓
 	-- Le vainqueur gagne aussi du Mog (D88) : une petite part de son propre Mog (il ne vaut pas une série d'exercices
 	-- pour les gros joueurs, mais compte pour les petits), bornée. Mêmes conditions que le Cash (participation valide,
 	-- limite par paire et par jour).
-	WinMogShare = 0.006, -- 0,6 % du Mog du vainqueur
-	WinMogMin = 5,
-	WinMogMax = 1500,
+	WinMogShare = 0.03, -- 3 % du Mog du vainqueur (0,6 % avant D162 : trop peu pour se voir) ❓
+	WinMogMin = 10,
+	WinMogMax = 3000,
 
 	-- Duel d'entraînement contre un mannequin (Studio uniquement, DevCommands « DuelBot ») : sa précision
 	Bot = { perfect = 0.3, good = 0.45 },

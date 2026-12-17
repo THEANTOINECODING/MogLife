@@ -864,10 +864,10 @@ Tour.Grocery.Title	歡迎來到雜貨店！
 Tour.Grocery.Line	我的零食強到你的肌肉會感謝你。
 Tour.Grocery.BoostShop	零食能在幾分鐘內提升Mog獲取量
 Duel.Prompt	比腕力
-Duel.InviteFrom	{name}向你發起比腕力挑戰！輸的人失去自己{percent}%的Mog。
+Duel.InviteFrom	{name}向你發起比腕力挑戰！輸的人失去自己{percent}%的Mog和{cash}%的Cash。
 Duel.Accept	來吧！
 Duel.Decline	現在不行
-Duel.InviteSent	已向{name}發起比腕力挑戰！輸的人失去自己{percent}%的Mog。
+Duel.InviteSent	已向{name}發起比腕力挑戰！輸的人失去自己{percent}%的Mog和{cash}%的Cash。
 Duel.NoAnswer	{name}沒有回應。下次吧！
 Duel.Declined	{name}現在不想比腕力。
 Duel.Blocked	{name}剛剛拒絕了。讓他休息一下！
@@ -894,6 +894,7 @@ Duel.Cancelled	決鬥已取消
 Duel.Score	回合：{wins} - {theirWins}
 Duel.RewardMog	獲勝+{mog} Mog！
 Duel.LostMog	-{mog} Mog。去訓練然後報仇！
+Duel.LostCash	-{cash} Cash
 Duel.Capped	只為榮耀：同一玩家每天決鬥超過{count}次後不再有獎勵。
 Duel.NotValid	沒有獎勵：至少要有{hits}次漂亮的推才算數。
 Duel.TotalWins	決鬥勝場：{wins}

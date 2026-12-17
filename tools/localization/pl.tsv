@@ -864,10 +864,10 @@ Tour.Grocery.Title	Witaj w spożywczaku!
 Tour.Grocery.Line	Moje przekąski są tak mocne, że mięśnie ci podziękują.
 Tour.Grocery.BoostShop	Przekąski zwiększają przyrost Mog na kilka minut
 Duel.Prompt	Siłowanie na rękę
-Duel.InviteFrom	{name} wyzywa cię na rękę! Przegrany traci {percent}% swojego Mog.
+Duel.InviteFrom	{name} wyzywa cię na rękę! Przegrany traci {percent}% swojego Mog i {cash}% swojego Cash.
 Duel.Accept	Dawaj!
 Duel.Decline	Nie teraz
-Duel.InviteSent	Wyzwanie na rękę wysłane do: {name}! Przegrany traci {percent}% swojego Mog.
+Duel.InviteSent	Wyzwanie na rękę wysłane do: {name}! Przegrany traci {percent}% swojego Mog i {cash}% swojego Cash.
 Duel.NoAnswer	{name} nie odpowiedział. Może następnym razem!
 Duel.Declined	{name} nie chce teraz siłować się na rękę.
 Duel.Blocked	{name} niedawno odmówił. Daj mu chwilę przerwy!
@@ -894,6 +894,7 @@ Duel.Cancelled	Pojedynek anulowany
 Duel.Score	Rundy: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog za wygraną!
 Duel.LostMog	-{mog} Mog. Trenuj i się zemścij!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Tylko dla chwały: nagrody kończą się po {count} pojedynkach dziennie z tym samym graczem.
 Duel.NotValid	Bez nagrody: zrób co najmniej {hits} dobrych pchnięć, żeby się liczyło.
 Duel.TotalWins	Wygrane pojedynki: {wins}

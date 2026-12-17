@@ -864,10 +864,10 @@ Tour.Grocery.Title	Benvenuto in drogheria!
 Tour.Grocery.Line	I miei snack sono così forti che i tuoi muscoli ti ringrazieranno.
 Tour.Grocery.BoostShop	Gli snack aumentano i tuoi gains di Mog per qualche minuto
 Duel.Prompt	Braccio di ferro
-Duel.InviteFrom	{name} ti sfida a braccio di ferro! Chi perde lascia il {percent}% del suo Mog.
+Duel.InviteFrom	{name} ti sfida a braccio di ferro! Chi perde lascia il {percent}% del suo Mog e il {cash}% del suo Cash.
 Duel.Accept	Fatti sotto!
 Duel.Decline	Non ora
-Duel.InviteSent	Sfida a braccio di ferro inviata a {name}! Chi perde lascia il {percent}% del suo Mog.
+Duel.InviteSent	Sfida a braccio di ferro inviata a {name}! Chi perde lascia il {percent}% del suo Mog e il {cash}% del suo Cash.
 Duel.NoAnswer	{name} non ha risposto. Magari la prossima volta!
 Duel.Declined	{name} non vuole fare braccio di ferro ora.
 Duel.Blocked	{name} ha detto di no poco fa. Dagli un attimo di pausa!
@@ -894,6 +894,7 @@ Duel.Cancelled	Duello annullato
 Duel.Score	Round: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog per la vittoria!
 Duel.LostMog	-{mog} Mog. Allenati e prenditi la rivincita!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Solo per la gloria: niente premi dopo {count} duelli al giorno con lo stesso giocatore.
 Duel.NotValid	Nessun premio: fai almeno {hits} buone spinte perché conti.
 Duel.TotalWins	Duelli vinti: {wins}

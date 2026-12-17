@@ -864,10 +864,10 @@ Tour.Grocery.Title	Willkommen im Lebensmittelladen!
 Tour.Grocery.Line	Meine Snacks sind so stark, deine Muskeln werden sich bedanken.
 Tour.Grocery.BoostShop	Snacks steigern deine Mog-Gains für ein paar Minuten
 Duel.Prompt	Armdrücken
-Duel.InviteFrom	{name} fordert dich zum Armdrücken heraus! Der Verlierer verliert {percent}% seines Mogs.
+Duel.InviteFrom	{name} fordert dich zum Armdrücken heraus! Der Verlierer verliert {percent}% seines Mogs und {cash}% seines Cash.
 Duel.Accept	Her damit!
 Duel.Decline	Nicht jetzt
-Duel.InviteSent	Armdrück-Herausforderung an {name} gesendet! Der Verlierer verliert {percent}% seines Mogs.
+Duel.InviteSent	Armdrück-Herausforderung an {name} gesendet! Der Verlierer verliert {percent}% seines Mogs und {cash}% seines Cash.
 Duel.NoAnswer	{name} hat nicht geantwortet. Vielleicht nächstes Mal!
 Duel.Declined	{name} will gerade nicht armdrücken.
 Duel.Blocked	{name} hat vor kurzem abgelehnt. Gönn ihm eine kleine Pause!
@@ -894,6 +894,7 @@ Duel.Cancelled	Duell abgebrochen
 Duel.Score	Runden: {wins} - {theirWins}
 Duel.RewardMog	+{mog} Mog für den Sieg!
 Duel.LostMog	-{mog} Mog. Trainiere und hol dir Rache!
+Duel.LostCash	-{cash} Cash
 Duel.Capped	Nur für den Ruhm: Belohnungen enden nach {count} Duellen am Tag mit demselben Spieler.
 Duel.NotValid	Keine Belohnung: schaff mindestens {hits} gute Drücker, damit es zählt.
 Duel.TotalWins	Duellsiege: {wins}

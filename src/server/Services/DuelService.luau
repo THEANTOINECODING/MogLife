@@ -5,8 +5,8 @@
 --   cherche un autre sens) ; ils se placent de chaque côté, puis la table disparaît à la fin.
 -- - 3 manches sur le mini-jeu Gauge : les deux joueurs jouent EXACTEMENT le même motif (même graine), avec les mêmes
 --   fenêtres. Chaque répétition pousse le bras (Duels.Push) ; bras plaqué sur la table = manche gagnée tout de suite.
--- - Récompenses en Cash, jamais de perte ; plafonnées par paire de joueurs et par jour (compteur sauvegardé chez
---   chacun des deux). Abandon : rien pour celui qui part ; si au moins une manche a été jouée, l'autre gagne.
+-- - Le vainqueur gagne du Mog et du Cash, plafonnés par paire de joueurs et par jour (compteur sauvegardé chez chacun
+--   des deux) ; le perdant perd une part de son Mog et de son Cash (D110, D162). Abandon : même perte : rien pour celui qui part ; si au moins une manche a été jouée, l'autre gagne.
 -- Le serveur décide de tout ; l'inclinaison des bras est publiée sur les emplacements (attribut Lean) pour que tout le
 -- monde la voie.
 
@@ -260,6 +260,19 @@ end
 
 local finish
 
+-- Cash perdu par le perdant (D162) : une part de son Cash, plafonnée selon son stade. Renvoie la perte.
+local function loseCash(player: Player): number
+	local data = DataService.Get(player)
+	if not data then
+		return 0
+	end
+	local loss = math.min(math.floor(data.Cash * Duels.LossCashShare), byStage(Duels.LossCashCap, player))
+	if loss > 0 then
+		StatsService.Add(player, "Cash", -loss)
+	end
+	return loss
+end
+
 -- Récompense d'un joueur selon son résultat : (cash, compté dans le bilan, participation valide)
 -- Mog du vainqueur (D88) : une petite part de son Mog, bornée
 local function winMog(data): number
@@ -286,18 +299,19 @@ local function reward(side: Side, other: Side, result: string, forfeit: boolean?
 		return 0, false, valid, 0
 	end
 	record.Pairs[key] = count + 1
-	local cash
+	local cash = 0
 	if result == "Won" then
 		record.Wins += 1
 		cash = byStage(Duels.WinCash, player)
 	elseif result == "Lost" then
 		record.Losses += 1
-		cash = byStage(Duels.LossCash, player)
 	else
 		record.Draws += 1
 		cash = byStage(Duels.DrawCash, player)
 	end
-	StatsService.Add(player, "Cash", cash)
+	if cash > 0 then
+		StatsService.Add(player, "Cash", cash)
+	end
 	local mog = 0
 	-- Pas de Mog pour une victoire par abandon (sinon un second compte pourrait en offrir)
 	if result == "Won" and not forfeit then
@@ -360,10 +374,11 @@ function finish(duel: Duel, forfeiter: Side?)
 		end
 		local cash, counted, valid, mog = reward(side, other, result, forfeiter ~= nil)
 		-- Le perdant (ou celui qui abandonne en cours de duel) perd une part de son Mog (D110), sans descendre sous
-		-- le Mog de son stade. Pas limité par paire : seul le perdant y perd, rien n'est offert à l'autre.
-		local mogLost = 0
+		-- le Mog de son stade, et une part de son Cash (D162). Pas limité par paire : seul le perdant y perd, rien n'est offert à l'autre.
+		local mogLost, cashLost = 0, 0
 		if side.player and (result == "Lost" or result == "Forfeit") then
 			mogLost = StatsService.LoseMog(side.player, Duels.LossMogShare)
+			cashLost = loseCash(side.player)
 		end
 		local data = side.player and DataService.Get(side.player)
 		sendTo(side, {
@@ -372,6 +387,7 @@ function finish(duel: Duel, forfeiter: Side?)
 			cash = cash,
 			mog = mog,
 			mogLost = mogLost,
+			cashLost = cashLost,
 			counted = counted,
 			valid = valid,
 			-- Participation valide mais plus de récompense avec ce joueur aujourd'hui
@@ -744,7 +760,11 @@ local function onInvite(player: Player, target: unknown)
 	local invite = { from = player }
 	invites[invited] = invite
 	Remotes.DuelUpdate:FireClient(invited, { state = "Invited", from = player, timeout = Duels.InviteTimeout })
-	notify(player, "Duel.InviteSent", { name = name, percent = math.floor(Duels.LossMogShare * 100 + 0.5) })
+	notify(player, "Duel.InviteSent", {
+		name = name,
+		percent = math.floor(Duels.LossMogShare * 100 + 0.5),
+		cash = math.floor(Duels.LossCashShare * 100 + 0.5),
+	})
 	task.delay(Duels.InviteTimeout, function()
 		if invites[invited] == invite then
 			invites[invited] = nil
