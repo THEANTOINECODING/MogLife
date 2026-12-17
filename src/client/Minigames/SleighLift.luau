@@ -103,7 +103,7 @@ function SleighLift.new(parent: GuiObject, interval: number, onRep: (string) -> 
 		hands[side] = hand
 		orders[side] = Ui.label({
 			AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.fromScale(if side == "Left" then 0.15 else 0.85, 0.8),
+			Position = UDim2.fromScale(if side == "Left" then 0.24 else 0.85, 0.8), -- à droite de la jauge de hauteur
 			Size = UDim2.fromScale(0.26, 0.13),
 			Text = Texts.Get("SleighLift.Hold"),
 			TextColor3 = Color3.new(1, 1, 1),

@@ -869,7 +869,10 @@ function handlers.Finale(message)
 		goalLabel.Visible = false
 		bellArrow.Visible = false
 		roundLabel.Text = Texts.Get("Santa.FinaleTitle")
-		showBanner(Texts.Get(if (message.attempt or 0) == 0 then "Santa.FinaleCall" else "Santa.FinaleRetry"), 2.5)
+		-- Téléphone debout : l'annonce couvrait la consigne, le compteur et Stop ; le titre du mini-jeu dit déjà quoi faire
+		if not Ui.isPhonePortrait() then
+			showBanner(Texts.Get(if (message.attempt or 0) == 0 then "Santa.FinaleCall" else "Santa.FinaleRetry"), 2.5)
+		end
 	end
 end
 
