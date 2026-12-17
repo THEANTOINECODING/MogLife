@@ -59,7 +59,11 @@ Roblox modère les images et les vidéos : compter quelques minutes avant qu'ell
    - pas de contenu romantique, ni de jeux d'argent, ni d'alcool ;
    - chat textuel standard de Roblox ; achats en Robux (produits et Game Pass).
    Résultat attendu : **Minimal** ou **Mild**, donc ouvert à tous les âges.
-2. Dans **Access** ou **Privacy** : passer l'expérience en **Public**.
+   > ⚠ **Règles Roblox vérifiées le 17/12/2026** ([Kids and Select](https://create.roblox.com/docs/production/publishing/kids-and-select)) :
+   > - **Au lancement, le jeu n'est visible que des 16 ans et plus** (âge vérifié) et des amis de confiance. Il faut un âge vérifié et un compte d'au moins 2 jours.
+   > - **Pour les moins de 16 ans**, il faut en plus : identité vérifiée (visage si moins de 18 ans, pièce d'identité sinon), validation en deux étapes, questionnaire complet (Minimal, Mild ou Moderate), **et** soit Roblox Plus / Premium depuis 2 mois, soit 1 000 Robux remboursables, **et** 100 parties uniques de joueurs « très engagés » de 16 ans et plus en 60 jours, puis l'examen de sécurité.
+   > - Suivi : Creator Hub → le jeu → **Publish Settings → Manage Audience**. Ces règles valent aussi pour chaque mise à jour.
+2. Dans **Publish Settings → Manage Audience → Manage access** : passer l'expérience en **Public**.
 3. La console (Xbox, PlayStation) demande aussi ce questionnaire : il doit être rempli pour que la case Console reste cochée.
 
 ## Étape 6 — Badges (5 gratuits par jour)
