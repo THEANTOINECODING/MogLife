@@ -14,6 +14,7 @@ import math
 from mathutils import Vector
 
 SHADE = "HairShade"   # pièce assombrie (D126)
+HAIRLINE = 50         # degrés : hauteur de la ligne de cheveux au milieu du front (0 aux yeux, 90 au sommet)
 UP = Vector((0, 0, 1))
 BACK = Vector((0, 1, 0))
 FRONT = Vector((0, -1, 0))
@@ -65,9 +66,41 @@ def surface(g, theta, phi, lift):
     return base + d * g["head_r"] * lift
 
 
-def cap(g, m=1.08, lift=0.0, low=-15):
-    """Calotte ajustée au crâne, descendue jusqu'à `low` degrés ; chaque point repoussé hors du vrai crâne."""
+def hairline(theta, low):
+    """Hauteur (degrés) où commencent les cheveux : le front reste nu devant, puis la ligne descend aux tempes."""
+    k = min(1, max(0, (abs(theta) - 38) / 47))
+    k = k * k * (3 - 2 * k)
+    return HAIRLINE + (low - HAIRLINE) * k
+
+
+def cap(g, m=1.08, lift=0.0, low=-15, line=False):
+    """Calotte ajustée au crâne, descendue jusqu'à `low` degrés ; chaque point repoussé hors du vrai crâne.
+    line : avec une ligne de cheveux (le front n'est pas couvert)."""
     c, (rx, ry, rz) = head_frame(g)
+    if line:
+        # Anneaux du bord (posé sur la peau) au sommet : le bord suit la ligne de cheveux, sans dents
+        bm = bmesh.new()
+        sides, steps = 28, 7
+        loops = []
+        for j in range(steps):
+            u = j / steps
+            loop = []
+            for i in range(sides):
+                th = -180 + 360 * i / sides
+                start = hairline(th, low)
+                loop.append(bm.verts.new(surface(g, th, start + (90 - start) * u, 0.0 if j == 0 else m - 1)))
+            loops.append(loop)
+        top = bm.verts.new(surface(g, 0, 90, m - 1))
+        for lo, hi in zip(loops, loops[1:]):
+            for i in range(sides):
+                k = (i + 1) % sides
+                bm.faces.new((lo[i], lo[k], hi[k], hi[i]))
+        for i in range(sides):
+            bm.faces.new((loops[-1][i], loops[-1][(i + 1) % sides], top))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        if sum(f.normal.dot(f.calc_center_median() - c) for f in bm.faces) < 0:
+            bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        return bm
     bm = lowsphere((0, 0, 0), (1, 1, 1), 14, 12)
     cut = math.sin(math.radians(low))
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < cut - 0.01], context="VERTS")
@@ -189,7 +222,7 @@ def strand(w, g, keys, w0, wmax, tail=(), n=8, flat=0.5, peak=0.3, cell="hair_br
 
 def shade_cap(w, g, m, low, cell):
     """Calotte de la sous-couche (assombrie) : on la voit entre les mèches, comme une ombre."""
-    obj = w.b.make(cap(g, m, low=low), cell, None)
+    obj = w.b.make(cap(g, m, low=low, line=True), cell, None)
     w.current.setdefault("Head_" + SHADE, []).append(obj)
 
 
@@ -268,7 +301,7 @@ def build_hair(w, g):
 
     # -------- Crête : crâne rasé, grandes lames tranchantes du front à la nuque, dégradé sur les côtés
     w.start("Mohawk")
-    w.make("Head", cap(g, 1.02, low=-5), "bald")
+    # Le crâne rasé est la tête elle-même : une calotte par-dessus faisait un casque plus clair
     for i in range(9):
         u = i / 8
         phi = 45 + u * 125
@@ -288,7 +321,6 @@ def build_hair(w, g):
 
     # -------- Crâne lustré : dôme rasé (couleur de peau), reflet en étoile
     w.start("ShinyBald")
-    w.make("Head", cap(g, 1.03, low=-10), "bald")
     shine = surface(g, 25, 58, 0.05)
     nrm = normal_at(g, 25, 58)
     side = nrm.cross(UP).normalized()

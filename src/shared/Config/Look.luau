@@ -75,6 +75,17 @@ local Look = {
 	-- D126 : la sous-couche des coupes et barbes (pièces _HairShade) est la couleur des cheveux assombrie de cette part
 	HairShade = 0.4,
 
+	-- Aux stades très musclés, les trapèzes et les hauts montaient jusqu'aux yeux : la tête (et tout ce qu'elle
+	-- porte) est relevée de tant de studs. Plus haut, le cou se détache du torse. Corps absent de la liste : 0.
+	HeadLift = {
+		Chad = 0.15,
+		ChadF = 0.1,
+		Gigachad = 0.4,
+		GigachadF = 0.2,
+		GodMogger = 1,
+		GodMoggerF = 0.75,
+	} :: { [string]: number },
+
 	EyeColors = {
 		{ id = "Brown", color = rgb(112, 70, 40) },
 		{ id = "Hazel", color = rgb(142, 112, 52) },

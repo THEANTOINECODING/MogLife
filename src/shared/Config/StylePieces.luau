@@ -7,7 +7,7 @@ return {
 	Normie = {
 		Banana = {
 			Head_Hair = Vector3.new(-0, 0.806, -0.324),
-			Head_HairShade = Vector3.new(-0, 0.745, -0.112),
+			Head_HairShade = Vector3.new(-0, 0.678, -0.117),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.251, 0),
@@ -19,7 +19,7 @@ return {
 		},
 		Bob = {
 			Head_Hair = Vector3.new(-0, 0.328, 0.063),
-			Head_HairShade = Vector3.new(-0, 0.439, -0.049),
+			Head_HairShade = Vector3.new(-0, 0.439, 0.092),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.025, 0.18, 0.006),
@@ -61,7 +61,7 @@ return {
 		Bun = {
 			Head = Vector3.new(-0, 0.919, -0.198),
 			Head_Hair = Vector3.new(-0, 0.554, 0.043),
-			Head_HairShade = Vector3.new(-0, 0.424, -0.049),
+			Head_HairShade = Vector3.new(-0, 0.424, 0.078),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(-0, -0.372, -0.417),
@@ -155,7 +155,7 @@ return {
 		},
 		Curly = {
 			Head_Hair = Vector3.new(0.001, 0.402, 0.068),
-			Head_HairShade = Vector3.new(-0, 0.432, -0.049),
+			Head_HairShade = Vector3.new(0, 0.398, 0.088),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.032, 0.004),
@@ -424,7 +424,7 @@ return {
 		},
 		LongHair = {
 			Head_Hair = Vector3.new(-0, -0.023, 0.171),
-			Head_HairShade = Vector3.new(-0, 0.428, -0.049),
+			Head_HairShade = Vector3.new(0, 0.394, 0.085),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.53, -0.481),
@@ -525,7 +525,6 @@ return {
 		Mohawk = {
 			Head_Hair = Vector3.new(-0.01, 0.862, 0.276),
 			Head_HairShade = Vector3.new(-0, 0.426, 0.005),
-			Head_Skin = Vector3.new(-0, 0.417, -0.05),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.032, -0.012),
@@ -543,7 +542,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.254),
-			Head_HairShade = Vector3.new(-0, 0.428, -0.049),
+			Head_HairShade = Vector3.new(-0, 0.428, 0.082),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.049, -0.142),
@@ -615,7 +614,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.883, -0.163),
-			Head_HairShade = Vector3.new(-0, 0.526, -0.05),
+			Head_HairShade = Vector3.new(-0, 0.459, 0.073),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.748, -0.148),
@@ -691,7 +690,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.127, 0.659, -0.404),
-			Head_Skin = Vector3.new(-0, 0.421, -0.049),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(-0, -0.44, -0.59),
@@ -776,8 +774,8 @@ return {
 	},
 	NormieF = {
 		Banana = {
-			Head_Hair = Vector3.new(-0, 0.806, -0.317),
-			Head_HairShade = Vector3.new(-0, 0.745, -0.094),
+			Head_Hair = Vector3.new(-0, 0.806, -0.324),
+			Head_HairShade = Vector3.new(-0, 0.678, -0.117),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(-0, 0.243, 0),
@@ -788,8 +786,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.061, -0.084),
 		},
 		Bob = {
-			Head_Hair = Vector3.new(-0, 0.36, 0.035),
-			Head_HairShade = Vector3.new(-0, 0.446, -0.047),
+			Head_Hair = Vector3.new(-0, 0.328, 0.035),
+			Head_HairShade = Vector3.new(-0, 0.439, 0.092),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.013, 0.172, -0),
@@ -830,8 +828,8 @@ return {
 		},
 		Bun = {
 			Head = Vector3.new(-0, 0.919, -0.198),
-			Head_Hair = Vector3.new(-0, 0.554, 0.07),
-			Head_HairShade = Vector3.new(-0, 0.433, -0.044),
+			Head_Hair = Vector3.new(-0, 0.554, 0.043),
+			Head_HairShade = Vector3.new(-0, 0.424, 0.078),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(-0, -0.32, -0.43),
@@ -924,8 +922,8 @@ return {
 			UpperTorso_GlowCape7Deco = Vector3.new(0.041, -2.071, 0.826),
 		},
 		Curly = {
-			Head_Hair = Vector3.new(0.001, 0.439, 0.068),
-			Head_HairShade = Vector3.new(-0, 0.44, -0.045),
+			Head_Hair = Vector3.new(0.001, 0.402, 0.068),
+			Head_HairShade = Vector3.new(0, 0.398, 0.088),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.03, 0.005),
@@ -1193,8 +1191,8 @@ return {
 			RightUpperLeg = Vector3.new(0.015, 0.031, 0),
 		},
 		LongHair = {
-			Head_Hair = Vector3.new(-0, -0.017, 0.139),
-			Head_HairShade = Vector3.new(-0, 0.437, -0.044),
+			Head_Hair = Vector3.new(-0, -0.023, 0.139),
+			Head_HairShade = Vector3.new(0, 0.394, 0.085),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(-0, -0.481, -0.495),
@@ -1293,9 +1291,8 @@ return {
 			UpperTorso = Vector3.new(0, 0.06, -0.021),
 		},
 		Mohawk = {
-			Head_Hair = Vector3.new(-0.01, 0.862, 0.349),
+			Head_Hair = Vector3.new(-0.01, 0.862, 0.276),
 			Head_HairShade = Vector3.new(0, 0.426, 0.005),
-			Head_Skin = Vector3.new(-0, 0.427, -0.042),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.03, -0.011),
@@ -1313,7 +1310,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.254),
-			Head_HairShade = Vector3.new(-0, 0.437, -0.044),
+			Head_HairShade = Vector3.new(-0, 0.428, 0.082),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.049, -0.143),
@@ -1385,7 +1382,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.883, -0.163),
-			Head_HairShade = Vector3.new(-0, 0.534, -0.032),
+			Head_HairShade = Vector3.new(-0, 0.459, 0.073),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.666, -0.205),
@@ -1461,7 +1458,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.127, 0.659, -0.404),
-			Head_Skin = Vector3.new(-0, 0.43, -0.043),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(-0, -0.42, -0.597),
@@ -1547,7 +1543,7 @@ return {
 	GymRat = {
 		Banana = {
 			Head_Hair = Vector3.new(-0, 0.764, -0.324),
-			Head_HairShade = Vector3.new(-0, 0.707, -0.124),
+			Head_HairShade = Vector3.new(-0, 0.643, -0.128),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(-0.001, 0.225, 0),
@@ -1559,7 +1555,7 @@ return {
 		},
 		Bob = {
 			Head_Hair = Vector3.new(-0, 0.313, 0.041),
-			Head_HairShade = Vector3.new(-0, 0.417, -0.064),
+			Head_HairShade = Vector3.new(0, 0.417, 0.069),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.105, 0.271, -0.018),
@@ -1601,7 +1597,7 @@ return {
 		Bun = {
 			Head = Vector3.new(-0, 0.871, -0.205),
 			Head_Hair = Vector3.new(-0, 0.526, 0.023),
-			Head_HairShade = Vector3.new(-0, 0.404, -0.064),
+			Head_HairShade = Vector3.new(-0, 0.404, 0.056),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.389, -0.443),
@@ -1695,7 +1691,7 @@ return {
 		},
 		Curly = {
 			Head_Hair = Vector3.new(0.002, 0.382, 0.047),
-			Head_HairShade = Vector3.new(-0, 0.41, -0.064),
+			Head_HairShade = Vector3.new(-0, 0.378, 0.066),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.024, 0.019),
@@ -1964,7 +1960,7 @@ return {
 		},
 		LongHair = {
 			Head_Hair = Vector3.new(-0, -0.019, 0.139),
-			Head_HairShade = Vector3.new(0, 0.407, -0.064),
+			Head_HairShade = Vector3.new(-0, 0.375, 0.062),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(-0, -0.564, -0.524),
@@ -2065,7 +2061,6 @@ return {
 		Mohawk = {
 			Head_Hair = Vector3.new(-0.009, 0.817, 0.243),
 			Head_HairShade = Vector3.new(-0, 0.405, -0.013),
-			Head_Skin = Vector3.new(0, 0.397, -0.065),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.024, 0.036),
@@ -2083,7 +2078,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.222),
-			Head_HairShade = Vector3.new(0, 0.407, -0.064),
+			Head_HairShade = Vector3.new(-0, 0.407, 0.059),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(0, 0.089, -0.184),
@@ -2155,7 +2150,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(0, 0.837, -0.172),
-			Head_HairShade = Vector3.new(-0, 0.499, -0.065),
+			Head_HairShade = Vector3.new(-0, 0.436, 0.051),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.738, -0.144),
@@ -2231,7 +2226,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.12, 0.625, -0.399),
-			Head_Skin = Vector3.new(0, 0.4, -0.064),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(-0, -0.416, -0.624),
@@ -2316,8 +2310,8 @@ return {
 	},
 	GymRatF = {
 		Banana = {
-			Head_Hair = Vector3.new(0, 0.764, -0.307),
-			Head_HairShade = Vector3.new(-0, 0.707, -0.097),
+			Head_Hair = Vector3.new(0, 0.764, -0.314),
+			Head_HairShade = Vector3.new(-0, 0.643, -0.118),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.217, 0),
@@ -2328,8 +2322,8 @@ return {
 			UpperTorso = Vector3.new(0, 0.083, -0.115),
 		},
 		Bob = {
-			Head_Hair = Vector3.new(-0, 0.343, 0.019),
-			Head_HairShade = Vector3.new(-0, 0.424, -0.053),
+			Head_Hair = Vector3.new(-0, 0.313, 0.019),
+			Head_HairShade = Vector3.new(0, 0.417, 0.079),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.096, 0.247, -0.007),
@@ -2370,8 +2364,8 @@ return {
 		},
 		Bun = {
 			Head = Vector3.new(-0, 0.871, -0.195),
-			Head_Hair = Vector3.new(-0, 0.526, 0.058),
-			Head_HairShade = Vector3.new(-0, 0.412, -0.049),
+			Head_Hair = Vector3.new(-0, 0.526, 0.033),
+			Head_HairShade = Vector3.new(-0, 0.404, 0.066),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.323, -0.425),
@@ -2464,8 +2458,8 @@ return {
 			UpperTorso_GlowCape7Deco = Vector3.new(0.239, -1.879, 1.057),
 		},
 		Curly = {
-			Head_Hair = Vector3.new(0.002, 0.417, 0.052),
-			Head_HairShade = Vector3.new(-0, 0.418, -0.051),
+			Head_Hair = Vector3.new(0.002, 0.382, 0.052),
+			Head_HairShade = Vector3.new(-0, 0.378, 0.075),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.021, 0.02),
@@ -2733,8 +2727,8 @@ return {
 			RightUpperLeg = Vector3.new(0.015, 0.026, 0),
 		},
 		LongHair = {
-			Head_Hair = Vector3.new(-0, -0.013, 0.116),
-			Head_HairShade = Vector3.new(0, 0.415, -0.05),
+			Head_Hair = Vector3.new(-0, -0.019, 0.116),
+			Head_HairShade = Vector3.new(-0, 0.375, 0.072),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(-0, -0.51, -0.501),
@@ -2833,9 +2827,8 @@ return {
 			UpperTorso = Vector3.new(-0, -0.049, -0.082),
 		},
 		Mohawk = {
-			Head_Hair = Vector3.new(-0.009, 0.817, 0.322),
+			Head_Hair = Vector3.new(-0.009, 0.817, 0.253),
 			Head_HairShade = Vector3.new(-0, 0.405, -0.003),
-			Head_Skin = Vector3.new(0, 0.406, -0.047),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.021, 0.037),
@@ -2853,7 +2846,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.232),
-			Head_HairShade = Vector3.new(0, 0.415, -0.05),
+			Head_HairShade = Vector3.new(-0, 0.407, 0.069),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.067, -0.168),
@@ -2925,7 +2918,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(0, 0.837, -0.162),
-			Head_HairShade = Vector3.new(-0, 0.508, -0.038),
+			Head_HairShade = Vector3.new(-0, 0.436, 0.061),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.622, -0.208),
@@ -3001,7 +2994,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.12, 0.625, -0.389),
-			Head_Skin = Vector3.new(0, 0.409, -0.048),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(0, -0.394, -0.594),
@@ -3087,7 +3079,7 @@ return {
 	Bro = {
 		Banana = {
 			Head_Hair = Vector3.new(0, 0.722, -0.316),
-			Head_HairShade = Vector3.new(-0, 0.668, -0.127),
+			Head_HairShade = Vector3.new(-0, 0.608, -0.132),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(-0, 0.238, 0),
@@ -3099,7 +3091,7 @@ return {
 		},
 		Bob = {
 			Head_Hair = Vector3.new(0, 0.297, 0.028),
-			Head_HairShade = Vector3.new(0, 0.396, -0.071),
+			Head_HairShade = Vector3.new(-0, 0.396, 0.054),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.127, 0.303, -0.017),
@@ -3141,7 +3133,7 @@ return {
 		Bun = {
 			Head = Vector3.new(-0, 0.823, -0.204),
 			Head_Hair = Vector3.new(0, 0.498, 0.011),
-			Head_HairShade = Vector3.new(-0, 0.383, -0.071),
+			Head_HairShade = Vector3.new(-0, 0.383, 0.042),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.409, -0.466),
@@ -3235,7 +3227,7 @@ return {
 		},
 		Curly = {
 			Head_Hair = Vector3.new(0.001, 0.363, 0.033),
-			Head_HairShade = Vector3.new(0, 0.389, -0.071),
+			Head_HairShade = Vector3.new(-0, 0.359, 0.051),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.028, 0.021),
@@ -3504,7 +3496,7 @@ return {
 		},
 		LongHair = {
 			Head_Hair = Vector3.new(0, -0.016, 0.11),
-			Head_HairShade = Vector3.new(-0, 0.386, -0.071),
+			Head_HairShade = Vector3.new(-0, 0.355, 0.048),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.593, -0.566),
@@ -3605,7 +3597,6 @@ return {
 		Mohawk = {
 			Head_Hair = Vector3.new(-0.009, 0.772, 0.218),
 			Head_HairShade = Vector3.new(0, 0.384, -0.023),
-			Head_Skin = Vector3.new(-0, 0.376, -0.072),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.028, 0.042),
@@ -3623,7 +3614,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.198),
-			Head_HairShade = Vector3.new(-0, 0.386, -0.071),
+			Head_HairShade = Vector3.new(-0, 0.386, 0.045),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(0, 0.089, -0.187),
@@ -3695,7 +3686,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(0, 0.791, -0.173),
-			Head_HairShade = Vector3.new(-0, 0.473, -0.072),
+			Head_HairShade = Vector3.new(-0, 0.413, 0.037),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.724, -0.135),
@@ -3771,7 +3762,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.113, 0.591, -0.386),
-			Head_Skin = Vector3.new(-0, 0.38, -0.072),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(-0, -0.393, -0.649),
@@ -3856,8 +3846,8 @@ return {
 	},
 	BroF = {
 		Banana = {
-			Head_Hair = Vector3.new(0, 0.722, -0.295),
-			Head_HairShade = Vector3.new(-0, 0.668, -0.097),
+			Head_Hair = Vector3.new(0, 0.722, -0.302),
+			Head_HairShade = Vector3.new(0, 0.608, -0.117),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.23, 0),
@@ -3868,8 +3858,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.087, -0.117),
 		},
 		Bob = {
-			Head_Hair = Vector3.new(0, 0.326, 0.005),
-			Head_HairShade = Vector3.new(0, 0.402, -0.055),
+			Head_Hair = Vector3.new(0, 0.297, 0.005),
+			Head_HairShade = Vector3.new(-0, 0.396, 0.069),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.112, 0.275, -0.006),
@@ -3910,8 +3900,8 @@ return {
 		},
 		Bun = {
 			Head = Vector3.new(-0, 0.823, -0.189),
-			Head_Hair = Vector3.new(0, 0.498, 0.049),
-			Head_HairShade = Vector3.new(0, 0.391, -0.052),
+			Head_Hair = Vector3.new(0, 0.498, 0.025),
+			Head_HairShade = Vector3.new(-0, 0.383, 0.056),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.338, -0.434),
@@ -4004,8 +3994,8 @@ return {
 			UpperTorso_GlowCape7Deco = Vector3.new(0.278, -1.971, 1.096),
 		},
 		Curly = {
-			Head_Hair = Vector3.new(0.001, 0.396, 0.024),
-			Head_HairShade = Vector3.new(-0, 0.396, -0.054),
+			Head_Hair = Vector3.new(0.001, 0.363, 0.024),
+			Head_HairShade = Vector3.new(-0, 0.359, 0.065),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.025, 0.022),
@@ -4273,8 +4263,8 @@ return {
 			RightUpperLeg = Vector3.new(0.015, 0.029, -0),
 		},
 		LongHair = {
-			Head_Hair = Vector3.new(0, -0.01, 0.095),
-			Head_HairShade = Vector3.new(0, 0.394, -0.053),
+			Head_Hair = Vector3.new(0, -0.016, 0.095),
+			Head_HairShade = Vector3.new(-0, 0.355, 0.062),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(-0, -0.534, -0.515),
@@ -4373,9 +4363,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.017, -0.083),
 		},
 		Mohawk = {
-			Head_Hair = Vector3.new(-0.009, 0.772, 0.297),
+			Head_Hair = Vector3.new(-0.009, 0.772, 0.232),
 			Head_HairShade = Vector3.new(-0, 0.384, -0.008),
-			Head_Skin = Vector3.new(-0, 0.385, -0.05),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.025, 0.043),
@@ -4393,7 +4382,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.213),
-			Head_HairShade = Vector3.new(0, 0.394, -0.053),
+			Head_HairShade = Vector3.new(-0, 0.386, 0.059),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.066, -0.171),
@@ -4465,7 +4454,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.791, -0.158),
-			Head_HairShade = Vector3.new(-0, 0.481, -0.042),
+			Head_HairShade = Vector3.new(0, 0.413, 0.051),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.606, -0.195),
@@ -4541,7 +4530,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.113, 0.591, -0.372),
-			Head_Skin = Vector3.new(-0, 0.388, -0.051),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(0, -0.365, -0.59),
@@ -4627,7 +4615,7 @@ return {
 	Alpha = {
 		Banana = {
 			Head_Hair = Vector3.new(0, 0.701, -0.336),
-			Head_HairShade = Vector3.new(-0, 0.649, -0.154),
+			Head_HairShade = Vector3.new(-0, 0.591, -0.158),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.251, 0),
@@ -4639,7 +4627,7 @@ return {
 		},
 		Bob = {
 			Head_Hair = Vector3.new(-0, 0.29, -0.004),
-			Head_HairShade = Vector3.new(-0, 0.385, -0.099),
+			Head_HairShade = Vector3.new(-0, 0.385, 0.022),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.074, 0.381, -0.057),
@@ -4681,7 +4669,7 @@ return {
 		Bun = {
 			Head = Vector3.new(-0, 0.798, -0.227),
 			Head_Hair = Vector3.new(0, 0.484, -0.02),
-			Head_HairShade = Vector3.new(0, 0.372, -0.099),
+			Head_HairShade = Vector3.new(-0, 0.372, 0.01),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0.006, -0.43, -0.529),
@@ -4775,7 +4763,7 @@ return {
 		},
 		Curly = {
 			Head_Hair = Vector3.new(0.001, 0.353, 0.002),
-			Head_HairShade = Vector3.new(-0, 0.379, -0.099),
+			Head_HairShade = Vector3.new(-0, 0.349, 0.019),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.032, 0.025),
@@ -5044,7 +5032,7 @@ return {
 		},
 		LongHair = {
 			Head_Hair = Vector3.new(-0, -0.014, 0.073),
-			Head_HairShade = Vector3.new(-0, 0.376, -0.099),
+			Head_HairShade = Vector3.new(-0, 0.346, 0.016),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.605, -0.639),
@@ -5145,7 +5133,6 @@ return {
 		Mohawk = {
 			Head_Hair = Vector3.new(-0.008, 0.749, 0.181),
 			Head_HairShade = Vector3.new(0, 0.374, -0.052),
-			Head_Skin = Vector3.new(-0, 0.366, -0.1),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.032, 0.054),
@@ -5163,7 +5150,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.162),
-			Head_HairShade = Vector3.new(-0, 0.376, -0.099),
+			Head_HairShade = Vector3.new(-0, 0.376, 0.013),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.096, -0.193),
@@ -5235,7 +5222,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.768, -0.197),
-			Head_HairShade = Vector3.new(-0, 0.46, -0.1),
+			Head_HairShade = Vector3.new(-0, 0.402, 0.006),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.728, -0.148),
@@ -5311,7 +5298,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.109, 0.574, -0.405),
-			Head_Skin = Vector3.new(-0, 0.369, -0.1),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(-0, -0.382, -0.703),
@@ -5396,8 +5382,8 @@ return {
 	},
 	AlphaF = {
 		Banana = {
-			Head_Hair = Vector3.new(-0, 0.701, -0.297),
-			Head_HairShade = Vector3.new(-0, 0.649, -0.106),
+			Head_Hair = Vector3.new(-0, 0.701, -0.304),
+			Head_HairShade = Vector3.new(-0, 0.591, -0.125),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.243, 0),
@@ -5408,8 +5394,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.1, -0.119),
 		},
 		Bob = {
-			Head_Hair = Vector3.new(-0, 0.317, -0.011),
-			Head_HairShade = Vector3.new(-0, 0.391, -0.065),
+			Head_Hair = Vector3.new(-0, 0.29, -0.011),
+			Head_HairShade = Vector3.new(-0, 0.385, 0.055),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.076, 0.343, -0.049),
@@ -5450,8 +5436,8 @@ return {
 		},
 		Bun = {
 			Head = Vector3.new(-0, 0.798, -0.195),
-			Head_Hair = Vector3.new(0, 0.484, 0.036),
-			Head_HairShade = Vector3.new(0, 0.38, -0.062),
+			Head_Hair = Vector3.new(0, 0.484, 0.013),
+			Head_HairShade = Vector3.new(-0, 0.372, 0.043),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(-0, -0.362, -0.457),
@@ -5544,8 +5530,8 @@ return {
 			UpperTorso_GlowCape7Deco = Vector3.new(0.319, -2.063, 1.187),
 		},
 		Curly = {
-			Head_Hair = Vector3.new(0.001, 0.385, 0.005),
-			Head_HairShade = Vector3.new(-0, 0.386, -0.064),
+			Head_Hair = Vector3.new(0.001, 0.353, 0.005),
+			Head_HairShade = Vector3.new(-0, 0.349, 0.052),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.029, 0.026),
@@ -5813,8 +5799,8 @@ return {
 			RightUpperLeg = Vector3.new(0.015, 0.032, 0),
 		},
 		LongHair = {
-			Head_Hair = Vector3.new(-0, -0.008, 0.077),
-			Head_HairShade = Vector3.new(-0, 0.383, -0.063),
+			Head_Hair = Vector3.new(-0, -0.014, 0.077),
+			Head_HairShade = Vector3.new(-0, 0.346, 0.049),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(-0, -0.568, -0.547),
@@ -5913,9 +5899,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.099, -0.088),
 		},
 		Mohawk = {
-			Head_Hair = Vector3.new(-0.008, 0.749, 0.276),
+			Head_Hair = Vector3.new(-0.008, 0.749, 0.213),
 			Head_HairShade = Vector3.new(0, 0.374, -0.02),
-			Head_Skin = Vector3.new(0, 0.375, -0.06),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.029, 0.055),
@@ -5933,7 +5918,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(0, 0.05, 0.194),
-			Head_HairShade = Vector3.new(-0, 0.383, -0.063),
+			Head_HairShade = Vector3.new(-0, 0.376, 0.046),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(0, 0.068, -0.175),
@@ -6005,7 +5990,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(0, 0.768, -0.165),
-			Head_HairShade = Vector3.new(-0, 0.467, -0.052),
+			Head_HairShade = Vector3.new(-0, 0.402, 0.038),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.611, -0.19),
@@ -6081,7 +6066,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.109, 0.574, -0.372),
-			Head_Skin = Vector3.new(0, 0.377, -0.061),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(0, -0.352, -0.611),
@@ -6167,7 +6151,7 @@ return {
 	Chad = {
 		Banana = {
 			Head_Hair = Vector3.new(0, 0.68, -0.354),
-			Head_HairShade = Vector3.new(-0, 0.629, -0.177),
+			Head_HairShade = Vector3.new(0, 0.574, -0.181),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(-0, 0.264, 0),
@@ -6179,7 +6163,7 @@ return {
 		},
 		Bob = {
 			Head_Hair = Vector3.new(0, 0.282, -0.031),
-			Head_HairShade = Vector3.new(-0, 0.374, -0.124),
+			Head_HairShade = Vector3.new(-0, 0.374, -0.007),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.094, 0.445, -0.044),
@@ -6221,7 +6205,7 @@ return {
 		Bun = {
 			Head = Vector3.new(-0, 0.774, -0.248),
 			Head_Hair = Vector3.new(0, 0.47, -0.047),
-			Head_HairShade = Vector3.new(0, 0.362, -0.124),
+			Head_HairShade = Vector3.new(-0, 0.362, -0.018),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.451, -0.609),
@@ -6315,7 +6299,7 @@ return {
 		},
 		Curly = {
 			Head_Hair = Vector3.new(0.001, 0.343, -0.026),
-			Head_HairShade = Vector3.new(-0, 0.368, -0.124),
+			Head_HairShade = Vector3.new(0, 0.339, -0.01),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.036, 0.026),
@@ -6584,7 +6568,7 @@ return {
 		},
 		LongHair = {
 			Head_Hair = Vector3.new(-0, -0.012, 0.059),
-			Head_HairShade = Vector3.new(-0, 0.365, -0.124),
+			Head_HairShade = Vector3.new(0, 0.336, -0.013),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.627, -0.729),
@@ -6685,7 +6669,6 @@ return {
 		Mohawk = {
 			Head_Hair = Vector3.new(-0.008, 0.727, 0.147),
 			Head_HairShade = Vector3.new(-0, 0.363, -0.079),
-			Head_Skin = Vector3.new(-0, 0.356, -0.125),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.036, 0.061),
@@ -6703,7 +6686,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.129),
-			Head_HairShade = Vector3.new(-0, 0.365, -0.124),
+			Head_HairShade = Vector3.new(-0, 0.365, -0.015),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.098, -0.196),
@@ -6775,7 +6758,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(0, 0.744, -0.219),
-			Head_HairShade = Vector3.new(-0, 0.447, -0.125),
+			Head_HairShade = Vector3.new(0, 0.391, -0.023),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.738, -0.188),
@@ -6851,7 +6834,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.105, 0.558, -0.42),
-			Head_Skin = Vector3.new(0, 0.359, -0.125),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(0, -0.371, -0.765),
@@ -6936,8 +6918,8 @@ return {
 	},
 	ChadF = {
 		Banana = {
-			Head_Hair = Vector3.new(0, 0.68, -0.298),
-			Head_HairShade = Vector3.new(-0, 0.629, -0.113),
+			Head_Hair = Vector3.new(0, 0.68, -0.305),
+			Head_HairShade = Vector3.new(-0, 0.574, -0.132),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.256, 0),
@@ -6948,8 +6930,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.111, -0.121),
 		},
 		Bob = {
-			Head_Hair = Vector3.new(-0, 0.309, -0.018),
-			Head_HairShade = Vector3.new(-0, 0.38, -0.074),
+			Head_Hair = Vector3.new(-0, 0.282, -0.018),
+			Head_HairShade = Vector3.new(-0, 0.374, 0.042),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.085, 0.399, -0.042),
@@ -6990,8 +6972,8 @@ return {
 		},
 		Bun = {
 			Head = Vector3.new(-0, 0.774, -0.2),
-			Head_Hair = Vector3.new(0, 0.47, 0.024),
-			Head_HairShade = Vector3.new(0, 0.37, -0.071),
+			Head_Hair = Vector3.new(0, 0.47, 0.001),
+			Head_HairShade = Vector3.new(-0, 0.362, 0.031),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.394, -0.487),
@@ -7084,8 +7066,8 @@ return {
 			UpperTorso_GlowCape7Deco = Vector3.new(0.361, -2.155, 1.253),
 		},
 		Curly = {
-			Head_Hair = Vector3.new(0.001, 0.374, 0.001),
-			Head_HairShade = Vector3.new(-0, 0.375, -0.072),
+			Head_Hair = Vector3.new(0.001, 0.343, 0.001),
+			Head_HairShade = Vector3.new(0, 0.339, 0.039),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.034, 0.027),
@@ -7353,8 +7335,8 @@ return {
 			RightUpperLeg = Vector3.new(0.015, 0.033, 0),
 		},
 		LongHair = {
-			Head_Hair = Vector3.new(-0, -0.007, 0.067),
-			Head_HairShade = Vector3.new(-0, 0.372, -0.072),
+			Head_Hair = Vector3.new(-0, -0.012, 0.067),
+			Head_HairShade = Vector3.new(0, 0.336, 0.036),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.598, -0.589),
@@ -7453,9 +7435,8 @@ return {
 			UpperTorso = Vector3.new(0, -0.043, -0.091),
 		},
 		Mohawk = {
-			Head_Hair = Vector3.new(-0.008, 0.727, 0.257),
-			Head_HairShade = Vector3.new(-0, 0.364, -0.03),
-			Head_Skin = Vector3.new(0, 0.364, -0.069),
+			Head_Hair = Vector3.new(-0.008, 0.727, 0.196),
+			Head_HairShade = Vector3.new(-0, 0.363, -0.03),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.034, 0.062),
@@ -7473,7 +7454,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.177),
-			Head_HairShade = Vector3.new(-0, 0.372, -0.072),
+			Head_HairShade = Vector3.new(-0, 0.365, 0.033),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.069, -0.178),
@@ -7545,7 +7526,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(0, 0.744, -0.171),
-			Head_HairShade = Vector3.new(-0, 0.454, -0.061),
+			Head_HairShade = Vector3.new(-0, 0.391, 0.026),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.624, -0.178),
@@ -7621,7 +7602,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.105, 0.558, -0.371),
-			Head_Skin = Vector3.new(0, 0.367, -0.07),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(-0, -0.338, -0.636),
@@ -7707,7 +7687,7 @@ return {
 	Gigachad = {
 		Banana = {
 			Head_Hair = Vector3.new(-0, 0.659, -0.371),
-			Head_HairShade = Vector3.new(-0, 0.61, -0.2),
+			Head_HairShade = Vector3.new(-0, 0.556, -0.204),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.278, -0),
@@ -7719,7 +7699,7 @@ return {
 		},
 		Bob = {
 			Head_Hair = Vector3.new(-0, 0.274, -0.059),
-			Head_HairShade = Vector3.new(-0, 0.363, -0.149),
+			Head_HairShade = Vector3.new(-0, 0.363, -0.035),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.093, 0.51, -0.035),
@@ -7761,7 +7741,7 @@ return {
 		Bun = {
 			Head = Vector3.new(-0, 0.75, -0.269),
 			Head_Hair = Vector3.new(0, 0.456, -0.075),
-			Head_HairShade = Vector3.new(-0, 0.352, -0.149),
+			Head_HairShade = Vector3.new(-0, 0.352, -0.047),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.47, -0.691),
@@ -7855,7 +7835,7 @@ return {
 		},
 		Curly = {
 			Head_Hair = Vector3.new(0.001, 0.333, -0.055),
-			Head_HairShade = Vector3.new(-0, 0.357, -0.149),
+			Head_HairShade = Vector3.new(-0, 0.329, -0.039),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.041, 0.028),
@@ -8124,7 +8104,7 @@ return {
 		},
 		LongHair = {
 			Head_Hair = Vector3.new(-0, -0.01, 0.028),
-			Head_HairShade = Vector3.new(-0, 0.355, -0.149),
+			Head_HairShade = Vector3.new(-0, 0.327, -0.041),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.65, -0.824),
@@ -8225,7 +8205,6 @@ return {
 		Mohawk = {
 			Head_Hair = Vector3.new(-0.008, 0.704, 0.113),
 			Head_HairShade = Vector3.new(0, 0.353, -0.105),
-			Head_Skin = Vector3.new(-0, 0.346, -0.15),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.041, 0.07),
@@ -8243,7 +8222,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.095),
-			Head_HairShade = Vector3.new(-0, 0.355, -0.149),
+			Head_HairShade = Vector3.new(-0, 0.354, -0.044),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(-0, 0.101, -0.2),
@@ -8315,7 +8294,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.721, -0.241),
-			Head_HairShade = Vector3.new(-0, 0.433, -0.15),
+			Head_HairShade = Vector3.new(-0, 0.379, -0.051),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.745, -0.238),
@@ -8391,7 +8370,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.102, 0.541, -0.435),
-			Head_Skin = Vector3.new(-0, 0.349, -0.15),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(0, -0.36, -0.831),
@@ -8476,8 +8454,8 @@ return {
 	},
 	GigachadF = {
 		Banana = {
-			Head_Hair = Vector3.new(-0, 0.659, -0.3),
-			Head_HairShade = Vector3.new(-0, 0.61, -0.121),
+			Head_Hair = Vector3.new(-0, 0.659, -0.306),
+			Head_HairShade = Vector3.new(0, 0.556, -0.139),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.267, 0),
@@ -8488,8 +8466,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.122, -0.124),
 		},
 		Bob = {
-			Head_Hair = Vector3.new(0, 0.3, -0.032),
-			Head_HairShade = Vector3.new(-0, 0.369, -0.083),
+			Head_Hair = Vector3.new(0, 0.274, -0.032),
+			Head_HairShade = Vector3.new(0, 0.363, 0.03),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.101, 0.452, -0.032),
@@ -8530,8 +8508,8 @@ return {
 		},
 		Bun = {
 			Head = Vector3.new(-0, 0.75, -0.204),
-			Head_Hair = Vector3.new(0, 0.456, 0.012),
-			Head_HairShade = Vector3.new(-0, 0.359, -0.08),
+			Head_Hair = Vector3.new(0, 0.456, -0.01),
+			Head_HairShade = Vector3.new(0, 0.352, 0.018),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.425, -0.532),
@@ -8624,8 +8602,8 @@ return {
 			UpperTorso_GlowCape7Deco = Vector3.new(0.403, -2.228, 1.318),
 		},
 		Curly = {
-			Head_Hair = Vector3.new(0.001, 0.363, -0.017),
-			Head_HairShade = Vector3.new(-0, 0.364, -0.081),
+			Head_Hair = Vector3.new(0.001, 0.333, -0.017),
+			Head_HairShade = Vector3.new(-0, 0.329, 0.026),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.038, 0.03),
@@ -8893,8 +8871,8 @@ return {
 			RightUpperLeg = Vector3.new(0.016, 0.033, 0),
 		},
 		LongHair = {
-			Head_Hair = Vector3.new(-0, -0.005, 0.05),
-			Head_HairShade = Vector3.new(-0, 0.361, -0.081),
+			Head_Hair = Vector3.new(-0, -0.01, 0.05),
+			Head_HairShade = Vector3.new(-0, 0.327, 0.024),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.616, -0.638),
@@ -8993,9 +8971,8 @@ return {
 			UpperTorso = Vector3.new(-0, -0.038, -0.094),
 		},
 		Mohawk = {
-			Head_Hair = Vector3.new(-0.008, 0.704, 0.237),
+			Head_Hair = Vector3.new(-0.008, 0.704, 0.178),
 			Head_HairShade = Vector3.new(0, 0.353, -0.04),
-			Head_Skin = Vector3.new(0, 0.354, -0.078),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.038, 0.072),
@@ -9013,7 +8990,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.16),
-			Head_HairShade = Vector3.new(-0, 0.361, -0.081),
+			Head_HairShade = Vector3.new(0, 0.354, 0.021),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(0, 0.071, -0.182),
@@ -9085,7 +9062,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.721, -0.176),
-			Head_HairShade = Vector3.new(-0, 0.44, -0.071),
+			Head_HairShade = Vector3.new(0, 0.379, 0.014),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.622, -0.176),
@@ -9161,7 +9138,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.102, 0.541, -0.37),
-			Head_Skin = Vector3.new(-0, 0.356, -0.079),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(-0, -0.323, -0.661),
@@ -9247,7 +9223,7 @@ return {
 	GodMogger = {
 		Banana = {
 			Head_Hair = Vector3.new(0, 0.575, -0.431),
-			Head_HairShade = Vector3.new(-0, 0.533, -0.283),
+			Head_HairShade = Vector3.new(0, 0.486, -0.286),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(0, 0.37, 0),
@@ -9259,7 +9235,7 @@ return {
 		},
 		Bob = {
 			Head_Hair = Vector3.new(0, 0.243, -0.162),
-			Head_HairShade = Vector3.new(-0, 0.32, -0.239),
+			Head_HairShade = Vector3.new(-0, 0.32, -0.141),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.159, 0.834, -0.015),
@@ -9301,7 +9277,7 @@ return {
 		Bun = {
 			Head = Vector3.new(-0, 0.654, -0.343),
 			Head_Hair = Vector3.new(0, 0.4, -0.175),
-			Head_HairShade = Vector3.new(-0, 0.31, -0.239),
+			Head_HairShade = Vector3.new(-0, 0.31, -0.151),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(-0, -0.491, -0.865),
@@ -9395,7 +9371,7 @@ return {
 		},
 		Curly = {
 			Head_Hair = Vector3.new(0.001, 0.294, -0.158),
-			Head_HairShade = Vector3.new(0, 0.315, -0.239),
+			Head_HairShade = Vector3.new(-0, 0.291, -0.144),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.07, 0.07),
@@ -9664,7 +9640,7 @@ return {
 		},
 		LongHair = {
 			Head_Hair = Vector3.new(-0, -0.003, -0.086),
-			Head_HairShade = Vector3.new(-0, 0.313, -0.239),
+			Head_HairShade = Vector3.new(-0, 0.288, -0.146),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.682, -1.008),
@@ -9765,7 +9741,6 @@ return {
 		Mohawk = {
 			Head_Hair = Vector3.new(-0.007, 0.614, -0.014),
 			Head_HairShade = Vector3.new(-0, 0.311, -0.202),
-			Head_Skin = Vector3.new(-0, 0.305, -0.24),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.07, 0.127),
@@ -9783,7 +9758,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(0, 0.05, -0.029),
-			Head_HairShade = Vector3.new(-0, 0.313, -0.239),
+			Head_HairShade = Vector3.new(-0, 0.313, -0.149),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(0, 0.122, -0.227),
@@ -9855,7 +9830,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.629, -0.319),
-			Head_HairShade = Vector3.new(-0, 0.38, -0.24),
+			Head_HairShade = Vector3.new(0, 0.334, -0.155),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.734, -0.365),
@@ -9931,7 +9906,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.088, 0.473, -0.486),
-			Head_Skin = Vector3.new(-0, 0.308, -0.24),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(0, -0.315, -0.971),
@@ -10016,8 +9990,8 @@ return {
 	},
 	GodMoggerF = {
 		Banana = {
-			Head_Hair = Vector3.new(0, 0.575, -0.302),
-			Head_HairShade = Vector3.new(-0, 0.533, -0.147),
+			Head_Hair = Vector3.new(0, 0.575, -0.307),
+			Head_HairShade = Vector3.new(-0, 0.486, -0.163),
 		},
 		BoardwalkBoltBottom = {
 			LeftUpperLeg = Vector3.new(-0, 0.357, 0),
@@ -10028,8 +10002,8 @@ return {
 			UpperTorso = Vector3.new(-0, 0.169, -0.133),
 		},
 		Bob = {
-			Head_Hair = Vector3.new(-0, 0.266, -0.038),
-			Head_HairShade = Vector3.new(-0, 0.325, -0.115),
+			Head_Hair = Vector3.new(-0, 0.243, -0.038),
+			Head_HairShade = Vector3.new(0, 0.32, -0.018),
 		},
 		BoxerRobe = {
 			LeftUpperArm = Vector3.new(0.178, 0.733, -0.02),
@@ -10070,8 +10044,8 @@ return {
 		},
 		Bun = {
 			Head = Vector3.new(-0, 0.654, -0.219),
-			Head_Hair = Vector3.new(0, 0.4, -0.033),
-			Head_HairShade = Vector3.new(-0, 0.316, -0.112),
+			Head_Hair = Vector3.new(0, 0.4, -0.052),
+			Head_HairShade = Vector3.new(0, 0.31, -0.028),
 		},
 		ChinStrap = {
 			Head_Hair = Vector3.new(0, -0.439, -0.591),
@@ -10164,8 +10138,8 @@ return {
 			UpperTorso_GlowCape7Deco = Vector3.new(0.603, -2.855, 1.602),
 		},
 		Curly = {
-			Head_Hair = Vector3.new(0.001, 0.32, -0.034),
-			Head_HairShade = Vector3.new(0, 0.321, -0.113),
+			Head_Hair = Vector3.new(0.001, 0.294, -0.034),
+			Head_HairShade = Vector3.new(-0, 0.291, -0.02),
 		},
 		DiscoDynamoBottom = {
 			LeftLowerLeg = Vector3.new(-0, -0.067, 0.073),
@@ -10433,8 +10407,8 @@ return {
 			RightUpperLeg = Vector3.new(0.017, 0.036, 0),
 		},
 		LongHair = {
-			Head_Hair = Vector3.new(0, 0.002, -0.002),
-			Head_HairShade = Vector3.new(-0, 0.318, -0.113),
+			Head_Hair = Vector3.new(0, -0.003, -0.002),
+			Head_HairShade = Vector3.new(-0, 0.288, -0.023),
 		},
 		LumberBeard = {
 			Head_Hair = Vector3.new(0, -0.63, -0.702),
@@ -10533,9 +10507,8 @@ return {
 			UpperTorso = Vector3.new(-0, -0.037, -0.104),
 		},
 		Mohawk = {
-			Head_Hair = Vector3.new(-0.007, 0.614, 0.161),
+			Head_Hair = Vector3.new(-0.007, 0.614, 0.11),
 			Head_HairShade = Vector3.new(-0, 0.311, -0.078),
-			Head_Skin = Vector3.new(-0, 0.312, -0.111),
 		},
 		MoonMechanicBottom = {
 			LeftLowerLeg = Vector3.new(0, -0.067, 0.13),
@@ -10553,7 +10526,7 @@ return {
 		},
 		Mullet = {
 			Head_Hair = Vector3.new(-0, 0.05, 0.095),
-			Head_HairShade = Vector3.new(-0, 0.318, -0.113),
+			Head_HairShade = Vector3.new(0, 0.312, -0.025),
 		},
 		NeonPhantomBottom = {
 			LeftFoot = Vector3.new(0, 0.08, -0.204),
@@ -10625,7 +10598,7 @@ return {
 		},
 		Pompadour = {
 			Head_Hair = Vector3.new(-0, 0.629, -0.195),
-			Head_HairShade = Vector3.new(-0, 0.386, -0.104),
+			Head_HairShade = Vector3.new(-0, 0.334, -0.031),
 		},
 		ReindeerAntlers = {
 			Head = Vector3.new(-0, 0.611, -0.212),
@@ -10701,7 +10674,6 @@ return {
 		},
 		ShinyBald = {
 			Head = Vector3.new(-0.088, 0.473, -0.362),
-			Head_Skin = Vector3.new(-0, 0.314, -0.111),
 		},
 		SparkleSmile = {
 			Head = Vector3.new(0, -0.271, -0.68),

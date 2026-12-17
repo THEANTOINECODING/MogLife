@@ -60,7 +60,7 @@ function Piano:Pose(p: number, shake: number, _u: number, time: number)
 	rig:Place("LowerTorso", root * CFrame.new(0, -bend, 0) * lower)
 	rig:PlantFeet()
 	rig:Set("Waist", CFrame.Angles(0.08, 0, wobble * 0.5))
-	local head = rig:PartCFrame("Head").Position
+	local head = rig:HeadPosition()
 	local low = head + up * 0.6
 	local high = head + up * (m.armLength * 0.85)
 	local hands = low:Lerp(high, p) + root.RightVector * wobble

@@ -4,7 +4,7 @@
 -- - validation de l'apparence envoyée par le client.
 -- Les zones teintables des textures sont semi-transparentes : la couleur de la pièce (MeshPart.Color) apparaît
 -- au travers. Pièces du corps <Partie>[_<Groupe>] (tools/blender/build_bodies.py) :
---   sans groupe -> peau ; _Hair coupe de base ; _Eyes iris ; _Top et _Shorts tenue de départ ;
+--   sans groupe -> peau ; _Hair coupe de base ; _Tie son chouchou (couleur de la texture) ; _Eyes iris ; _Top et _Shorts tenue de départ ;
 --   _Mouth<Expression> (peau) et _Brow<Expression> (cheveux) : seules celles de l'expression choisie sont posées.
 -- Pièces des objets de style <Partie>[_<Teinte>] (build_style.py) : _Hair ou _Skin, sinon couleurs fixes.
 
@@ -246,12 +246,27 @@ function Look.BodyKey(stageId: string, look: LookData?, bodies: Instance?): stri
 	return stageId
 end
 
+-- Studs dont la tête de ce corps est relevée (trapèzes et hauts la cachaient aux stades très musclés)
+function Look.HeadLift(bodyKey: string): number
+	return LookConfig.HeadLift[bodyKey] or 0
+end
+
+-- Décalage entre la partie Head de Roblox (invisible) et la tête visible d'un personnage (attribut HeadLift, posé par
+-- BodyService) : à ajouter à tout ce qui se place sur la tête (couronne, badge de club, effets, nourriture)
+function Look.HeadOffset(character: Instance): Vector3
+	local lift = character:GetAttribute("HeadLift")
+	return Vector3.new(0, if typeof(lift) == "number" then lift else 0, 0)
+end
+
 -- Teinte et visibilité d'une pièce de corps selon son groupe
 local function bodyPieceTint(group: string, look: LookData, hasHair: boolean): (boolean, string?)
 	if group == "" then
 		return true, "Skin"
 	elseif group == "Hair" then
 		return not hasHair, "Hair"
+	elseif group == "Tie" then
+		-- Chouchou de la queue de cheval : part avec la coupe de base (il traversait les autres coupes)
+		return not hasHair, nil
 	elseif group == "Eyes" then
 		return true, "Eyes"
 	elseif group == "Top" or group == "Shorts" then

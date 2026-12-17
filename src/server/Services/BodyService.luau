@@ -35,6 +35,7 @@ type Piece = {
 	part: BasePart,
 	weld: Weld,
 	kind: string,
+	onHead: boolean, -- portée par la tête : relevée aux stades très musclés (Look.HeadLift)
 	size: Vector3,
 	offset: Vector3,
 	growthRatio: Vector3?,
@@ -55,6 +56,8 @@ type State = {
 	pump: { [string]: number }, -- gonflement en cours par type de muscle (UpperArm, UpperTorso…)
 	scale: Bodies.Body, -- proportions du squelette de ce corps
 	nextScale: Bodies.Body?, -- celles du corps du stade suivant (nil au dernier stade)
+	headLift: number, -- studs dont la tête est relevée dans ce corps
+	nextHeadLift: number, -- et dans le suivant
 	appliedScale: number?, -- dernière progression appliquée au squelette (évite de le redimensionner pour rien)
 	appliedExtra: number?, -- dernier agrandissement d'Ascension appliqué au squelette (D139, dernier stade)
 }
@@ -395,6 +398,7 @@ local function buildShell(
 			weld = weld,
 			-- Décoration d'une tenue (aile, auréole, queue : pièce <Partie>_Deco, D122) : jamais gonflée
 			kind = if Look.IsDeco(entry.tint) then "Deco" else kindOf(entry.part),
+			onHead = entry.part == "Head",
 			-- D125 : un liseré lumineux suit la surface de son vêtement quand celui-ci gonfle (pump)
 			anchorKey = if entry.glow
 					and not Look.IsDeco(entry.tint)
@@ -490,6 +494,9 @@ local function applySizes(player: Player)
 	local enlarge = if lastStage then ascensionScale(player) else 1
 	applySkeleton(state, progress, enlarge)
 	local growth = if lastStage then GROWTH.MaxScale * progress else 0
+	local headLift = (state.headLift + (state.nextHeadLift - state.headLift) * progress) * enlarge
+	-- Arrondi : lu par ce qui se pose sur la tête (Look.HeadOffset), pas la peine de l'envoyer à chaque répétition
+	state.character:SetAttribute("HeadLift", math.round(headLift * 20) / 20)
 	for _, piece in state.pieces do
 		local weight = GROWTH.Weights[piece.kind] or 0
 		local extra = (growth + (state.pump[piece.kind] or 0)) * weight
@@ -504,6 +511,9 @@ local function applySizes(player: Player)
 			offset = offset:Lerp(piece.nextOffset, progress)
 		end
 		offset *= enlarge
+		if piece.onHead then
+			offset += Vector3.new(0, headLift, 0)
+		end
 		piece.part.Size = size * pump * enlarge
 		piece.weld.C0 = CFrame.new(offset)
 		piece.pump = pump
@@ -569,6 +579,8 @@ function BodyService.Refresh(player: Player, force: boolean?)
 		bodyKey = bodyKey,
 		scale = scale,
 		nextScale = if nextKey then Bodies[nextKey] else nil,
+		headLift = Look.HeadLift(bodyKey),
+		nextHeadLift = Look.HeadLift(nextKey or bodyKey),
 		styleKey = styleKey,
 		pieces = buildShell(character, bodyKey, nextKey, look, styleItems),
 		pump = if sameCharacter then previous.pump else {},

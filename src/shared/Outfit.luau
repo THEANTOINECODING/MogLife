@@ -15,6 +15,7 @@ export type Options = {
 	mannequin: boolean?, -- corps blanc mat (vitrine) au lieu de la peau
 	setSkin: boolean?, -- avec mannequin : le corps garde la couleur de peau d'une tenue Robux (acier, or… D128)
 	bust: boolean?, -- tête seule (les objets portés ailleurs sont ignorés)
+	lowHead: boolean?, -- tête non relevée (Look.HeadLift) : héros de l'écran de chargement, barre au-dessus de lui
 	look: Look.LookData?, -- apparence (genre, couleurs, expression) ; sinon l'apparence par défaut
 }
 
@@ -30,7 +31,7 @@ end
 function Outfit.HeadCenter(stage: string, look: Look.LookData?): Vector3?
 	local key = if look then Look.BodyKey(stage, look, ReplicatedStorage:FindFirstChild("Bodies")) else stage
 	local skeleton = BodySkeleton[key] or BodySkeleton[stage]
-	return skeleton and skeleton.Head
+	return skeleton and skeleton.Head + Vector3.new(0, Look.HeadLift(key), 0)
 end
 
 -- flat : sans la texture (cheveux et barbes : couleur unie, comme sur le personnage, voir BodyService)
@@ -91,6 +92,7 @@ function Outfit.Build(stage: string, items: { string }, options: Options?): Mode
 	if not skeleton then
 		return nil
 	end
+	local headLift = Vector3.new(0, if opts.lowHead then 0 else Look.HeadLift(bodyKey), 0)
 	local model = Instance.new("Model")
 	model.Name = "Outfit"
 	local whiten = opts.mannequin == true
@@ -105,7 +107,7 @@ function Outfit.Build(stage: string, items: { string }, options: Options?): Mode
 		end
 		place(
 			folder:FindFirstChild(entry.template),
-			CFrame.new(skeleton[entry.part] + entry.offset),
+			CFrame.new(skeleton[entry.part] + entry.offset + if entry.part == "Head" then headLift else Vector3.zero),
 			model,
 			whiten and isBody,
 			color,

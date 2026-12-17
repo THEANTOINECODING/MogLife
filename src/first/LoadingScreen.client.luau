@@ -434,7 +434,8 @@ local function buildHero(): boolean
 	local skeleton = BodySkeleton.GodMogger
 	local look = Look.Default()
 	look.Expression = "Determined"
-	local model = Outfit.Build("GodMogger", settings.HeroItems, { look = look }) :: Model?
+	-- Tête à sa place d'origine : relevée, elle toucherait la barre bras tendus
+	local model = Outfit.Build("GodMogger", settings.HeroItems, { look = look, lowHead = true }) :: Model?
 	if not model or not skeleton then
 		return false
 	end
@@ -513,7 +514,14 @@ local function buildHero(): boolean
 		end
 	end
 	model.Parent = viewport
-	rig = { pieces = pieces, arms = arms, head = skeleton.Head, model = model, bar = bar, plates = plates }
+	rig = {
+		pieces = pieces,
+		arms = arms,
+		head = skeleton.Head,
+		model = model,
+		bar = bar,
+		plates = plates,
+	}
 	return true
 end
 

@@ -17,6 +17,7 @@ local Clubs = require(ReplicatedStorage.Shared.Config.Clubs)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
 local Texts = require(ReplicatedStorage.Shared.Config.Texts)
 local Format = require(ReplicatedStorage.Shared.Format)
+local Look = require(ReplicatedStorage.Shared.Look)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local ShopArt = require(script.Parent.Parent.ShopArt)
 local Ui = require(script.Parent.Parent.Ui)
@@ -1007,6 +1008,10 @@ local function updateTag(who: Player)
 		line.AutoLocalize = false
 		tags[who] = tag :: BillboardGui
 	end
+	-- La tête est relevée aux stades très musclés : le badge reste au-dessus
+	local lift = Look.HeadOffset(character :: Model)
+	local above = Vector3.new(0, head.Size.Y / 2 + 1.1, 0) + lift;
+	(tag :: BillboardGui).StudsOffsetWorldSpace = above
 	local pill = (tag :: BillboardGui):FindFirstChild("Pill") :: Frame
 	local line = pill:FindFirstChild("Line") :: TextLabel
 	local icon = Clubs.Icons[who:GetAttribute("ClubIcon") :: number] or Clubs.Icons[1]
@@ -1027,8 +1032,16 @@ local function watchPlayer(who: Player)
 	end
 	who.CharacterAdded:Connect(function(character)
 		character:WaitForChild("Head", 10)
+		character:GetAttributeChangedSignal("HeadLift"):Connect(function()
+			updateTag(who)
+		end)
 		updateTag(who)
 	end)
+	if who.Character then
+		who.Character:GetAttributeChangedSignal("HeadLift"):Connect(function()
+			updateTag(who)
+		end)
+	end
 	updateTag(who)
 end
 

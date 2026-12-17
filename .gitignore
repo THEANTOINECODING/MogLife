@@ -21,3 +21,6 @@ Thumbs.db
 assets/export/characters/MogLife_*.fbx
 assets/export/store_icons/raw/
 assets/export/badges/raw/
+
+# Têtes et coupes (tools/blender/export_heads.py)
+assets/export/heads/*.fbx

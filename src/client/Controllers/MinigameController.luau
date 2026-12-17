@@ -579,17 +579,39 @@ local function openRun(update)
 	}
 	current = session
 
-	table.insert(
-		session.connections,
-		stopButton.Activated:Connect(function()
+	-- Boss et duel : arrêter, c'est perdre. Il faut deux appuis (le premier arme le bouton quelques secondes) ; un
+	-- exercice ou une aide s'arrête tout de suite, rien n'est perdu.
+	local losesOnStop = update.kind == "Boss" or update.kind == "Duel"
+	local armedUntil = 0
+	local stopSize = stopButton.Size
+	local function askStop()
+		if not losesOnStop or os.clock() < armedUntil then
 			Remotes.StopSeries:FireServer()
+			return
+		end
+		local armed = os.clock() + Balance.Minigames.StopConfirmTime
+		armedUntil = armed
+		stopButton.Text = Texts.Get("Club.LeaveConfirm")
+		if compact then
+			-- Téléphone debout : le bouton grandit, la phrase de confirmation y était minuscule
+			stopButton.Size = UDim2.fromOffset(112, 52)
+		end
+		stopButton.BackgroundColor3 = Color3.fromRGB(235, 130, 20)
+		task.delay(Balance.Minigames.StopConfirmTime, function()
+			if armedUntil == armed and stopButton.Parent then
+				armedUntil = 0
+				stopButton.Text = Texts.Get("Minigame.Stop")
+				stopButton.Size = stopSize
+				stopButton.BackgroundColor3 = Color3.fromRGB(200, 60, 60)
+			end
 		end)
-	)
+	end
+	table.insert(session.connections, stopButton.Activated:Connect(askStop))
 	table.insert(
 		session.connections,
 		UserInputService.InputBegan:Connect(function(input)
 			if input.KeyCode == Enum.KeyCode.ButtonB then
-				Remotes.StopSeries:FireServer()
+				askStop()
 			end
 		end)
 	)

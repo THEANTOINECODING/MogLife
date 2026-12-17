@@ -2,6 +2,16 @@
 
 Format : date — décision — raison. La plus récente en haut.
 
+## 2026-12-17 — Têtes, coupes et Stop pendant un combat
+
+- **D160 — Demandes d'Antoine.**
+  - **Stop (ou B) contre un boss ou en duel : deux appuis**, le premier arme le bouton 3 s (`Balance.Minigames.StopConfirmTime`). Arrêter, c'est perdre. Exercices et aides : arrêt immédiat, inchangé.
+  - **Coupes : le front reste nu.** Les calottes coloraient le crâne jusqu'aux yeux ; elles ont maintenant une ligne de cheveux (`hair.py`, `hair_shell` dans `build_bodies.py`). Calotte des crânes rasés retirée.
+  - **Chouchou en pièce à part** (`Head_Tie`), retiré avec la queue de cheval.
+  - **Tête relevée aux stades très musclés** (`Look.HeadLift`, jusqu'à 1 stud au GOD MOGGER) : les hauts la cachaient. Ce qui se pose sur la tête passe par `Look.HeadOffset`.
+  - Modèles : `export_heads.py` → Open Cloud → `install_heads.luau` ; décalages par `update_head_offsets.py`.
+  - **Packs de Mog : laissés tels quels.**
+
 ## 2026-12-11 — Icône et vignettes en vraies scènes 3D façon cinéma
 
 - **D159 — Vidéo de la page du jeu : les scènes des vignettes v7, filmées en mouvement.** Même modèles 3D du jeu et mêmes décors (`tools/blender/render_page_video.py`), caméra qui tourne et avance, personnages qui vivent (le Normie tremble sous sa barre et transpire, le GOD MOGGER se gonfle, le Dieu du Pump flotte), neige qui tombe, feu qui vacille ; contour d'encre, auras de flammes qui montent, rayons qui tournent, éclairs et braises ajoutés image par image en 2D (`tools/make_page_video.py`), plans enchaînés par des flashs blancs. 1920 × 1080, 24 images/s, 30 s au plus, sans texte ni son (le son n'est pas joué sur la page). Raison : demande d'Antoine (« vidéo de miniature extrêmement qualitative ») ; la capture dans Studio est impossible quand Studio est réduit, et le rendu 3D garde le style des vignettes validées. Coût de mise en ligne (Robux) : à la charge d'Antoine.

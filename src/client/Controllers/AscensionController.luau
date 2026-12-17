@@ -13,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
+local Look = require(ReplicatedStorage.Shared.Look)
 local Ui = require(script.Parent.Parent.Ui)
 
 local SPARKLE = "rbxasset://textures/particles/sparkles_main.dds"
@@ -297,7 +298,9 @@ local function step()
 		-- Auréole : un petit anneau qui tourne au-dessus de la tête
 		local head = aura.head
 		if #aura.halo > 0 and head and head.Parent then
-			local top = head.Position + Vector3.new(0, head.Size.Y * 0.95 + 0.3 + math.sin(t * 2) * 0.08, 0)
+			local top = head.Position
+				+ Look.HeadOffset(aura.character)
+				+ Vector3.new(0, head.Size.Y * 0.95 + 0.3 + math.sin(t * 2) * 0.08, 0)
 			local haloRadius = math.max(head.Size.X * 0.55, 0.7)
 			for index, part in aura.halo do
 				local angle = -spin * 0.7 + (index - 1) / #aura.halo * 2 * math.pi

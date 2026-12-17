@@ -47,8 +47,8 @@ local CAPE_ITEMS = { "RoyalRumbleTop", "PaperCrownTop" }
 -- D140 : bois de renne de Rudolph, livrés aussi dans MogLife_Update.fbx
 local XMAS_ITEMS = { "ReindeerAntlers" }
 -- Nombre de pièces de style de chaque export (build_style.py du 29/11/2026, D140 : + tenue de Santa et bois de renne)
-local EXPECTED = { MogLife_Characters = 8148, MogLife_Wardrobe = 8148, MogLife_Premium = 4438, MogLife_Update = 5194 }
-local TOTAL_STYLE = 8148
+local EXPECTED = { MogLife_Characters = 8120, MogLife_Wardrobe = 8120, MogLife_Premium = 4438, MogLife_Update = 5166 }
+local TOTAL_STYLE = 8120
 
 local imported = workspace:FindFirstChild("MogLife_Update")
 	or workspace:FindFirstChild("MogLife_Premium")

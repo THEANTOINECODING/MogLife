@@ -17,6 +17,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local StyleSets = require(ReplicatedStorage.Shared.Config.StyleSets)
+local Look = require(ReplicatedStorage.Shared.Look)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local FX = StyleSets.SignatureFx
@@ -78,7 +79,7 @@ local function frameOf(character: Model): Frame?
 	local feet = root.Position - Vector3.new(0, humanoid.HipHeight + root.Size.Y / 2, 0)
 	local head = partOf(character, "Head")
 	local torso = partOf(character, "UpperTorso")
-	local headPos = if head then head.Position else root.Position + Vector3.new(0, 3, 0)
+	local headPos = if head then head.Position + Look.HeadOffset(character) else root.Position + Vector3.new(0, 3, 0)
 	return {
 		feet = feet,
 		chest = if torso then torso.Position else root.Position,
@@ -553,7 +554,11 @@ function victories.Dragon(character: Model, f: Frame, sig: Signature, time: numb
 	-- Il crache un long jet de feu devant lui, puis des braises retombent
 	local head = partOf(character, "Head")
 	if head then
-		local mouth = attach(head, CFrame.new(0, -head.Size.Y * 0.15, -head.Size.Z * 0.55), time + 1.2)
+		local mouth = attach(
+			head,
+			CFrame.new(Look.HeadOffset(character)) * CFrame.new(0, -head.Size.Y * 0.15, -head.Size.Z * 0.55),
+			time + 1.2
+		)
 		local breath = emitter(mouth, {
 			texture = FIRE,
 			colors = { Color3.fromRGB(255, 245, 170), sig.color, Color3.fromRGB(90, 20, 10) },
@@ -717,7 +722,9 @@ function victories.Marble(character: Model, f: Frame, sig: Signature, time: numb
 			return
 		end
 		local appear = math.clamp(t / 0.3, 0, 1) * math.clamp((time - t) / 0.4, 0, 1)
-		local top = head.Position + Vector3.new(0, head.Size.Y * 0.75 + 0.3 * (1 - appear), 0)
+		local top = head.Position
+			+ Look.HeadOffset(character)
+			+ Vector3.new(0, head.Size.Y * 0.75 + 0.3 * (1 - appear), 0)
 		local radius = head.Size.X * 0.62
 		for index, leaf in crown do
 			local angle = index / #crown * math.pi * 2 + t * 0.8
@@ -936,7 +943,11 @@ function idles.Dragon(character: Model, _f: Frame, sig: Signature)
 	if not head then
 		return
 	end
-	local nose = attach(head, CFrame.new(0, -head.Size.Y * 0.05, -head.Size.Z * 0.55), 3)
+	local nose = attach(
+		head,
+		CFrame.new(Look.HeadOffset(character)) * CFrame.new(0, -head.Size.Y * 0.05, -head.Size.Z * 0.55),
+		3
+	)
 	burst(nose, {
 		texture = SMOKE,
 		colors = { Color3.fromRGB(120, 115, 110), Color3.fromRGB(60, 58, 56) },
@@ -1078,7 +1089,11 @@ function idles.Demon(character: Model, _f: Frame, sig: Signature)
 	if not head then
 		return
 	end
-	local nose = attach(head, CFrame.new(0, -head.Size.Y * 0.05, -head.Size.Z * 0.55), 3)
+	local nose = attach(
+		head,
+		CFrame.new(Look.HeadOffset(character)) * CFrame.new(0, -head.Size.Y * 0.05, -head.Size.Z * 0.55),
+		3
+	)
 	burst(nose, {
 		texture = SMOKE,
 		colors = { Color3.fromRGB(50, 25, 20), Color3.fromRGB(10, 5, 5) },

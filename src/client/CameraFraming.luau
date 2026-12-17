@@ -6,6 +6,8 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
+local Look = require(game:GetService("ReplicatedStorage").Shared.Look)
+
 local CameraFraming = {}
 
 local MIN_DISTANCE = 5 -- studs : la caméra ne vient jamais plus près que ça du sujet
@@ -148,6 +150,9 @@ function CameraFraming.BodyPoints(character: Model): { Vector3 }
 		if part and part:IsA("BasePart") then
 			-- Pieds : un peu au-dessus du sol (au ras du sol, le moindre rebord de la dalle les « cacherait »)
 			local lift = if string.find(name, "Foot") then Vector3.new(0, 0.6, 0) else Vector3.zero
+			if name == "Head" then
+				lift = Look.HeadOffset(character)
+			end
 			table.insert(points, part.Position + lift)
 		end
 	end
@@ -353,7 +358,8 @@ function CameraFraming.SubjectPoints(character: Model, parts: { Instance }?, roo
 	local origin = character:GetPivot().Position
 	local head = character:FindFirstChild("Head")
 	if head and head:IsA("BasePart") then
-		table.insert(points, head.Position + Vector3.new(0, head.Size.Y / 2 + (room or 0.4), 0))
+		local top = head.Size.Y / 2 + (room or 0.4)
+		table.insert(points, head.Position + Look.HeadOffset(character) + Vector3.new(0, top, 0))
 	end
 	for _, name in { "LeftFoot", "RightFoot" } do
 		local foot = character:FindFirstChild(name)

@@ -13,6 +13,7 @@ local TweenService = game:GetService("TweenService")
 
 local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local Boosts = require(ReplicatedStorage.Shared.Config.Boosts)
+local Look = require(ReplicatedStorage.Shared.Look)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Rig = require(script.Parent.Parent.Activities.Rig)
 
@@ -374,7 +375,8 @@ local function step()
 		local up = root.CFrame.UpVector
 		local forward = root.CFrame.LookVector
 		local right = root.CFrame.RightVector
-		local mouth = (head.CFrame * CFrame.new(0, -head.Size.Y * 0.2, -head.Size.Z * 0.5)).Position
+		local face = head.CFrame * CFrame.new(Look.HeadOffset(character))
+		local mouth = (face * CFrame.new(0, -head.Size.Y * 0.2, -head.Size.Z * 0.5)).Position
 		local rig = meal.rig
 		if rig then
 			rig:Clear()

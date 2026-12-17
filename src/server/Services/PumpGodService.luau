@@ -31,6 +31,7 @@ local Balance = require(ReplicatedStorage.Shared.Config.Balance)
 local PumpGod = require(ReplicatedStorage.Shared.Config.PumpGod)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Drip = require(ReplicatedStorage.Shared.Drip)
+local Look = require(ReplicatedStorage.Shared.Look)
 local Stages = require(ReplicatedStorage.Shared.Config.Stages)
 local Ascension = require(ReplicatedStorage.Shared.Config.Ascension)
 
@@ -1665,7 +1666,8 @@ local function crown(player: Player)
 	local size = head.Size
 	local radius = math.max(size.X, size.Z) * spec.Radius
 	local leaf = Vector3.new(size.X * spec.LeafWidth, size.Y * spec.LeafHeight, size.X * spec.LeafWidth * 0.35)
-	local center = head.CFrame * CFrame.new(0, size.Y * spec.Height, 0)
+	local lift = if head == anchor then Look.HeadOffset(character) else Vector3.zero
+	local center = head.CFrame * CFrame.new(0, size.Y * spec.Height, 0) * CFrame.new(lift)
 	for k = 1, spec.Leaves do
 		-- Deux branches qui partent de l'arrière et se rejoignent presque devant le front
 		local side = if k % 2 == 0 then 1 else -1

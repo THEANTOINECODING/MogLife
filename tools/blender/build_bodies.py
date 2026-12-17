@@ -486,6 +486,38 @@ def cheek_bridge(g, jaw, n=7, segs=28):
     return bm
 
 
+def hair_shell(center, radii, front=38, low=0, sides=32, steps=8):
+    """Coupe de base : coque de cheveux avec une vraie ligne de cheveux (`front` degrés au milieu du front, `low` aux
+    tempes et derrière). Une demi-sphère entière colorait le front jusqu'aux yeux."""
+    c = Vector(center)
+    bm = bmesh.new()
+    loops = []
+    for j in range(steps):
+        u = j / steps
+        inset = 0.86 if j == 0 else 1.0           # le bord rentre sous la peau : pas de tranche visible
+        loop = []
+        for i in range(sides):
+            th = -180 + 360 * i / sides
+            k = min(1, max(0, (abs(th) - 38) / 47))
+            start = front + (low - front) * k * k * (3 - 2 * k)
+            t, p = math.radians(th), math.radians(start + (90 - start) * u)
+            loop.append(bm.verts.new(c + Vector((math.sin(t) * math.cos(p) * radii[0] * inset,
+                                                 -math.cos(t) * math.cos(p) * radii[1] * inset,
+                                                 math.sin(p) * radii[2] * inset))))
+        loops.append(loop)
+    top = bm.verts.new(c + Vector((0, 0, radii[2])))
+    for lo, hi in zip(loops, loops[1:]):
+        for i in range(sides):
+            k = (i + 1) % sides
+            bm.faces.new((lo[i], lo[k], hi[k], hi[i]))
+    for i in range(sides):
+        bm.faces.new((loops[-1][i], loops[-1][(i + 1) % sides], top))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if sum(f.normal.dot(f.calc_center_median() - c) for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    return bm
+
+
 class Body:
     """Pièces d'un corps, rangées par partie du squelette."""
 
@@ -934,8 +966,8 @@ def build_body(name):
 
     # Coupe de base (pièce à part : le coiffeur et le menu de création la remplacent)
     if fem:                                           # queue de cheval haute, sportive (lisible de loin)
-        body.make("Head", half_sphere((0, hy + 0.03, head_z + head_r * 0.12), (head_r * 0.9, head_r * 1.03, head_r * 0.95),
-                                      18, 10), "hair")
+        body.make("Head", hair_shell((0, hy + 0.03, head_z + head_r * 0.12),
+                                     (head_r * 0.9, head_r * 1.03, head_r * 0.95)), "hair")
         body.make("Head", ball((0, hy - head_r * 0.48, head_z + head_r * 0.7), (head_r * 0.66, head_r * 0.42, head_r * 0.28),
                                14, 8), "hair")
         # Frange balayée sur le côté : le visage se lit tout de suite comme féminin
@@ -950,12 +982,13 @@ def build_body(name):
         for k, (a, b) in enumerate(zip(tail[:-1], tail[1:])):
             body.make("Head", spindle(tuple(a), tuple(b), head_r * (0.26 - k * 0.05), head_r * (0.33 - k * 0.07),
                                       head_r * (0.22 - k * 0.06), rings=4), "hair")
-        # Chouchou (couleur fixe, rose vif) autour de l'attache
+        # Chouchou (couleur fixe, rose vif) autour de l'attache : pièce à part (_Tie), retirée avec la coupe de base
+        # (fondu dans la tête, il traversait toutes les autres coupes)
         body.make("Head", ring(tuple(knot + Vector((0, head_r * 0.12, head_r * 0.04))), head_r * 0.25, head_r * 0.08,
-                               head_r * 0.14, 14), "accent")
+                               head_r * 0.14, 14), "accent", group="Tie")
     else:
-        body.make("Head", half_sphere((0, hy + 0.03, head_z + head_r * 0.15), (head_r * 0.88, head_r * 1.02, head_r * 0.92),
-                                      18, 10), "hair")
+        body.make("Head", hair_shell((0, hy + 0.03, head_z + head_r * 0.15),
+                                     (head_r * 0.88, head_r * 1.02, head_r * 0.92)), "hair")
         body.make("Head", ball((0, hy - head_r * 0.45, head_z + head_r * 0.78),
                                (head_r * 0.62, head_r * 0.5, head_r * 0.28), 14, 8), "hair")
     return body

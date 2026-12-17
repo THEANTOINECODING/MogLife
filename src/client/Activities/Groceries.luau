@@ -77,7 +77,7 @@ function Groceries:Pose(
 		local start = basket.Position + Vector3.new(0, DROP_HEIGHT, 0)
 		if miss then
 			self.missed[index] = true
-			local head = rig:PartCFrame("Head").Position + Vector3.new(0, 0.8, 0)
+			local head = rig:HeadPosition() + Vector3.new(0, 0.8, 0)
 			if u < 0.5 then
 				self.falling.Position = start:Lerp(head, (u / 0.5) ^ 2)
 			else

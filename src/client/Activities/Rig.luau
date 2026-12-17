@@ -15,6 +15,7 @@
 --   rig:Sole(side)                    hauteur du centre du pied au-dessus de sa semelle
 --   rig:RestFrame(part)               repère de repos d'une pièce par rapport à la racine
 
+local Look = require(game:GetService("ReplicatedStorage").Shared.Look)
 local Ground = require(script.Parent.Parent.Ground)
 
 local Rig = {}
@@ -135,6 +136,11 @@ function Rig.PartCFrame(self: Rig, partName: string): CFrame
 	local joint = self.byPart[partName]
 	local c0, c1 = frames(joint)
 	return self:PartCFrame(joint.part0.Name) * c0 * (self.pose[joint.name] or CFrame.identity) * c1:Inverse()
+end
+
+-- Centre de la tête visible (relevée au-dessus de la partie Roblox aux stades très musclés)
+function Rig.HeadPosition(self: Rig): Vector3
+	return self:PartCFrame("Head").Position + Look.HeadOffset(self.character)
 end
 
 -- Repère monde d'une articulation (côté pièce parente), pose en cours comprise pour les parents
