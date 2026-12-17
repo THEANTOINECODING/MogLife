@@ -260,13 +260,13 @@ end
 
 local finish
 
--- Cash perdu par le perdant (D162) : une part de son Cash, plafonnée selon son stade. Renvoie la perte.
+-- Cash perdu par le perdant (D164) : une part de son Cash, plafonnée. Renvoie la perte.
 local function loseCash(player: Player): number
 	local data = DataService.Get(player)
 	if not data then
 		return 0
 	end
-	local loss = math.min(math.floor(data.Cash * Duels.LossCashShare), byStage(Duels.LossCashCap, player))
+	local loss = math.min(math.floor(data.Cash * Duels.LossCashShare), Duels.CashMax)
 	if loss > 0 then
 		StatsService.Add(player, "Cash", -loss)
 	end
@@ -302,7 +302,9 @@ local function reward(side: Side, other: Side, result: string, forfeit: boolean?
 	local cash = 0
 	if result == "Won" then
 		record.Wins += 1
-		cash = byStage(Duels.WinCash, player)
+		-- Une part de son propre Cash (D164), au moins le minimum de son stade
+		local share = math.floor(data.Cash * Duels.WinCashShare + 0.5)
+		cash = math.clamp(share, byStage(Duels.WinCash, player), Duels.CashMax)
 	elseif result == "Lost" then
 		record.Losses += 1
 	else

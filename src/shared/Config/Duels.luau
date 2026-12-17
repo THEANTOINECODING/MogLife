@@ -52,11 +52,12 @@ return {
 	-- Le perdant perd une part de son Mog (D110, choix d'Antoine : « il faut perdre beaucoup »), jamais sous le Mog
 	-- qu'il fallait pour atteindre son stade. Annoncé dans l'invitation.
 	LossMogShare = 0.10, -- 15 % avant D163
-	-- Il perd aussi une part de son Cash (D162), plafonnée selon son stade : mêmes chiffres que face à un boss
-	-- (Balance.Boss.DefeatCashLoss…). Le gain du vainqueur est fixe et vient du jeu, jamais de la poche du perdant :
-	-- pas de mise entre joueurs, et un second compte ne peut pas transférer son Cash.
-	LossCashShare = 0.10,
-	LossCashCap = { 50, 120, 300, 600, 1_200, 2_500 }, -- ❓
+	-- Cash (choix d'Antoine, D164) : le perdant perd 20 % du sien, le vainqueur gagne 20 % du sien. Le gain vient du
+	-- jeu, jamais de la poche du perdant : pas de mise entre joueurs, et un second compte ne peut pas transférer son
+	-- Cash. CashMax : perte et gain au plus par duel (protège aussi le Cash acheté en Robux).
+	LossCashShare = 0.20,
+	WinCashShare = 0.20,
+	CashMax = 5_000, -- ❓
 
 	-- Récompenses (Cash, selon le stade de chaque joueur).
 	-- Participation valide = au moins MinHits répétitions réussies (Good ou Perfect) pendant le duel.
@@ -64,7 +65,7 @@ return {
 	-- au-delà, le duel reste possible « pour l'honneur » (sans Cash ni victoire comptée).
 	MinHits = 4,
 	RewardsPerPairPerDay = 3,
-	WinCash = { 20, 40, 70, 120, 180, 260 }, -- ❓ doublé en D162
+	WinCash = { 20, 40, 70, 120, 180, 260 }, -- ❓ gain minimum du vainqueur, même sans Cash
 	DrawCash = { 6, 12, 20, 35, 55, 80 }, -- ❓
 	-- Le vainqueur gagne aussi du Mog (D88) : une petite part de son propre Mog (il ne vaut pas une série d'exercices
 	-- pour les gros joueurs, mais compte pour les petits), bornée. Mêmes conditions que le Cash (participation valide,

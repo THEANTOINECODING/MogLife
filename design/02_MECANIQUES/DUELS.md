@@ -37,8 +37,9 @@ contre les boss sans le remplacer.
 
 - Le vainqueur gagne aussi du Mog (D88) : 6 % de son propre Mog (D163), entre 10 et 12 000, mêmes conditions que le Cash
   (participation valide, limite par paire et par jour) ; rien pour une victoire par abandon.
-- Cash selon le stade : victoire 20 à 260, égalité un peu moins, défaite rien (Config/Duels.luau).
-- **Le perdant perd aussi 10 % de son Cash** (D162), plafonné selon son stade comme face à un boss. Le gain du
+- **Le vainqueur gagne 20 % de son propre Cash** (D164), au moins 20 à 260 selon son stade et au plus 5 000 ; égalité : un
+  petit montant selon le stade (Config/Duels.luau).
+- **Le perdant perd aussi 20 % de son Cash** (D164), au plus 5 000. Le gain du
   vainqueur vient du jeu, pas de la poche du perdant : pas de mise entre joueurs, pas de transfert entre deux comptes.
 - **Le perdant perd 10 % de son Mog** (D163 ; 15 % depuis D110), jamais sous le Mog qu'il
   fallait pour atteindre son stade ; aussi en cas d'abandon en cours de duel. Annoncé dans l'invitation.
