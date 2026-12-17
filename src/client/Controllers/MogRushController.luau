@@ -763,7 +763,7 @@ local function playFlash()
 		task.delay(2.2, function()
 			TweenService:Create(flash, TweenInfo.new(0.6), { TextTransparency = 1 }):Play()
 			if stroke then
-				TweenService:Create(stroke, TweenInfo.new(0.6), { Transparency = 1 }):Play()
+				TweenService:Create(stroke, TweenInfo.new(0.15), { Transparency = 1 }):Play()
 			end
 		end)
 	end

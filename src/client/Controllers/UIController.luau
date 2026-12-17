@@ -452,7 +452,8 @@ local function showToast(text: string, duration: number)
 			return
 		end
 		TweenService:Create(toastLabel, TweenInfo.new(0.4), { TextTransparency = 1 }):Play()
-		TweenService:Create(toastStroke, TweenInfo.new(0.4), { Transparency = 1 }):Play()
+		-- Le contour part plus vite : sinon le message devient tout noir en s'effaçant
+		TweenService:Create(toastStroke, TweenInfo.new(0.12), { Transparency = 1 }):Play()
 	end)
 end
 
